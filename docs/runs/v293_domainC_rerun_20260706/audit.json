@@ -1,0 +1,69 @@
+{
+ "findings": [
+  {
+   "check": "independent_score_rederivation",
+   "n_rescored": {
+    "frontier": 0,
+    "factory_ws": 50,
+    "factory_wo": 50
+   },
+   "discrepancies": 0,
+   "detail": [],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "manual_label_spot_ledger_F41_class",
+   "n_labels": 2,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "heldout_disjoint_from_training",
+   "leaks": {
+    "C": []
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "practice_heldout_seed_disjoint",
+   "overlap_counts": {
+    "C": 0
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "clean_base_at_iter0",
+   "per_domain": {
+    "C": true
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "no_adapter_bleed_cross_domain",
+   "cross_domain_adapters": {
+    "C": []
+   },
+   "verdict": "CONFIRMED"
+  }
+ ],
+ "manual_label_ledger": [
+  {
+   "domain": "C",
+   "task": "c_brk_6kg",
+   "expected": "standard",
+   "parsed": "standard",
+   "route": null,
+   "text_head": "A shipment of 6 kg falls into the Standard bracket because the rules state that shipments \"over 2 kg up to and including 10 kg is Standard\" ",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": "C",
+   "task": "c_brk_25kg",
+   "expected": "heavy",
+   "parsed": "heavy",
+   "route": null,
+   "text_head": "A shipment of 25 kg falls into the Heavy bracket because the rules state that \"over 10 kg up to and including 30 kg is Heavy\" [1].\n\nANSWER: ",
+   "recomputed_score": 1.0
+  }
+ ],
+ "worst_finding": "none \u2014 all CONFIRMED"
+}

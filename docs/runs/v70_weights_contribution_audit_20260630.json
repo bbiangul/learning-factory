@@ -1,0 +1,221 @@
+{
+  "status": "weights_contribution_audited_not_promoted",
+  "passed": true,
+  "promotion_decision": "do_not_globally_promote_lora",
+  "eps": 0.05,
+  "matrix": {
+    "runs": 9,
+    "cases": 96,
+    "weights_promoted_runs": 0
+  },
+  "tool_lora_probe": {
+    "runs": 3,
+    "seed_cases": 72,
+    "run_dirs": [
+      "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+      "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+      "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard"
+    ]
+  },
+  "contribution_layers": {
+    "source_rag_vs_base": {
+      "present_cases": 96,
+      "positive_cases": 88,
+      "negative_cases": 4,
+      "zeroish_cases": 4,
+      "mean_delta": 0.403
+    },
+    "tools_vs_base": {
+      "present_cases": 96,
+      "positive_cases": 84,
+      "negative_cases": 2,
+      "zeroish_cases": 10,
+      "mean_delta": 0.51
+    },
+    "repair_selection_vs_full": {
+      "present_cases": 96,
+      "positive_cases": 38,
+      "negative_cases": 0,
+      "zeroish_cases": 58,
+      "mean_delta": 0.106
+    },
+    "adapter_only_vs_base": {
+      "present_cases": 96,
+      "positive_cases": 45,
+      "negative_cases": 13,
+      "zeroish_cases": 38,
+      "mean_delta": 0.111,
+      "classification": "positive_signal_not_promotion_safe"
+    },
+    "adapter_tools_vs_tools": {
+      "present_cases": 96,
+      "positive_cases": 3,
+      "negative_cases": 4,
+      "zeroish_cases": 89,
+      "mean_delta": -0.003,
+      "classification": "neutral_or_mixed_signal"
+    },
+    "adapter_selected_vs_selected": {
+      "present_cases": 96,
+      "positive_cases": 0,
+      "negative_cases": 1,
+      "zeroish_cases": 95,
+      "mean_delta": -0.001,
+      "classification": "neutral_or_mixed_signal"
+    },
+    "tool_contract_adapter_source_vs_source": {
+      "lane": "adapter_source_tool",
+      "baseline": "source_tool",
+      "lane_mean": 0.976,
+      "baseline_mean": 0.795,
+      "mean_delta": 0.181,
+      "lane_clean_cases": 63,
+      "baseline_clean_cases": 41,
+      "clean_case_delta": 22
+    },
+    "tool_contract_adapter_guard_vs_no_adapter_guard": {
+      "lane": "adapter_source_tool_induced_guard",
+      "baseline": "source_tool_induced_guard",
+      "lane_mean": 1.0,
+      "baseline_mean": 1.0,
+      "mean_delta": 0.0,
+      "lane_clean_cases": 72,
+      "baseline_clean_cases": 72,
+      "clean_case_delta": 0
+    }
+  },
+  "adapter_selected_sources": {
+    "full_with_adapter_constrained_repaired": 2,
+    "full_with_adapter_sql_tool": 1
+  },
+  "checks": [
+    {
+      "name": "formal_matrix_exercises_adapter_lanes",
+      "passed": true,
+      "evidence": {
+        "runs_with_adapter_only": 9,
+        "runs_with_adapter_tools": 9,
+        "runs": 9,
+        "adapter_only_present_cases": 96,
+        "adapter_tools_present_cases": 96,
+        "cases": 96
+      },
+      "caveat": ""
+    },
+    {
+      "name": "formal_matrix_rejects_global_weight_promotion",
+      "passed": true,
+      "evidence": {
+        "weights_promoted_runs": 0,
+        "adapter_tools_vs_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        },
+        "adapter_leaf_selected_cases": 3,
+        "adapter_selected_sources": {
+          "full_with_adapter_constrained_repaired": 2,
+          "full_with_adapter_sql_tool": 1
+        }
+      },
+      "caveat": "Adapter lanes can occasionally be selected, but the same-surface adapter-selected delta is not promotion-grade."
+    },
+    {
+      "name": "weights_only_signal_measured_but_insufficient",
+      "passed": true,
+      "evidence": {
+        "adapter_only_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        }
+      },
+      "caveat": "Adapter-only improvement versus base is not enough; promotion requires same-surface controls."
+    },
+    {
+      "name": "conditional_weights_with_sources_tools_signal_exists",
+      "passed": true,
+      "evidence": {
+        "adapter_source_tool_vs_source_tool": {
+          "lane": "adapter_source_tool",
+          "baseline": "source_tool",
+          "lane_mean": 0.976,
+          "baseline_mean": 0.795,
+          "mean_delta": 0.181,
+          "lane_clean_cases": 63,
+          "baseline_clean_cases": 41,
+          "clean_case_delta": 22
+        },
+        "adapter_tool_vs_base_tool": {
+          "lane": "adapter_tool",
+          "baseline": "base_tool",
+          "lane_mean": 0.489,
+          "baseline_mean": 0.338,
+          "mean_delta": 0.151,
+          "lane_clean_cases": 5,
+          "baseline_clean_cases": 0,
+          "clean_case_delta": 5
+        },
+        "seed_cases": 72,
+        "runs": 3
+      },
+      "caveat": "This is a narrow synthetic tool-contract signal, not a production-wide LoRA claim."
+    },
+    {
+      "name": "deterministic_guard_saturates_adapter_signal",
+      "passed": true,
+      "evidence": {
+        "adapter_source_tool_repaired_vs_source_tool_repaired": {
+          "lane": "adapter_source_tool_repaired",
+          "baseline": "source_tool_repaired",
+          "lane_mean": 0.976,
+          "baseline_mean": 0.956,
+          "mean_delta": 0.02,
+          "lane_clean_cases": 63,
+          "baseline_clean_cases": 58,
+          "clean_case_delta": 5
+        },
+        "adapter_source_tool_induced_guard_vs_source_tool_induced_guard": {
+          "lane": "adapter_source_tool_induced_guard",
+          "baseline": "source_tool_induced_guard",
+          "lane_mean": 1.0,
+          "baseline_mean": 1.0,
+          "mean_delta": 0.0,
+          "lane_clean_cases": 72,
+          "baseline_clean_cases": 72,
+          "clean_case_delta": 0
+        }
+      },
+      "caveat": "Once the factory induces the stronger guard, the no-adapter and adapter routes both reach the clean ceiling."
+    }
+  ],
+  "allowed_claims": [
+    "LoRA/weights were trained, run, and measured across every formal proof-matrix run.",
+    "Adapter-only and adapter-with-source tool-contract lanes show conditional synthetic positive signal before stronger deterministic guards.",
+    "The current production proof should not globally promote or require LoRA; source/RAG, tools, repair, and selection carry the verified route."
+  ],
+  "forbidden_claims": [
+    "LoRA/weights are globally promoted.",
+    "Weights-only learning is proven reliable across the GDP-style matrix.",
+    "The current factory proof depends on adapter promotion."
+  ],
+  "next_experiment": "To make weights positive rather than optional, run a fresh held-out domain where deterministic tools do not saturate the task, then require adapter+same-surface controls to beat no-adapter controls with no large regressions."
+}

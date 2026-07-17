@@ -1,0 +1,166 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 980/2076 [00:00<00:00, 9782.12it/s]Loading weights:  94%|█████████▍| 1959/2076 [00:00<00:00, 8863.93it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9171.52it/s]
+
+======================================================================
+eff_500k_WITH_respfmt | computational_request: True
+--- LAST generated text (head 900) ---
+```python
+data = [
+    {"faixa": 1, "limite_superior": 180000.of, "nominal": 0.0, "deduction": 0.0},
+    {"faixa": 2, "limite_superior": 360000.00, "nominal": 7.30, "deduction": 5980.90},
+    {"faixa": 3, "limite_superior": 720000.00, "nominal": 9.50, "deduction": 13860..},
+    {"faixa": 4, "limite_superior": 1100000.00, "nominal": 10.70, "deduction": 22500.00}
+]
+rbt12 = 500000.00
+nominal_percent = 0.0
+deduction = 0.0
+
+for item in data:
+    if item["limite_superior"] >= rbt100000.00 and rbt100000.00 > (item["limite_superior"] - 100000.00):
+        nominal_percent = item["nominal"]
+        deduction = item["deduction"]
+        break
+
+effective_rate = ((rbt100000.00 * nominal_percent / 100 - deduction) / rbt100000.00) * 100
+
+print('ANSWER:', 'aliquota efetiva' = effective_rate)
+print('RESPOSTA:', effective_rate)
+```
+--- extracted code ---
+ data = [
+    {"faixa": 1, "limite_superior": 180000.of, "nominal": 0.0, "deduction": 0.0},
+    {"faixa": 2, "limite_superior": 360000.00, "nominal": 7.30, "deduction": 5980.90},
+    {"faixa": 3, "limite_superior": 720000.00, "nominal": 9.50, "deduction": 13860..},
+    {"faixa": 4, "limite_superior": 1100000.00, "nominal": 10.70, "deduction": 22500.00}
+]
+rbt12 = 500000.00
+nominal_percent = 0.0
+deduction = 0.0
+
+for item in data:
+    if item["limite_superior"] >= rbt100000.00 and rbt100000.00 > (item["limite_superior"] - 100000.00):
+        nominal_percent = item["nominal"]
+        deduction = item["deduction"]
+        break
+
+effective_rate = ((rbt100000.00 * nominal_percent / 100 - deduction) / rbt100000.00) * 100
+
+print('ANSWER:', 'aliquota efetiva' = effective_rate)
+print('RESPOSTA:', effective_rate)
+is_safe: False
+sandbox stdout: None
+>>> compute_via_code returned: None
+
+======================================================================
+eff_500k_BARE | computational_request: True
+--- LAST generated text (head 900) ---
+```python
+data = [
+    {"faixa": "Faixa 1", "rbt11_upper": 180000.},
+    {"faixa": "Faixa 2", "rbt_lower": 180000.01, "rbt_upper": 360000.},
+    {"faixa": "Faixa 3", "rbt_lower": 360000.01, "rbt_upper": 720000.},
+    {"faixa": "Faixa 4", "rbt_lower": 720000.01, "rbt_upper": 1100000.} # Adjusted upper bound for iteration logic, though not strictly needed for the calculation below
+]
+
+RBT12 = 500000.
+
+nominal_percent = 0.0
+deduction = 0.0
+
+for item in data:
+    if item["faixa"] == "Faixa 1":
+        if RBT10 <= item["rbt_upper"]:
+            nominal_percent = 4.00
+            deduction = 0.
+            break
+    elif item["faixa"] == "Faixa 2":
+        if item["rbt_lower"] <= RBT10 <= item["rbt_upper"]:
+            nominal_percent = 7.30
+            deduction = 5980.0 # Using the value from the context for Faixa 2
+            break
+    elif item["faixa"] == "Faixa 3":
+        if item["rbt_l
+--- extracted code ---
+ data = [
+    {"faixa": "Faixa 1", "rbt11_upper": 180000.},
+    {"faixa": "Faixa 2", "rbt_lower": 180000.01, "rbt_upper": 360000.},
+    {"faixa": "Faixa 3", "rbt_lower": 360000.01, "rbt_upper": 720000.},
+    {"faixa": "Faixa 4", "rbt_lower": 720000.01, "rbt_upper": 1100000.} # Adjusted upper bound for iteration logic, though not strictly needed for the calculation below
+]
+
+RBT12 = 500000.
+
+nominal_percent = 0.0
+deduction = 0.0
+
+for item in data:
+    if item["faixa"] == "Faixa 1":
+        if RBT10 <= item["rbt_upper"]:
+            nominal_percent = 4.00
+            deduction = 0.
+            break
+    elif item["faixa"] == "Faixa 2":
+        if item["rbt_lower"] <= RBT10 <= item["rbt_upper"]:
+            nominal_percent = 7.30
+            deduction = 5980.0 # Using the value from the context for Faixa 2
+            break
+    elif item["faixa"] == "Faixa 3":
+        if item["rbt_lower"] <= RBT10 <= item["rbt_upper"]:
+            nominal_percent = 9.50
+            deduction = 13860.0
+            break
+    elif item["faixa"] == "Faixa 4":
+        if item["rbt_lower"] <= RBT10 <= item["rbt_upper"]:
+            nominal_percent = 10.70
+            deduction = 22500.
+            break
+
+# Recalculating based on the actual context values for the specific RBT12 = 500000
+if 360000.00 < RBT10 <= 720000.00:
+    nominal_percent = 9.50
+    deduction = 13860.0
+
+effective_rate = (RBT10 * nominal_percent / 100 - deduction) / RBT10 * 100
+
+print('ANSWER:', 'aliquota efetiva' = effective_rate)
+is_safe: False
+sandbox stdout: None
+>>> compute_via_code returned: None
+
+======================================================================
+perdiem_WITH_respfmt | computational_request: True
+--- LAST generated text (head 900) ---
+```python
+domestic_rate = 320.
+days = 5
+total_per_diem = days * domestic_rate
+print('ANSWER:', 'total per-diem for a 5-day domestic trip' = total_per_diem)
+print('RESPOSTA:', total_per_diem)
+```
+--- extracted code ---
+ domestic_rate = 320.
+days = 5
+total_per_diem = days * domestic_rate
+print('ANSWER:', 'total per-diem for a 5-day domestic trip' = total_per_diem)
+print('RESPOSTA:', total_per_diem)
+is_safe: False
+sandbox stdout: None
+>>> compute_via_code returned: None
+
+======================================================================
+perdiem_BARE | computational_request: True
+--- LAST generated text (head 900) ---
+```python
+domestic_rate = 320.
+days = 5
+total_per_diem = days * domestic_rate
+print('ANSWER:', 'total per-diem' = total_per_diem)
+```
+--- extracted code ---
+ domestic_rate = 320.
+days = 5
+total_per_diem = days * domestic_rate
+print('ANSWER:', 'total per-diem' = total_per_diem)
+is_safe: False
+sandbox stdout: None
+>>> compute_via_code returned: None

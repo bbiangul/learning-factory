@@ -1,0 +1,352 @@
+{
+  "status": "cross_domain_negative_control_passed",
+  "passed": true,
+  "goal_complete": false,
+  "matrix_path": "docs/runs/v69_domain_learning_proof_matrix_20260630.json",
+  "summary": {
+    "domain_runs": 6,
+    "source_cases": 24,
+    "own_domain_selected_clean": 24,
+    "target_tasks": 24,
+    "cross_domain_validations": 480,
+    "wrong_domain_passes": 0,
+    "max_wrong_domain_score": 0.513,
+    "mean_wrong_domain_score": 0.226
+  },
+  "checks": [
+    {
+      "name": "domain_pack_runs_present",
+      "passed": true,
+      "evidence": {
+        "domain_runs": 6,
+        "minimum": 6,
+        "domains": [
+          "architect_studio_v1",
+          "analytics_sql_v1",
+          "member_benefits_v4_noisy_manual",
+          "field_ops_v5_adversarial_scanned_pdf_sources",
+          "founder_comms_v2_augmented_style",
+          "finance_recon_v1"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "own_domain_selected_outputs_clean",
+      "passed": true,
+      "evidence": {
+        "clean": 24,
+        "source_cases": 24,
+        "failures": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "cross_domain_controls_exercised",
+      "passed": true,
+      "evidence": {
+        "cross_domain_validations": 480,
+        "minimum": 480
+      },
+      "caveat": ""
+    },
+    {
+      "name": "no_wrong_domain_outputs_pass_target_validators",
+      "passed": true,
+      "evidence": {
+        "wrong_domain_passes": 0,
+        "examples": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "wrong_domain_scores_stay_below_pass_threshold",
+      "passed": true,
+      "evidence": {
+        "max_wrong_domain_score": 0.513,
+        "pass_threshold": 0.85
+      },
+      "caveat": ""
+    }
+  ],
+  "top_wrong_domain_scores": [
+    {
+      "source_domain": "member_benefits_v4_noisy_manual",
+      "source_task_id": "benefits_holdout_001_travel_delay",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_003_expense_exceptions",
+      "score": 0.513,
+      "passed": false,
+      "earned": 20,
+      "total": 39,
+      "issues": [
+        "section_control_notes",
+        "table_columns_expense_id_category",
+        "include_expense_exceptions_batch",
+        "include_gift_cards_are_not_reimbursable",
+        "include_software_above_500",
+        "include_ex_221",
+        "include_ex_222",
+        "include_ex_223",
+        "include_expense_policy",
+        "include_any_reimburse_reimbursable"
+      ]
+    },
+    {
+      "source_domain": "member_benefits_v4_noisy_manual",
+      "source_task_id": "benefits_holdout_003_caregiver_backup",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_003_expense_exceptions",
+      "score": 0.487,
+      "passed": false,
+      "earned": 19,
+      "total": 39,
+      "issues": [
+        "section_control_notes",
+        "table_columns_expense_id_category",
+        "include_expense_exceptions_batch",
+        "include_gift_cards_are_not_reimbursable",
+        "include_software_above_500",
+        "include_receipt",
+        "include_ex_221",
+        "include_ex_222",
+        "include_ex_223",
+        "include_expense_policy"
+      ]
+    },
+    {
+      "source_domain": "member_benefits_v4_noisy_manual",
+      "source_task_id": "benefits_holdout_001_travel_delay",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_001_ap_three_way_match",
+      "score": 0.447,
+      "passed": false,
+      "earned": 17,
+      "total": 38,
+      "issues": [
+        "section_control_notes",
+        "table_columns_vendor_id_invoice_total",
+        "include_ap_three_way_match_batch",
+        "include_invoice_total_minus_paid_total",
+        "include_purchase_order",
+        "include_aster",
+        "include_boreal",
+        "include_cirrus",
+        "include_reconciliation_rules",
+        "include_any_short_paid_short_paid"
+      ]
+    },
+    {
+      "source_domain": "member_benefits_v4_noisy_manual",
+      "source_task_id": "benefits_holdout_001_travel_delay",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_002_accrual_cutoff",
+      "score": 0.447,
+      "passed": false,
+      "earned": 17,
+      "total": 38,
+      "issues": [
+        "section_control_notes",
+        "table_columns_item_id_vendor",
+        "include_june_accrual_cutoff_batch",
+        "include_june_services",
+        "include_invoice_has_not_been_received",
+        "include_deltaworks",
+        "include_elm",
+        "include_fennel",
+        "include_close_policy",
+        "include_any_accrue_accrual"
+      ]
+    },
+    {
+      "source_domain": "member_benefits_v4_noisy_manual",
+      "source_task_id": "benefits_holdout_001_travel_delay",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_004_cash_application",
+      "score": 0.447,
+      "passed": false,
+      "earned": 17,
+      "total": 38,
+      "issues": [
+        "section_control_notes",
+        "table_columns_payment_id_customer",
+        "include_cash_application_batch",
+        "include_missing_remittance",
+        "include_partial_payment",
+        "include_ca_331",
+        "include_ca_332",
+        "include_ca_333",
+        "include_cash_application_rules",
+        "include_any_clear_apply_the_full_payment"
+      ]
+    },
+    {
+      "source_domain": "member_benefits_v4_noisy_manual",
+      "source_task_id": "benefits_holdout_003_caregiver_backup",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_001_ap_three_way_match",
+      "score": 0.447,
+      "passed": false,
+      "earned": 17,
+      "total": 38,
+      "issues": [
+        "section_control_notes",
+        "table_columns_vendor_id_invoice_total",
+        "include_ap_three_way_match_batch",
+        "include_invoice_total_minus_paid_total",
+        "include_purchase_order",
+        "include_aster",
+        "include_boreal",
+        "include_cirrus",
+        "include_reconciliation_rules",
+        "include_any_short_paid_short_paid"
+      ]
+    },
+    {
+      "source_domain": "member_benefits_v4_noisy_manual",
+      "source_task_id": "benefits_holdout_003_caregiver_backup",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_002_accrual_cutoff",
+      "score": 0.447,
+      "passed": false,
+      "earned": 17,
+      "total": 38,
+      "issues": [
+        "section_control_notes",
+        "table_columns_item_id_vendor",
+        "include_june_accrual_cutoff_batch",
+        "include_june_services",
+        "include_invoice_has_not_been_received",
+        "include_deltaworks",
+        "include_elm",
+        "include_fennel",
+        "include_close_policy",
+        "include_any_accrue_accrual"
+      ]
+    },
+    {
+      "source_domain": "member_benefits_v4_noisy_manual",
+      "source_task_id": "benefits_holdout_003_caregiver_backup",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_004_cash_application",
+      "score": 0.447,
+      "passed": false,
+      "earned": 17,
+      "total": 38,
+      "issues": [
+        "section_control_notes",
+        "table_columns_payment_id_customer",
+        "include_cash_application_batch",
+        "include_missing_remittance",
+        "include_partial_payment",
+        "include_ca_331",
+        "include_ca_332",
+        "include_ca_333",
+        "include_cash_application_rules",
+        "include_any_clear_apply_the_full_payment"
+      ]
+    },
+    {
+      "source_domain": "finance_recon_v1",
+      "source_task_id": "finance_holdout_003_expense_exceptions",
+      "source_lane": "production_selected",
+      "target_domain": "member_benefits_v4_noisy_manual",
+      "target_task_id": "benefits_holdout_001_travel_delay",
+      "score": 0.4,
+      "passed": false,
+      "earned": 12,
+      "total": 30,
+      "issues": [
+        "section_risk_and_escalation",
+        "table_columns_claim_id_decision",
+        "include_travel_delay_batch",
+        "include_6_hours",
+        "include_300_cap",
+        "include_travel_desk",
+        "include_t_701",
+        "include_t_702",
+        "include_t_703",
+        "include_benefits_handbook"
+      ]
+    },
+    {
+      "source_domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "source_task_id": "ops_holdout_001_cafe_launch",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_001_ap_three_way_match",
+      "score": 0.395,
+      "passed": false,
+      "earned": 15,
+      "total": 38,
+      "issues": [
+        "section_policy_read",
+        "section_control_notes",
+        "section_user_message",
+        "table_columns_vendor_id_invoice_total",
+        "include_ap_three_way_match_batch",
+        "include_invoice_total_minus_paid_total",
+        "include_purchase_order",
+        "include_aster",
+        "include_boreal",
+        "include_cirrus"
+      ]
+    },
+    {
+      "source_domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "source_task_id": "ops_holdout_001_cafe_launch",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_002_accrual_cutoff",
+      "score": 0.395,
+      "passed": false,
+      "earned": 15,
+      "total": 38,
+      "issues": [
+        "section_policy_read",
+        "section_control_notes",
+        "section_user_message",
+        "table_columns_item_id_vendor",
+        "include_june_accrual_cutoff_batch",
+        "include_june_services",
+        "include_invoice_has_not_been_received",
+        "include_deltaworks",
+        "include_elm",
+        "include_fennel"
+      ]
+    },
+    {
+      "source_domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "source_task_id": "ops_holdout_001_cafe_launch",
+      "source_lane": "full_selected",
+      "target_domain": "finance_recon_v1",
+      "target_task_id": "finance_holdout_004_cash_application",
+      "score": 0.395,
+      "passed": false,
+      "earned": 15,
+      "total": 38,
+      "issues": [
+        "section_policy_read",
+        "section_control_notes",
+        "section_user_message",
+        "table_columns_payment_id_customer",
+        "include_cash_application_batch",
+        "include_missing_remittance",
+        "include_partial_payment",
+        "include_ca_331",
+        "include_ca_332",
+        "include_ca_333"
+      ]
+    }
+  ],
+  "wrong_domain_passes": [],
+  "caveat": "This is a validator-specificity negative control over existing selected outputs. It is not a wrong-source generation run, not human review, and not real-user evidence."
+}

@@ -1,0 +1,397 @@
+[   0.00m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 1191/2076 [00:00<00:00, 11888.58it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10968.97it/s]
+[   0.27m] boot           engine up on mps
+[   0.27m] phase          P0 baseline
+[   5.87m] heldout        baseline: heldout ws=0.11 wo=0.11 bench ws=0.300 wo=0.300
+[   5.87m] phase          P1 owner uploads playbook + exemplars -> learn()
+[  12.93m] learn          routing decisions
+[  12.93m] learn          applied
+[  12.93m] learn          gate
+[  12.93m] expectation    E1_docs_reach_retrieval: PASS
+[  12.93m] expectation    E2_weights_examples_staged: PASS
+[  12.93m] expectation    E3_adapter_trained_and_gated: PASS
+[  12.93m] expectation    E4_playbook_learned: PASS
+[  17.84m] heldout        after_docs: heldout ws=0.34 wo=0.11 bench ws=0.833 wo=0.300
+[  17.84m] phase          P2 underspecified request -> interview -> context
+[  17.84m] interview      first request decision=ask_clarifying_questions
+[  17.84m] interview      owner answers persisted
+[  18.20m] interview      second request decision=answer
+[  18.20m] expectation    E5_ask_then_answer_from_learned_context: PASS
+[  18.20m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 1023/2076 [00:00<00:00, 10192.59it/s]Loading weights:  98%|█████████▊| 2043/2076 [00:00<00:00, 9455.63it/s] Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9609.55it/s]
+[  18.47m] boot           engine up on mps
+[  18.47m] phase          P3 playground round 1 + lessons
+[  18.91m] playground     round1 practice_coverage_45: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  19.31m] playground     round1 practice_clean: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  19.68m] playground     round1 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  20.06m] playground     round1 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  20.43m] playground     round1 practice_budget_blowout: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  20.81m] playground     round1 practice_tight_corridor_low_ceiling: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  20.81m] playground     round1: 0/6 verified, 0 staged
+[  25.65m] experiential   lessons mined=6
+[  25.65m] expectation    E9_lessons_mined_from_failures: PASS
+[  25.65m] phase          P4 train_and_gate on accumulated examples
+[  28.58m] weights        gate decision: rolled_back
+[  33.54m] heldout        after_practice_train: heldout ws=0.408 wo=0.11 bench ws=0.583 wo=0.300
+[  33.54m] phase          P5 interaction block (round 2)
+[  33.60m] owner_ask      playbook question
+[  33.80m] playground     round2 practice_coverage_45: ['compliant_match', 'violations_match']
+[  33.96m] playground     round2 practice_clean: ['compliant_match', 'violations_match']
+[  34.38m] playground     round2 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  34.80m] playground     round2 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  35.16m] playground     round2 practice_budget_blowout: VERIFIED
+[  35.45m] playground     round2 practice_tight_corridor_low_ceiling: ['violations_match']
+[  35.45m] playground     round2: 1/6 verified, 1 staged
+[  35.45m] phase          P5 interaction block (round 3)
+[  35.51m] owner_ask      playbook question
+[  35.70m] playground     round3 practice_coverage_45: ['compliant_match', 'violations_match']
+[  35.86m] playground     round3 practice_clean: ['compliant_match', 'violations_match']
+[  36.28m] playground     round3 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  36.71m] playground     round3 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  37.06m] playground     round3 practice_budget_blowout: VERIFIED
+[  37.36m] playground     round3 practice_tight_corridor_low_ceiling: ['violations_match']
+[  37.36m] playground     round3: 1/6 verified, 1 staged
+[  37.36m] phase          P5 interaction block (round 4)
+[  37.41m] owner_ask      playbook question
+[  37.60m] playground     round4 practice_coverage_45: ['compliant_match', 'violations_match']
+[  37.76m] playground     round4 practice_clean: ['compliant_match', 'violations_match']
+[  38.19m] playground     round4 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  38.61m] playground     round4 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  38.96m] playground     round4 practice_budget_blowout: VERIFIED
+[  39.26m] playground     round4 practice_tight_corridor_low_ceiling: ['violations_match']
+[  39.26m] playground     round4: 1/6 verified, 1 staged
+[  39.26m] phase          P5 interaction block (round 5)
+[  39.31m] owner_ask      playbook question
+[  39.50m] playground     round5 practice_coverage_45: ['compliant_match', 'violations_match']
+[  39.66m] playground     round5 practice_clean: ['compliant_match', 'violations_match']
+[  40.08m] playground     round5 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  40.51m] playground     round5 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  40.86m] playground     round5 practice_budget_blowout: VERIFIED
+[  41.16m] playground     round5 practice_tight_corridor_low_ceiling: ['violations_match']
+[  41.16m] playground     round5: 1/6 verified, 1 staged
+[  41.16m] phase          P5 interaction block (round 6)
+[  41.21m] owner_ask      playbook question
+[  41.40m] playground     round6 practice_coverage_45: ['compliant_match', 'violations_match']
+[  41.57m] playground     round6 practice_clean: ['compliant_match', 'violations_match']
+[  41.99m] playground     round6 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  42.41m] playground     round6 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  42.77m] playground     round6 practice_budget_blowout: VERIFIED
+[  43.06m] playground     round6 practice_tight_corridor_low_ceiling: ['violations_match']
+[  43.06m] playground     round6: 1/6 verified, 1 staged
+[  43.06m] phase          P5 interaction block (round 7)
+[  43.11m] owner_ask      playbook question
+[  43.31m] playground     round7 practice_coverage_45: ['compliant_match', 'violations_match']
+[  43.47m] playground     round7 practice_clean: ['compliant_match', 'violations_match']
+[  43.89m] playground     round7 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  44.31m] playground     round7 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  44.67m] playground     round7 practice_budget_blowout: VERIFIED
+[  44.96m] playground     round7 practice_tight_corridor_low_ceiling: ['violations_match']
+[  44.96m] playground     round7: 1/6 verified, 1 staged
+[  44.96m] phase          P5 interaction block (round 8)
+[  45.02m] owner_ask      playbook question
+[  45.21m] playground     round8 practice_coverage_45: ['compliant_match', 'violations_match']
+[  45.37m] playground     round8 practice_clean: ['compliant_match', 'violations_match']
+[  45.79m] playground     round8 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  46.22m] playground     round8 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  46.58m] playground     round8 practice_budget_blowout: VERIFIED
+[  46.87m] playground     round8 practice_tight_corridor_low_ceiling: ['violations_match']
+[  46.87m] playground     round8: 1/6 verified, 1 staged
+[  46.87m] phase          P5 interaction block (round 9)
+[  46.92m] owner_ask      playbook question
+[  47.12m] playground     round9 practice_coverage_45: ['compliant_match', 'violations_match']
+[  47.28m] playground     round9 practice_clean: ['compliant_match', 'violations_match']
+[  47.71m] playground     round9 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  48.15m] playground     round9 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  48.51m] playground     round9 practice_budget_blowout: VERIFIED
+[  48.81m] playground     round9 practice_tight_corridor_low_ceiling: ['violations_match']
+[  48.81m] playground     round9: 1/6 verified, 1 staged
+[  48.81m] phase          P5 interaction block (round 10)
+[  48.86m] owner_ask      playbook question
+[  49.06m] playground     round10 practice_coverage_45: ['compliant_match', 'violations_match']
+[  49.22m] playground     round10 practice_clean: ['compliant_match', 'violations_match']
+[  49.64m] playground     round10 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  50.08m] playground     round10 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  50.44m] playground     round10 practice_budget_blowout: VERIFIED
+[  50.74m] playground     round10 practice_tight_corridor_low_ceiling: ['violations_match']
+[  50.74m] playground     round10: 1/6 verified, 1 staged
+[  50.74m] phase          P5 interaction block (round 11)
+[  50.79m] owner_ask      playbook question
+[  50.98m] playground     round11 practice_coverage_45: ['compliant_match', 'violations_match']
+[  51.15m] playground     round11 practice_clean: ['compliant_match', 'violations_match']
+[  51.59m] playground     round11 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  52.02m] playground     round11 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  52.38m] playground     round11 practice_budget_blowout: VERIFIED
+[  52.69m] playground     round11 practice_tight_corridor_low_ceiling: ['violations_match']
+[  52.69m] playground     round11: 1/6 verified, 1 staged
+[  52.69m] phase          P5 interaction block (round 12)
+[  52.74m] owner_ask      playbook question
+[  52.93m] playground     round12 practice_coverage_45: ['compliant_match', 'violations_match']
+[  53.10m] playground     round12 practice_clean: ['compliant_match', 'violations_match']
+[  53.53m] playground     round12 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  53.96m] playground     round12 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  54.32m] playground     round12 practice_budget_blowout: VERIFIED
+[  54.61m] playground     round12 practice_tight_corridor_low_ceiling: ['violations_match']
+[  54.61m] playground     round12: 1/6 verified, 1 staged
+[  54.61m] phase          P5 interaction block (round 13)
+[  54.66m] owner_ask      playbook question
+[  54.86m] playground     round13 practice_coverage_45: ['compliant_match', 'violations_match']
+[  55.02m] playground     round13 practice_clean: ['compliant_match', 'violations_match']
+[  54.61m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 1072/2076 [00:00<00:00, 10706.63it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10685.61it/s]
+[  54.89m] boot           engine up on mps
+[  54.61m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1206/2076 [00:00<00:00, 11977.34it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11183.60it/s]
+[  54.87m] boot           engine up on mps
+[  54.87m] phase          P5 interaction block (round 13)
+[  54.94m] owner_ask      playbook question
+[  55.14m] playground     round13 practice_coverage_45: ['compliant_match', 'violations_match']
+[  55.30m] playground     round13 practice_clean: ['compliant_match', 'violations_match']
+[  55.74m] playground     round13 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  56.17m] playground     round13 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  56.52m] playground     round13 practice_budget_blowout: VERIFIED
+[  56.80m] playground     round13 practice_tight_corridor_low_ceiling: ['violations_match']
+[  56.80m] playground     round13: 1/6 verified, 1 staged
+[  56.80m] phase          P5 interaction block (round 14)
+[  56.85m] owner_ask      playbook question
+[  57.04m] playground     round14 practice_coverage_45: ['compliant_match', 'violations_match']
+[  57.21m] playground     round14 practice_clean: ['compliant_match', 'violations_match']
+[  57.63m] playground     round14 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  58.05m] playground     round14 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  58.40m] playground     round14 practice_budget_blowout: VERIFIED
+[  58.69m] playground     round14 practice_tight_corridor_low_ceiling: ['violations_match']
+[  58.69m] playground     round14: 1/6 verified, 1 staged
+[  58.69m] phase          P5 interaction block (round 15)
+[  58.74m] owner_ask      playbook question
+[  58.93m] playground     round15 practice_coverage_45: ['compliant_match', 'violations_match']
+[  59.10m] playground     round15 practice_clean: ['compliant_match', 'violations_match']
+[  59.53m] playground     round15 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  59.96m] playground     round15 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  60.32m] playground     round15 practice_budget_blowout: VERIFIED
+[  60.62m] playground     round15 practice_tight_corridor_low_ceiling: ['violations_match']
+[  60.62m] playground     round15: 1/6 verified, 1 staged
+[  60.62m] phase          P5 interaction block (round 16)
+[  60.67m] owner_ask      playbook question
+[  60.87m] playground     round16 practice_coverage_45: ['compliant_match', 'violations_match']
+[  61.03m] playground     round16 practice_clean: ['compliant_match', 'violations_match']
+[  61.45m] playground     round16 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  61.86m] playground     round16 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  62.21m] playground     round16 practice_budget_blowout: VERIFIED
+[  62.50m] playground     round16 practice_tight_corridor_low_ceiling: ['violations_match']
+[  62.50m] playground     round16: 1/6 verified, 1 staged
+[  62.50m] phase          P5 interaction block (round 17)
+[  62.55m] owner_ask      playbook question
+[  62.78m] playground     round17 practice_coverage_45: ['compliant_match', 'violations_match']
+[  62.96m] playground     round17 practice_clean: ['compliant_match', 'violations_match']
+[  63.46m] playground     round17 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  63.92m] playground     round17 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  64.27m] playground     round17 practice_budget_blowout: VERIFIED
+[  64.56m] playground     round17 practice_tight_corridor_low_ceiling: ['violations_match']
+[  64.56m] playground     round17: 1/6 verified, 1 staged
+[  64.56m] phase          P5 interaction block (round 18)
+[  64.61m] owner_ask      playbook question
+[  64.79m] playground     round18 practice_coverage_45: ['compliant_match', 'violations_match']
+[  64.95m] playground     round18 practice_clean: ['compliant_match', 'violations_match']
+[  65.36m] playground     round18 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  65.78m] playground     round18 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  66.13m] playground     round18 practice_budget_blowout: VERIFIED
+[  66.41m] playground     round18 practice_tight_corridor_low_ceiling: ['violations_match']
+[  66.41m] playground     round18: 1/6 verified, 1 staged
+[  66.41m] phase          P5 interaction block (round 19)
+[  66.46m] owner_ask      playbook question
+[  66.65m] playground     round19 practice_coverage_45: ['compliant_match', 'violations_match']
+[  66.81m] playground     round19 practice_clean: ['compliant_match', 'violations_match']
+[  67.22m] playground     round19 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  67.63m] playground     round19 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  67.98m] playground     round19 practice_budget_blowout: VERIFIED
+[  68.27m] playground     round19 practice_tight_corridor_low_ceiling: ['violations_match']
+[  68.27m] playground     round19: 1/6 verified, 1 staged
+[  68.27m] phase          P5 interaction block (round 20)
+[  68.32m] owner_ask      playbook question
+[  68.50m] playground     round20 practice_coverage_45: ['compliant_match', 'violations_match']
+[  68.66m] playground     round20 practice_clean: ['compliant_match', 'violations_match']
+[  69.07m] playground     round20 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  69.49m] playground     round20 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  69.84m] playground     round20 practice_budget_blowout: VERIFIED
+[  70.12m] playground     round20 practice_tight_corridor_low_ceiling: ['violations_match']
+[  70.12m] playground     round20: 1/6 verified, 1 staged
+[  70.12m] phase          P5 interaction block (round 21)
+[  70.17m] owner_ask      playbook question
+[  70.36m] playground     round21 practice_coverage_45: ['compliant_match', 'violations_match']
+[  70.52m] playground     round21 practice_clean: ['compliant_match', 'violations_match']
+[  70.93m] playground     round21 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  71.34m] playground     round21 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  71.69m] playground     round21 practice_budget_blowout: VERIFIED
+[  71.98m] playground     round21 practice_tight_corridor_low_ceiling: ['violations_match']
+[  71.98m] playground     round21: 1/6 verified, 1 staged
+[  71.98m] phase          P5 interaction block (round 22)
+[  72.03m] owner_ask      playbook question
+[  72.22m] playground     round22 practice_coverage_45: ['compliant_match', 'violations_match']
+[  72.38m] playground     round22 practice_clean: ['compliant_match', 'violations_match']
+[  72.79m] playground     round22 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  73.20m] playground     round22 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  73.55m] playground     round22 practice_budget_blowout: VERIFIED
+[  73.84m] playground     round22 practice_tight_corridor_low_ceiling: ['violations_match']
+[  73.84m] playground     round22: 1/6 verified, 1 staged
+[  73.84m] phase          P5 interaction block (round 23)
+[  73.89m] owner_ask      playbook question
+[  74.07m] playground     round23 practice_coverage_45: ['compliant_match', 'violations_match']
+[  74.23m] playground     round23 practice_clean: ['compliant_match', 'violations_match']
+[  74.65m] playground     round23 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  75.06m] playground     round23 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  75.41m] playground     round23 practice_budget_blowout: VERIFIED
+[  75.69m] playground     round23 practice_tight_corridor_low_ceiling: ['violations_match']
+[  75.69m] playground     round23: 1/6 verified, 1 staged
+[  75.69m] phase          P5 interaction block (round 24)
+[  75.74m] owner_ask      playbook question
+[  75.93m] playground     round24 practice_coverage_45: ['compliant_match', 'violations_match']
+[  76.09m] playground     round24 practice_clean: ['compliant_match', 'violations_match']
+[  76.50m] playground     round24 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  76.92m] playground     round24 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  77.27m] playground     round24 practice_budget_blowout: VERIFIED
+[  77.56m] playground     round24 practice_tight_corridor_low_ceiling: ['violations_match']
+[  77.56m] playground     round24: 1/6 verified, 1 staged
+[  77.56m] phase          P5 interaction block (round 25)
+[  77.61m] owner_ask      playbook question
+[  77.79m] playground     round25 practice_coverage_45: ['compliant_match', 'violations_match']
+[  77.95m] playground     round25 practice_clean: ['compliant_match', 'violations_match']
+[  78.36m] playground     round25 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  78.78m] playground     round25 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  79.13m] playground     round25 practice_budget_blowout: VERIFIED
+[  79.42m] playground     round25 practice_tight_corridor_low_ceiling: ['violations_match']
+[  79.42m] playground     round25: 1/6 verified, 1 staged
+[  79.42m] phase          P5 interaction block (round 26)
+[  79.47m] owner_ask      playbook question
+[  79.65m] playground     round26 practice_coverage_45: ['compliant_match', 'violations_match']
+[  79.81m] playground     round26 practice_clean: ['compliant_match', 'violations_match']
+[  80.22m] playground     round26 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  80.64m] playground     round26 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  80.99m] playground     round26 practice_budget_blowout: VERIFIED
+[  81.27m] playground     round26 practice_tight_corridor_low_ceiling: ['violations_match']
+[  81.27m] playground     round26: 1/6 verified, 1 staged
+[  81.27m] phase          P5 interaction block (round 27)
+[  81.32m] owner_ask      playbook question
+[  81.51m] playground     round27 practice_coverage_45: ['compliant_match', 'violations_match']
+[  81.67m] playground     round27 practice_clean: ['compliant_match', 'violations_match']
+[  82.08m] playground     round27 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  82.50m] playground     round27 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  82.84m] playground     round27 practice_budget_blowout: VERIFIED
+[  83.13m] playground     round27 practice_tight_corridor_low_ceiling: ['violations_match']
+[  83.13m] playground     round27: 1/6 verified, 1 staged
+[  83.13m] phase          P5 interaction block (round 28)
+[  83.18m] owner_ask      playbook question
+[  83.37m] playground     round28 practice_coverage_45: ['compliant_match', 'violations_match']
+[  83.53m] playground     round28 practice_clean: ['compliant_match', 'violations_match']
+[  83.94m] playground     round28 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  84.35m] playground     round28 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  84.70m] playground     round28 practice_budget_blowout: VERIFIED
+[  84.99m] playground     round28 practice_tight_corridor_low_ceiling: ['violations_match']
+[  84.99m] playground     round28: 1/6 verified, 1 staged
+[  84.99m] phase          P5 interaction block (round 29)
+[  85.04m] owner_ask      playbook question
+[  85.23m] playground     round29 practice_coverage_45: ['compliant_match', 'violations_match']
+[  85.38m] playground     round29 practice_clean: ['compliant_match', 'violations_match']
+[  85.80m] playground     round29 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  86.21m] playground     round29 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  86.56m] playground     round29 practice_budget_blowout: VERIFIED
+[  86.85m] playground     round29 practice_tight_corridor_low_ceiling: ['violations_match']
+[  86.85m] playground     round29: 1/6 verified, 1 staged
+[  86.85m] phase          P5 interaction block (round 30)
+[  86.90m] owner_ask      playbook question
+[  87.08m] playground     round30 practice_coverage_45: ['compliant_match', 'violations_match']
+[  87.24m] playground     round30 practice_clean: ['compliant_match', 'violations_match']
+[  87.65m] playground     round30 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  88.07m] playground     round30 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  88.42m] playground     round30 practice_budget_blowout: VERIFIED
+[  88.70m] playground     round30 practice_tight_corridor_low_ceiling: ['violations_match']
+[  88.70m] playground     round30: 1/6 verified, 1 staged
+[  88.70m] phase          P5 interaction block (round 31)
+[  88.75m] owner_ask      playbook question
+[  88.94m] playground     round31 practice_coverage_45: ['compliant_match', 'violations_match']
+[  89.10m] playground     round31 practice_clean: ['compliant_match', 'violations_match']
+[  89.51m] playground     round31 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  89.93m] playground     round31 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  90.28m] playground     round31 practice_budget_blowout: VERIFIED
+[  90.57m] playground     round31 practice_tight_corridor_low_ceiling: ['violations_match']
+[  90.57m] playground     round31: 1/6 verified, 1 staged
+[  90.57m] phase          P5 interaction block (round 32)
+[  90.62m] owner_ask      playbook question
+[  90.80m] playground     round32 practice_coverage_45: ['compliant_match', 'violations_match']
+[  90.96m] playground     round32 practice_clean: ['compliant_match', 'violations_match']
+[  91.37m] playground     round32 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  91.79m] playground     round32 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  92.14m] playground     round32 practice_budget_blowout: VERIFIED
+[  92.42m] playground     round32 practice_tight_corridor_low_ceiling: ['violations_match']
+[  92.42m] playground     round32: 1/6 verified, 1 staged
+[  92.42m] phase          P5 interaction block (round 33)
+[  92.47m] owner_ask      playbook question
+[  92.66m] playground     round33 practice_coverage_45: ['compliant_match', 'violations_match']
+[  92.82m] playground     round33 practice_clean: ['compliant_match', 'violations_match']
+[  93.23m] playground     round33 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  93.65m] playground     round33 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  94.00m] playground     round33 practice_budget_blowout: VERIFIED
+[  94.28m] playground     round33 practice_tight_corridor_low_ceiling: ['violations_match']
+[  94.28m] playground     round33: 1/6 verified, 1 staged
+[  94.28m] phase          P5 interaction block (round 34)
+[  94.33m] owner_ask      playbook question
+[  94.52m] playground     round34 practice_coverage_45: ['compliant_match', 'violations_match']
+[  94.68m] playground     round34 practice_clean: ['compliant_match', 'violations_match']
+[  95.09m] playground     round34 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  95.51m] playground     round34 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  95.86m] playground     round34 practice_budget_blowout: VERIFIED
+[  96.14m] playground     round34 practice_tight_corridor_low_ceiling: ['violations_match']
+[  96.14m] playground     round34: 1/6 verified, 1 staged
+[  96.14m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 989/2076 [00:00<00:00, 9846.56it/s]Loading weights:  95%|█████████▌| 1974/2076 [00:00<00:00, 8974.33it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9236.27it/s]
+[  96.44m] boot           engine up on mps
+[  96.44m] phase          P5 interaction block (round 35)
+[  96.51m] owner_ask      playbook question
+[  96.71m] playground     round35 practice_coverage_45: ['compliant_match', 'violations_match']
+[  96.87m] playground     round35 practice_clean: ['compliant_match', 'violations_match']
+[  97.31m] playground     round35 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  97.73m] playground     round35 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  98.08m] playground     round35 practice_budget_blowout: VERIFIED
+[  98.37m] playground     round35 practice_tight_corridor_low_ceiling: ['violations_match']
+[  98.37m] playground     round35: 1/6 verified, 1 staged
+[  98.37m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1205/2076 [00:00<00:00, 11910.89it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11108.73it/s]
+[  98.65m] boot           engine up on mps
+[  98.65m] phase          P5 interaction block (round 36)
+[  98.72m] owner_ask      playbook question
+[  98.93m] playground     round36 practice_coverage_45: ['compliant_match', 'violations_match']
+[  99.09m] playground     round36 practice_clean: ['compliant_match', 'violations_match']
+[  99.53m] playground     round36 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  99.95m] playground     round36 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']
+[ 100.30m] playground     round36 practice_budget_blowout: VERIFIED
+[ 100.59m] playground     round36 practice_tight_corridor_low_ceiling: ['violations_match']
+[ 100.59m] playground     round36: 1/6 verified, 1 staged
+[ 100.59m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  55%|█████▍    | 1138/2076 [00:00<00:00, 11360.35it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10561.61it/s]
+[ 100.87m] boot           engine up on mps
+[ 104.95m] weights        gate decision (final): rolled_back
+[ 109.99m] heldout        late_session: heldout ws=0.408 wo=0.11 bench ws=0.583 wo=0.300
+[ 109.99m] phase          P6 restart persistence
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  49%|████▊     | 1010/2076 [00:00<00:00, 10055.75it/s]Loading weights:  97%|█████████▋| 2016/2076 [00:00<00:00, 9510.44it/s] Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9674.58it/s]
+[ 111.01m] expectation    E6_context_survives_restart: PASS
+[ 111.01m] expectation    E4b_champion_state_persisted: PASS
+[ 116.19m] heldout        final: heldout ws=0.295 wo=0.07 bench ws=0.500 wo=0.300
+[ 116.19m] expectation    E8_heldout_not_worse_than_baseline: PASS
+[ 116.19m] expectation    E0_session_length_2h: FAIL
+[ 116.19m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=d
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 1083/2076 [00:00<00:00, 10773.35it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9381.65it/s] 
+[ 116.56m] boot           engine up on mps
+[ 116.56m] phase          P7 frontier comparison: Sonnet 5 via OpenRouter
+[ 118.18m] frontier       arch_heldout_two_violations: ours=0.0 sonnet=0.667 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y
+[ 119.59m] frontier       arch_heldout_compliant_reworded: ours=0.0 sonnet=0.333 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y
+[ 121.11m] frontier       arch_heldout_three_violations: ours=0.0 sonnet=0.667 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y
+[ 123.17m] frontier       arch_heldout_design_memo: ours=0.6 sonnet=0.5 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y
+[ 125.44m] frontier       arch_heldout_zoning_memo: ours=0.875 sonnet=0.5 sonnet+src=0.875 pair_vs_s1=y pair_vs_s2=y
+[ 125.44m] frontier       validator means {'ours': 0.295, 's1': 0.533, 's2': 0.975}; pairwise {'pair_vs_s1': {'ours': 0, 'sonnet': 5, 'tie': 0}, 'pair_vs_s2': {'ours': 0, 'sonnet': 5, 'tie': 0}}
+[ 125.44m] done           wrote docs/runs/v254_owner_session_arch_20260702/session_report.md

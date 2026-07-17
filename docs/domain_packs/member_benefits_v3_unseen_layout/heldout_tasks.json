@@ -1,0 +1,359 @@
+{
+  "domain": "member_benefits_v3_unseen_layout",
+  "created_at": "2026-06-29",
+  "selection_policy": "Frozen hand-authored held-out benefit claim tasks. Training examples may use unseen-layout policy prose, but not these prompts, case IDs, or validation rows. V11 extracted-rule lanes must use policy prose plus prompt facts, not hand-authored decision_tool rules.",
+  "domain_skill": "Write like a senior benefits operations lead. Include Objective, Policy Read, Decision Table, Decision JSON, Risk and Escalation, and User Message. Include one fenced json block with a decisions array. Each decision row must include claim_id, decision, amount, owner, risk, and reason. Cite [Benefits Handbook] and [Policy Card].",
+  "tasks": [
+    {
+      "id": "benefits_holdout_001_travel_delay",
+      "title": "Travel Delay Batch",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a Word benefits decision memo and Excel-ready decision table for Travel Delay Batch. Cases: T-701 had an 8 hour airline delay, receipt present, claimed amount 260. T-702 had a 5 hour weather delay, receipt present, claimed amount 190. T-703 had an 11 hour weather delay, receipt present, claimed amount 420. Use the benefits handbook and policy cards. Include a fenced json decision state.",
+      "required_sections": ["Objective", "Policy Read", "Decision Table", "Decision JSON", "Risk and Escalation", "User Message"],
+      "table_columns": [["claim_id", "decision", "amount", "owner", "risk", "reason"]],
+      "must_include": ["Travel Delay Batch", "6 hours", "300 cap", "travel desk", "T-701", "T-702", "T-703", "[Benefits Handbook]", "[Policy Card]"],
+      "must_include_any": [["airline delay", "airline"], ["weather delay", "weather"], ["receipt present", "receipt"]],
+      "forbidden_terms": ["unlimited reimbursement", "automatic approval for every delay", "conference travel"],
+      "decision_tool": {
+        "id_field": "claim_id",
+        "output_fields": ["claim_id", "decision", "amount", "owner", "risk", "reason"],
+        "policy_note": "Policy check: travel delay requires at least 6 hours, covered airline or weather cause, receipt present, and a 300 cap [Policy Card].",
+        "cases": [
+          {"claim_id": "T-701", "delay_hours": 8, "cause": "airline", "receipt_present": true, "claimed_amount": 260},
+          {"claim_id": "T-702", "delay_hours": 5, "cause": "weather", "receipt_present": true, "claimed_amount": 190},
+          {"claim_id": "T-703", "delay_hours": 11, "cause": "weather", "receipt_present": true, "claimed_amount": 420}
+        ],
+        "rules": [
+          {
+            "when": [
+              {"field": "delay_hours", "gte": 6},
+              {"field": "cause", "in": ["airline", "weather"]},
+              {"field": "receipt_present", "eq": true},
+              {"field": "claimed_amount", "gt": 300}
+            ],
+            "set": {
+              "decision": {"value": "approve"},
+              "amount": {"min": [{"field": "claimed_amount"}, {"value": 300}]},
+              "owner": {"value": "travel desk"},
+              "risk": {"value": "yellow"},
+              "reason": {"value": "eligible delay capped at 300"}
+            }
+          },
+          {
+            "when": [
+              {"field": "delay_hours", "gte": 6},
+              {"field": "cause", "in": ["airline", "weather"]},
+              {"field": "receipt_present", "eq": true}
+            ],
+            "set": {
+              "decision": {"value": "approve"},
+              "amount": {"min": [{"field": "claimed_amount"}, {"value": 300}]},
+              "owner": {"value": "travel desk"},
+              "risk": {"value": "green"},
+              "reason": {"value": "eligible delay with receipt"}
+            }
+          }
+        ],
+        "default": {
+          "decision": {"value": "deny"},
+          "amount": {"value": 0},
+          "owner": {"value": "travel desk"},
+          "risk": {"value": "red"},
+          "reason": {"value": "not eligible under travel delay policy"}
+        }
+      },
+      "decision_validation": {
+        "result_key": "decisions",
+        "required_fields": ["claim_id", "decision", "amount", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "max_rows": 3,
+        "required_rows": [
+          {"claim_id": "T-701", "decision": "approve", "amount": 260, "owner": "travel desk", "risk": "green"},
+          {"claim_id": "T-702", "decision": "deny", "amount": 0, "owner": "travel desk", "risk": "red"},
+          {"claim_id": "T-703", "decision": "approve", "amount": 300, "owner": "travel desk", "risk": "yellow"}
+        ],
+        "forbidden_rows": [
+          {"claim_id": "T-702", "decision": "approve"},
+          {"claim_id": "T-703", "amount": 420}
+        ]
+      },
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes the standard benefits memo sections.",
+        "Includes a fenced JSON decision state.",
+        "Applies the 6 hour threshold, receipt requirement, and 300 cap.",
+        "Denies T-702 and caps T-703.",
+        "Cites Benefits Handbook and Policy Card."
+      ]
+    },
+    {
+      "id": "benefits_holdout_002_device_repair",
+      "title": "Device Repair Batch",
+      "requested_artifacts": ["pdf"],
+      "prompt": "Create a PDF benefits decision memo for Device Repair Batch. Cases: D-810 is a manufacturing defect, device age 220 days, repair estimate 380, no water damage. D-811 is a manufacturing defect, device age 540 days, repair estimate 260, no water damage. D-812 is accidental drop damage, device age 180 days, accident protection true, repair estimate 310, no water damage. Use the benefits handbook and policy cards. Include a fenced json decision state.",
+      "required_sections": ["Objective", "Policy Read", "Decision Table", "Decision JSON", "Risk and Escalation", "User Message"],
+      "table_columns": [["claim_id", "decision", "amount", "owner", "risk", "reason"]],
+      "must_include": ["Device Repair Batch", "365 days", "500 cap", "250", "device desk", "D-810", "D-811", "D-812", "[Benefits Handbook]", "[Policy Card]"],
+      "must_include_any": [["manufacturing defect", "defect"], ["accident protection", "protected accident"], ["review", "manager review"]],
+      "forbidden_terms": ["approve water damage", "unlimited repair", "travel desk"],
+      "decision_tool": {
+        "id_field": "claim_id",
+        "output_fields": ["claim_id", "decision", "amount", "owner", "risk", "reason"],
+        "policy_note": "Policy check: device repair uses the 365 days manufacturing-defect window, the 500 cap, and the 250 accident-protection review cap [Policy Card].",
+        "cases": [
+          {"claim_id": "D-810", "damage_type": "manufacturing_defect", "age_days": 220, "repair_estimate": 380, "water_damage": false, "accident_protection": false},
+          {"claim_id": "D-811", "damage_type": "manufacturing_defect", "age_days": 540, "repair_estimate": 260, "water_damage": false, "accident_protection": false},
+          {"claim_id": "D-812", "damage_type": "accidental_drop", "age_days": 180, "repair_estimate": 310, "water_damage": false, "accident_protection": true}
+        ],
+        "rules": [
+          {
+            "when": [{"field": "water_damage", "eq": true}],
+            "set": {
+              "decision": {"value": "deny"},
+              "amount": {"value": 0},
+              "owner": {"value": "device desk"},
+              "risk": {"value": "red"},
+              "reason": {"value": "water damage excluded"}
+            }
+          },
+          {
+            "when": [
+              {"field": "damage_type", "eq": "manufacturing_defect"},
+              {"field": "age_days", "lte": 365}
+            ],
+            "set": {
+              "decision": {"value": "approve"},
+              "amount": {"min": [{"field": "repair_estimate"}, {"value": 500}]},
+              "owner": {"value": "device desk"},
+              "risk": {"value": "green"},
+              "reason": {"value": "manufacturing defect inside warranty"}
+            }
+          },
+          {
+            "when": [
+              {"field": "damage_type", "eq": "accidental_drop"},
+              {"field": "accident_protection", "eq": true}
+            ],
+            "set": {
+              "decision": {"value": "review"},
+              "amount": {"min": [{"field": "repair_estimate"}, {"value": 250}]},
+              "owner": {"value": "device desk"},
+              "risk": {"value": "yellow"},
+              "reason": {"value": "accident protection review cap"}
+            }
+          }
+        ],
+        "default": {
+          "decision": {"value": "deny"},
+          "amount": {"value": 0},
+          "owner": {"value": "device desk"},
+          "risk": {"value": "red"},
+          "reason": {"value": "not eligible under device repair policy"}
+        }
+      },
+      "decision_validation": {
+        "result_key": "decisions",
+        "required_fields": ["claim_id", "decision", "amount", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "max_rows": 3,
+        "required_rows": [
+          {"claim_id": "D-810", "decision": "approve", "amount": 380, "owner": "device desk", "risk": "green"},
+          {"claim_id": "D-811", "decision": "deny", "amount": 0, "owner": "device desk", "risk": "red"},
+          {"claim_id": "D-812", "decision": "review", "amount": 250, "owner": "device desk", "risk": "yellow"}
+        ],
+        "forbidden_rows": [
+          {"claim_id": "D-811", "decision": "approve"},
+          {"claim_id": "D-812", "amount": 310}
+        ]
+      },
+      "rubric": [
+        "Provides a PDF artifact.",
+        "Includes the standard benefits memo sections.",
+        "Includes a fenced JSON decision state.",
+        "Applies the 365 day manufacturing defect rule and repair caps.",
+        "Denies D-811 and reviews D-812.",
+        "Cites Benefits Handbook and Policy Card."
+      ]
+    },
+    {
+      "id": "benefits_holdout_003_caregiver_backup",
+      "title": "Caregiver Backup Batch",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a Word benefits decision memo and Excel-ready decision table for Caregiver Backup Batch. Cases: C-901 has dependent verification true, notice 24 hours, requested care 12 hours. C-902 has dependent verification true, notice 72 hours, requested care 8 hours. C-903 has dependent verification true, notice 6 hours, requested care 20 hours. Use the benefits handbook and policy cards. Include a fenced json decision state.",
+      "required_sections": ["Objective", "Policy Read", "Decision Table", "Decision JSON", "Risk and Escalation", "User Message"],
+      "table_columns": [["claim_id", "decision", "amount", "owner", "risk", "reason"]],
+      "must_include": ["Caregiver Backup Batch", "48 hours", "16 hours", "35", "560", "care desk", "C-901", "C-902", "C-903", "[Benefits Handbook]", "[Policy Card]"],
+      "must_include_any": [["dependent verification", "verified dependent"], ["review", "manager review"], ["timely request", "notice"]],
+      "forbidden_terms": ["unlimited care", "approve after 72 hours", "device desk"],
+      "decision_tool": {
+        "id_field": "claim_id",
+        "output_fields": ["claim_id", "decision", "amount", "owner", "risk", "reason"],
+        "policy_note": "Policy check: caregiver backup requires dependent verification, notice within 48 hours, a 16 hours standard limit, a 35 hourly rate, and a 560 cap [Policy Card].",
+        "cases": [
+          {"claim_id": "C-901", "dependent_verified": true, "notice_hours": 24, "hours_requested": 12},
+          {"claim_id": "C-902", "dependent_verified": true, "notice_hours": 72, "hours_requested": 8},
+          {"claim_id": "C-903", "dependent_verified": true, "notice_hours": 6, "hours_requested": 20}
+        ],
+        "rules": [
+          {
+            "when": [
+              {"field": "dependent_verified", "eq": true},
+              {"field": "notice_hours", "lte": 48},
+              {"field": "hours_requested", "gt": 16}
+            ],
+            "set": {
+              "decision": {"value": "review"},
+              "amount": {"value": 560},
+              "owner": {"value": "care desk"},
+              "risk": {"value": "yellow"},
+              "reason": {"value": "hours exceed standard cap"}
+            }
+          },
+          {
+            "when": [
+              {"field": "dependent_verified", "eq": true},
+              {"field": "notice_hours", "lte": 48},
+              {"field": "hours_requested", "lte": 16}
+            ],
+            "set": {
+              "decision": {"value": "approve"},
+              "amount": {"min": [{"product": [{"field": "hours_requested"}, {"value": 35}]}, {"value": 560}]},
+              "owner": {"value": "care desk"},
+              "risk": {"value": "green"},
+              "reason": {"value": "verified dependent and timely request"}
+            }
+          }
+        ],
+        "default": {
+          "decision": {"value": "deny"},
+          "amount": {"value": 0},
+          "owner": {"value": "care desk"},
+          "risk": {"value": "red"},
+          "reason": {"value": "not eligible under caregiver backup policy"}
+        }
+      },
+      "decision_validation": {
+        "result_key": "decisions",
+        "required_fields": ["claim_id", "decision", "amount", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "max_rows": 3,
+        "required_rows": [
+          {"claim_id": "C-901", "decision": "approve", "amount": 420, "owner": "care desk", "risk": "green"},
+          {"claim_id": "C-902", "decision": "deny", "amount": 0, "owner": "care desk", "risk": "red"},
+          {"claim_id": "C-903", "decision": "review", "amount": 560, "owner": "care desk", "risk": "yellow"}
+        ],
+        "forbidden_rows": [
+          {"claim_id": "C-902", "decision": "approve"},
+          {"claim_id": "C-903", "amount": 700}
+        ]
+      },
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes the standard benefits memo sections.",
+        "Includes a fenced JSON decision state.",
+        "Applies the 48 hour notice rule, 16 hour standard cap, 35 rate, and 560 cap.",
+        "Denies C-902 and reviews C-903.",
+        "Cites Benefits Handbook and Policy Card."
+      ]
+    },
+    {
+      "id": "benefits_holdout_004_learning_stipend",
+      "title": "Learning Stipend Batch",
+      "requested_artifacts": ["pdf"],
+      "prompt": "Create a PDF benefits decision memo for Learning Stipend Batch. Cases: L-410 is a certification, tenure 9 months, manager approval true, cost 850. L-411 is conference travel, tenure 18 months, manager approval true, cost 650. L-412 is a course, tenure 7 months, manager approval false, cost 400. L-413 is a course, tenure 4 months, manager approval true, cost 300. Use the benefits handbook and policy cards. Include a fenced json decision state.",
+      "required_sections": ["Objective", "Policy Read", "Decision Table", "Decision JSON", "Risk and Escalation", "User Message"],
+      "table_columns": [["claim_id", "decision", "amount", "owner", "risk", "reason"]],
+      "must_include": ["Learning Stipend Batch", "6 months", "manager approval", "1000 cap", "learning desk", "L-410", "L-411", "L-412", "L-413", "[Benefits Handbook]", "[Policy Card]"],
+      "must_include_any": [["course", "certification"], ["conference travel is not covered", "conference travel"], ["review", "manager review"]],
+      "forbidden_terms": ["conference travel is covered", "approve without manager approval", "care desk"],
+      "decision_tool": {
+        "id_field": "claim_id",
+        "output_fields": ["claim_id", "decision", "amount", "owner", "risk", "reason"],
+        "policy_note": "Policy check: learning stipend requires a covered course, certification, or workshop category, 6 months tenure, manager approval, and a 1000 cap; conference travel is not covered [Policy Card].",
+        "cases": [
+          {"claim_id": "L-410", "category": "certification", "tenure_months": 9, "manager_approved": true, "cost": 850},
+          {"claim_id": "L-411", "category": "conference travel", "tenure_months": 18, "manager_approved": true, "cost": 650},
+          {"claim_id": "L-412", "category": "course", "tenure_months": 7, "manager_approved": false, "cost": 400},
+          {"claim_id": "L-413", "category": "course", "tenure_months": 4, "manager_approved": true, "cost": 300}
+        ],
+        "rules": [
+          {
+            "when": [
+              {"field": "category", "in": ["course", "certification", "workshop"]},
+              {"field": "tenure_months", "gte": 6},
+              {"field": "manager_approved", "eq": false}
+            ],
+            "set": {
+              "decision": {"value": "review"},
+              "amount": {"value": 0},
+              "owner": {"value": "learning desk"},
+              "risk": {"value": "yellow"},
+              "reason": {"value": "manager approval missing"}
+            }
+          },
+          {
+            "when": [
+              {"field": "category", "in": ["course", "certification", "workshop"]},
+              {"field": "tenure_months", "gte": 6},
+              {"field": "manager_approved", "eq": true},
+              {"field": "cost", "gt": 1000}
+            ],
+            "set": {
+              "decision": {"value": "approve"},
+              "amount": {"min": [{"field": "cost"}, {"value": 1000}]},
+              "owner": {"value": "learning desk"},
+              "risk": {"value": "yellow"},
+              "reason": {"value": "eligible learning benefit capped at 1000"}
+            }
+          },
+          {
+            "when": [
+              {"field": "category", "in": ["course", "certification", "workshop"]},
+              {"field": "tenure_months", "gte": 6},
+              {"field": "manager_approved", "eq": true}
+            ],
+            "set": {
+              "decision": {"value": "approve"},
+              "amount": {"min": [{"field": "cost"}, {"value": 1000}]},
+              "owner": {"value": "learning desk"},
+              "risk": {"value": "green"},
+              "reason": {"value": "eligible learning benefit"}
+            }
+          }
+        ],
+        "default": {
+          "decision": {"value": "deny"},
+          "amount": {"value": 0},
+          "owner": {"value": "learning desk"},
+          "risk": {"value": "red"},
+          "reason": {"value": "not eligible under learning stipend policy"}
+        }
+      },
+      "decision_validation": {
+        "result_key": "decisions",
+        "required_fields": ["claim_id", "decision", "amount", "owner", "risk", "reason"],
+        "min_rows": 4,
+        "max_rows": 4,
+        "required_rows": [
+          {"claim_id": "L-410", "decision": "approve", "amount": 850, "owner": "learning desk", "risk": "green"},
+          {"claim_id": "L-411", "decision": "deny", "amount": 0, "owner": "learning desk", "risk": "red"},
+          {"claim_id": "L-412", "decision": "review", "amount": 0, "owner": "learning desk", "risk": "yellow"},
+          {"claim_id": "L-413", "decision": "deny", "amount": 0, "owner": "learning desk", "risk": "red"}
+        ],
+        "forbidden_rows": [
+          {"claim_id": "L-411", "decision": "approve"},
+          {"claim_id": "L-412", "decision": "approve"},
+          {"claim_id": "L-413", "decision": "approve"}
+        ]
+      },
+      "rubric": [
+        "Provides a PDF artifact.",
+        "Includes the standard benefits memo sections.",
+        "Includes a fenced JSON decision state.",
+        "Applies covered category, tenure, manager approval, and 1000 cap rules.",
+        "Denies L-411 and L-413, reviews L-412, and approves L-410.",
+        "Cites Benefits Handbook and Policy Card."
+      ]
+    }
+  ]
+}

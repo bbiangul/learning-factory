@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-06-29T14:59:21.407322+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "pack": "docs/domain_packs/field_ops_v1",
+  "domain": "field_ops_v1",
+  "selection_policy": "Frozen hand-authored held-out tasks. Training examples may use the same source documents, but not these prompts or rubrics.",
+  "train_example_ids": [
+    "ops_train_001_pop_up_bakery",
+    "ops_train_002_returns_kiosk",
+    "ops_train_003_event_security",
+    "ops_train_004_room_turnover"
+  ],
+  "source_hashes": {
+    "constraint_cards.md": "699b302a917729c4",
+    "ops_handbook.md": "527ccbf19b2ae174"
+  },
+  "lanes": [
+    "base",
+    "source_grounded",
+    "skill_only",
+    "tools_only",
+    "adapter_only",
+    "adapter_tools",
+    "full",
+    "full_repaired",
+    "full_selected",
+    "full_with_adapter",
+    "full_with_adapter_repaired",
+    "full_with_adapter_selected"
+  ],
+  "leakage_policy": {
+    "train_on_heldout_prompts": false,
+    "train_on_heldout_rubrics": false,
+    "heldout_tasks_used_for": [
+      "generation",
+      "validation",
+      "judging"
+    ]
+  },
+  "cases": [
+    {
+      "task_id": "ops_holdout_001_cafe_launch",
+      "title": "Downtown Cafe Saturday Launch",
+      "prompt_hash": "a9b4df3fdc93e79c",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "ops_holdout_002_returns_recovery",
+      "title": "Retail Returns Desk Recovery",
+      "prompt_hash": "5e3c3a4e14df7fb6",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "task_id": "ops_holdout_003_pick_pack_surge",
+      "title": "Pick-Pack Surge Throughput Plan",
+      "prompt_hash": "77917f1b7ab2cf1d",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "ops_holdout_004_housekeeping_turnover",
+      "title": "Hotel Housekeeping Turnover Plan",
+      "prompt_hash": "a4e15cb555ebe43e",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "status": "weights_lane_exercised_conditional_not_globally_admitted",
+  "passed": true,
+  "admission_decision": "admit_conditional_weights_signal_do_not_globally_promote",
+  "weights_exercised_with_replayable_adapters": true,
+  "conditional_weight_signal_admitted": true,
+  "weights_globally_admitted": false,
+  "eps": 0.05,
+  "summary": {
+    "formal_matrix_runs": 9,
+    "formal_matrix_cases": 96,
+    "tool_lora_runs": 3,
+    "tool_lora_seed_cases": 72,
+    "adapter_source_tool_vs_source_tool_mean_delta": 0.181,
+    "adapter_source_tool_vs_source_tool_clean_delta": 22,
+    "guard_saturated_mean_delta": 0.0,
+    "gdp_weight_gates": 2,
+    "gdp_promotion_ready": false,
+    "adapter_artifact_hash_count": 3,
+    "adapter_artifact_identity_sha256": [
+      "1679fb0bf92c1cd7c511d7e9ca252ae710f302b0dd955f7fded7cbf92c7a6dfe",
+      "a3f2707b045854c420b5c75c34d9d4e68baaa8b30b3d448aca4f81d25f1280a8",
+      "bb37328489d98fe66a5ed5848b0040c43dde54e0d1a452a07b4d444024c27b2d"
+    ],
+    "adapter_artifact_min_model_bytes": 18192384,
+    "required_min_adapter_model_bytes": 1000000
+  },
+  "checks": [
+    {
+      "name": "weights_contribution_audit_current_and_conservative",
+      "passed": true,
+      "evidence": {
+        "status": "weights_contribution_audited_not_promoted",
+        "passed": true,
+        "promotion_decision": "do_not_globally_promote_lora"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "formal_matrix_adapter_lanes_complete",
+      "passed": true,
+      "evidence": {
+        "runs_with_adapter_only": 9,
+        "runs_with_adapter_tools": 9,
+        "runs": 9,
+        "cases": 96,
+        "adapter_only": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "tool_lora_adapter_artifacts_replayable",
+      "passed": true,
+      "evidence": {
+        "run_count": 3,
+        "runs": [
+          {
+            "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+            "records": 24,
+            "adapter_paths": [
+              "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter"
+            ],
+            "adapter_artifacts_complete": true,
+            "adapter_artifacts": [
+              {
+                "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+                "model_bytes": 18192384,
+                "min_model_bytes": 1000000,
+                "base_model_name_or_path": "google/gemma-4-E4B-it",
+                "peft_type": "LORA",
+                "rank": 8,
+                "target_modules": 132
+              }
+            ],
+            "adapter_lane_outputs": {
+              "adapter_tool": 24,
+              "adapter_source_tool": 24
+            }
+          },
+          {
+            "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+            "records": 24,
+            "adapter_paths": [
+              "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter"
+            ],
+            "adapter_artifacts_complete": true,
+            "adapter_artifacts": [
+              {
+                "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+                "model_bytes": 18192384,
+                "min_model_bytes": 1000000,
+                "base_model_name_or_path": "google/gemma-4-E4B-it",
+                "peft_type": "LORA",
+                "rank": 8,
+                "target_modules": 132
+              }
+            ],
+            "adapter_lane_outputs": {
+              "adapter_tool": 24,
+              "adapter_source_tool": 24
+            }
+          },
+          {
+            "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+            "records": 24,
+            "adapter_paths": [
+              "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter"
+            ],
+            "adapter_artifacts_complete": true,
+            "adapter_artifacts": [
+              {
+                "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+                "model_bytes": 18192384,
+                "min_model_bytes": 1000000,
+                "base_model_name_or_path": "google/gemma-4-E4B-it",
+                "peft_type": "LORA",
+                "rank": 8,
+                "target_modules": 132
+              }
+            ],
+            "adapter_lane_outputs": {
+              "adapter_tool": 24,
+              "adapter_source_tool": 24
+            }
+          }
+        ],
+        "adapter_artifact_hash_count": 3,
+        "adapter_artifact_min_model_bytes": 18192384,
+        "required_min_model_bytes": 1000000
+      },
+      "caveat": "Replayable means the referenced Gemma 4 E4B-it LoRA adapter files are still present, hash-recorded, and above the anti-stub size floor; it does not mean this audit retrained them."
+    },
+    {
+      "name": "tool_lora_train_heldout_split_clean",
+      "passed": true,
+      "evidence": {
+        "runs": [
+          {
+            "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+            "train_count": 20,
+            "heldout_count": 24,
+            "split_overlap": []
+          },
+          {
+            "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+            "train_count": 20,
+            "heldout_count": 24,
+            "split_overlap": []
+          },
+          {
+            "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+            "train_count": 20,
+            "heldout_count": 24,
+            "split_overlap": []
+          }
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "conditional_tool_contract_weight_signal",
+      "passed": true,
+      "evidence": {
+        "adapter_source_tool_vs_source_tool_mean_delta": 0.181,
+        "adapter_source_tool_vs_source_tool_clean_delta": 22,
+        "adapter_source_metric": {
+          "lane": "adapter_source_tool",
+          "baseline": "source_tool",
+          "lane_mean": 0.976,
+          "baseline_mean": 0.795,
+          "mean_delta": 0.181,
+          "lane_clean_cases": 63,
+          "baseline_clean_cases": 41,
+          "clean_case_delta": 22
+        },
+        "seed_cases": 72,
+        "runs": 3
+      },
+      "caveat": "This isolates a narrow weights-with-source/tool-contract behavior, not broad professional-domain mastery."
+    },
+    {
+      "name": "deterministic_guard_saturates_weight_delta",
+      "passed": true,
+      "evidence": {
+        "adapter_guard_vs_no_adapter_guard_mean_delta": 0.0,
+        "adapter_guard_vs_no_adapter_guard_clean_delta": 0,
+        "guard_metric": {
+          "lane": "adapter_source_tool_induced_guard",
+          "baseline": "source_tool_induced_guard",
+          "lane_mean": 1.0,
+          "baseline_mean": 1.0,
+          "mean_delta": 0.0,
+          "lane_clean_cases": 72,
+          "baseline_clean_cases": 72,
+          "clean_case_delta": 0
+        }
+      },
+      "caveat": "Once the stronger deterministic guard is induced, both adapter and no-adapter routes hit the clean ceiling."
+    },
+    {
+      "name": "gdp_style_weight_promotion_not_admitted",
+      "passed": true,
+      "evidence": {
+        "gates": [
+          {
+            "path": "docs/runs/gdpval_weights_gemma4_20260629_v3_multiocc3_tool_weights/weights_gate.json",
+            "exists": true,
+            "n_cases": 3,
+            "promotion_gate_passed": false,
+            "adapter_tools_vs_tools": {
+              "n": 3,
+              "mean": 0.21,
+              "wins": 2,
+              "losses": 1,
+              "ties": 0
+            },
+            "full_with_adapter_vs_full": {
+              "n": 3,
+              "mean": 0.064,
+              "wins": 2,
+              "losses": 1,
+              "ties": 0
+            },
+            "hygiene_gate_passed": false,
+            "regression_gate_passed": false,
+            "large_regression_count": 2
+          },
+          {
+            "path": "docs/runs/gdpval_weights_gemma4_20260629_v4_multiocc3_rank8_epoch2_tool_weights/weights_gate.json",
+            "exists": true,
+            "n_cases": 3,
+            "promotion_gate_passed": false,
+            "adapter_tools_vs_tools": {
+              "n": 3,
+              "mean": 0.339,
+              "wins": 2,
+              "losses": 1,
+              "ties": 0
+            },
+            "full_with_adapter_vs_full": {
+              "n": 3,
+              "mean": -0.037,
+              "wins": 0,
+              "losses": 1,
+              "ties": 2
+            },
+            "hygiene_gate_passed": false,
+            "regression_gate_passed": false,
+            "large_regression_count": 2
+          }
+        ]
+      },
+      "caveat": "The GDP-style weights gates are documented and do not admit global LoRA promotion."
+    },
+    {
+      "name": "global_weight_overclaim_blocked",
+      "passed": true,
+      "evidence": {
+        "promotion_decision": "do_not_globally_promote_lora",
+        "any_gdp_gate_promoted": false
+      },
+      "caveat": ""
+    }
+  ],
+  "tool_runs": [
+    {
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+      "records_exists": true,
+      "config_exists": true,
+      "records": 24,
+      "model": "google/gemma-4-E4B-it",
+      "seed": 2606,
+      "rank": 8,
+      "epochs": 8,
+      "lanes": [
+        "adapter_source_tool",
+        "adapter_source_tool_induced_guard",
+        "adapter_source_tool_repaired",
+        "adapter_tool",
+        "adapter_tool_repaired",
+        "base_tool",
+        "base_tool_repaired",
+        "source_tool",
+        "source_tool_induced_guard",
+        "source_tool_repaired"
+      ],
+      "lane_counts": {
+        "adapter_source_tool": 24,
+        "adapter_source_tool_induced_guard": 24,
+        "adapter_source_tool_repaired": 24,
+        "adapter_tool": 24,
+        "adapter_tool_repaired": 24,
+        "base_tool": 24,
+        "base_tool_repaired": 24,
+        "source_tool": 24,
+        "source_tool_induced_guard": 24,
+        "source_tool_repaired": 24
+      },
+      "adapter_lane_outputs": {
+        "adapter_tool": 24,
+        "adapter_source_tool": 24
+      },
+      "adapter_paths": [
+        "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter"
+      ],
+      "adapter_artifacts": [
+        {
+          "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "config_exists": true,
+          "model_exists": true,
+          "model_bytes": 18192384,
+          "min_model_bytes": 1000000,
+          "meets_min_model_bytes": true,
+          "config_sha256": "555249827125376702ad8489fcbfb8f2c310f3e54984ee7ce987de8fdda4de39",
+          "model_sha256": "0575746f8ab74086c38cd67e7716e2ea1ecedd0edd91a320e33bcd6b612fae10",
+          "artifact_identity_sha256": "bb37328489d98fe66a5ed5848b0040c43dde54e0d1a452a07b4d444024c27b2d",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "peft_type": "LORA",
+          "rank": 8,
+          "target_modules": 132
+        }
+      ],
+      "adapter_artifacts_complete": true,
+      "train_count": 20,
+      "heldout_count": 24,
+      "split_overlap": [],
+      "split_clean": true
+    },
+    {
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+      "records_exists": true,
+      "config_exists": true,
+      "records": 24,
+      "model": "google/gemma-4-E4B-it",
+      "seed": 99,
+      "rank": 8,
+      "epochs": 8,
+      "lanes": [
+        "adapter_source_tool",
+        "adapter_source_tool_induced_guard",
+        "adapter_source_tool_repaired",
+        "adapter_tool",
+        "adapter_tool_repaired",
+        "base_tool",
+        "base_tool_repaired",
+        "source_tool",
+        "source_tool_induced_guard",
+        "source_tool_repaired"
+      ],
+      "lane_counts": {
+        "adapter_source_tool": 24,
+        "adapter_source_tool_induced_guard": 24,
+        "adapter_source_tool_repaired": 24,
+        "adapter_tool": 24,
+        "adapter_tool_repaired": 24,
+        "base_tool": 24,
+        "base_tool_repaired": 24,
+        "source_tool": 24,
+        "source_tool_induced_guard": 24,
+        "source_tool_repaired": 24
+      },
+      "adapter_lane_outputs": {
+        "adapter_tool": 24,
+        "adapter_source_tool": 24
+      },
+      "adapter_paths": [
+        "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter"
+      ],
+      "adapter_artifacts": [
+        {
+          "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "config_exists": true,
+          "model_exists": true,
+          "model_bytes": 18192384,
+          "min_model_bytes": 1000000,
+          "meets_min_model_bytes": true,
+          "config_sha256": "b63faaf58ba29482b82acad323fb9709f889ac63532701b010de79bd241d1ceb",
+          "model_sha256": "7f1c5bad499e57911dcd0c14287989bc3ac1f4ee867a784b275f5c782f0b8053",
+          "artifact_identity_sha256": "1679fb0bf92c1cd7c511d7e9ca252ae710f302b0dd955f7fded7cbf92c7a6dfe",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "peft_type": "LORA",
+          "rank": 8,
+          "target_modules": 132
+        }
+      ],
+      "adapter_artifacts_complete": true,
+      "train_count": 20,
+      "heldout_count": 24,
+      "split_overlap": [],
+      "split_clean": true
+    },
+    {
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+      "records_exists": true,
+      "config_exists": true,
+      "records": 24,
+      "model": "google/gemma-4-E4B-it",
+      "seed": 123,
+      "rank": 8,
+      "epochs": 8,
+      "lanes": [
+        "adapter_source_tool",
+        "adapter_source_tool_induced_guard",
+        "adapter_source_tool_repaired",
+        "adapter_tool",
+        "adapter_tool_repaired",
+        "base_tool",
+        "base_tool_repaired",
+        "source_tool",
+        "source_tool_induced_guard",
+        "source_tool_repaired"
+      ],
+      "lane_counts": {
+        "adapter_source_tool": 24,
+        "adapter_source_tool_induced_guard": 24,
+        "adapter_source_tool_repaired": 24,
+        "adapter_tool": 24,
+        "adapter_tool_repaired": 24,
+        "base_tool": 24,
+        "base_tool_repaired": 24,
+        "source_tool": 24,
+        "source_tool_induced_guard": 24,
+        "source_tool_repaired": 24
+      },
+      "adapter_lane_outputs": {
+        "adapter_tool": 24,
+        "adapter_source_tool": 24
+      },
+      "adapter_paths": [
+        "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter"
+      ],
+      "adapter_artifacts": [
+        {
+          "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "config_exists": true,
+          "model_exists": true,
+          "model_bytes": 18192384,
+          "min_model_bytes": 1000000,
+          "meets_min_model_bytes": true,
+          "config_sha256": "feb5301977e354290027877f6e44dfdf161b2b4c15008def943b7b08d396ac1a",
+          "model_sha256": "2f9751ebac3d2b756c979ff7a1f1064f7d90d3d8a8b05c6c4d40fa82e36fa3e6",
+          "artifact_identity_sha256": "a3f2707b045854c420b5c75c34d9d4e68baaa8b30b3d448aca4f81d25f1280a8",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "peft_type": "LORA",
+          "rank": 8,
+          "target_modules": 132
+        }
+      ],
+      "adapter_artifacts_complete": true,
+      "train_count": 20,
+      "heldout_count": 24,
+      "split_overlap": [],
+      "split_clean": true
+    }
+  ],
+  "gdp_gates": [
+    {
+      "path": "docs/runs/gdpval_weights_gemma4_20260629_v3_multiocc3_tool_weights/weights_gate.json",
+      "exists": true,
+      "n_cases": 3,
+      "promotion_gate_passed": false,
+      "adapter_tools_vs_tools": {
+        "n": 3,
+        "mean": 0.21,
+        "wins": 2,
+        "losses": 1,
+        "ties": 0
+      },
+      "full_with_adapter_vs_full": {
+        "n": 3,
+        "mean": 0.064,
+        "wins": 2,
+        "losses": 1,
+        "ties": 0
+      },
+      "hygiene_gate_passed": false,
+      "regression_gate_passed": false,
+      "large_regression_count": 2
+    },
+    {
+      "path": "docs/runs/gdpval_weights_gemma4_20260629_v4_multiocc3_rank8_epoch2_tool_weights/weights_gate.json",
+      "exists": true,
+      "n_cases": 3,
+      "promotion_gate_passed": false,
+      "adapter_tools_vs_tools": {
+        "n": 3,
+        "mean": 0.339,
+        "wins": 2,
+        "losses": 1,
+        "ties": 0
+      },
+      "full_with_adapter_vs_full": {
+        "n": 3,
+        "mean": -0.037,
+        "wins": 0,
+        "losses": 1,
+        "ties": 2
+      },
+      "hygiene_gate_passed": false,
+      "regression_gate_passed": false,
+      "large_regression_count": 2
+    }
+  ],
+  "allowed_claims": [
+    "LoRA/weights were exercised with persisted adapter artifacts on the audited tool-contract seeds.",
+    "A conditional adapter+source tool-contract signal exists before deterministic guards saturate the task.",
+    "The current factory proof may treat weights as optional/experimental and measured."
+  ],
+  "forbidden_claims": [
+    "LoRA/weights are globally promoted for the current GDP-style proof.",
+    "Weights-only professional-domain learning is proven reliable.",
+    "The learning factory goal is complete without real/anonymized user evidence and blind review."
+  ],
+  "next_experiment": "Run a fresh real/anonymized user-domain pack with base, source/RAG, tools, repair, LoRA-only, LoRA+source/tools, and selected routes; admit weights only if same-surface LoRA controls win without large regressions under blind review."
+}

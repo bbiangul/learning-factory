@@ -1,0 +1,284 @@
+{
+ "lane": "L1",
+ "n_corpus": 191,
+ "disjointness": {
+  "n_train": 191,
+  "n_heldout": 10,
+  "train_weights": [
+   13,
+   16,
+   19,
+   21,
+   24,
+   27,
+   32,
+   36,
+   39,
+   42,
+   46,
+   51,
+   54,
+   57,
+   60,
+   63
+  ],
+  "heldout_weights": [
+   23,
+   26,
+   29,
+   33,
+   34,
+   38,
+   41,
+   44,
+   47,
+   49
+  ],
+  "weight_overlap": [],
+  "heldout_answers": {
+   "h_34_3_express": 356.36,
+   "h_47_2_standard": 319.19,
+   "h_23_4_overnight": 377.01,
+   "h_41_1_express": 180.54,
+   "h_29_3_standard": 287.92,
+   "h_38_2_overnight": 311.52,
+   "h_44_4_express": 632.48,
+   "h_26_1_standard": 106.2,
+   "h_33_3_overnight": 376.42,
+   "h_49_2_express": 353.41
+  },
+  "heldout_answer_in_corpus": []
+ },
+ "base": {
+  "mean": 0.0,
+  "active_adapter": null,
+  "per_task": {
+   "h_34_3_express": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 356.36,
+    "code": null,
+    "executed": false,
+    "stdout": "",
+    "weight": 34,
+    "zone": 3,
+    "service": "express"
+   },
+   "h_47_2_standard": {
+    "score": 0.0,
+    "parsed": 122.5,
+    "expected": 319.19,
+    "code": "def calculate_vantek_charge(weight_kg, zone):\n    \"\"\"\n    Computes the total shipping charge based on Vantek Freight's rate card.\n\n    Args:\n        weight_kg (float): The weight of the parcel in kilograms.\n        zone (str): The destination zone ('Zone 1', 'Zone 2', 'Zone 3').\n\n    Returns:\n        float: The total shipping charge in dollars.\n    \"\"\"\n    # Rate Card Definition (Hypothetical based on typical structures)\n    # Base Rate per kg\n    rates_per_kg = {\n        \"Zone 1\": 1.50,\n        \"Zone 2\": 2.50,\n        \"Zone 3\": 4.50\n    }\n\n    # Fixed Surcharges (e.g for standard service)\n    fixed_surcharge = 5.00\n\n    # --- Calculation Logic ---\n    if zone not in rates_per_kg:\n        raise ValueError(\"Invalid zone specified.\")\n\n    # 1. Calculate weight-based cost\n    weight_cost = weight_kg * rates_per_kg[zone]\n\n    # 2. Calculate total charge (Weight Cost + Fixed Surcharge)\n    total_charge = weight_cost + fixed_surcharge\n\n    return total_charge\n\n# --- Input Data ---\nparcel_weight = 47  # kg\ndestination_zone = \"Zone 2\"\n\n# --- Computation ---\ntry:\n    total = calculate_vantek_charge(parcel_weight, destination_zone)\nexcept ValueError as e:\n    print(f\"Error: {e}\")\n    total = None\n\n# --- Output ---\nif total is not None:\n    print('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 122.5",
+    "weight": 47,
+    "zone": 2,
+    "service": "standard"
+   },
+   "h_23_4_overnight": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 377.01,
+    "code": null,
+    "executed": false,
+    "stdout": "",
+    "weight": 23,
+    "zone": 4,
+    "service": "overnight"
+   },
+   "h_41_1_express": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 180.54,
+    "code": null,
+    "executed": false,
+    "stdout": "",
+    "weight": 41,
+    "zone": 1,
+    "service": "express"
+   },
+   "h_29_3_standard": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 287.92,
+    "code": null,
+    "executed": false,
+    "stdout": "",
+    "weight": 29,
+    "zone": 3,
+    "service": "standard"
+   },
+   "h_38_2_overnight": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 311.52,
+    "code": null,
+    "executed": false,
+    "stdout": "",
+    "weight": 38,
+    "zone": 2,
+    "service": "overnight"
+   },
+   "h_44_4_express": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 632.48,
+    "code": null,
+    "executed": false,
+    "stdout": "",
+    "weight": 44,
+    "zone": 4,
+    "service": "express"
+   },
+   "h_26_1_standard": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 106.2,
+    "code": null,
+    "executed": false,
+    "stdout": "",
+    "weight": 26,
+    "zone": 1,
+    "service": "standard"
+   },
+   "h_33_3_overnight": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 376.42,
+    "code": null,
+    "executed": false,
+    "stdout": "",
+    "weight": 33,
+    "zone": 3,
+    "service": "overnight"
+   },
+   "h_49_2_express": {
+    "score": 0.0,
+    "parsed": 186.5,
+    "expected": 353.41,
+    "code": "def calculate_vantek_charge(weight_kg, zone):\n    \"\"\"\n    Computes the total shipping charge based on Vantek Freight's rate card.\n\n    Args:\n        weight_kg (float): The weight of the parcel in kilograms.\n        zone (str): The destination zone ('Zone 1', 'Zone 2', 'Zone 3').\n\n    Returns:\n        float: The total shipping charge in dollars.\n    \"\"\"\n    # Rate Card Definition (Hypothetical based on typical structures)\n    # Base Rate per kg\n    rates_per_kg = {\n        \"Zone 1\": 2.50,\n        \"Zone 2\": 3.50,\n        \"Zone 3\": 5.00\n    }\n\n    # Fixed Surcharges (e.g for express service)\n    express_surcharge = 15.00\n\n    # --- Calculation Logic ---\n    if zone not in rates_per_kg:\n        raise ValueError(\"Invalid zone specified.\")\n\n    # 1. Calculate weight-based cost\n    weight_cost = weight_kg * rates_per_kg[zone]\n\n    # 2. Add express service surcharge\n    total_charge = weight_cost + express_surcharge\n\n    return total_charge\n\n# --- Input Data ---\nparcel_weight = 49  # kg\ndestination_zone = \"Zone 2\"\n\n# --- Computation ---\ntry:\n    total = calculate_vantek_charge(parcel_weight, destination_zone)\nexcept ValueError as e:\n    print(f\"Error: {e}\")\n    total = None\n\n# --- Output ---\nif total is not None:\n    print('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 186.5",
+    "weight": 49,
+    "zone": 2,
+    "service": "express"
+   }
+  }
+ },
+ "adapter": {
+  "mean": 0.9,
+  "active_adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v295_compute_internalization_20260706/adapter_L1",
+  "per_task": {
+   "h_34_3_express": {
+    "score": 1.0,
+    "parsed": 356.36,
+    "expected": 356.36,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 34, 3, 'express'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 356.36",
+    "weight": 34,
+    "zone": 3,
+    "service": "express"
+   },
+   "h_47_2_standard": {
+    "score": 1.0,
+    "parsed": 319.19,
+    "expected": 319.19,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 47, 2, 'standard'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 319.19",
+    "weight": 47,
+    "zone": 2,
+    "service": "standard"
+   },
+   "h_23_4_overnight": {
+    "score": 1.0,
+    "parsed": 377.01,
+    "expected": 377.01,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 23, 4, 'overnight'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 377.01",
+    "weight": 23,
+    "zone": 4,
+    "service": "overnight"
+   },
+   "h_41_1_express": {
+    "score": 1.0,
+    "parsed": 180.54,
+    "expected": 180.54,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 41, 1, 'express'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 180.54",
+    "weight": 41,
+    "zone": 1,
+    "service": "express"
+   },
+   "h_29_3_standard": {
+    "score": 1.0,
+    "parsed": 287.92,
+    "expected": 287.92,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 29, 3, 'standard'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 287.92",
+    "weight": 29,
+    "zone": 3,
+    "service": "standard"
+   },
+   "h_38_2_overnight": {
+    "score": 0.0,
+    "parsed": 298.54,
+    "expected": 311.52,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 36, 2, 'overnight'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 298.54",
+    "weight": 38,
+    "zone": 2,
+    "service": "overnight"
+   },
+   "h_44_4_express": {
+    "score": 1.0,
+    "parsed": 632.48,
+    "expected": 632.48,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 44, 4, 'express'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 632.48",
+    "weight": 44,
+    "zone": 4,
+    "service": "express"
+   },
+   "h_26_1_standard": {
+    "score": 1.0,
+    "parsed": 106.2,
+    "expected": 106.2,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 26, 1, 'standard'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 106.2",
+    "weight": 26,
+    "zone": 1,
+    "service": "standard"
+   },
+   "h_33_3_overnight": {
+    "score": 1.0,
+    "parsed": 376.42,
+    "expected": 376.42,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 33, 3, 'overnight'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 376.42",
+    "weight": 33,
+    "zone": 3,
+    "service": "overnight"
+   },
+   "h_49_2_express": {
+    "score": 1.0,
+    "parsed": 353.41,
+    "expected": 353.41,
+    "code": "# Vantek Freight rate card (from memory)\nZONE_RATE = {1: 3.00, 2: 5.50, 3: 8.00, 4: 11.50}\nHANDLING = {'standard': 12, 'express': 30, 'overnight': 55}\nFUEL = 1.18\nweight, zone, service = 49, 2, 'express'\nsubtotal = weight * ZONE_RATE[zone] + HANDLING[service]\ntotal = round(subtotal * FUEL, 2)\nprint('ANSWER:', total)",
+    "executed": true,
+    "stdout": "ANSWER: 353.41",
+    "weight": 49,
+    "zone": 2,
+    "service": "express"
+   }
+  }
+ }
+}

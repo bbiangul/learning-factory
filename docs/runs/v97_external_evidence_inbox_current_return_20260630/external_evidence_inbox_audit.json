@@ -1,0 +1,72 @@
+{
+  "status": "external_evidence_inbox_waiting",
+  "passed": true,
+  "goal_complete": false,
+  "checks": [
+    {
+      "name": "inbox_structure_present",
+      "passed": true,
+      "evidence": {
+        "inbox_dir": "docs/runs/v97_external_evidence_inbox_current_return_20260630/inbox",
+        "review_results_dir": "docs/runs/v97_external_evidence_inbox_current_return_20260630/inbox/review_results",
+        "real_user_pack_dir": "docs/runs/v97_external_evidence_inbox_current_return_20260630/inbox/real_user_pack",
+        "proof_artifacts_dir": "docs/runs/v97_external_evidence_inbox_current_return_20260630/inbox/proof_artifacts",
+        "readme": "docs/runs/v97_external_evidence_inbox_current_return_20260630/inbox/README.md"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "evidence_discovery_unambiguous",
+      "passed": true,
+      "evidence": {
+        "review_results": [],
+        "reviewer_manifest": null,
+        "real_user_pack": null,
+        "real_user_matrix": null,
+        "real_user_proof_audit": null,
+        "issues": [],
+        "evidence_supplied": false
+      },
+      "caveat": "Returned evidence must not be ambiguous or include the private answer key."
+    },
+    {
+      "name": "v50_intake_ran_when_discovery_clean",
+      "passed": true,
+      "evidence": {
+        "discovery_ok": true,
+        "intake_status": "waiting_for_external_evidence",
+        "intake_passed": true
+      },
+      "caveat": ""
+    }
+  ],
+  "discovery": {
+    "review_results": [],
+    "reviewer_manifest": null,
+    "real_user_pack": null,
+    "real_user_matrix": null,
+    "real_user_proof_audit": null,
+    "issues": [],
+    "evidence_supplied": false
+  },
+  "artifacts": {
+    "inbox_readme": "docs/runs/v97_external_evidence_inbox_current_return_20260630/inbox/README.md",
+    "intake": "docs/runs/v97_external_evidence_inbox_current_return_20260630/intake_run/external_evidence_intake.json",
+    "intake_markdown": "docs/runs/v97_external_evidence_inbox_current_return_20260630/intake_run/external_evidence_intake.md",
+    "audit": "docs/runs/v97_external_evidence_inbox_current_return_20260630/external_evidence_inbox_audit.json",
+    "audit_markdown": "docs/runs/v97_external_evidence_inbox_current_return_20260630/external_evidence_inbox_audit.md"
+  },
+  "child_statuses": {
+    "intake": {
+      "status": "waiting_for_external_evidence",
+      "goal_complete": false,
+      "external_evidence_supplied": false
+    }
+  },
+  "next_action": "Drop completed reviewer rows, reviewer manifest, real-user pack, and proof artifacts into the inbox, then rerun this audit.",
+  "forbidden_claims": [
+    "The inbox itself is external proof.",
+    "Ambiguous returned files can be admitted.",
+    "A private answer key can be placed in the reviewer return inbox."
+  ]
+}

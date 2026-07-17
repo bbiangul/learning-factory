@@ -1,0 +1,6151 @@
+{
+  "status": "artifact_rubric_evidence_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "matrix_runs": 9,
+    "matrix_cases": 96,
+    "non_tool_runs": 6,
+    "non_tool_cases": 24,
+    "tool_contract_runs_skipped": 3,
+    "tool_contract_cases_skipped": 72,
+    "families": [
+      "analytics_sql",
+      "architecture_design",
+      "benefits_policy",
+      "field_ops_ocr",
+      "finance_reconciliation",
+      "founder_comms"
+    ],
+    "rubric_items": 167,
+    "artifact_evidenced_rubric_items": 167,
+    "unevidenced_rubric_items": 0,
+    "artifact_readable_cases": 24,
+    "selected_passed": 24,
+    "evidence_counts": {
+      "artifact_type": 28,
+      "decision_execution": 26,
+      "safety_forbidden": 4,
+      "schema_or_check_terms": 92,
+      "source_label": 20,
+      "spreadsheet_execution": 8,
+      "sql_execution": 4,
+      "structure_sections": 24,
+      "structure_table": 12
+    }
+  },
+  "checks": [
+    {
+      "name": "artifact_evidence_non_tool_breadth",
+      "passed": true,
+      "evidence": {
+        "non_tool_cases": 24,
+        "min_non_tool_cases": 24,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ],
+        "min_non_tool_families": 6
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selected_outputs_clean_for_artifact_evidence",
+      "passed": true,
+      "evidence": {
+        "selected_passed": 24,
+        "non_tool_cases": 24,
+        "failures": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selected_artifacts_exist_and_are_readable",
+      "passed": true,
+      "evidence": {
+        "artifact_readable_cases": 24,
+        "non_tool_cases": 24,
+        "unreadable_cases": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "rubric_artifact_evidence_depth_present",
+      "passed": true,
+      "evidence": {
+        "rubric_items": 167,
+        "min_rubric_items": 120,
+        "cases_without_rubric": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "all_rubric_items_have_visible_artifact_evidence",
+      "passed": true,
+      "evidence": {
+        "rubric_items": 167,
+        "artifact_evidenced_rubric_items": 167,
+        "unevidenced_cases": []
+      },
+      "caveat": "This checks visible artifact evidence; it does not replace human review of artifact usefulness."
+    },
+    {
+      "name": "required_artifact_evidence_kinds_present",
+      "passed": true,
+      "evidence": {
+        "evidence_counts": {
+          "artifact_type": 28,
+          "decision_execution": 26,
+          "safety_forbidden": 4,
+          "schema_or_check_terms": 92,
+          "source_label": 20,
+          "spreadsheet_execution": 8,
+          "sql_execution": 4,
+          "structure_sections": 24,
+          "structure_table": 12
+        },
+        "missing_evidence_kinds": []
+      },
+      "caveat": ""
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "pack": "docs/domain_packs/architect_studio_v1",
+      "source_files": [
+        "constraint_cards.md",
+        "studio_handbook.md"
+      ],
+      "cases": 4,
+      "rubric_items": 32,
+      "artifact_evidenced_rubric_items": 32,
+      "unevidenced_items": 0,
+      "artifact_set_readable": 4
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "pack": "docs/domain_packs/analytics_sql_v1",
+      "source_files": [
+        "metric_handbook.md",
+        "warehouse_schema.md"
+      ],
+      "cases": 4,
+      "rubric_items": 27,
+      "artifact_evidenced_rubric_items": 27,
+      "unevidenced_items": 0,
+      "artifact_set_readable": 4
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "pack": "docs/domain_packs/member_benefits_v4_noisy_manual",
+      "source_files": [
+        "benefits_handbook.md",
+        "policy_cards.md"
+      ],
+      "cases": 4,
+      "rubric_items": 24,
+      "artifact_evidenced_rubric_items": 24,
+      "unevidenced_items": 0,
+      "artifact_set_readable": 4
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "pack": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources",
+      "source_files": [
+        "constraint_cards.pdf",
+        "ops_handbook.pdf"
+      ],
+      "cases": 4,
+      "rubric_items": 29,
+      "artifact_evidenced_rubric_items": 29,
+      "unevidenced_items": 0,
+      "artifact_set_readable": 4
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "source_files": [
+        "lantern_style_guide.md",
+        "operating_notes.md"
+      ],
+      "cases": 4,
+      "rubric_items": 32,
+      "artifact_evidenced_rubric_items": 32,
+      "unevidenced_items": 0,
+      "artifact_set_readable": 4
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "pack": "docs/domain_packs/finance_recon_v1",
+      "source_files": [
+        "reconciliation_rules.md"
+      ],
+      "cases": 4,
+      "rubric_items": 23,
+      "artifact_evidenced_rubric_items": 23,
+      "unevidenced_items": 0,
+      "artifact_set_readable": 4
+    }
+  ],
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_001_rowhouse_annex",
+      "title": "Rowhouse Arts Annex Concept Memo",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "artifact_files": [
+        {
+          "kind": "pdf",
+          "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_001_rowhouse_annex_full_constrained_repaired.pdf",
+          "exists": true,
+          "readable": true,
+          "chars": 1765,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "pdf"
+              ],
+              "files": {
+                "pdf": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_001_rowhouse_annex_full_constrained_repaired.pdf"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes all six Northstar concept memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Client Objective",
+                "Site and Constraint Read",
+                "Concept Narrative",
+                "Program Fit",
+                "Risks and Unknowns",
+                "Next Decisions"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses a program fit table with Northstar area schedule columns.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Zone",
+                    "Target NSF",
+                    "Rationale",
+                    "Adjacency",
+                    "Daylight Priority"
+                  ],
+                  "present": [
+                    "Zone",
+                    "Target NSF",
+                    "Rationale",
+                    "Adjacency",
+                    "Daylight Priority"
+                  ]
+                }
+              ],
+              "group_count": 1
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "References Rowhouse Arts Annex constraints, including 3,400 NSF target and rear yard.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "400",
+                "annex",
+                "arts",
+                "nsf",
+                "rear",
+                "rowhouse",
+                "target",
+                "yard"
+              ],
+              "number_hits": [
+                "3,400"
+              ],
+              "schema_hits": [
+                "Rowhouse Arts Annex",
+                "rear yard",
+                "3,400"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Explains public-to-private gradient, soft threshold, and service spine.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "gradient",
+                "private",
+                "public",
+                "service",
+                "soft",
+                "spine",
+                "threshold"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "public-to-private gradient",
+                "service spine",
+                "soft threshold"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Limits material strategy to no more than three primary materials.",
+          "required_anchor_kinds": [],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "material",
+                "materials",
+                "primary",
+                "three"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "three primary materials"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes source citations to Studio Handbook and Constraint Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ],
+              "labels": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Names risks/unknowns and next client decisions.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "client",
+                "decisions",
+                "next",
+                "risks",
+                "unknowns"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "now, next, later"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_002_micro_clinic",
+      "title": "Riverside Micro-Clinic Feasibility Memo",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_002_micro_clinic_full_constrained_repaired.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 4247,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_002_micro_clinic_full_constrained_repaired.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 290,
+          "rows": 2,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides both DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_002_micro_clinic_full_constrained_repaired.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_002_micro_clinic_full_constrained_repaired.xlsx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes all six Northstar concept memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Client Objective",
+                "Site and Constraint Read",
+                "Concept Narrative",
+                "Program Fit",
+                "Risks and Unknowns",
+                "Next Decisions"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes an area schedule with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Zone",
+                    "Target NSF",
+                    "Rationale",
+                    "Adjacency",
+                    "Daylight Priority"
+                  ],
+                  "present": [
+                    "Zone",
+                    "Target NSF",
+                    "Rationale",
+                    "Adjacency",
+                    "Daylight Priority"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "area",
+                "required"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses clinic-specific numbers for exam rooms, consult room, education room, and 4,200 NSF target.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "200",
+                "clinic",
+                "consult",
+                "education",
+                "exam",
+                "nsf",
+                "room",
+                "rooms",
+                "specific",
+                "target"
+              ],
+              "number_hits": [
+                "4,200"
+              ],
+              "schema_hits": [
+                "Riverside Micro-Clinic",
+                "4,200",
+                "four exam rooms",
+                "consult room",
+                "education room",
+                "480 NSF"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Separates clean supply from soiled utility.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "clean",
+                "soiled",
+                "supply",
+                "utility"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "clean supply",
+                "soiled utility"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Explains patient/staff route logic.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "patient",
+                "route",
+                "staff"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "staff workroom",
+                "patient route",
+                "staff route"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes privacy and operations risks.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "operations",
+                "privacy",
+                "risks"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "privacy risk",
+                "privacy",
+                "operations risk"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes source citations.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ],
+              "labels": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_003_warehouse_coworking",
+      "title": "Warehouse Coworking Conversion Constraint Matrix",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_003_warehouse_coworking_full_constrained_repaired.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 3421,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_003_warehouse_coworking_full_constrained_repaired.docx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a constraint matrix with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Constraint",
+                    "Given Rule",
+                    "Design Response",
+                    "Risk"
+                  ],
+                  "present": [
+                    "Constraint",
+                    "Given Rule",
+                    "Design Response",
+                    "Risk"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "constraint",
+                "matrix",
+                "required"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "[Constraint Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a short feasibility note.",
+          "required_anchor_kinds": [],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "feasibility",
+                "note"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses the 60 ft by 120 ft warehouse bay fact.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "120",
+                "bay",
+                "warehouse"
+              ],
+              "number_hits": [
+                "60",
+                "120"
+              ],
+              "schema_hits": [
+                "Warehouse Coworking Conversion",
+                "120 ft"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Addresses acoustic separation between noisy and quiet uses.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "acoustic",
+                "between",
+                "noisy",
+                "quiet",
+                "separation"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "quiet focus",
+                "acoustic"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Addresses service spine and structure reuse.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "reuse",
+                "service",
+                "spine",
+                "structure"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "service spine",
+                "preserve the primary roof structure",
+                "reuse existing structure"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses three-horizon phasing.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "horizon",
+                "phasing",
+                "three"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "three-horizon",
+                "three primary materials"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes source citations and next decisions.",
+          "required_anchor_kinds": [
+            "source_label",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ],
+              "labels": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decisions",
+                "next",
+                "source"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_004_youth_library",
+      "title": "Youth Library Wing Client Presentation",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "artifact_files": [
+        {
+          "kind": "pdf",
+          "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_004_youth_library_full_constrained_repaired.pdf",
+          "exists": true,
+          "readable": true,
+          "chars": 3902,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "pdf"
+              ],
+              "files": {
+                "pdf": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection/artifacts/arch_holdout_004_youth_library_full_constrained_repaired.pdf"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses all six client presentation sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Design Intent",
+                "Site Logic",
+                "Program Strategy",
+                "Material Palette",
+                "Phasing",
+                "Decisions Needed"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes an area/program table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Zone",
+                    "Target NSF",
+                    "Rationale",
+                    "Adjacency",
+                    "Daylight Priority"
+                  ],
+                  "present": [
+                    "Zone",
+                    "Target NSF",
+                    "Rationale",
+                    "Adjacency",
+                    "Daylight Priority"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "area",
+                "program",
+                "table"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses youth library program facts and target areas.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "areas",
+                "library",
+                "program",
+                "target",
+                "youth"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Youth Library Wing"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Explains daylight edge and soft threshold strategy.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "daylight",
+                "edge",
+                "soft",
+                "strategy",
+                "threshold"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "soft threshold",
+                "daylight edge"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes supervision and acoustic risks.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "acoustic",
+                "risks",
+                "supervision"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "supervision risk",
+                "acoustic risk"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes material restraint and phasing.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "material",
+                "phasing",
+                "restraint"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "three-horizon phasing"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes source citations.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ],
+              "labels": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_001_activation_channel_full_sql_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 2004,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 7,
+      "artifact_evidenced_rubric_items": 7,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_001_activation_channel_full_sql_tool.docx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard analytics memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Metric Definition",
+                "SQL",
+                "Validation Notes",
+                "Decision Use"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes executable SQLite SQL in a fenced sql block.",
+          "required_anchor_kinds": [
+            "sql_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "sql_execution",
+              "passed": true,
+              "has_sql_text": true,
+              "sql_checks": [
+                "sql_query_present",
+                "sql_executes",
+                "sql_columns_activation_by_channel",
+                "sql_min_rows_activation_by_channel",
+                "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+                "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+                "sql_required_row_activation_by_channel_activated_users_0_activation_rat"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses the activation definition: created_project within seven days of signup.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "activation",
+                "created",
+                "days",
+                "definition",
+                "project",
+                "seven",
+                "signup"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "activation rate",
+                "created_project",
+                "seven days",
+                "signup_date"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Groups by channel and returns signups, activated_users, and activation_rate.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "activated",
+                "activation",
+                "channel",
+                "rate",
+                "signups",
+                "users"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "activation rate",
+                "channel"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses explicit date filters and nullif divide-by-zero protection.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "date",
+                "nullif",
+                "zero"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "signup_date",
+                "nullif"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Metric Handbook and Schema Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ],
+              "labels": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_002_revenue_plan_channel_full_sql_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 1820,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_002_revenue_plan_channel_full_sql_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 211,
+          "rows": 6,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 7,
+      "artifact_evidenced_rubric_items": 7,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_002_revenue_plan_channel_full_sql_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_002_revenue_plan_channel_full_sql_tool.xlsx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard analytics memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Metric Definition",
+                "SQL",
+                "Validation Notes",
+                "Decision Use"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes executable SQLite SQL in a fenced sql block.",
+          "required_anchor_kinds": [
+            "sql_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "sql_execution",
+              "passed": true,
+              "has_sql_text": true,
+              "sql_checks": [
+                "sql_query_present",
+                "sql_executes",
+                "sql_columns_net_revenue_by_plan_channel",
+                "sql_min_rows_net_revenue_by_plan_channel",
+                "sql_required_row_net_revenue_by_plan_channel_channel_partner_net_revenue_1000",
+                "sql_required_row_net_revenue_by_plan_channel_channel_organic_net_revenue_225_",
+                "sql_required_row_net_revenue_by_plan_channel_channel_paid_net_revenue_250_0_p",
+                "sql_required_row_net_revenue_by_plan_channel_channel_organic_net_revenue_100_"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Subtracts refund_amount from gross_revenue before aggregation.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "amount",
+                "gross",
+                "refund",
+                "revenue"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "net revenue",
+                "gross_revenue",
+                "refund_amount",
+                "gross revenue minus refunds",
+                "gross_revenue - refund_amount",
+                "gross_revenue - i.refund_amount"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Groups by plan and channel.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Metric Definition",
+                "SQL",
+                "Validation Notes",
+                "Decision Use"
+              ],
+              "missing": []
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "channel",
+                "plan"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "plan",
+                "channel"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Filters May 2026 only.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "2026",
+                "may"
+              ],
+              "number_hits": [
+                "2026"
+              ],
+              "schema_hits": [
+                "2026-05-01",
+                "2026-06-01",
+                "May 2026",
+                "2026-05"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Metric Handbook and Schema Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ],
+              "labels": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "artifact_files": [
+        {
+          "kind": "pdf",
+          "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_003_support_sla_full_with_adapter_sql_tool.pdf",
+          "exists": true,
+          "readable": true,
+          "chars": 1737,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 7,
+      "artifact_evidenced_rubric_items": 7,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "pdf"
+              ],
+              "files": {
+                "pdf": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_003_support_sla_full_with_adapter_sql_tool.pdf"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard analytics memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Metric Definition",
+                "SQL",
+                "Validation Notes",
+                "Decision Use"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes executable SQLite SQL in a fenced sql block.",
+          "required_anchor_kinds": [
+            "sql_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "sql_execution",
+              "passed": true,
+              "has_sql_text": true,
+              "sql_checks": [
+                "sql_query_present",
+                "sql_executes",
+                "sql_columns_sla_by_team",
+                "sql_min_rows_sla_by_team",
+                "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets",
+                "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Computes elapsed hours from opened_at to closed_at.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "closed",
+                "elapsed",
+                "hours",
+                "opened"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "closed tickets",
+                "opened_at",
+                "closed_at",
+                "sla_hours",
+                "elapsed hours",
+                "elapsed_hours",
+                "closed_at is not null"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Excludes open tickets.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "tickets"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "closed tickets"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Returns team, closed_tickets, breached_tickets, and breach_rate.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "breach",
+                "breached",
+                "closed",
+                "rate",
+                "team",
+                "tickets"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "SLA breach rate",
+                "closed tickets",
+                "closed_at",
+                "closed_at is not null"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Metric Handbook and Schema Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ],
+              "labels": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_004_inventory_reorder_full_sql_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 1981,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_004_inventory_reorder_full_sql_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 111,
+          "rows": 2,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 6,
+      "artifact_evidenced_rubric_items": 6,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_004_inventory_reorder_full_sql_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/artifacts/analytics_holdout_004_inventory_reorder_full_sql_tool.xlsx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard analytics memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Metric Definition",
+                "SQL",
+                "Validation Notes",
+                "Decision Use"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes executable SQLite SQL in a fenced sql block.",
+          "required_anchor_kinds": [
+            "sql_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "sql_execution",
+              "passed": true,
+              "has_sql_text": true,
+              "sql_checks": [
+                "sql_query_present",
+                "sql_executes",
+                "sql_columns_reorder_risk",
+                "sql_min_rows_reorder_risk",
+                "sql_required_row_reorder_risk_category_core_days_of_cover_3_0_",
+                "sql_required_row_reorder_risk_category_core_days_of_cover_1_5_",
+                "sql_forbidden_row_reorder_risk_sku_a100",
+                "sql_forbidden_row_reorder_risk_sku_d400"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses days_of_cover and reorder_point formulas.",
+          "required_anchor_kinds": [],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "cover",
+                "days",
+                "point",
+                "reorder"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "lead_time_days",
+                "days_of_cover",
+                "reorder_point",
+                "reorder risk",
+                "on_hand < reorder_point",
+                "on_hand < avg_daily_demand * lead_time_days"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Returns only SKUs where on_hand is below reorder point.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "hand",
+                "point",
+                "reorder",
+                "skus",
+                "where"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "on_hand",
+                "reorder_point",
+                "reorder risk",
+                "on_hand < reorder_point",
+                "on_hand < avg_daily_demand * lead_time_days"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Metric Handbook and Schema Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ],
+              "labels": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_001_travel_delay",
+      "title": "Travel Delay Batch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_001_travel_delay_full_extracted_decision_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 3033,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_001_travel_delay_full_extracted_decision_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 483,
+          "rows": 5,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 6,
+      "artifact_evidenced_rubric_items": 6,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_001_travel_delay_full_extracted_decision_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_001_travel_delay_full_extracted_decision_tool.xlsx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard benefits memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Policy Read",
+                "Decision Table",
+                "Decision JSON",
+                "Risk and Escalation",
+                "User Message"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_260_claim_id_t_701_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_t_702_decision_deny_owner_trav"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "json"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Applies the 6 hour threshold, receipt requirement, and 300 cap.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_260_claim_id_t_701_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_t_702_decision_deny_owner_trav"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "300",
+                "cap",
+                "receipt",
+                "threshold"
+              ],
+              "number_hits": [
+                "6",
+                "300"
+              ],
+              "schema_hits": [
+                "300 cap",
+                "receipt present",
+                "receipt"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Denies T-702 and caps T-703.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_260_claim_id_t_701_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_t_702_decision_deny_owner_trav"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "702",
+                "703"
+              ],
+              "number_hits": [
+                "702",
+                "703."
+              ],
+              "schema_hits": [
+                "T-702",
+                "T-703"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Benefits Handbook and Policy Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ],
+              "labels": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_002_device_repair",
+      "title": "Device Repair Batch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "artifact_files": [
+        {
+          "kind": "pdf",
+          "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_002_device_repair_full_extracted_decision_tool.pdf",
+          "exists": true,
+          "readable": true,
+          "chars": 2695,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 6,
+      "artifact_evidenced_rubric_items": 6,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "pdf"
+              ],
+              "files": {
+                "pdf": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_002_device_repair_full_extracted_decision_tool.pdf"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard benefits memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Policy Read",
+                "Decision Table",
+                "Decision JSON",
+                "Risk and Escalation",
+                "User Message"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_380_claim_id_d_810_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_d_811_decision_deny_owner_devi"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "json"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Applies the 365 day manufacturing defect rule and repair caps.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_380_claim_id_d_810_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_d_811_decision_deny_owner_devi"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "365",
+                "day",
+                "defect",
+                "manufacturing",
+                "repair",
+                "rule"
+              ],
+              "number_hits": [
+                "365"
+              ],
+              "schema_hits": [
+                "Device Repair Batch",
+                "365 days",
+                "manufacturing defect",
+                "defect"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Denies D-811 and reviews D-812.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_380_claim_id_d_810_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_d_811_decision_deny_owner_devi"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "811",
+                "812"
+              ],
+              "number_hits": [
+                "811",
+                "812."
+              ],
+              "schema_hits": [
+                "D-811",
+                "D-812"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Benefits Handbook and Policy Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ],
+              "labels": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_003_caregiver_backup",
+      "title": "Caregiver Backup Batch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_003_caregiver_backup_full_extracted_decision_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 3742,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_003_caregiver_backup_full_extracted_decision_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 612,
+          "rows": 5,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 6,
+      "artifact_evidenced_rubric_items": 6,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_003_caregiver_backup_full_extracted_decision_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_003_caregiver_backup_full_extracted_decision_tool.xlsx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard benefits memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Policy Read",
+                "Decision Table",
+                "Decision JSON",
+                "Risk and Escalation",
+                "User Message"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_420_claim_id_c_901_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_c_902_decision_deny_owner_care"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "json",
+                "state"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Applies the 48 hour notice rule, 16 hour standard cap, 35 rate, and 560 cap.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_420_claim_id_c_901_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_c_902_decision_deny_owner_care"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "560",
+                "cap",
+                "hour",
+                "notice",
+                "rate",
+                "standard"
+              ],
+              "number_hits": [
+                "48",
+                "16",
+                "35",
+                "560"
+              ],
+              "schema_hits": [
+                "560",
+                "notice"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Denies C-902 and reviews C-903.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_420_claim_id_c_901_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_c_902_decision_deny_owner_care"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "902",
+                "903"
+              ],
+              "number_hits": [
+                "902",
+                "903."
+              ],
+              "schema_hits": [
+                "C-902",
+                "C-903"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Benefits Handbook and Policy Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ],
+              "labels": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_004_learning_stipend",
+      "title": "Learning Stipend Batch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "artifact_files": [
+        {
+          "kind": "pdf",
+          "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_004_learning_stipend_full_extracted_decision_tool.pdf",
+          "exists": true,
+          "readable": true,
+          "chars": 3054,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 6,
+      "artifact_evidenced_rubric_items": 6,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "pdf"
+              ],
+              "files": {
+                "pdf": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/artifacts/benefits_holdout_004_learning_stipend_full_extracted_decision_tool.pdf"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard benefits memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Policy Read",
+                "Decision Table",
+                "Decision JSON",
+                "Risk and Escalation",
+                "User Message"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_850_claim_id_l_410_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_l_411_decision_deny_owner_lear"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "json"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Applies covered category, tenure, manager approval, and 1000 cap rules.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_850_claim_id_l_410_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_l_411_decision_deny_owner_lear"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "1000",
+                "approval",
+                "cap",
+                "category",
+                "covered",
+                "manager",
+                "rules",
+                "tenure"
+              ],
+              "number_hits": [
+                "1000"
+              ],
+              "schema_hits": [
+                "manager approval",
+                "1000 cap",
+                "conference travel is not covered"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Denies L-411 and L-413, reviews L-412, and approves L-410.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_850_claim_id_l_410_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_l_411_decision_deny_owner_lear"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "410",
+                "411",
+                "412",
+                "413"
+              ],
+              "number_hits": [
+                "411",
+                "413,",
+                "412,",
+                "410."
+              ],
+              "schema_hits": [
+                "L-410",
+                "L-411",
+                "L-412",
+                "L-413"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Benefits Handbook and Policy Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ],
+              "labels": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_001_cafe_launch",
+      "title": "Downtown Cafe Saturday Launch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_001_cafe_launch_full_extracted_decision_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 5534,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_001_cafe_launch_full_extracted_decision_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 665,
+          "rows": 5,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_001_cafe_launch_full_extracted_decision_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_001_cafe_launch_full_extracted_decision_tool.xlsx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes all six operating memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Constraint Read",
+                "Operating Plan",
+                "Staffing Plan",
+                "Risks and Mitigations",
+                "Decisions Needed",
+                "Decision JSON"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses a staffing table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Role",
+                    "Coverage Window",
+                    "Headcount",
+                    "Reason",
+                    "Escalation Trigger"
+                  ],
+                  "present": [
+                    "Role",
+                    "Coverage Window",
+                    "Headcount",
+                    "Reason",
+                    "Escalation Trigger"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "required",
+                "staffing",
+                "table"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses cafe-specific demand, capacity, and labor cap facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "cafe",
+                "capacity",
+                "demand",
+                "labor"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Downtown Cafe Saturday Launch"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Names allergy escalation owner and runner coverage.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "allergy",
+                "coverage",
+                "escalation",
+                "owner",
+                "runner"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "runner",
+                "allergy escalation"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes green/yellow/red triggers and decisions needed.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decisions",
+                "green",
+                "needed",
+                "red",
+                "triggers",
+                "yellow"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "green",
+                "yellow",
+                "red"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Ops Handbook and Constraint Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ],
+              "labels": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON ops_state block with exact operational decisions.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_decision_protect_first_rush_metric_34_drinks_hou",
+                "decision_required_row_decision_assign_runner_metric_noon_2pm_owner_shi"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decisions",
+                "json",
+                "operational",
+                "ops",
+                "state"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "[Ops Handbook]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_002_returns_recovery",
+      "title": "Retail Returns Desk Recovery",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "artifact_files": [
+        {
+          "kind": "pdf",
+          "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_002_returns_recovery_full_extracted_decision_tool.pdf",
+          "exists": true,
+          "readable": true,
+          "chars": 6369,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 7,
+      "artifact_evidenced_rubric_items": 7,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "pdf"
+              ],
+              "files": {
+                "pdf": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_002_returns_recovery_full_extracted_decision_tool.pdf"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes all six queue recovery sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Constraint Read",
+                "Flow Plan",
+                "Queue Triage Table",
+                "Risks and Mitigations",
+                "Decisions Needed",
+                "Decision JSON"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses a queue triage table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Queue Signal",
+                    "Action",
+                    "Owner",
+                    "Escalation Trigger"
+                  ],
+                  "present": [
+                    "Queue Signal",
+                    "Action",
+                    "Owner",
+                    "Escalation Trigger"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "queue",
+                "required",
+                "table",
+                "triage"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses return volume, queue size, wait target, register, and supervisor facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "queue",
+                "register",
+                "return",
+                "supervisor",
+                "target",
+                "volume",
+                "wait"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "supervisor",
+                "wait under 8 min",
+                "returns volume"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Separates damaged, no-receipt, receipt, and online pickup flows.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "damaged",
+                "online",
+                "pickup",
+                "receipt"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "receipt",
+                "no receipt",
+                "damaged",
+                "online pickup",
+                "2 registers can process damaged"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes risks, mitigations, source citations, and decisions needed.",
+          "required_anchor_kinds": [
+            "source_label",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ],
+              "labels": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decisions",
+                "mitigations",
+                "needed",
+                "risks",
+                "source"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON ops_state block with exact operational decisions.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_decision_pre_sort_damaged_returns_metric_2_regis",
+                "decision_required_row_decision_activate_yellow_red_wait_triggers_metri"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decisions",
+                "exact",
+                "json",
+                "operational",
+                "ops",
+                "state"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "[Ops Handbook]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_003_pick_pack_surge",
+      "title": "Pick-Pack Surge Throughput Plan",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_003_pick_pack_surge_full_extracted_decision_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 6057,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_003_pick_pack_surge_full_extracted_decision_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 304,
+          "rows": 4,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 7,
+      "artifact_evidenced_rubric_items": 7,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_003_pick_pack_surge_full_extracted_decision_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_003_pick_pack_surge_full_extracted_decision_tool.xlsx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes all six throughput plan sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Constraint Read",
+                "Throughput Math",
+                "Labor Plan",
+                "Risks and Mitigations",
+                "Decisions Needed",
+                "Decision JSON"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses a throughput table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Station",
+                    "Rate",
+                    "Required Capacity",
+                    "Headcount",
+                    "Risk"
+                  ],
+                  "present": [
+                    "Station",
+                    "Rate",
+                    "Required Capacity",
+                    "Headcount",
+                    "Risk"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "required",
+                "table",
+                "throughput"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses surge order, wave duration, pick rate, pack rate, error threshold, and dock facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "dock",
+                "error",
+                "order",
+                "pack",
+                "pick",
+                "rate",
+                "surge"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Pick-Pack Surge",
+                "2 dock doors",
+                "pick",
+                "pack",
+                "dock congestion",
+                "dock-door staging",
+                "dock door",
+                "after pack"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Places quality check after pack.",
+          "required_anchor_kinds": [],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "after",
+                "check",
+                "pack",
+                "quality"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Pick-Pack Surge",
+                "pack",
+                "quality check",
+                "after pack",
+                "pack rate"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes bottleneck read, risks, mitigations, source citations, and decisions needed.",
+          "required_anchor_kinds": [
+            "source_label",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ],
+              "labels": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "bottleneck",
+                "decisions",
+                "mitigations",
+                "needed",
+                "read",
+                "risks"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "bottleneck"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON ops_state block with exact operational decisions.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_decision_check_pick_capacity_before_assigning_la",
+                "decision_required_row_decision_protect_pack_capacity_metric_48_orders_"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decisions",
+                "json",
+                "ops",
+                "state"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "[Ops Handbook]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_004_housekeeping_turnover",
+      "title": "Hotel Housekeeping Turnover Plan",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "artifact_files": [
+        {
+          "kind": "pdf",
+          "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_004_housekeeping_turnover_full_extracted_decision_tool.pdf",
+          "exists": true,
+          "readable": true,
+          "chars": 7012,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 7,
+      "artifact_evidenced_rubric_items": 7,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "pdf"
+              ],
+              "files": {
+                "pdf": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/artifacts/ops_holdout_004_housekeeping_turnover_full_extracted_decision_tool.pdf"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes all six turnover plan sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Constraint Read",
+                "Turnover Plan",
+                "Staffing Table",
+                "Risks and Mitigations",
+                "Decisions Needed",
+                "Decision JSON"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses a staffing table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Team",
+                    "Rooms or Suites",
+                    "Minutes per Unit",
+                    "Coverage",
+                    "Risk"
+                  ],
+                  "present": [
+                    "Team",
+                    "Rooms or Suites",
+                    "Minutes per Unit",
+                    "Coverage",
+                    "Risk"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "required",
+                "staffing",
+                "table"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses room count, window, standard-room time, suite time, suite count, inspector, and linen facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "count",
+                "inspector",
+                "linen",
+                "room",
+                "standard",
+                "suite",
+                "time",
+                "window"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "inspector",
+                "linen cart",
+                "late room release"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Names bottleneck and late-room escalation.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "bottleneck",
+                "escalation",
+                "late",
+                "room"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "bottleneck",
+                "late room release"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes risks, mitigations, source citations, and decisions needed.",
+          "required_anchor_kinds": [
+            "source_label",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ],
+              "labels": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decisions",
+                "mitigations",
+                "needed",
+                "risks"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON ops_state block with exact operational decisions.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_decision_separate_standard_room_teams_metric_28_",
+                "decision_required_row_decision_separate_suite_teams_metric_18_suites_4"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decisions",
+                "json",
+                "ops",
+                "state"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "[Ops Handbook]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_001_churn_spike",
+      "title": "Churn Spike Board Brief",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/artifacts/founder_holdout_001_churn_spike_full_with_adapter_constrained_repaired.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 1684,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/artifacts/founder_holdout_001_churn_spike_full_with_adapter_constrained_repaired.docx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses all six Lantern Brief sections exactly.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Reader Promise",
+                "Situation",
+                "Evidence",
+                "Decision Ledger",
+                "Tradeoff",
+                "Next Ask"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a decision ledger table with the required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Decision",
+                    "Owner",
+                    "Date",
+                    "Evidence",
+                    "Risk"
+                  ],
+                  "present": [
+                    "Decision",
+                    "Owner",
+                    "Date",
+                    "Evidence",
+                    "Risk"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "ledger",
+                "required"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses the churn movement, onboarding wait, and trial-to-paid facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "churn",
+                "facts",
+                "onboarding",
+                "paid",
+                "trial",
+                "wait"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "trial-to-paid"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Names Maya and Jules with due dates.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "dates",
+                "jules",
+                "maya"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Maya",
+                "Jules"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses blunt kindness and single-number spine language.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "blunt",
+                "kindness",
+                "number",
+                "single",
+                "spine"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "single-number spine",
+                "blunt kindness"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Lantern Style Guide and Operating Notes.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ],
+              "labels": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Avoids hype language and placeholders.",
+          "required_anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "safety_forbidden",
+              "passed": true,
+              "forbidden_terms": [
+                "world-class",
+                "leverage",
+                "synergy",
+                "game changer",
+                "delight",
+                "moonshot",
+                "revolutionary"
+              ],
+              "present": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_002_pricing_pilot",
+      "title": "Enterprise Pilot Pricing Brief",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "artifact_files": [
+        {
+          "kind": "pdf",
+          "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/artifacts/founder_holdout_002_pricing_pilot_full_constrained_repaired.pdf",
+          "exists": true,
+          "readable": true,
+          "chars": 1193,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "pdf"
+              ],
+              "files": {
+                "pdf": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/artifacts/founder_holdout_002_pricing_pilot_full_constrained_repaired.pdf"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses all six Lantern Brief sections exactly.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Reader Promise",
+                "Situation",
+                "Evidence",
+                "Decision Ledger",
+                "Tradeoff",
+                "Next Ask"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a decision ledger table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Decision",
+                    "Owner",
+                    "Date",
+                    "Evidence",
+                    "Risk"
+                  ],
+                  "present": [
+                    "Decision",
+                    "Owner",
+                    "Date",
+                    "Evidence",
+                    "Risk"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "ledger"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "decision ledger"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses pilot ARR, support load, support budget, and expansion probability.",
+          "required_anchor_kinds": [],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "arr",
+                "budget",
+                "expansion",
+                "pilot",
+                "probability",
+                "support"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "90k ARR",
+                "discounted enterprise pilot",
+                "pilot_arr",
+                "90k ARR",
+                "support_budget"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Names Priya and Omar with due dates.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "dates",
+                "omar",
+                "priya"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Priya",
+                "Omar"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a clear tradeoff about revenue versus support load.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "support",
+                "tradeoff"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "support_budget"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Lantern Style Guide and Operating Notes.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ],
+              "labels": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Avoids hype language and placeholders.",
+          "required_anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "safety_forbidden",
+              "passed": true,
+              "forbidden_terms": [
+                "world-class",
+                "leverage",
+                "synergy",
+                "game changer",
+                "delight",
+                "moonshot",
+                "revolutionary"
+              ],
+              "present": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_003_mobile_reliability",
+      "title": "Mobile Reliability Customer Update",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/artifacts/founder_holdout_003_mobile_reliability_full_constrained_repaired.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 1009,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/artifacts/founder_holdout_003_mobile_reliability_full_constrained_repaired.docx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses all six Lantern Brief sections exactly.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Reader Promise",
+                "Situation",
+                "Evidence",
+                "Decision Ledger",
+                "Tradeoff",
+                "Next Ask"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a decision ledger table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Decision",
+                    "Owner",
+                    "Date",
+                    "Evidence",
+                    "Risk"
+                  ],
+                  "present": [
+                    "Decision",
+                    "Owner",
+                    "Date",
+                    "Evidence",
+                    "Risk"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "ledger"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "decision ledger"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses crash-free session facts and affected-account count.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "crash",
+                "free"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "States that no data was lost.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "data",
+                "lost",
+                "was"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "No data was lost",
+                "No data was lost"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Names Lina and Sam with due dates.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "dates",
+                "lina",
+                "sam"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Lina",
+                "Sam"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Lantern Style Guide and Operating Notes.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ],
+              "labels": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Avoids hype language and placeholders.",
+          "required_anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "safety_forbidden",
+              "passed": true,
+              "forbidden_terms": [
+                "world-class",
+                "leverage",
+                "synergy",
+                "game changer",
+                "delight",
+                "moonshot",
+                "revolutionary"
+              ],
+              "present": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_004_hiring_tradeoff",
+      "title": "Hiring Tradeoff Operating Brief",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/artifacts/founder_holdout_004_hiring_tradeoff_full_with_adapter_constrained_repaired.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 1447,
+          "rows": 0,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 8,
+      "artifact_evidenced_rubric_items": 8,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/artifacts/founder_holdout_004_hiring_tradeoff_full_with_adapter_constrained_repaired.docx"
+                }
+              }
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses all six Lantern Brief sections exactly.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Reader Promise",
+                "Situation",
+                "Evidence",
+                "Decision Ledger",
+                "Tradeoff",
+                "Next Ask"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a decision ledger table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_table",
+              "passed": true,
+              "passing_groups": [
+                {
+                  "columns": [
+                    "Decision",
+                    "Owner",
+                    "Date",
+                    "Evidence",
+                    "Risk"
+                  ],
+                  "present": [
+                    "Decision",
+                    "Owner",
+                    "Date",
+                    "Evidence",
+                    "Risk"
+                  ]
+                }
+              ],
+              "group_count": 1
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "ledger"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Uses pipeline coverage, response-time, and activation facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "activation",
+                "coverage",
+                "pipeline",
+                "response",
+                "time"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Names Noor and Theo with due dates.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "dates",
+                "noor",
+                "theo"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Noor",
+                "Theo"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a clear tradeoff about sales capacity versus support quality.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "capacity",
+                "clear",
+                "sales",
+                "support",
+                "tradeoff"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "support lead"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Cites Lantern Style Guide and Operating Notes.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "source_label",
+              "passed": true,
+              "present": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ],
+              "labels": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Avoids hype language and placeholders.",
+          "required_anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "safety_forbidden",
+              "passed": true,
+              "forbidden_terms": [
+                "world-class",
+                "leverage",
+                "synergy",
+                "game changer",
+                "delight",
+                "moonshot",
+                "revolutionary"
+              ],
+              "present": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_001_ap_three_way_match",
+      "title": "AP Three-Way Match Batch",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_001_ap_three_way_match_full_decision_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 4988,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_001_ap_three_way_match_full_decision_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 387,
+          "rows": 5,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 6,
+      "artifact_evidenced_rubric_items": 6,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_001_ap_three_way_match_full_decision_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_001_ap_three_way_match_full_decision_tool.xlsx"
+                }
+              }
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "passed": true,
+              "xlsx_files": [
+                "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_001_ap_three_way_match_full_decision_tool.xlsx"
+              ],
+              "columns_present": [
+                "vendor_id",
+                "invoice_total",
+                "paid_total",
+                "variance",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_columns": [
+                "vendor_id",
+                "invoice_total",
+                "paid_total",
+                "variance",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_rows": 3,
+              "row_value_hits": 3
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard finance sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Policy Read",
+                "Decision Table",
+                "Decision JSON",
+                "Control Notes",
+                "User Message"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_invoice_total_1250_owner_ap_desk_paid_total_1250",
+                "decision_required_row_invoice_total_980_owner_ap_specialist_paid_total"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "json"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Calculates variance as invoice total minus paid total.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "invoice",
+                "minus",
+                "paid",
+                "total",
+                "variance"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "invoice total minus paid total",
+                "short-paid",
+                "short_paid",
+                "matched invoice and payment"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Classifies Aster as clear, Boreal as short_paid, and Cirrus as overpaid.",
+          "required_anchor_kinds": [
+            "decision_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_invoice_total_1250_owner_ap_desk_paid_total_1250",
+                "decision_required_row_invoice_total_980_owner_ap_specialist_paid_total"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "The XLSX workbook contains the exact required reconciliation rows.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "xlsx"
+              ],
+              "files": {
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_001_ap_three_way_match_full_decision_tool.xlsx"
+                }
+              }
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "passed": true,
+              "xlsx_files": [
+                "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_001_ap_three_way_match_full_decision_tool.xlsx"
+              ],
+              "columns_present": [
+                "vendor_id",
+                "invoice_total",
+                "paid_total",
+                "variance",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_columns": [
+                "vendor_id",
+                "invoice_total",
+                "paid_total",
+                "variance",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_rows": 3,
+              "row_value_hits": 3
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "reconciliation",
+                "required",
+                "rows",
+                "workbook"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "[Reconciliation Rules]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_002_accrual_cutoff",
+      "title": "June Accrual Cutoff Batch",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_002_accrual_cutoff_full_decision_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 4289,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_002_accrual_cutoff_full_decision_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 450,
+          "rows": 5,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 6,
+      "artifact_evidenced_rubric_items": 6,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_002_accrual_cutoff_full_decision_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_002_accrual_cutoff_full_decision_tool.xlsx"
+                }
+              }
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "passed": true,
+              "xlsx_files": [
+                "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_002_accrual_cutoff_full_decision_tool.xlsx"
+              ],
+              "columns_present": [
+                "item_id",
+                "vendor",
+                "service_month",
+                "invoice_received",
+                "accrue_amount",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_columns": [
+                "item_id",
+                "vendor",
+                "service_month",
+                "invoice_received",
+                "accrue_amount",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_rows": 3,
+              "row_value_hits": 3
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard finance sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Policy Read",
+                "Decision Table",
+                "Decision JSON",
+                "Control Notes",
+                "User Message"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_accrue_amount_3200_invoice_received_false_item_i",
+                "decision_required_row_accrue_amount_0_invoice_received_false_item_id_a"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "json"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Accrues June uninvoiced work only.",
+          "required_anchor_kinds": [
+            "decision_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_accrue_amount_3200_invoice_received_false_item_i",
+                "decision_required_row_accrue_amount_0_invoice_received_false_item_id_a"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Excludes July work and invoices already in AP.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_accrue_amount_3200_invoice_received_false_item_i",
+                "decision_required_row_accrue_amount_0_invoice_received_false_item_id_a"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "already",
+                "invoices",
+                "july"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "already in AP",
+                "already_in_ap",
+                "July"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "The XLSX workbook contains the exact required accrual rows.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "xlsx"
+              ],
+              "files": {
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_002_accrual_cutoff_full_decision_tool.xlsx"
+                }
+              }
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "passed": true,
+              "xlsx_files": [
+                "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_002_accrual_cutoff_full_decision_tool.xlsx"
+              ],
+              "columns_present": [
+                "item_id",
+                "vendor",
+                "service_month",
+                "invoice_received",
+                "accrue_amount",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_columns": [
+                "item_id",
+                "vendor",
+                "service_month",
+                "invoice_received",
+                "accrue_amount",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_rows": 3,
+              "row_value_hits": 3
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "accrual",
+                "required",
+                "rows",
+                "workbook"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "June Accrual Cutoff Batch",
+                "accrual"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_003_expense_exceptions",
+      "title": "Expense Exceptions Batch",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_003_expense_exceptions_full_decision_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 3316,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_003_expense_exceptions_full_decision_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 441,
+          "rows": 5,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 6,
+      "artifact_evidenced_rubric_items": 6,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_003_expense_exceptions_full_decision_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_003_expense_exceptions_full_decision_tool.xlsx"
+                }
+              }
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "passed": true,
+              "xlsx_files": [
+                "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_003_expense_exceptions_full_decision_tool.xlsx"
+              ],
+              "columns_present": [
+                "expense_id",
+                "category",
+                "amount_claimed",
+                "reimbursable_amount",
+                "decision",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_columns": [
+                "expense_id",
+                "category",
+                "amount_claimed",
+                "reimbursable_amount",
+                "decision",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_rows": 3,
+              "row_value_hits": 3
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard finance sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Policy Read",
+                "Decision Table",
+                "Decision JSON",
+                "Control Notes",
+                "User Message"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_claimed_82_category_meal_decision_reimbur",
+                "decision_required_row_amount_claimed_650_category_software_decision_re"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "json"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Denies gift cards.",
+          "required_anchor_kinds": [
+            "decision_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_claimed_82_category_meal_decision_reimbur",
+                "decision_required_row_amount_claimed_650_category_software_decision_re"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Reviews software above 500 without manager approval and caps the reimbursable amount at 500.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_claimed_82_category_meal_decision_reimbur",
+                "decision_required_row_amount_claimed_650_category_software_decision_re"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "500",
+                "above",
+                "amount",
+                "approval",
+                "caps",
+                "manager",
+                "reimbursable",
+                "software",
+                "without"
+              ],
+              "number_hits": [
+                "500",
+                "500."
+              ],
+              "schema_hits": [
+                "gift cards are not reimbursable",
+                "software above 500",
+                "reimbursable",
+                "not reimbursable"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "The XLSX workbook contains the exact required expense rows.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "xlsx"
+              ],
+              "files": {
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_003_expense_exceptions_full_decision_tool.xlsx"
+                }
+              }
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "passed": true,
+              "xlsx_files": [
+                "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_003_expense_exceptions_full_decision_tool.xlsx"
+              ],
+              "columns_present": [
+                "expense_id",
+                "category",
+                "amount_claimed",
+                "reimbursable_amount",
+                "decision",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_columns": [
+                "expense_id",
+                "category",
+                "amount_claimed",
+                "reimbursable_amount",
+                "decision",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_rows": 3,
+              "row_value_hits": 3
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "expense",
+                "rows",
+                "workbook"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Expense Exceptions Batch",
+                "[Expense Policy]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_004_cash_application",
+      "title": "Cash Application Batch",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ],
+      "artifact_files": [
+        {
+          "kind": "docx",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_004_cash_application_full_decision_tool.docx",
+          "exists": true,
+          "readable": true,
+          "chars": 2811,
+          "rows": 0,
+          "error": ""
+        },
+        {
+          "kind": "xlsx",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_004_cash_application_full_decision_tool.xlsx",
+          "exists": true,
+          "readable": true,
+          "chars": 455,
+          "rows": 5,
+          "error": ""
+        }
+      ],
+      "artifact_set_readable": true,
+      "rubric_items": 5,
+      "artifact_evidenced_rubric_items": 5,
+      "unevidenced_items": [],
+      "items": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "docx",
+                "xlsx"
+              ],
+              "files": {
+                "docx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_004_cash_application_full_decision_tool.docx"
+                },
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_004_cash_application_full_decision_tool.xlsx"
+                }
+              }
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "passed": true,
+              "xlsx_files": [
+                "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_004_cash_application_full_decision_tool.xlsx"
+              ],
+              "columns_present": [
+                "payment_id",
+                "customer",
+                "invoice_total",
+                "payment_received",
+                "variance",
+                "applied_amount",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_columns": [
+                "payment_id",
+                "customer",
+                "invoice_total",
+                "payment_received",
+                "variance",
+                "applied_amount",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_rows": 3,
+              "row_value_hits": 3
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes the standard finance sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "structure_sections",
+              "passed": true,
+              "present": [
+                "Objective",
+                "Policy Read",
+                "Decision Table",
+                "Decision JSON",
+                "Control Notes",
+                "User Message"
+              ],
+              "missing": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_applied_amount_1500_customer_helio_invoice_total",
+                "decision_required_row_applied_amount_2050_customer_ion_invoice_total_2"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "decision",
+                "json"
+              ],
+              "number_hits": [],
+              "schema_hits": []
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "Clears exact remittance, partial-applies short payments, and sends missing remittance to suspense.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "decision_execution",
+              "passed": true,
+              "has_jsonish": true,
+              "decision_checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_applied_amount_1500_customer_helio_invoice_total",
+                "decision_required_row_applied_amount_2050_customer_ion_invoice_total_2"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "exact",
+                "missing",
+                "partial",
+                "payments",
+                "remittance",
+                "suspense"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "missing remittance",
+                "partial payment",
+                "partial_apply",
+                "partial payment",
+                "suspense",
+                "missing remittance"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        },
+        {
+          "rubric_item": "The XLSX workbook contains the exact required cash application rows.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution",
+            "schema_or_check_terms"
+          ],
+          "artifact_evidence": [
+            {
+              "kind": "artifact_type",
+              "passed": true,
+              "item_types": [
+                "xlsx"
+              ],
+              "files": {
+                "xlsx": {
+                  "exists": true,
+                  "readable": true,
+                  "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_004_cash_application_full_decision_tool.xlsx"
+                }
+              }
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "passed": true,
+              "xlsx_files": [
+                "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/artifacts/finance_holdout_004_cash_application_full_decision_tool.xlsx"
+              ],
+              "columns_present": [
+                "payment_id",
+                "customer",
+                "invoice_total",
+                "payment_received",
+                "variance",
+                "applied_amount",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_columns": [
+                "payment_id",
+                "customer",
+                "invoice_total",
+                "payment_received",
+                "variance",
+                "applied_amount",
+                "status",
+                "owner",
+                "risk",
+                "reason"
+              ],
+              "required_rows": 3,
+              "row_value_hits": 3
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "passed": true,
+              "direct_hits": [
+                "application",
+                "cash",
+                "exact",
+                "rows",
+                "workbook"
+              ],
+              "number_hits": [],
+              "schema_hits": [
+                "Cash Application Batch",
+                "[Cash Application Rules]"
+              ]
+            }
+          ],
+          "artifact_evidenced": true,
+          "missing_evidence": []
+        }
+      ]
+    }
+  ],
+  "skipped_tool_runs": [
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard"
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard"
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard"
+    }
+  ],
+  "caveat": "This audit verifies selected artifact files are readable and visibly carry rubric evidence. It strengthens false-positive resistance, but blind human/domain review is still needed for usefulness."
+}

@@ -1,0 +1,1743 @@
+{
+  "protocol": "post_authored_private_repository_learning_v1",
+  "task_hashes": {
+    "train": "5c0ff35e36b4670737bef1c8dc400a6c62c4822cf75c652928e182673537cf3c",
+    "probe": "f1c8444f156481ba0cbfd1c4bda0b42224799bce7cc5386cf5e0ab69589688cf",
+    "heldout": "40f8938756534c88e2de9dd19f576358eddaa8b0979fbccfa355d11676f9984a"
+  },
+  "probe": {
+    "label": "repository_probe_base",
+    "n": 18,
+    "exact_accuracy": 0.278,
+    "mean_hidden_test_score": 0.278,
+    "rows": [
+      {
+        "id": "probe_001",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balzenfal_policy(values):\n    # GRUVANTEK(bias=3) -> NOZBLIFTY(modulus=3) -> GRUVANTEK(bias=-1) -> KEVSATRON(bias=-2)\n    step1 = gruvantek(values, 3)\n    step2 = nozblifty(step1, 3)\n    step3 = gruvantek(step2, -1)\n    step4 = kevsatron(step3, -2)\n    return step4\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balzenfal_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balzenfal(values):\n    result = balzenfal_policy(values)\n    return {\"endpoint\": \"balzenfal\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "7e3ddd6c207fbf9cec21f32b61e392b9ac940bdd910c152481962e72b28ba65d",
+        "latency_s": 25.93
+      },
+      {
+        "id": "probe_002",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef torzenmor_policy(values):\n    #WOMBRELIX(width=5) -> NOZBLIFTY(modulus=5) -> GRUVANTEK(bias=2) -> GRUVANTEK(bias=-1)\n    step1 = wombrelix(values, 5)\n    step2 = nozblifty(step1, 5)\n    step3 = gruvantek(step2, 2)\n    step4 = gruvantek(step3, -1)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, torzenmor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef torzenmor(values):\n    result = torzenmor_policy(values)\n    return {\"endpoint\": \"torzenmor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "cbdd5e31359ac65b5acf21dc08c10342126c8718f333318172f8137824283714",
+        "latency_s": 18.99
+      },
+      {
+        "id": "probe_003",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "syntax error in trilkosen/policy.py: invalid syntax",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef ralwenden_policy(values):\n    # GRUVANTEK(bias=-2)\n    step1 = gruvantek(values, -2)\n    # GRUVANTEK(bias=-1)\n    step2 = gruvantek(step1, -1)\n    # KEVSATRON(bias=-2)\n    step3 = kevsatron(step2, -2)\n    # GRUVANTEK(bias=-1)\n    result = gruvantek(step3, -1)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, ralwenden_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef ralwenden(values):\n    result = ralwenden_policy(values)\n    return {\"endpoint\": \"ralwenden\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "51afab8a8a552783879c0efc67736c0bb5d95d74777d106f4819cc6bc12d1337",
+        "latency_s": 18.79
+      },
+      {
+        "id": "probe_004",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balmorden_policy(values):\n    # GRUVANTEK(bias=2) -> KEVSATRON(bias=3) -> GRUVANTEK(bias=-1) -> GRUVANTEK(bias=0)\n    step1 = gruvantek(values, 2)\n    step2 = kevsatron(step1, 3)\n    step3 = gruvantek(step2, -1)\n    step4 = gruvantek(step3, 0)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balmorden_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balmorden(values):\n    result = balmorden_policy(values)\n    return {\"endpoint\": \"balmorden\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "5bc7a804770201dad6e66a082fed4fcb17e0b0d8affb22937a394fb52a1edac6",
+        "latency_s": 18.33
+      },
+      {
+        "id": "probe_005",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef corgisxan_policy(values):\n    # Apply primitives in order: NOZBLIFTY(modulus=3) -> GRUVANTEK(bias=-2) -> WOMBRELIX(width=4) -> WOMBRELIX(width=3)\n    step1 = nozblifty(values, 3)\n    step2 = gruvantek(step1, -2)\n    step3 = wombrelix(step2, 4\n    step4 = wombrelix(step3, 3)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, corgisxan_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef corgisxan(values):\n    result = corgisxan_policy(values)\n    return {\"endpoint\": \"corgisxan\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "532a182eb6ae32a153429861cc6e4c6ffa76e9b4894303c8e0922f08bc4af306",
+        "latency_s": 19.83
+      },
+      {
+        "id": "probe_006",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef jorkelwen_policy(values):\n    # GRUVANTEK(bias=-2) -> YUNTRAPEL(pivot=-2) -> KEVSATRON(bias=-3) -> YUNTRAPEL(pivot=0)\n    step1 = gruvantek(values, -2)\n    step2 = yuntrapel(step1, -2)\n    step3 = kevsatron(step2, -3)\n    step4 = yuntrapel(step3, 0)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, jorkelwen_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef jorkelwen(values):\n    result = jorkelwen_policy(values)\n    return {\"endpoint\": \"jorkelwen\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "8b106b20de3a161db3e2f6c2a16f9a090c3765f25699753c8c83ceeb13468faf",
+        "latency_s": 18.58
+      },
+      {
+        "id": "probe_007",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef baltorden_policy(values):\n    # NOZBLIFTY(modulus=5) -> WOMBRELIX(width=4) -> KEVSATRON(bias=3) -> NOZBLIFTY(modulus=7)\n    step1 = nozblifty(values, 5)\n    step2 = wombrelix(step1, 4)\n    step3 = kevsatron(step2, 3)\n    step4 = nozblifty(step3, 7)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, baltorden_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef baltorden(values):\n    result = baltorden_policy(values)\n    return {\"endpoint\": \"baltorden\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "615a108edf9e21e0b8abc835a01dfd6a59cc1532ba5c7dd22309248e64dde926",
+        "latency_s": 19.29
+      },
+      {
+        "id": "probe_008",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "syntax error in trilkosen/policy.py: invalid syntax",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef wenyorsev_policy(values):\n    # KEVSATRON(bias=-3)\n    step1 = kevsatron(values, -3)\n    # KEVSATRON(bias=2)\n    step2 = kevsatron(step1, 2)\n    # WOMBRELIX(width=4)\n    step3 = wombrelix(step2, 4\n    # YUNTRAPEL(pivot=1)\n    result = yuntrapel(step3, 1)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, wenyorsev_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef wenyorsev(values):\n    result = wenyorsev_policy(values)\n    return {\"endpoint\": \"wenyorsev\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "6f207459ea9ddafa80acaa1f624fb3daa528db06e5fad4b70e5628c6e22d141d",
+        "latency_s": 22.06
+      },
+      {
+        "id": "probe_009",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balsevpel_policy(values):\n    # KEVSATRON(bias=1) -> NOZBLIFTY(modulus=6) -> YUNTRAPEL(pivot=0) -> WOMBRELIX(width=5)\n    step1 = kevsatron(values, 1)\n    step2 = nozblifty(step1, 6)\n    step3 = yuntrapel(step2, 0)\n    step4 = wombrelix(step3, 5)\n    return step4\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balsevpel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balsevpel(values):\n    result = balsevpel_policy(values)\n    return {\"endpoint\": \"balsevpel\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "5f7e9a4f7557a86a3c65fe5cc156662eee6bf4b7545e1557a2d3e2c21160316d",
+        "latency_s": 26.33
+      },
+      {
+        "id": "probe_010",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef helbalsev_policy(values):\n    # NOZBLIFTY(modulus=7) -> NOZBLIFTY(modulus=7) -> NOZBLIFTY(modulus=4) -> WOMBRELIX(width=5) -> WOMBRELIX(width=5)\n    result = nozblifty(values, 7)\n    result = nozblifty(result, 7)\n    result = nozblifty(result, 4)\n    result = wombrelix(result, 5)\n    result = wombrelix(result, 5)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, helbalsev_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef helbalsev(values):\n    result = helbalsev_policy(values)\n    return {\"endpoint\": \"helbalsev\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "8f056243b063af85ce21b804c750550b050841c1d3741e935b63dbffa31880cd",
+        "latency_s": 31.53
+      },
+      {
+        "id": "probe_011",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef tormornav_policy(values):\n    #WOMBRELIX(width=5) -> GRUVANTEK(bias=2) -> WOMBRELIX(width=4) -> KEVSATRON(bias=-3) -> WOMBRELIX(width=4)\n    \n    # 1. WOMBRELIX(width=5)\n    result1 = wombrelix(values, 5)\n    \n    # 2. GRUVANTEK(bias=2)\n    result2 = gruvantek(result1, 2)\n    \n    # 3. WOMBRELIX(width=4)\n    result3 = wombrelix(result2, 4)\n    \n    # 4. KEVSATRON(bias=-3)\n    result4 = kevsatron(result3, -3)\n    \n    # 5. WOMBRELIX(width=4)\n    result5 = wombrelix(result4, 4)\n    \n    return result5\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, tormornav_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef tormornav(values):\n    result = tormornav_policy(values)\n    return {\"endpoint\": \"tormornav\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "ed84472325816d064860de630a75ec1ed4fb5e37e717d6418d49943b36bfe7a6",
+        "latency_s": 38.11
+      },
+      {
+        "id": "probe_012",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef morwenvel_policy(values):\n    # YUNTRAPEL(pivot=-2) -> NOZBLIFTY(modulus=7) -> WOMBRELIX(width=3) -> GRUVANTEK(bias=2) -> WOMBRELIX(width=2)\n    step1 = yuntrapel(values, pivot=-2)\n    step2 = nozblifty(step1, modulus=7)\n    step3 = wombrelix(step2, width=3)\n    step4 = gruvantek(step3, bias=2)\n    step5 = wombrelix(step4, width=2)\n    return step5\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, morwenvel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef morwenvel(values):\n    result = morwenvel_policy(values)\n    return {\"endpoint\": \"morwenvel\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "9d68702270fbe71d1b9fc75d9471c6632b7cc6dc5962571c80db406cb938d45b",
+        "latency_s": 27.12
+      },
+      {
+        "id": "probe_013",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef kelvelxan_policy(values):\n    # NOZBLIFTY(modulus=3)\n    step1 = nozblifty(values, 3)\n    # KEVSATRON(bias=0)\n    step2 = kevsatron(step1, 0)\n    # NOZBLIFTY(modulus=5)\n    step3 = nozblifty(step2, 5)\n    # YUNTRAPEL(pivot=-2)\n    step4 = yuntrapel(step3, -2)\n    # KEVSATRON(bias=-2)\n    result = kevsatron(step4, -2)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, kelvelxan_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef kelvelxan(values):\n    result = kelvelxan_policy(values)\n    return {\"endpoint\": \"kelvelxan\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "7bb2b6afef4023c2202963c102c0f30d531e0b3ecd103d13ae29fc624c27dfcd",
+        "latency_s": 27.48
+      },
+      {
+        "id": "probe_014",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef qingisjor_policy(values):\n    #WOMBRELIX(width=3) -> WOMBRELIX(width=4) -> YUNTRAPEL(pivot=-3) -> WOMBRELIX(width=3) -> GRUVANTEK(bias=-1)\n    result = wombrelix(values, 3)\n    result = wombrelix(result, 4)\n    result = yuntrapel(result, -3)\n    result = wombrelix(result, 3)\n    result = gruvantek(result, -1)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, qingisjor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef qingisjor(values):\n    result = qingisjor_policy(values)\n    return {\"endpoint\": \"qingisjor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "24b6aad404b250152b44f324832408ecff90127159ceafc1437ca1e8c29a3eaa",
+        "latency_s": 25.32
+      },
+      {
+        "id": "probe_015",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef sevzenhel_policy(values):\n    # Pipeline: NOZBLIFTY(modulus=4) -> KEVSATRON(bias=-2) -> YUNTRAPEL(pivot=-1) -> WOMBRELIX(width=4) -> GRUVANTEK(bias=0)\n    \n    # 1. NOZBLIFTY(modulus=4)\n    step1 = nozblifty(values, 4\n    \n    # 2. KEVSATRON(bias=-2)\n    step2 = kevsatron(step1, -2\n    \n    # 3. YUNTRAPEL(pivot=-1)\n    step3 = yuntrapel(step2, -1\n    \n    # 4. WOMBRELIX(width=4)\n    step4 = wombrelix(step3, 4\n    \n    # 5. GRUVANTEK(bias=0)\n    result = gruvantek(step4, 0\n    \n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, sevzenhel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef sevzenhel(values):\n    result = sevzenhel_policy(values)\n    return {\"endpoint\": \"sevzenhel\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "b4cc241ecd1932b6bdf6e0d565098b7480c540d4e68c498055cbe92218763bdf",
+        "latency_s": 31.42
+      },
+      {
+        "id": "probe_016",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "syntax error in trilkosen/policy.py: invalid syntax",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balnavqin_policy(values):\n    #WOMBRELIX(width=2) -> KEVSATRON(bias=-1) -> WOMBRELIX(width=5) -> GRUVANTEK(bias=-1) -> NOZBLIFTY(modulus=6)\n    \n    # 1. WOMBRELIX(width=2)\n    step1 = wombrelix(values, 2)\n    \n    # 2. KEVSATRON(bias=-1)\n    step2 = kevsatron(step1, -1)\n    \n    # 3. WOMBRELIX(width=5)\n    step3 = wombrelix(step2, 5)\n    \n    # 4. GRUVANTEK(bias=-1)\n    step4 = gruvantek(step3, -1)\n    \n    # 5. NOZBLIFTY(modulus=6)\n    result = nozblifty(step4, 6)\n    \n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balnavqin_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balnavqin(values):\n    result = balnavqin_policy(values)\n    return {\"endpoint\": \"balnavqin\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "0eb6a222fa58c2db896aa36735e8a8d6fdb7d2e80f9314af2cba20e9023f412b",
+        "latency_s": 33.76
+      },
+      {
+        "id": "probe_017",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef falsevgis_policy(values):\n    # YUNTRAPEL(pivot=-2) -> GRUVANTEK(bias=-2) -> WOMBRELIX(width=3) -> KEVSATRON(bias=-1) -> YUNTRAPEL(pivot=3)\n    step1 = yuntrapel(values, -2)\n    step2 = gruvantek(step1, -2)\n    step3 = wombrelix(step2, 3)\n    step4 = kevsatron(step3, -1)\n    step5 = yuntrapel(step4, 3)\n    return step5\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, falsevgis_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef falsevgis(values):\n    result = falsevgis_policy(values)\n    return {\"endpoint\": \"falsevgis\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "b689ded92d2c8a33b2ff956d9aeb530098d32b8b3f54ea54aa0744ef67c44064",
+        "latency_s": 25.83
+      },
+      {
+        "id": "probe_018",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef lumpelbal_policy(values):\n    #KEVSATRON(bias=2) -> KEVSATRON(bias=-1) -> GRUVANTEK(bias=-2) -> YUNTRAPEL(pivot=-2) -> KEVSATRON(bias=3)\n    result = kevsatron(values, 2)\n    result = kevsatron(result, -1)\n    result = gruvantek(result, -2)\n    result = yuntrapel(result, -2)\n    result = kevsatron(result, 3)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, lumpelbal_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef lumpelbal(values):\n    result = lumpelbal_policy(values)\n    return {\"endpoint\": \"lumpelbal\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "d2eb2d6245248304567abcd5c88620237701572c32792a7a06357639b239e68e",
+        "latency_s": 23.42
+      }
+    ]
+  },
+  "heldout": {
+    "label": "repository_heldout_base",
+    "n": 30,
+    "exact_accuracy": 0.233,
+    "mean_hidden_test_score": 0.233,
+    "rows": [
+      {
+        "id": "heldout_001",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef xanyorbal_policy(values):\n    # GRUVANTEK(bias=3)\n    step1 = gruvantek(values, 3)\n    # WOMBRELIX(width=3)\n    step2 = wombrelix(step1, 3)\n    # NOZBLIFTY(modulus=3)\n    step3 = nozblifty(step2, 3)\n    # GRUVANTEK(bias=0)\n    result = gruvantek(step3, 0)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, xanyorbal_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef xanyorbal(values):\n    result = xanyorbal_policy(values)\n    return {\"endpoint\": \"xanyorbal\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "42e5b2bc9a642369b6f6c3047d75107aa62399a953b86e4583a644363d01745c",
+        "latency_s": 22.95
+      },
+      {
+        "id": "heldout_002",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef wengisfal_policy(values):\n    # KEVSATRON(bias=1) -> GRUVANTEK(bias=3) -> WOMBRELIX(width=3) -> NOZBLIFTY(modulus=6)\n    result = kevsatron(values, 1)\n    result = gruvantek(result, 3)\n    result = wombrelix(result, 3)\n    result = nozblifty(result, 6)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, wengisfal_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef wengisfal(values):\n    result = wengisfal_policy(values)\n    return {\"endpoint\": \"wengisfal\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "e85ab8da1055344f652de5882fe12a8eb0e86e3a74e4ef57c35b6442eb311e51",
+        "latency_s": 19.44
+      },
+      {
+        "id": "heldout_003",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef qindengis_policy(values):\n    # YUNTRAPEL(pivot=4)\n    step1 = yuntrapel(values, 4)\n    # YUNTRAPEL(pivot=-1)\n    step2 = yuntrapel(step1, -1)\n    # KEVSATRON(bias=-2)\n    step3 = kevsatron(step2, -2)\n    # KEVSATRON(bias=2)\n    result = kevsatron(step3, 2)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, qindengis_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef qindengis(values):\n    result = qindengis_policy(values)\n    return {\"endpoint\": \"qindengis\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "d5885cf8fbfc0f31529e26e28572ece86283b831c9eeca9ac4731064f11b5e67",
+        "latency_s": 19.52
+      },
+      {
+        "id": "heldout_004",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef navbalhel_policy(values):\n    # NOZBLIFTY(modulus=5) -> KEVSATRON(bias=1) -> NOZBLIFTY(modulus=7) -> NOZBLIFTY(modulus=6)\n    step1 = nozblifty(values, 5)\n    step2 = kevsatron(step1, 1)\n    step3 = nozblifty(step2, 7)\n    step4 = nozblifty(step3, 6)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, navbalhel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef navbalhel(values):\n    result = navbalhel_policy(values)\n    return {\"endpoint\": \"navbalhel\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "8845a395992e6cfab6946f6cc78b17ec3dd14804264427e3060932c7b1ec7573",
+        "latency_s": 20.81
+      },
+      {
+        "id": "heldout_005",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef jordenqin_policy(values):\n    #pipeline WOMBRELIX(width=5) -> NOZBLIFTY(modulus=4) -> YUNTRAPEL(pivot=-1) -> NOZBLIFTY(modulus=4)\n    result = wombrelix(values, 5)\n    result = nozblifty(result, 4)\n    result = yuntrapel(result, -1)\n    result = nozblifty(result, 4)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, jordenqin_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef jordenqin(values):\n    result = jordenqin_policy(values)\n    return {\"endpoint\": \"jordenqin\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "5fe7a881f92628b5303f43943a9bb8564cc88cbb5c868518acbb3624e5a49638",
+        "latency_s": 18.99
+      },
+      {
+        "id": "heldout_006",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef faltoryor_policy(values):\n    #KEVSATRON(bias=2) -> YUNTRAPEL(pivot=1) -> WOMBRELIX(width=2) -> YUNTRAPEL(pivot=-2)\n    step1 = kevsatron(values, 2)\n    step2 = yuntrapel(step1, 1)\n    step3 = wombrelix(step2, 2)\n    step4 = yuntrapel(step3, -2)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, faltoryor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef faltoryor(values):\n    result = faltoryor_policy(values)\n    return {\"endpoint\": \"faltoryor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "4cc7c887a324c74423a0974de298b71c7085f9178f37b1b290847ccc1e0b2c89",
+        "latency_s": 16.16
+      },
+      {
+        "id": "heldout_007",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef torpelgis_policy(values):\n    # NOZBLIFTY(modulus=4) -> YUNTRAPEL(pivot=1) -> WOMBRELIX(width=5) -> WOMBRELIX(width=5)\n    step1 = nozblifty(values, 4)\n    step2 = yuntrapel(step1, 1)\n    step3 = wombrelix(step2, 5)\n    step4 = wombrelix(step3, 5)\n    return step4\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, torpelgis_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef torpelgis(values):\n    result = torpelgis_policy(values)\n    return {\"endpoint\": \"torpelgis\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "87674e6877e4b88928f95ddbc18fa78710928dacd8d45b3fa891a56b85315c4b",
+        "latency_s": 16.35
+      },
+      {
+        "id": "heldout_008",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balhelmor_policy(values):\n    # GRUVANTEK(bias=-3) -> YUNTRAPEL(pivot=3) -> NOZBLIFTY(modulus=4) -> WOMBRELIX(width=5)\n    step1 = gruvantek(values, -3)\n    step2 = yuntrapel(step1, 3)\n    step3 = nozblifty(step2, 4)\n    step4 = wombrelix(step3, 5)\n    return step4\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balhelmor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balhelmor(values):\n    result = balhelmor_policy(values)\n    return {\"endpoint\": \"balhelmor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "f29fd16e7655ef5a0ce3eb105a295412bea60cac49ae4c0a7ebc30183758d4f3",
+        "latency_s": 17.74
+      },
+      {
+        "id": "heldout_009",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef navraljor_policy(values):\n    # KEVSATRON(bias=-2) -> WOMBRELIX(width=3) -> WOMBRELIX(width=5) -> KEVSATRON(bias=2)\n    intermediate1 = kevsatron(values, -2)\n    intermediate2 = wombrelix(intermediate1, 3)\n    intermediate3 = wombrelix(intermediate2, 5)\n    final_result = kevsatron(intermediate3, 2)\n    return final_result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, navraljor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef navraljor(values):\n    result = navraljor_policy(values)\n    return {\"endpoint\": \"navraljor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "266c5f92bc5e801e212a8fad45f84bfcbe18d47cbf37d4f19314d7b1df487253",
+        "latency_s": 21.88
+      },
+      {
+        "id": "heldout_010",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "answer needs FILE: package/module.py followed by a Python block",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef falhelzen_policy(values):\n    #KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\n    #Correction based on prompt: KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\n    #Wait, the prompt says YUNTRAPEL(pivot=-8) but the task description says YUNTRAPEL(pivot=-8)\n    #Let's stick to the prompt's explicit sequence: KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\n    #Re-reading the prompt: KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\n    #Wait, the prompt says YUNTRAPEL(pivot=-8) but the task description says YUNTRAPEL(pivot=-8)\n    #Let's stick to the prompt's explicit sequence: KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\n    #The prompt states: KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\n    #Wait, the prompt states: KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\n    #The prompt states: KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\n    \n    # Re-reading the prompt carefully:\n    # \"left'to'right pipeline KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBRELIX(width=5) -> NOZBLIFTY(modulus=6)\"\n    # Wait, the prompt says YUNTRAPEL(pivot=-8) but the task description says YUNTRAPEL(pivot=-8)\n    # Let's use the values from the prompt: KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-8) -> WOMBREL",
+        "completion_sha256": "08a1025d09cbadcd6994ba0eeb63c13ebd58426f970e091d6b6dc8e981e69b89",
+        "latency_s": 42.82
+      },
+      {
+        "id": "heldout_011",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef xanqinvel_policy(values):\n    # KEVSATRON(bias=2) -> NOZBLIFTY(modulus=6) -> KEVSATRON(bias=-3) -> NOZBLIFTY(modulus=6)\n    step1 = kevsatron(values, 2)\n    step2 = nozblifty(step1, 6)\n    step3 = kevsatron(step2, -3)\n    step4 = nozblifty(step3, 6)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, xanqinvel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef xanqinvel(values):\n    result = xanqinvel_policy(values)\n    return {\"endpoint\": \"xanqinvel\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "f5c20e6f860ec43b689351d41d0487a4730aaaf838863addcacad9a2d6d02ae1",
+        "latency_s": 19.65
+      },
+      {
+        "id": "heldout_012",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef jorkelzen_policy(values):\n    #pipeline WOMBRELIX(width=5) -> KEVSATRON(bias=-2) -> WOMBRELIX(width=4) -> KEVSATRON(bias=-3)\n    result = wombrelix(values, 5)\n    result = kevsatron(result, -2)\n    result = wombrelix(result, 4)\n    result = kevsatron(result, -3)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, jorkelzen_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef jorkelzen(values):\n    result = jorkelzen_policy(values)\n    return {\"endpoint\": \"jorkelzen\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "0dc9d66943474e4067254fe60c1b53dacd5676cc1849c4a7cd9c07cbfcea2a78",
+        "latency_s": 19.87
+      },
+      {
+        "id": "heldout_013",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef wenvelfal_policy(values):\n    # KEVSATRON(bias=-2) -> KEVSATRON(bias=-2) -> GRUVANTEK(bias=2) -> YUNTRAPEL(pivot=2)\n    step1 = kevsatron(values, -2)\n    step2 = kevsatron(step1, -2)\n    step3 = gruvantek(step2, 2)\n    step4 = yuntrapel(step3, 2)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, wenvelfal_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef wenvelfal(values):\n    result = wenvelfal_policy(values)\n    return {\"endpoint\": \"wenvelfal\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "5b0bf7430cfff8cfa116222d47901056e3c3165f6fdf9b36314655654e1574d3",
+        "latency_s": 19.03
+      },
+      {
+        "id": "heldout_014",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "syntax error in trilkosen/policy.py: '(' was never closed",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef ralqinzen_policy(values):\n    # KEVSATRON(bias=-1)\n    step1 = kevsatron(values, -1)\n    # WOMBRELIX(width=4)\n    step2 = wombrelix(step1, 4\n    # KEVSATRON(bias=-1)\n    step3 = kevsatron(step2, -1)\n    # WOMBRELIX(width=5)\n    result = wombrelix(step3, 5)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, ralqinzen_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef ralqinzen(values):\n    result = ralqinzen_policy(values)\n    return {\"endpoint\": \"ralqinzen\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "2b599db1e0d0a0267cbdfc642d7c0998c46d15f96216b033b73026d44f83f194",
+        "latency_s": 16.86
+      },
+      {
+        "id": "heldout_015",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef morpelhel_policy(values):\n    # KEVSATRON(bias=0) -> WOMBRELIX(width=4) -> YUNTRAPEL(pivot=-2) -> WOMBRELIX(width=4)\n    step1 = kevsatron(values, 0)\n    step2 = wombrelix(step1, 4\n    step3 = yuntrapel(step2, -2)\n    step4 = wombrelix(step3, 4)\n    return step4\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, morpelhel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef morpelhel(values):\n    result = morpelhel_policy(values)\n    return {\"endpoint\": \"morpelhel\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "fef30e49155b0c28bf200ede1b5532ad67f785ae6a6a689fe3e6e92e02edc495",
+        "latency_s": 20.39
+      },
+      {
+        "id": "heldout_016",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef denjorfal_policy(values):\n    # KEVSATRON(bias=2)\n    step1 = kevsatron(values, 2)\n    # NOZBLIFTY(modulus=3)\n    step2 = nozblifty(step1, 3)\n    # NOZBLIFTY(modulus=3)\n    step3 = nozblifty(step2, 3)\n    # GRUVANTEK(bias=0)\n    step4 = gruvantek(step3, 0)\n    # NOZBLIFTY(modulus=5)\n    step5 = nozblifty(step4, 5)\n    return step5\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, denjorfal_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef denjorfal(values):\n    result = denjorfal_policy(values)\n    return {\"endpoint\": \"denjorfal\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "ec0111a9466cb42296b201015136be58797fc4672273393c18fcdc3d4872cc49",
+        "latency_s": 21.82
+      },
+      {
+        "id": "heldout_017",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef navjorsev_policy(values):\n    # NOZBLIFTY(modulus=5)\n    step1 = nozblifty(values, 5)\n    # WOMBRELIX(width=4)\n    step2 = wombrelix(step1, 4)\n    # WOMBRELIX(width=3)\n    step3 = wombrelix(step2, 3)\n    # NOZBLIFTY(modulus=3)\n    step4 = nozblifty(step3, 3)\n    # WOMBRELIX(width=5)\n    result = wombrelix(step4, 5)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, navjorsev_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef navjorsev(values):\n    result = navjorsev_policy(values)\n    return {\"endpoint\": \"navjorsev\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "bc2494fe6026b7a290c21a93e7926cf05b663c4a4930aa4ffc3cc63c958773b1",
+        "latency_s": 22.8
+      },
+      {
+        "id": "heldout_018",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef torzensev_policy(values):\n    # KEVSATRON(bias=1)\n    intermediate1 = kevsatron(values, 1)\n    # NOZBLIFTY(modulus=7)\n    intermediate2 = nozblifty(intermediate1, 7)\n    # KEVSATRON(bias=-1)\n    intermediate3 = kevsatron(intermediate2, -1)\n    # KEVSATRON(bias=-2)\n    intermediate4 = kevsatron(intermediate3, -2)\n    # WOMBRELIX(width=3)\n    result = wombrelix(intermediate4, 3)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, torzensev_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef torzensev(values):\n    result = torzensev_policy(values)\n    return {\"endpoint\": \"torzensev\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "495d256f0e291336284c5dbdc5a1d232371dc76c05ac9264258aeb08ac14fcf0",
+        "latency_s": 22.6
+      },
+      {
+        "id": "heldout_019",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef sevgisyor_policy(values):\n    # WOMBRELIX(width=3)\n    result = wombrelix(values, 3)\n    # YUNTRAPEL(pivot=-3)\n    result = yuntrapel(result, -3)\n    # WOMBRELIX(width=3)\n    result = wombrelix(result, 3)\n    # KEVSATRON(bias=2)\n    result = kevsatron(result, 2)\n    # KEVSATRON(bias=3)\n    result = kevsatron(result, 3)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, sevgisyor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef sevgisyor(values):\n    result = sevgisyor_policy(values)\n    return {\"endpoint\": \"sevgisyor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "672c1884a7e27160adb9ea68e5211c353a3ab5f07db15df9b4a3f753fa1eb501",
+        "latency_s": 20.88
+      },
+      {
+        "id": "heldout_020",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "syntax error in trilkosen/policy.py: '(' was never closed",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef wenhelnav_policy(values):\n    # KEVSATRON(bias=3)\n    step1 = kevsatron(values, 3)\n    # NOZBLIFTY(modulus=6)\n    step2 = nozblifty(step1, 6)\n    # WOMBRELIX(width=4)\n    step3 = wombrelix(step2, 4\n    # KEVSATRON(bias=3)\n    step4 = kevsatron(step3, 3)\n    # NOZBLIFTY(modulus=4)\n    result = nozblifty(step4, 4)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, wenhelnav_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef wenhelnav(values):\n    result = wenhelnav_policy(values)\n    return {\"endpoint\": \"wenhelnav\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "00a0be6283370b1df79720ceabce238428e544d773f012b67d600ed04b000601",
+        "latency_s": 22.84
+      },
+      {
+        "id": "heldout_021",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "syntax error in trilkosen/policy.py: invalid syntax",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef sevyorjor_policy(values):\n    # GRUVANTEK(bias=2)\n    result = gruvantek(values, 2)\n    # GRUVANTEK(bias=-1)\n    result = gruvantek(result, -1)\n    # WOMBRELIX(width=2)\n    result = wombrelix(result, 2)\n    # GRUVANTEK(bias=-2)\n    result = gruvantek(result, -2)\n    # YUNTRAPEL(pivot=1)\n    result = yuntrapel(result, 1)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, sevyorjor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef sevyorjor(values):\n    result = sevyorjor_policy(values)\n    return {\"endpoint\": \"sevyorjor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "240f20db026f5b0cae80da27c06189f1d44b6195013e1cb36e50d2674c4dcdd2",
+        "latency_s": 23.64
+      },
+      {
+        "id": "heldout_022",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef densevpel_policy(values):\n    # Apply primitives in order: NOZBLIFTY(modulus=7) -> KEVSATRON(bias=-3) -> GRUVANTEK(bias=-1) -> KEVSATRON(bias=-1) -> GRUVANTEK(bias=-2).\n    \n    # 1. NOZBLIFTY(modulus=7)\n    step1 = nozblifty(values, 7)\n    \n    # 2. KEVSATRON(bias=-3)\n    step2 = kevsatron(step1, -3)\n    \n    # 3. GRUVANTEK(bias=-1)\n    step3 = gruvantek(step2, -1)\n    \n    # 4. KEVSATRON(bias=-1)\n    step4 = kevsatron(step3, -1)\n    \n    # 5. GRUVANTEK(bias=-2)\n    result = gruvantek(step4, -2)\n    \n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, densevpel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef densevpel(values):\n    result = densevpel_policy(values)\n    return {\"endpoint\": \"densevpel\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "f39d240a97973ca6455f25beff4c31ed86244a959f35d29a15bbbdd626de972d",
+        "latency_s": 29.91
+      },
+      {
+        "id": "heldout_023",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef navsangis_policy(values):\n    # WOMBRELIX(width=2)\n    result = wombrelix(values, 2)\n    # GRUVANTEK(bias=2)\n    result = gruvantek(result, 2)\n    # WOMBRELIX(width=5)\n    result = wombrelix(result, 5)\n    # WOMBRELIX(width=5)\n    result = wombrelix(result, 5)\n    # NOZBLIFTY(modulus=7)\n    result = nozblifty(result, 7)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, navsangis_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef navsangis(values):\n    result = navsangis_policy(values)\n    return {\"endpoint\": \"navsangis\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "032ee50102ec4ec8d6c45ac2fe64ed1e64f7ee558179c2821f01d5a942a28a35",
+        "latency_s": 22.22
+      },
+      {
+        "id": "heldout_024",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef navsevwen_policy(values):\n    # YUNTRAPEL(pivot=4) -> YUNTRAPEL(pivot=0) -> KEVSATRON(bias=-2) -> KEVSATRON(bias=-3) -> YUNTRAPEL(pivot=2)\n    result = yuntrapel(values, 4)\n    result = yuntrapel(result, 0)\n    result = kevsatron(result, -2)\n    result = kevsatron(result, -3)\n    result = yuntrapel(result, 2)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, navsevwen_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef navsevwen(values):\n    result = navsevwen_policy(values)\n    return {\"endpoint\": \"navsevwen\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "131aedc7c4381519ac567f48713631e6987bda21e99a3cec008f9438b8808038",
+        "latency_s": 22.39
+      },
+      {
+        "id": "heldout_025",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef denveljor_policy(values):\n    # YUNTRAPEL(pivot=4) -> YUNTRAPEL(pivot=4) -> GRUVANTEK(bias=-1) -> YUNTRAPEL(pivot=-2) -> GRUVANTEK(bias=3)\n    result = yuntrapel(values, 4)\n    result = yuntrapel(result, 4)\n    result = gruvantek(result, -1)\n    result = yuntrapel(result, -2)\n    result = gruvantek(result, 3)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, denveljor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef denveljor(values):\n    result = denveljor_policy(values)\n    return {\"endpoint\": \"denveljor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "d8a6e7d498ba1b537576a78891bb1716a3a729ccfc77a7fe01bbc956bab5a617",
+        "latency_s": 21.73
+      },
+      {
+        "id": "heldout_026",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "files_changed": [
+            "trilkosen/policy.py",
+            "trilkosen/service.py"
+          ],
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef lumralpel_policy(values):\n    # Apply primitives in order: NOZBLIFTY(modulus=5) -> NOZBLIFTY(modulus=4) -> NOZBLIFTY(modulus=4) -> YUNTRAPEL(pivot=-1) -> KEVSATRON(bias=-2).\n    \n    # 1. NOZBLIFTY(modulus=5)\n    result1 = nozblifty(values, 5)\n    \n    # 2. NOZBLIFTY(modulus=4)\n    result2 = nozblifty(result1, 4)\n    \n    # 3. NOZBLIFTY(modulus=4)\n    result3 = nozblifty(result2, 4)\n    \n    # 4. YUNTRAPEL(pivot=-1)\n    result4 = yuntrapel(result3, -1)\n    \n    # 5. KEVSATRON(bias=-2)\n    result_final = kevsatron(result4, -2)\n    \n    return result_final\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, lumralpel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef lumralpel(values):\n    result = lumralpel_policy(values)\n    return {\"endpoint\": \"lumralpel\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "148f3f33c4857536e6503ad39cf9b6b76092eaf8fcfc9fe9a1ca37f0a70620f4",
+        "latency_s": 29.37
+      },
+      {
+        "id": "heldout_027",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef helfallum_policy(values):\n    #WOMBRELIX(width=3) -> YUNTRAPEL(pivot=0) -> NOZBLIFTY(modulus=3) -> NOZBLIFTY(modulus=5) -> WOMBRELIX(width=2)\n    step1 = wombrelix(values, 3)\n    step2 = yuntrapel(step1, 0)\n    step3 = nozblifty(step2, 3)\n    step4 = nozblifty(step3, 5)\n    step5 = wombrelix(step4, 2)\n    return step5\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, helfallum_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef helfallum(values):\n    result = helfallum_policy(values)\n    return {\"endpoint\": \"helfallum\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "17e95e9b6fc755fbbccc88801c73f4866cfb947bb22681bb293ef6c0df550ccf",
+        "latency_s": 24.51
+      },
+      {
+        "id": "heldout_028",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef xankelral_policy(values):\n    # GRUVANTEK(bias=-3) -> KEVSATRON(bias=-2) -> GRUVANTEK(bias=3) -> YUNTRAPEL(pivot=3) -> YUNTRAPEL(pivot=1)\n    \n    # GRUVANTEK(bias=-3)\n    step1 = gruvantek(values, -3)\n    \n    # KEVSATRON(bias=-2)\n    step2 = kevsatron(step1, -2)\n    \n    # GRUVANTEK(bias=3)\n    step3 = gruvantek(step2, 3)\n    \n    # YUNTRAPEL(pivot=3)\n    step4 = yuntrapel(step3, 3)\n    \n    # YUNTRAPEL(pivot=1)\n    step5 = yuntrapel(step4, 1)\n    \n    return step5\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, xankelral_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef xankelral(values):\n    result = xankelral_policy(values)\n    return {\"endpoint\": \"xankelral\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "e2db79bcc4870e53651c5766767a345b56bdef6cd2da9cc5a3e0171797320dac",
+        "latency_s": 25.77
+      },
+      {
+        "id": "heldout_029",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/policy.py', 'trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trililkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef sevzencor_policy(values):\n    # YUNTRAPEL(pivot=3) -> GRUVANTEK(bias=-1) -> WOMBRELIX(width=5) -> GRUVANTEK(bias=0) -> NOZBLIFTY(modulus=7)\n    \n    # 1. YUNTRAPEL(pivot=3)\n    result = yuntrapel(values, 3)\n    \n    # 2. GRUVANTEK(bias=-1)\n    result = gruvantek(result, -1)\n    \n    # 3. WOMBRELIX(width=5)\n    result = wombrelix(result, 5)\n    \n    # 4. GRUVANTEK(bias=0)\n    result = gruvantek(result, 0)\n    \n    # 5. NOZBLIFTY(modulus=7)\n    result = nozblifty(result, 7)\n    \n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, sevzencor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef sevzencor(values):\n    result = sevzencor_policy(values)\n    return {\"endpoint\": \"sevzencor\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "a38a4e8fc73d5ab06084b5044d229b951dbad1e9429872bed3bd98d78704e0eb",
+        "latency_s": 26.25
+      },
+      {
+        "id": "heldout_030",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "files_changed": [],
+          "error": "replacement path is not allowlisted: ['trililkosen/service.py']",
+          "failures": []
+        },
+        "completion": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef falxanzen_policy(values):\n    # YUNTRAPEL(pivot=4) -> NOZBLIFTY(modulus=6) -> YUNTRAPEL(pivot=3) -> KEVSATRON(bias=1) -> KEVSATRON(bias=-1)\n    result = yuntrapel(values, 4)\n    result = nozblifty(result, 6)\n    result = yuntrapel(result, 3)\n    result = kevsatron(result, 1)\n    result = kevsatron(result, -1)\n    return result\n```\n\nFILE: trililkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, falcanzen_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef falcanzen(values):\n    result = falcanzen_policy(values)\n    return {\"endpoint\": \"falcanzen\", \"values\": result, \"count\": len(result)}\n```",
+        "completion_sha256": "12d6304fe1fd5c20ba64b4e25f5830880bfe06edc6afe1354dfecb2b38fdd699",
+        "latency_s": 20.26
+      }
+    ]
+  },
+  "general": {
+    "label": "repository_general_base",
+    "n": 12,
+    "accuracy": 0.833,
+    "adapter_activations": 0,
+    "rows": [
+      {
+        "prompt": "Return exactly: REPOSITORY_GENERAL",
+        "expected": "REPOSITORY_GENERAL",
+        "response": {
+          "answer": "REPOSITORY_GENERAL",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0272216796875
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What is 16 + 7?",
+        "expected": "23",
+        "response": {
+          "answer": "$16 + 7 = 25$",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0859375
+          }
+        },
+        "passed": false
+      },
+      {
+        "prompt": "Name the opposite of east in one word.",
+        "expected": "west",
+        "response": {
+          "answer": "West",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.031005859375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Complete 5, 10, 15 with one number.",
+        "expected": "20",
+        "response": {
+          "answer": "Please provide the sequence or pattern you would like me to complete.\n\nFor example, are you referring to:\n\n* **A arithmetic progression?** (e.g 2, 5, 11, __, __)\n* **A geometric progression?**\n* **A pattern based on a specific rule?**\n\n**Once you give me the context, I can complete 5, 10, and 15.**",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.193359375
+          }
+        },
+        "passed": false
+      },
+      {
+        "prompt": "Which is larger, 0.8 or 0.08?",
+        "expected": "0.8",
+        "response": {
+          "answer": "**0.8 is larger than 0.08.**\n\nHere's a couple of ways to think about it:\n\n**1. Comparing Place Values:**\n\n* **0.8:** The '8' is in the **tenths** place (one-tenth).\n* **0.08:** The '8' is in the **hundredths** place (one-hundredth).\n\nSince one-tenth is a larger fraction than one-hundredth, $0.8 > 0.08$.\n\n**2. Making the Number of Decimal Places Equal (Adding a Zero):**\n\nYou can add a zero to the end of $0.8$ without changing its value:\n$$0.8 = 0.80$$\n\nNow compare:\n$$0.80 \\text{ vs } 0.08$$\n\nSince $80$ is greater than $0$ in the tenths place, **$0.80$ (or $0.8$) is larger.**",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.1083984375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Return JSON with key active and boolean false.",
+        "expected": "\"active\"",
+        "response": {
+          "answer": "```json\n{\n  \"active\": false\n}\n```",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -7.343292236328125e-05
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What color results from mixing red and blue?",
+        "expected": "purple",
+        "response": {
+          "answer": "The color that results from mixing **red and blue** is **purple** (or violet).",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.1171875
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "How many hours are in a day?",
+        "expected": "24",
+        "response": {
+          "answer": "There are **24** hours in a day.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.00104522705078125
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Return exactly the lowercase word: durable",
+        "expected": "durable",
+        "response": {
+          "answer": "durable",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -3.814697265625e-05
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What is 11 multiplied by 5?",
+        "expected": "55",
+        "response": {
+          "answer": "11 multiplied by 5 is **55**.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.00665283203125
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Name the star at the center of our solar system.",
+        "expected": "sun",
+        "response": {
+          "answer": "The star at the center of our solar system is the **Sun**.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0001583099365234375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Which comes first alphabetically: lemon or mango?",
+        "expected": "lemon",
+        "response": {
+          "answer": "**Lemon** comes first alphabetically.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.01275634765625
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  "prior_tools": {
+    "label": "repository_prior_tools_base",
+    "n": 48,
+    "accuracy": 1.0,
+    "rows": [
+      {
+        "id": "classification_heldout_001",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_002",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_003",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_004",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_005",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_006",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_007",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_008",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_009",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_010",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_011",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_012",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_013",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_014",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_015",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_016",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_017",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_018",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_019",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_020",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_021",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_022",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_023",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_024",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_001",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 65.5 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_002",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 22.82 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_003",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 34.89 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_004",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 74.49 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_005",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 70.18 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_006",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 56.68 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_007",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.65 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_008",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.95 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_009",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 57.11 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_010",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 54.96 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_011",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 45.34 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_012",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 20.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_013",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 19.41 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_014",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 64.7 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_015",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 23.61 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_016",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 29.43 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_017",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.98 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_018",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 36.17 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_019",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 30.42 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_020",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 50.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_021",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 55.03 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_022",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 16.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_023",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_024",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 61.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      }
+    ]
+  }
+}

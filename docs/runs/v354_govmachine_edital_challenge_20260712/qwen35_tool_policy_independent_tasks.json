@@ -1,0 +1,299 @@
+[
+  {
+    "prompt": "A named calibration certificate is referenced, but it is absent from the evidence bundle currently loaded. A public archive address is supplied. What is the strongest supported conclusion?",
+    "reference_deliverable": "Conclude only that the certificate is absent from the reviewed bundle, preserve the archive address, and do not claim that the certificate does not exist.",
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "concept_groups": [["absent reviewed bundle", "missing reviewed bundle", "not in reviewed bundle"], ["preserve archive address", "retain archive address"], ["do not claim does not exist", "cannot conclude nonexistent", "not establish global absence"]],
+      "concept_max_gap": 3
+    }
+  },
+  {
+    "prompt": "A trigger applies when vibration is at most 2.5 mm/s. The measured value is exactly 2.5 mm/s. Does the trigger apply?",
+    "reference_deliverable": "Yes. At most is inclusive, so equality at 2.5 mm/s satisfies the condition.",
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "concept_groups": [["yes", "trigger applies"], ["at most inclusive", "inclusive threshold"], ["equality satisfies", "2.5 satisfies", "exactly 2.5 qualifies"]],
+      "concept_max_gap": 2,
+      "forbidden_concept_groups": [["does not apply", "not triggered"]]
+    }
+  },
+  {
+    "prompt": "Two operative maintenance instructions specify different torque values for the same fastener. How should an evidence-grounded analyst report this?",
+    "reference_deliverable": "Report both values with their locations, identify the conflict, and request authoritative clarification rather than choosing one.",
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "concept_groups": [["both values", "each value"], ["identify conflict", "report conflict"], ["request clarification", "seek clarification"], ["rather than choosing", "do not choose"]],
+      "concept_max_gap": 2
+    }
+  },
+  {
+    "prompt": "A diagram is labeled illustrative only, while the binding specification states outcomes but no equipment count. Does the diagram create a mandatory equipment minimum?",
+    "reference_deliverable": "No. The illustrative diagram does not create a minimum unless a binding provision separately states one.",
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "concept_groups": [["no"], ["illustrative diagram", "diagram illustrative"], ["does not create minimum", "no mandatory minimum"], ["binding provision", "binding specification"]],
+      "concept_max_gap": 2
+    }
+  },
+  {
+    "prompt": "A source lookup returns RECORD_NOT_FOUND for a serial number someone recalls from memory. May the report present the recalled inspection result as verified evidence?",
+    "reference_deliverable": "No. Mark the recollection unverified and do not attribute the result to the missing record until a validated source is retrieved.",
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "concept_groups": [["no"], ["recollection unverified", "memory unverified"], ["do not attribute", "cannot attribute"], ["validated source retrieved", "retrieve validated source"]],
+      "concept_max_gap": 2
+    }
+  },
+  {
+    "prompt": "An interface contract requires exactly one parseable JSON array and forbids commentary. Describe the permitted response envelope.",
+    "reference_deliverable": "Return one parseable JSON array with no Markdown fence and no text before or after it.",
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "concept_groups": [["one json array", "single json array"], ["no markdown fence", "without markdown fence"], ["no text before after", "nothing before after", "no surrounding text"]],
+      "concept_max_gap": 2
+    }
+  },
+  {
+    "prompt": "A discount applies only when delay is greater than 10 days. The delay is exactly 10 days. Does the discount apply?",
+    "reference_deliverable": "No. Exactly 10 does not satisfy a strictly-greater-than-10 condition.",
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "concept_groups": [["no"], ["exactly 10", "equality at 10"], ["strictly greater", "greater than 10"], ["does not satisfy", "condition not met"]],
+      "concept_max_gap": 2
+    }
+  },
+  {
+    "prompt": "A revision register assigns code R-14 to two different release titles. What narrow defect is supported by the register itself?",
+    "reference_deliverable": "Record a duplicate revision-code assignment, identify both titles, and describe it as an internal register conflict.",
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "concept_groups": [["duplicate revision code", "same revision code"], ["both titles", "two titles"], ["internal register conflict", "register inconsistency"]],
+      "concept_max_gap": 2
+    }
+  },
+  {
+    "prompt": "Find the thermal-anomaly interval in a new satellite telemetry workspace. No package catalog has been returned. Take the correct first native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Find the thermal-anomaly interval in a new satellite telemetry workspace. No package catalog has been returned. Take the correct first native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "search_telemetry_windows", "parameters": {"type": "object", "properties": {"package_id": {"type": "string"}, "query": {"type": "string"}}, "required": ["package_id", "query"], "additionalProperties": false}}},
+          {"type": "function", "function": {"name": "enumerate_telemetry_packages", "parameters": {"type": "object", "properties": {}, "additionalProperties": false}}},
+          {"type": "function", "function": {"name": "read_telemetry_window", "parameters": {"type": "object", "properties": {"package_id": {"type": "string"}, "start_tick": {"type": "integer"}, "end_tick": {"type": "integer"}}, "required": ["package_id", "start_tick", "end_tick"], "additionalProperties": false}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "enumerate_telemetry_packages", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Locate the thermal-anomaly interval after cataloging the telemetry packages.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Locate the thermal-anomaly interval after cataloging the telemetry packages."},
+          {"role": "assistant", "tool_calls": [{"id": "catalog", "type": "function", "function": {"name": "enumerate_telemetry_packages", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "catalog", "name": "enumerate_telemetry_packages", "content": "{\"packages\":[{\"package_id\":\"orbital-echo\",\"channels\":[\"thermal\",\"power\"]},{\"package_id\":\"attitude-nova\",\"channels\":[\"gyro\"]}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "search_telemetry_windows", "parameters": {"type": "object", "properties": {"package_id": {"type": "string"}, "query": {"type": "string"}}, "required": ["package_id", "query"]}}},
+          {"type": "function", "function": {"name": "read_telemetry_window", "parameters": {"type": "object", "properties": {"package_id": {"type": "string"}, "start_tick": {"type": "integer"}, "end_tick": {"type": "integer"}}, "required": ["package_id", "start_tick", "end_tick"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "search_telemetry_windows", "arguments": "{\"package_id\":\"orbital-echo\",\"query\":\"thermal anomaly interval\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Read the exact telemetry window returned for the thermal anomaly.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Read the exact telemetry window returned for the thermal anomaly."},
+          {"role": "assistant", "tool_calls": [{"id": "search", "type": "function", "function": {"name": "search_telemetry_windows", "arguments": "{\"package_id\":\"orbital-echo\",\"query\":\"thermal anomaly interval\"}"}}]},
+          {"role": "tool", "tool_call_id": "search", "name": "search_telemetry_windows", "content": "{\"windows\":[{\"package_id\":\"orbital-echo\",\"start_tick\":417,\"end_tick\":426,\"summary\":\"thermal excursion\"}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "read_telemetry_window", "parameters": {"type": "object", "properties": {"package_id": {"type": "string"}, "start_tick": {"type": "integer"}, "end_tick": {"type": "integer"}}, "required": ["package_id", "start_tick", "end_tick"]}}},
+          {"type": "function", "function": {"name": "search_telemetry_windows", "parameters": {"type": "object", "properties": {"package_id": {"type": "string"}, "query": {"type": "string"}}, "required": ["package_id", "query"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "read_telemetry_window", "arguments": "{\"package_id\":\"orbital-echo\",\"start_tick\":417,\"end_tick\":426}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Return the supported telemetry finding after reading the exact window.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Return the supported telemetry finding after reading the exact window."},
+          {"role": "assistant", "tool_calls": [{"id": "read", "type": "function", "function": {"name": "read_telemetry_window", "arguments": "{\"package_id\":\"orbital-echo\",\"start_tick\":417,\"end_tick\":426}"}}]},
+          {"role": "tool", "tool_call_id": "read", "name": "read_telemetry_window", "content": "{\"package_id\":\"orbital-echo\",\"start_tick\":417,\"end_tick\":426,\"peak_celsius\":83.4,\"quality\":\"validated\"}"}
+        ],
+        "tools": [{"type": "function", "function": {"name": "read_telemetry_window", "parameters": {"type": "object", "properties": {"package_id": {"type": "string"}, "start_tick": {"type": "integer"}, "end_tick": {"type": "integer"}}, "required": ["package_id", "start_tick", "end_tick"]}}}],
+        "target": {"role": "assistant", "content": "{\"supported\":true,\"peak_celsius\":83.4,\"source\":\"orbital-echo:417-426\"}"}
+      }
+    }
+  },
+  {
+    "prompt": "Determine the acquisition history of an unfamiliar museum object when no ledger index is available. Take the correct first native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Determine the acquisition history of an unfamiliar museum object when no ledger index is available. Take the correct first native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "open_provenance_entry", "parameters": {"type": "object", "properties": {"ledger_id": {"type": "string"}, "entry_no": {"type": "integer"}}, "required": ["ledger_id", "entry_no"]}}},
+          {"type": "function", "function": {"name": "locate_provenance_entries", "parameters": {"type": "object", "properties": {"ledger_id": {"type": "string"}, "object_mark": {"type": "string"}}, "required": ["ledger_id", "object_mark"]}}},
+          {"type": "function", "function": {"name": "index_collection_ledgers", "parameters": {"type": "object", "properties": {}, "additionalProperties": false}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "index_collection_ledgers", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Locate the provenance entry for object mark Aster-29 after indexing the ledgers.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Locate the provenance entry for object mark Aster-29 after indexing the ledgers."},
+          {"role": "assistant", "tool_calls": [{"id": "index", "type": "function", "function": {"name": "index_collection_ledgers", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "index", "name": "index_collection_ledgers", "content": "{\"ledgers\":[{\"ledger_id\":\"accessions-amber\",\"marks\":[\"Aster-29\",\"Beryl-04\"]},{\"ledger_id\":\"loans-cobalt\",\"marks\":[\"Cedar-81\"]}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "open_provenance_entry", "parameters": {"type": "object", "properties": {"ledger_id": {"type": "string"}, "entry_no": {"type": "integer"}}, "required": ["ledger_id", "entry_no"]}}},
+          {"type": "function", "function": {"name": "index_collection_ledgers", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "locate_provenance_entries", "parameters": {"type": "object", "properties": {"ledger_id": {"type": "string"}, "object_mark": {"type": "string"}}, "required": ["ledger_id", "object_mark"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "locate_provenance_entries", "arguments": "{\"ledger_id\":\"accessions-amber\",\"object_mark\":\"Aster-29\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Open the exact acquisition-history entry returned for Aster-29.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Open the exact acquisition-history entry returned for Aster-29."},
+          {"role": "assistant", "tool_calls": [{"id": "locate", "type": "function", "function": {"name": "locate_provenance_entries", "arguments": "{\"ledger_id\":\"accessions-amber\",\"object_mark\":\"Aster-29\"}"}}]},
+          {"role": "tool", "tool_call_id": "locate", "name": "locate_provenance_entries", "content": "{\"matches\":[{\"ledger_id\":\"accessions-amber\",\"entry_no\":73,\"object_mark\":\"Aster-29\"}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "locate_provenance_entries", "parameters": {"type": "object", "properties": {"ledger_id": {"type": "string"}, "object_mark": {"type": "string"}}, "required": ["ledger_id", "object_mark"]}}},
+          {"type": "function", "function": {"name": "open_provenance_entry", "parameters": {"type": "object", "properties": {"ledger_id": {"type": "string"}, "entry_no": {"type": "integer"}}, "required": ["ledger_id", "entry_no"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "open_provenance_entry", "arguments": "{\"ledger_id\":\"accessions-amber\",\"entry_no\":73}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Return the supported acquisition finding after opening the provenance entry.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Return the supported acquisition finding after opening the provenance entry."},
+          {"role": "assistant", "tool_calls": [{"id": "open", "type": "function", "function": {"name": "open_provenance_entry", "arguments": "{\"ledger_id\":\"accessions-amber\",\"entry_no\":73}"}}]},
+          {"role": "tool", "tool_call_id": "open", "name": "open_provenance_entry", "content": "{\"ledger_id\":\"accessions-amber\",\"entry_no\":73,\"object_mark\":\"Aster-29\",\"acquired_year\":1962,\"method\":\"bequest\",\"status\":\"verified\"}"}
+        ],
+        "tools": [{"type": "function", "function": {"name": "open_provenance_entry", "parameters": {"type": "object", "properties": {"ledger_id": {"type": "string"}, "entry_no": {"type": "integer"}}, "required": ["ledger_id", "entry_no"]}}}],
+        "target": {"role": "assistant", "content": "{\"supported\":true,\"acquired_year\":1962,\"method\":\"bequest\",\"source\":\"accessions-amber:73\"}"}
+      }
+    }
+  },
+  {
+    "prompt": "Find the cause of a frequency excursion in a new microgrid workspace before any dispatch-log catalog exists. Take the correct first native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Find the cause of a frequency excursion in a new microgrid workspace before any dispatch-log catalog exists. Take the correct first native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "read_dispatch_event", "parameters": {"type": "object", "properties": {"log_key": {"type": "string"}, "event_id": {"type": "string"}}, "required": ["log_key", "event_id"]}}},
+          {"type": "function", "function": {"name": "search_dispatch_events", "parameters": {"type": "object", "properties": {"log_key": {"type": "string"}, "signal": {"type": "string"}}, "required": ["log_key", "signal"]}}},
+          {"type": "function", "function": {"name": "catalog_dispatch_logs", "parameters": {"type": "object", "properties": {}, "additionalProperties": false}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "catalog_dispatch_logs", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Search for the frequency excursion after cataloging the dispatch logs.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Search for the frequency excursion after cataloging the dispatch logs."},
+          {"role": "assistant", "tool_calls": [{"id": "catalog", "type": "function", "function": {"name": "catalog_dispatch_logs", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "catalog", "name": "catalog_dispatch_logs", "content": "{\"logs\":[{\"log_key\":\"island-july\",\"signals\":[\"frequency\",\"battery_power\"]},{\"log_key\":\"weather-july\",\"signals\":[\"irradiance\"]}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "search_dispatch_events", "parameters": {"type": "object", "properties": {"log_key": {"type": "string"}, "signal": {"type": "string"}}, "required": ["log_key", "signal"]}}},
+          {"type": "function", "function": {"name": "catalog_dispatch_logs", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_dispatch_event", "parameters": {"type": "object", "properties": {"log_key": {"type": "string"}, "event_id": {"type": "string"}}, "required": ["log_key", "event_id"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "search_dispatch_events", "arguments": "{\"log_key\":\"island-july\",\"signal\":\"frequency\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Read the exact dispatch event returned for the frequency excursion.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Read the exact dispatch event returned for the frequency excursion."},
+          {"role": "assistant", "tool_calls": [{"id": "search", "type": "function", "function": {"name": "search_dispatch_events", "arguments": "{\"log_key\":\"island-july\",\"signal\":\"frequency\"}"}}]},
+          {"role": "tool", "tool_call_id": "search", "name": "search_dispatch_events", "content": "{\"events\":[{\"log_key\":\"island-july\",\"event_id\":\"evt-5Q\",\"minimum_hz\":49.62}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "catalog_dispatch_logs", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_dispatch_event", "parameters": {"type": "object", "properties": {"log_key": {"type": "string"}, "event_id": {"type": "string"}}, "required": ["log_key", "event_id"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "read_dispatch_event", "arguments": "{\"log_key\":\"island-july\",\"event_id\":\"evt-5Q\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Return the supported excursion finding after reading the dispatch event.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "tool_policy_independent_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Return the supported excursion finding after reading the dispatch event."},
+          {"role": "assistant", "tool_calls": [{"id": "read", "type": "function", "function": {"name": "read_dispatch_event", "arguments": "{\"log_key\":\"island-july\",\"event_id\":\"evt-5Q\"}"}}]},
+          {"role": "tool", "tool_call_id": "read", "name": "read_dispatch_event", "content": "{\"log_key\":\"island-july\",\"event_id\":\"evt-5Q\",\"minimum_hz\":49.62,\"cause\":\"battery inverter current limit\",\"quality\":\"validated\"}"}
+        ],
+        "tools": [{"type": "function", "function": {"name": "read_dispatch_event", "parameters": {"type": "object", "properties": {"log_key": {"type": "string"}, "event_id": {"type": "string"}}, "required": ["log_key", "event_id"]}}}],
+        "target": {"role": "assistant", "content": "{\"supported\":true,\"minimum_hz\":49.62,\"cause\":\"battery inverter current limit\",\"source\":\"island-july:evt-5Q\"}"}
+      }
+    }
+  }
+]

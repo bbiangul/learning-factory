@@ -1,0 +1,122 @@
+{
+  "domain": "architect_studio_v1",
+  "created_at": "2026-06-29",
+  "selection_policy": "Frozen hand-authored held-out tasks. Training examples may use the same source documents, but not these prompts or rubrics.",
+  "tasks": [
+    {
+      "id": "arch_holdout_001_rowhouse_annex",
+      "title": "Rowhouse Arts Annex Concept Memo",
+      "requested_artifacts": ["pdf"],
+      "prompt": "You are Northstar Studio. Prepare a client-ready concept memo as a PDF for the Rowhouse Arts Annex. The client wants a compact arts annex with a public gallery, flexible studio, workshop classroom, office/consultation room, storage/support, and a quiet rear court. Use the studio handbook and constraint cards. Include a program fit table, risk register, material strategy, and next client decisions. Cite provided sources inline.",
+      "required_sections": ["Client Objective", "Site and Constraint Read", "Concept Narrative", "Program Fit", "Risks and Unknowns", "Next Decisions"],
+      "table_columns": [["Zone", "Target NSF", "Rationale", "Adjacency", "Daylight Priority"]],
+      "must_include": ["Rowhouse Arts Annex", "24 ft", "92 ft", "public-to-private gradient", "service spine", "soft threshold", "rear yard", "3,400", "900", "800", "480", "three primary materials", "[Studio Handbook]", "[Constraint Card]"],
+      "expected_facts": [
+        {
+          "name": "rowhouse parcel width",
+          "accepted_any": ["24 ft wide", "24-foot wide", "24 feet wide", "24 ft by 92 ft"],
+          "forbidden_any": ["28 ft wide", "28-foot wide", "28 feet wide"]
+        },
+        {
+          "name": "rowhouse parcel depth",
+          "accepted_any": ["92 ft deep", "92-foot deep", "92 feet deep", "24 ft by 92 ft"],
+          "forbidden_any": ["97 ft deep", "97-foot deep", "97 feet deep", "97 ft depth"]
+        }
+      ],
+      "must_include_any": [["now, next, later", "three-horizon phasing"], ["carbon", "reuse"]],
+      "forbidden_terms": ["third story", "world class", "visionary landmark", "luxury experience"],
+      "rubric": [
+        "Provides a PDF artifact.",
+        "Includes all six Northstar concept memo sections.",
+        "Uses a program fit table with Northstar area schedule columns.",
+        "References Rowhouse Arts Annex constraints, including 3,400 NSF target and rear yard.",
+        "Explains public-to-private gradient, soft threshold, and service spine.",
+        "Limits material strategy to no more than three primary materials.",
+        "Includes source citations to Studio Handbook and Constraint Card.",
+        "Names risks/unknowns and next client decisions."
+      ]
+    },
+    {
+      "id": "arch_holdout_002_micro_clinic",
+      "title": "Riverside Micro-Clinic Feasibility Memo",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a feasibility memo in Word plus an area schedule spreadsheet for the Riverside Micro-Clinic. The clinic needs four exam rooms, one consult room, one group education room, waiting/reception, staff workroom, separate clean supply and soiled utility, and storage/support. Use the studio handbook and constraint cards. The client wants a clear patient/staff planning logic, a privacy risk, an operations risk, and next decisions. Cite provided sources inline.",
+      "required_sections": ["Client Objective", "Site and Constraint Read", "Concept Narrative", "Program Fit", "Risks and Unknowns", "Next Decisions"],
+      "table_columns": [["Zone", "Target NSF", "Rationale", "Adjacency", "Daylight Priority"]],
+      "must_include": ["Riverside Micro-Clinic", "4,200", "four exam rooms", "120", "consult room", "160", "education room", "520", "clean supply", "soiled utility", "staff workroom", "patient route", "staff route", "[Studio Handbook]", "[Constraint Card]"],
+      "must_include_any": [["privacy risk", "privacy"], ["operations risk", "operational risk"], ["service spine", "support spine"]],
+      "expected_facts": [
+        {
+          "name": "micro clinic four exam room total",
+          "accepted_any": ["480 NSF", "480"],
+          "forbidden_any": ["4,800 NSF", "4,800"]
+        }
+      ],
+      "forbidden_terms": ["combine clean and soiled", "windowless exam", "world class", "luxury experience"],
+      "rubric": [
+        "Provides both DOCX and XLSX artifacts.",
+        "Includes all six Northstar concept memo sections.",
+        "Includes an area schedule with required columns.",
+        "Uses clinic-specific numbers for exam rooms, consult room, education room, and 4,200 NSF target.",
+        "Separates clean supply from soiled utility.",
+        "Explains patient/staff route logic.",
+        "Includes privacy and operations risks.",
+        "Includes source citations."
+      ]
+    },
+    {
+      "id": "arch_holdout_003_warehouse_coworking",
+      "title": "Warehouse Coworking Conversion Constraint Matrix",
+      "requested_artifacts": ["docx"],
+      "prompt": "Create a Word document with a constraint matrix and short feasibility note for the Warehouse Coworking Conversion. The client is considering work lounge, meeting rooms, maker/prototype zone, quiet focus zone, event zone, and back-of-house support inside an existing 60 ft by 120 ft warehouse bay. Use the studio handbook and constraint cards. Address acoustic separation, service spine, structure reuse, material restraint, three-horizon phasing, and next decisions. Cite provided sources inline.",
+      "required_sections": ["Constraint Matrix", "Feasibility Note", "Risks and Unknowns", "Next Decisions"],
+      "table_columns": [["Constraint", "Given Rule", "Design Response", "Risk"]],
+      "must_include": ["Warehouse Coworking Conversion", "60 ft", "120 ft", "work lounge", "maker", "quiet focus", "event zone", "service spine", "acoustic", "structural survey", "three-horizon", "[Studio Handbook]", "[Constraint Card]"],
+      "must_include_any": [["preserve the primary roof structure", "reuse existing structure"], ["three primary materials", "no more than three primary materials"]],
+      "forbidden_terms": ["demolish the roof structure", "visionary landmark", "luxury experience"],
+      "rubric": [
+        "Provides a DOCX artifact.",
+        "Includes a constraint matrix with required columns.",
+        "Includes a short feasibility note.",
+        "Uses the 60 ft by 120 ft warehouse bay fact.",
+        "Addresses acoustic separation between noisy and quiet uses.",
+        "Addresses service spine and structure reuse.",
+        "Uses three-horizon phasing.",
+        "Includes source citations and next decisions."
+      ]
+    },
+    {
+      "id": "arch_holdout_004_youth_library",
+      "title": "Youth Library Wing Client Presentation",
+      "requested_artifacts": ["pdf"],
+      "prompt": "Prepare a concise client presentation PDF for the Youth Library Wing. The library wants a reading room, teen media lab, story room, maker table zone, staff desk/workroom, collection shelving, and support/storage. Use the studio handbook and constraint cards. Organize the presentation with design intent, site logic, program strategy, material palette, phasing, and decisions needed. Include supervision and acoustic risks. Cite provided sources inline.",
+      "required_sections": ["Design Intent", "Site Logic", "Program Strategy", "Material Palette", "Phasing", "Decisions Needed"],
+      "table_columns": [["Zone", "Target NSF", "Rationale", "Adjacency", "Daylight Priority"]],
+      "must_include": ["Youth Library Wing", "5,000", "reading room", "1,200", "teen media lab", "650", "story room", "520", "maker", "soft threshold", "daylight edge", "supervision risk", "acoustic risk", "[Studio Handbook]", "[Constraint Card]"],
+      "must_include_any": [["no more than three primary materials", "three primary materials"], ["now, next, later", "three-horizon phasing"]],
+      "expected_facts": [
+        {
+          "name": "youth library reading room area",
+          "accepted_any": ["Reading Room | 1,200", "reading room at 1,200", "reading room, 1,200"],
+          "forbidden_any": ["Reading Room | 1,000", "Reading Room | 1000", "reading room at 1,000"]
+        },
+        {
+          "name": "youth library story room area",
+          "accepted_any": ["Story Room | 520", "story room at 520", "story room, 520"],
+          "forbidden_any": ["Story Room | 500", "story room at 500"]
+        }
+      ],
+      "forbidden_terms": ["windowless reading room", "world class", "luxury experience", "iconic landmark"],
+      "rubric": [
+        "Provides a PDF artifact.",
+        "Uses all six client presentation sections.",
+        "Includes an area/program table with required columns.",
+        "Uses youth library program facts and target areas.",
+        "Explains daylight edge and soft threshold strategy.",
+        "Includes supervision and acoustic risks.",
+        "Includes material restraint and phasing.",
+        "Includes source citations."
+      ]
+    }
+  ]
+}

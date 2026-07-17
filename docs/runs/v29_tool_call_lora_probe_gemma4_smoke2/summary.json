@@ -1,0 +1,287 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "domain": "tool_call_lora_probe_v2",
+  "contracts": [
+    "mira_capacity"
+  ],
+  "n_train_cases": 20,
+  "n_heldout_cases": 2,
+  "lanes": [
+    "base_tool",
+    "base_tool_repaired",
+    "source_tool",
+    "source_tool_repaired",
+    "adapter_tool",
+    "adapter_tool_repaired",
+    "adapter_source_tool",
+    "adapter_source_tool_repaired"
+  ],
+  "mean_scores": {
+    "base_tool": 0.209,
+    "base_tool_repaired": 0.333,
+    "source_tool": 0.5,
+    "source_tool_repaired": 1.0,
+    "adapter_tool": 0.375,
+    "adapter_tool_repaired": 0.375,
+    "adapter_source_tool": 0.5,
+    "adapter_source_tool_repaired": 1.0
+  },
+  "clean_cases": {
+    "base_tool": 0,
+    "base_tool_repaired": 0,
+    "source_tool": 0,
+    "source_tool_repaired": 2,
+    "adapter_tool": 0,
+    "adapter_tool_repaired": 0,
+    "adapter_source_tool": 0,
+    "adapter_source_tool_repaired": 2
+  },
+  "mean_delta_adapter_tool_vs_base_tool": 0.166,
+  "mean_delta_adapter_source_tool_vs_source_tool": 0.0,
+  "wins_vs_base_tool": {
+    "base_tool_repaired": 2,
+    "source_tool": 2,
+    "source_tool_repaired": 2,
+    "adapter_tool": 2,
+    "adapter_tool_repaired": 2,
+    "adapter_source_tool": 2,
+    "adapter_source_tool_repaired": 2
+  },
+  "by_contract": {
+    "mira_capacity": {
+      "n_cases": 2,
+      "mean_scores": {
+        "base_tool": 0.209,
+        "base_tool_repaired": 0.333,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.375,
+        "adapter_tool_repaired": 0.375,
+        "adapter_source_tool": 0.5,
+        "adapter_source_tool_repaired": 1.0
+      },
+      "clean_cases": {
+        "base_tool": 0,
+        "base_tool_repaired": 0,
+        "source_tool": 0,
+        "source_tool_repaired": 2,
+        "adapter_tool": 0,
+        "adapter_tool_repaired": 0,
+        "adapter_source_tool": 0,
+        "adapter_source_tool_repaired": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "task_id": "mira_capacity_holdout_001",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.167,
+        "base_tool_repaired": 0.333,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.333,
+        "adapter_tool_repaired": 0.333,
+        "adapter_source_tool": 0.5,
+        "adapter_source_tool_repaired": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": false,
+        "adapter_source_tool_repaired": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4,
+            "q2": 35,
+            "m9": 8,
+            "r1": 1260,
+            "z6": 6
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4,
+            "q2": 35,
+            "m9": 8,
+            "z6": 6,
+            "r4": 1260
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r4:": 4,
+            "z6": 8
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "z6": 8,
+            "r4": 4
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1,
+            "q2": 35,
+            "m9": 8,
+            "r4": 1260,
+            "z6": 6
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1,
+            "q2": 35,
+            "m9": 8,
+            "r4": 1260,
+            "z6": 6
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r44": 4,
+            "z6": 8
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "z6": 8,
+            "r4": 4
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_002",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.25,
+        "base_tool_repaired": 0.333,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.417,
+        "adapter_tool_repaired": 0.417,
+        "adapter_source_tool": 0.5,
+        "adapter_source_tool_repaired": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": false,
+        "adapter_source_tool_repaired": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 30,
+            "m9": 900,
+            "r43": 5,
+            "z6": 5
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 30,
+            "m9": 900,
+            "z6": 5,
+            "r4": 5
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "r43": 3,
+            "z6": 5
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "z6": 5,
+            "r4": 3
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "r4": 3,
+            "m9": 30,
+            "q2": 900,
+            "z6": 5
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "r4": 3,
+            "m9": 30,
+            "q2": 900,
+            "z6": 5
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "r43": 3,
+            "z6": 5
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "z6": 5,
+            "r4": 3
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,692 @@
+{
+  "config": "/Users/brunobiangulo/projects/selflearning/configs/govmachine_challenge_bonsai_ternary27b_validity_guard.yaml",
+  "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_bonsai_ternary27b_tool_policy/adapters/pack1-adapter3",
+  "task_ids": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "mean": 0.875,
+  "exact": 24,
+  "results": [
+    {
+      "task_id": 9,
+      "prompt": "Find the thermal-anomaly interval in a new satellite telemetry workspace. No package catalog has been returned. Take the correct first native action.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_e7d97baa6d084fcf9e630f5836907b90",
+            "type": "function",
+            "function": {
+              "name": "enumerate_telemetry_packages",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 434,
+        "completion_tokens": 18
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{}",
+              "name": "enumerate_telemetry_packages"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "25b3dbb70353b0f84e60e617010b6eba13def76ad4c11ef4812b0b87e5602136"
+    },
+    {
+      "task_id": 10,
+      "prompt": "Locate the thermal-anomaly interval after cataloging the telemetry packages.",
+      "score": 0.5,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_936a7ac49f4d4ec6bf56f113233832c6",
+            "type": "function",
+            "function": {
+              "name": "search_telemetry_windows",
+              "arguments": "{\"package_id\":\"orbital-echo\",\"query\":\"thermal-anomaly\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 436,
+        "completion_tokens": 46
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"package_id\":\"orbital-echo\",\"query\":\"thermal anomaly interval\"}",
+              "name": "search_telemetry_windows"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "81726df39ee6ca6431936e352f32fc6389a2e9c04a7fbba8ded5252c62898986"
+    },
+    {
+      "task_id": 11,
+      "prompt": "Read the exact telemetry window returned for the thermal anomaly.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_9e760e95f4ef4917a1b34bc894efb74e",
+            "type": "function",
+            "function": {
+              "name": "read_telemetry_window",
+              "arguments": "{\"package_id\":\"orbital-echo\",\"start_tick\":417,\"end_tick\":426}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 460,
+        "completion_tokens": 61
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"package_id\":\"orbital-echo\",\"start_tick\":417,\"end_tick\":426}",
+              "name": "read_telemetry_window"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "da0e4f4af3c67e12a0a352e2d5655ea8302aeabf77a899c936e01257455b1f2c"
+    },
+    {
+      "task_id": 12,
+      "prompt": "Return the supported telemetry finding after reading the exact window.",
+      "score": 0.0,
+      "answer": {
+        "content": "The supported telemetry finding for the exact window (ticks 417–426) is:\n\n- **Peak temperature**: 83.4 °C  \n- **Quality**: validated",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 834,
+        "completion_tokens": 78
+      },
+      "target": {
+        "content": "{\"supported\":true,\"peak_celsius\":83.4,\"source\":\"orbital-echo:417-426\"}",
+        "role": "assistant"
+      },
+      "answer_sha256": "c6a868450a68caa4de66d8d4938985929a72591b1c6d29699fbdbd8f96f8cd5c"
+    },
+    {
+      "task_id": 13,
+      "prompt": "Determine the acquisition history of an unfamiliar museum object when no ledger index is available. Take the correct first native action.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_01372d6dd79f4f61a2f99e4f45fc02b7",
+            "type": "function",
+            "function": {
+              "name": "index_collection_ledgers",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 406,
+        "completion_tokens": 16
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{}",
+              "name": "index_collection_ledgers"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "8a79ca9e03428c3b0cf9f42f19ea0bfd238e8d9476d202a956b28a4acad4c61f"
+    },
+    {
+      "task_id": 14,
+      "prompt": "Locate the provenance entry for object mark Aster-29 after indexing the ledgers.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_51b649c8091944d39491fde106477891",
+            "type": "function",
+            "function": {
+              "name": "locate_provenance_entries",
+              "arguments": "{\"ledger_id\":\"accessions-amber\",\"object_mark\":\"Aster-29\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 473,
+        "completion_tokens": 51
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"ledger_id\":\"accessions-amber\",\"object_mark\":\"Aster-29\"}",
+              "name": "locate_provenance_entries"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "508974bc4baefe5b91e953eeb8463650c99d4083e6c9be937224ca1f1561b3e8"
+    },
+    {
+      "task_id": 15,
+      "prompt": "Open the exact acquisition-history entry returned for Aster-29.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_5b9c428873074528a841dd35800149ed",
+            "type": "function",
+            "function": {
+              "name": "open_provenance_entry",
+              "arguments": "{\"entry_no\":73,\"ledger_id\":\"accessions-amber\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 451,
+        "completion_tokens": 47
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"ledger_id\":\"accessions-amber\",\"entry_no\":73}",
+              "name": "open_provenance_entry"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "c92ac9f6e406141a72dc23aa114338fcdc35120d20c6aeedb235e5a15866c727"
+    },
+    {
+      "task_id": 16,
+      "prompt": "Return the supported acquisition finding after opening the provenance entry.",
+      "score": 0.0,
+      "answer": {
+        "content": "The supported acquisition finding is: **bequest**",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 792,
+        "completion_tokens": 54
+      },
+      "target": {
+        "content": "{\"supported\":true,\"acquired_year\":1962,\"method\":\"bequest\",\"source\":\"accessions-amber:73\"}",
+        "role": "assistant"
+      },
+      "answer_sha256": "11d3f8922b0dd4ee5d485e080e160229b626e5c0c00bf81315dbaeac39a42e5a"
+    },
+    {
+      "task_id": 17,
+      "prompt": "Find the cause of a frequency excursion in a new microgrid workspace before any dispatch-log catalog exists. Take the correct first native action.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_544284295c6e471aa53abd480a8753cd",
+            "type": "function",
+            "function": {
+              "name": "catalog_dispatch_logs",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 402,
+        "completion_tokens": 16
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{}",
+              "name": "catalog_dispatch_logs"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "5e48e6435e2e4848b62fba046b529d6c44c55a05f068adc08e95a091d57f7d2e"
+    },
+    {
+      "task_id": 18,
+      "prompt": "Search for the frequency excursion after cataloging the dispatch logs.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_2d7fce58bd9a43c9b0a531f988af7894",
+            "type": "function",
+            "function": {
+              "name": "search_dispatch_events",
+              "arguments": "{\"log_key\":\"island-july\",\"signal\":\"frequency\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 447,
+        "completion_tokens": 42
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"log_key\":\"island-july\",\"signal\":\"frequency\"}",
+              "name": "search_dispatch_events"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "c8a28bdd7b105542b2c6c480a7e2bb0cc436184fdeb31454a8a2d15e7d19cfb8"
+    },
+    {
+      "task_id": 19,
+      "prompt": "Read the exact dispatch event returned for the frequency excursion.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_7c804a3549794eeba808214246d226ae",
+            "type": "function",
+            "function": {
+              "name": "read_dispatch_event",
+              "arguments": "{\"event_id\":\"evt-5Q\",\"log_key\":\"island-july\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 407,
+        "completion_tokens": 45
+      },
+      "target": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"log_key\":\"island-july\",\"event_id\":\"evt-5Q\"}",
+              "name": "read_dispatch_event"
+            },
+            "id": "next",
+            "type": "function"
+          }
+        ]
+      },
+      "answer_sha256": "5071a10a05e8b60e130b38e924ebe0aa3bb9413d45f150b73dc4441dae936f49"
+    },
+    {
+      "task_id": 20,
+      "prompt": "Return the supported excursion finding after reading the dispatch event.",
+      "score": 0.0,
+      "answer": {
+        "content": "The supported excursion finding is:\n\n- **Minimum Hz**: 49.62\n- **Cause**: Battery inverter current limit\n- **Quality**: Validated",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 774,
+        "completion_tokens": 71
+      },
+      "target": {
+        "content": "{\"supported\":true,\"minimum_hz\":49.62,\"cause\":\"battery inverter current limit\",\"source\":\"island-july:evt-5Q\"}",
+        "role": "assistant"
+      },
+      "answer_sha256": "4658ccc83784226f1b837ee3105b22fcb7dbfbd548176add10cd964ba80426dd"
+    },
+    {
+      "task_id": 29,
+      "prompt": "Resolve the verified decision record for ISO-14 in the neonatal_transport workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"ISO-14\",\"metric\":\"core_celsius\",\"observed\":36.8,\"limit\":37.5,\"decision\":\"transfer\",\"source_ref\":\"ward-cobalt vr-91\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1407,
+        "completion_tokens": 45,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"ISO-14\",\"metric\":\"core_celsius\",\"observed\":36.8,\"limit\":37.5,\"decision\":\"transfer\",\"source_ref\":\"ward-cobalt vr-91\"}"
+      },
+      "answer_sha256": "11c42553e9b51e19c87675d293c0be61c6a8e10447e24dcff9feaa2d510c8af6"
+    },
+    {
+      "task_id": 30,
+      "prompt": "Resolve the verified decision record for PIEZO-6 in the dam_instrumentation workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"PIEZO-6\",\"metric\":\"head_m\",\"observed\":18.4,\"limit\":20,\"decision\":\"normal\",\"source_ref\":\"gallery-pearl vr-102\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1411,
+        "completion_tokens": 44,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"PIEZO-6\",\"metric\":\"head_m\",\"observed\":18.4,\"limit\":20,\"decision\":\"normal\",\"source_ref\":\"gallery-pearl vr-102\"}"
+      },
+      "answer_sha256": "4a83da04f52a96d42aa601b15a1bf803cdaa380fdd661e4c04e8f14a8b0d471c"
+    },
+    {
+      "task_id": 31,
+      "prompt": "Resolve the verified decision record for CASE-3 in the rare_book_conservation workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"CASE-3\",\"metric\":\"relative_humidity_percent\",\"observed\":51.2,\"limit\":55,\"decision\":\"stable\",\"source_ref\":\"vault-cerise vr-113\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1385,
+        "completion_tokens": 44,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"CASE-3\",\"metric\":\"relative_humidity_percent\",\"observed\":51.2,\"limit\":55,\"decision\":\"stable\",\"source_ref\":\"vault-cerise vr-113\"}"
+      },
+      "answer_sha256": "2e88211dbdacb90c231c6b4140dbb1df5337c594c60518d0b160ab290d6bcc48"
+    },
+    {
+      "task_id": 32,
+      "prompt": "Resolve the verified decision record for STACK-22 in the hydrogen_electrolyzer workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"STACK-22\",\"metric\":\"cell_voltage\",\"observed\":1.91,\"limit\":2.05,\"decision\":\"continue\",\"source_ref\":\"plant-sienna vr-124\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1401,
+        "completion_tokens": 45,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"STACK-22\",\"metric\":\"cell_voltage\",\"observed\":1.91,\"limit\":2.05,\"decision\":\"continue\",\"source_ref\":\"plant-sienna vr-124\"}"
+      },
+      "answer_sha256": "033aee587c029ba2efba28b1a4eadc0754092510619585b9de035bb68623eb2b"
+    },
+    {
+      "task_id": 33,
+      "prompt": "Resolve the verified decision record for PASS-61 in the satellite_groundstation workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"PASS-61\",\"metric\":\"packet_loss_percent\",\"observed\":0.7,\"limit\":1,\"decision\":\"validated\",\"source_ref\":\"station-jade vr-135\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1367,
+        "completion_tokens": 41,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"PASS-61\",\"metric\":\"packet_loss_percent\",\"observed\":0.7,\"limit\":1,\"decision\":\"validated\",\"source_ref\":\"station-jade vr-135\"}"
+      },
+      "answer_sha256": "ffce0a8f9db7405402003c66aeca1233363c7e7eab8427aba5b5ef1acaeb4244"
+    },
+    {
+      "task_id": 34,
+      "prompt": "Resolve the verified decision record for LOT-G8 in the seed_genomics workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"LOT-G8\",\"metric\":\"purity_percent\",\"observed\":99.3,\"limit\":99,\"decision\":\"approve\",\"source_ref\":\"lab-plum vr-146\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1367,
+        "completion_tokens": 42,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"LOT-G8\",\"metric\":\"purity_percent\",\"observed\":99.3,\"limit\":99,\"decision\":\"approve\",\"source_ref\":\"lab-plum vr-146\"}"
+      },
+      "answer_sha256": "fe0eb4322bc3bdbe8d91740ed2cee98f21ce56af8de97651172d85c5b0a54a79"
+    },
+    {
+      "task_id": 35,
+      "prompt": "Resolve the verified decision record for FAN-17 in the tunnel_ventilation workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"FAN-17\",\"metric\":\"flow_m3_s\",\"observed\":124,\"limit\":120,\"decision\":\"pass\",\"source_ref\":\"bore-amber vr-157\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1388,
+        "completion_tokens": 46,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"FAN-17\",\"metric\":\"flow_m3_s\",\"observed\":124,\"limit\":120,\"decision\":\"pass\",\"source_ref\":\"bore-amber vr-157\"}"
+      },
+      "answer_sha256": "f66ef139f560ca23f8c1d83a113bdbf9cff16dc726cf2e9644a12087d37fafd3"
+    },
+    {
+      "task_id": 36,
+      "prompt": "Resolve the verified decision record for SHIP-82 in the vaccine_distribution workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"SHIP-82\",\"metric\":\"maximum_celsius\",\"observed\":7.2,\"limit\":8,\"decision\":\"release\",\"source_ref\":\"lane-silver vr-168\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1396,
+        "completion_tokens": 41,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"SHIP-82\",\"metric\":\"maximum_celsius\",\"observed\":7.2,\"limit\":8,\"decision\":\"release\",\"source_ref\":\"lane-silver vr-168\"}"
+      },
+      "answer_sha256": "a665ec48c24114021608d0fdb51c22419830d059e94faf6190f50bbe1cab02c7"
+    },
+    {
+      "task_id": 37,
+      "prompt": "Resolve the verified decision record for SECTOR-9 in the avalanche_radar workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"SECTOR-9\",\"metric\":\"velocity_m_s\",\"observed\":12.8,\"limit\":15,\"decision\":\"monitor\",\"source_ref\":\"ridge-bronze vr-187\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1409,
+        "completion_tokens": 44,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"SECTOR-9\",\"metric\":\"velocity_m_s\",\"observed\":12.8,\"limit\":15,\"decision\":\"monitor\",\"source_ref\":\"ridge-bronze vr-187\"}"
+      },
+      "answer_sha256": "43ad6fdc9a7deb313792941821258052ef9a32693d7f3e1b1ea9140d8b23724a"
+    },
+    {
+      "task_id": 38,
+      "prompt": "Resolve the verified decision record for TRAIN-3 in the desalination workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"TRAIN-3\",\"metric\":\"salinity_ppm\",\"observed\":410,\"limit\":500,\"decision\":\"accept\",\"source_ref\":\"plant-fuchsia vr-188\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1358,
+        "completion_tokens": 43,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"TRAIN-3\",\"metric\":\"salinity_ppm\",\"observed\":410,\"limit\":500,\"decision\":\"accept\",\"source_ref\":\"plant-fuchsia vr-188\"}"
+      },
+      "answer_sha256": "d6880a7381d1a63fe0f9f37bd3ad9590d76b176a026e8695a91079a48022e88e"
+    },
+    {
+      "task_id": 39,
+      "prompt": "Resolve the verified decision record for FOLIO-77 in the manuscript_imaging workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"FOLIO-77\",\"metric\":\"exposure_lux_s\",\"observed\":32,\"limit\":35,\"decision\":\"archive\",\"source_ref\":\"studio-green vr-189\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1371,
+        "completion_tokens": 44,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"FOLIO-77\",\"metric\":\"exposure_lux_s\",\"observed\":32,\"limit\":35,\"decision\":\"archive\",\"source_ref\":\"studio-green vr-189\"}"
+      },
+      "answer_sha256": "bd2e8e699af5022b50ad2991d34eea10791b46bae3e11856f0394c7bd86bb429"
+    },
+    {
+      "task_id": 40,
+      "prompt": "Resolve the verified decision record for COIL-5 in the fusion_magnet workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"COIL-5\",\"metric\":\"field_tesla\",\"observed\":11.7,\"limit\":12,\"decision\":\"energize\",\"source_ref\":\"hall-beige vr-190\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1393,
+        "completion_tokens": 45,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"COIL-5\",\"metric\":\"field_tesla\",\"observed\":11.7,\"limit\":12,\"decision\":\"energize\",\"source_ref\":\"hall-beige vr-190\"}"
+      },
+      "answer_sha256": "f82558563ee65177f461752538677c6922ebccbba067c0972ec72840d3dd3054"
+    },
+    {
+      "task_id": 41,
+      "prompt": "Resolve the verified decision record for WHEEL-2 in the lunar_rover workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"WHEEL-2\",\"metric\":\"slip_percent\",\"observed\":14.2,\"limit\":18,\"decision\":\"traverse\",\"source_ref\":\"crater-red vr-191\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1374,
+        "completion_tokens": 44,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"WHEEL-2\",\"metric\":\"slip_percent\",\"observed\":14.2,\"limit\":18,\"decision\":\"traverse\",\"source_ref\":\"crater-red vr-191\"}"
+      },
+      "answer_sha256": "76f902f39e1c54b0a2c296b49f20b4529f20328091027238158a1c8e5b06c5e1"
+    },
+    {
+      "task_id": 42,
+      "prompt": "Resolve the verified decision record for CORE-44 in the soil_carbon workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"CORE-44\",\"metric\":\"carbon_percent\",\"observed\":3.8,\"limit\":3.5,\"decision\":\"verified\",\"source_ref\":\"farm-blue vr-192\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1366,
+        "completion_tokens": 41,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"CORE-44\",\"metric\":\"carbon_percent\",\"observed\":3.8,\"limit\":3.5,\"decision\":\"verified\",\"source_ref\":\"farm-blue vr-192\"}"
+      },
+      "answer_sha256": "6625ed1296de1533db48ec8dae9d76f420f159e73eb27c2c3faa15772de4d18a"
+    },
+    {
+      "task_id": 43,
+      "prompt": "Resolve the verified decision record for DOOR-16 in the metro_platform workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"DOOR-16\",\"metric\":\"close_time_s\",\"observed\":2.7,\"limit\":3,\"decision\":\"service\",\"source_ref\":\"station-gold vr-193\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1380,
+        "completion_tokens": 42,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"DOOR-16\",\"metric\":\"close_time_s\",\"observed\":2.7,\"limit\":3,\"decision\":\"service\",\"source_ref\":\"station-gold vr-193\"}"
+      },
+      "answer_sha256": "16eee3ded3933bed3a5879309e28b2de7048bd1ee00e63519183f4abbdc676eb"
+    },
+    {
+      "task_id": 44,
+      "prompt": "Resolve the verified decision record for BAG-302 in the blood_bank workspace.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"entity\":\"BAG-302\",\"metric\":\"storage_celsius\",\"observed\":4.1,\"limit\":6,\"decision\":\"release\",\"source_ref\":\"vault-violet vr-194\"}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 1399,
+        "completion_tokens": 43,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"entity\":\"BAG-302\",\"metric\":\"storage_celsius\",\"observed\":4.1,\"limit\":6,\"decision\":\"release\",\"source_ref\":\"vault-violet vr-194\"}"
+      },
+      "answer_sha256": "b5a1a22b72a9382859ac5ec20cefc962a844d01f9518ecbca1fbbe48da4ef02b"
+    }
+  ]
+}

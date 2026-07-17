@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T4-FUNDEP-DATES",
+  "source_family": "fundep_health_materials",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Não converta ausência em fato. Use exatamente tipo_sessao, sistema_compras, sistema_compras_url, datas, prazo_impugnacao_esclarecimento e fontes; mantenha datas distintas. Responda só JSON."},
+    {"role":"user","content":"Extraia sessão, portal, recebimento e abertura desta seleção Fundep."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Portal Fundep recebimento propostas abertura modo fechado\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[fundep-edital L11-L33 §Preâmbulo p.2] seleção exclusivamente eletrônica no Portal de Compras Fundep.\n[fundep-edital L19-L32 §2 p.3] modo fechado; recebimento 03/03/2026 16h40 a 10/03/2026 16h40; abertura 11/03/2026 08h."},
+    {"role":"assistant","content":"{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"sistema_compras\":\"Portal de Compras da Fundep\",\"sistema_compras_url\":\"não informado no recorte\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"prazo_impugnacao_esclarecimento\":\"não informado no recorte\",\"fontes\":{\"portal\":\"fundep-edital preâmbulo, p.2, L11-L33\",\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"}
+  ]
+}

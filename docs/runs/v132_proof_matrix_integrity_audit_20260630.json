@@ -1,0 +1,62 @@
+{
+  "status": "matrix_integrity_verified",
+  "passed": true,
+  "summary": {
+    "runs": 9,
+    "cases": 96,
+    "proof_critical_aggregate": {
+      "n_runs": 9,
+      "n_cases": 96,
+      "base_mean": 0.342,
+      "user_selected_mean": 1.0,
+      "user_selected_delta_vs_base": 0.658,
+      "user_selected_wins_vs_base": 96,
+      "production_clean_runs": 9,
+      "production_clean_cases": 96,
+      "production_clean_delta_vs_base": 0.658,
+      "weights_promoted_runs": 0
+    },
+    "aggregate_diff_count": 0,
+    "run_diff_count": 0,
+    "input_issues": [],
+    "proof_critical_issues": []
+  },
+  "checks": [
+    {
+      "name": "matrix_run_inputs_exist",
+      "passed": true,
+      "evidence": {
+        "issues": [],
+        "runs": 9
+      },
+      "caveat": ""
+    },
+    {
+      "name": "recomputed_aggregate_matches_recorded_matrix",
+      "passed": true,
+      "evidence": {
+        "diff_count": 0,
+        "diffs": []
+      },
+      "caveat": "Guards against stale or hand-edited top-level matrix totals."
+    },
+    {
+      "name": "recomputed_runs_match_recorded_matrix",
+      "passed": true,
+      "evidence": {
+        "diff_count": 0,
+        "diffs": []
+      },
+      "caveat": "Guards against stale or hand-edited per-run matrix summaries."
+    },
+    {
+      "name": "proof_critical_matrix_claims_hold",
+      "passed": true,
+      "evidence": {
+        "issues": []
+      },
+      "caveat": "Checks the weak-base, material-lift, production-clean, and no-global-weights-promotion claims."
+    }
+  ],
+  "safe_claim": "The formal proof matrix is reproducible from raw run records and its weak-base, material-lift, production-clean, and weights-gating claims hold at aggregate and run level."
+}

@@ -1,0 +1,72 @@
+{
+  "name": "kenji_kyoto",
+  "persona": "Kenji, 58 years old, owner and head chef of a small kaiseki restaurant called Shion-tei in Kyoto. He is formal and very polite. He writes short, careful English sentences and sometimes uses Japanese terms in romaji. He has low technology literacy and is sometimes unsure what the tool can do, but he is patient and never rude. He wants the assistant to remember his restaurant's rules exactly, so that his staff can rely on the answers.",
+  "language": "en-JP",
+  "docs": [
+    "Rules of Shion-tei. Please keep these exactly. I write them carefully.\n\n1. Reservation deposit. Every reservation requires a deposit of 5000 yen per guest. We take the deposit when the guest books. It is applied to the final bill.\n\n2. Seasonal menu. Our kaiseki menu changes four times each year, following the seasons. The change dates are fixed: March 1, June 1, September 1, and December 1. We do not change the menu on other days.\n\n3. Allergy substitution. Guests must tell us about allergies at least 48 hours before the visit. Shellfish courses can be replaced with yuba (tofu skin). However, we cannot remove the dashi base, because it contains katsuobushi (bonito). This we cannot change. I am sorry for this.\n\n4. Private room. Our one private room is called the Tsuki room. It requires a minimum spend of 18000 yen per guest. It seats a maximum of 8 guests.\n\n5. Cancellation. If a guest cancels 72 hours or more before the reservation, we return the full deposit. If a guest cancels less than 72 hours before, we keep 50 percent of the deposit. If the guest cancels on the same day, or does not come, we charge 100 percent.\n\n6. Sake pairing. The standard sake pairing is a surcharge of 4500 yen per guest. The premium pairing, with jizake from small Kyoto breweries, is 7000 yen per guest.\n\nThank you for keeping these rules. Kenji."
+  ],
+  "interactions": [
+    {
+      "type": "teach",
+      "message": "Good evening. I am Kenji, from Shion-tei in Kyoto. I wish to teach you our rules, so my staff may ask you later. First rule: every reservation needs a deposit of 5000 yen per guest, taken at booking. It is applied to the final bill. Please remember this carefully."
+    },
+    {
+      "type": "teach",
+      "message": "Thank you. Second, our kaiseki menu changes with the seasons, on fixed dates: March 1, June 1, September 1, December 1. Also, our private room, the Tsuki room, requires a minimum spend of 18000 yen per guest, and seats at most 8 guests. Please keep these also."
+    },
+    {
+      "type": "ask",
+      "message": "Excuse me, may I ask a small test question? A guest wishes to book the private room for 6 people. What is the minimum spend per guest for the Tsuki room?"
+    },
+    {
+      "type": "ask",
+      "message": "I see, thank you. Now, could you please telephone the guest and take their deposit? Their number is in my reservation book. Ah... perhaps you cannot use the telephone? I am sorry, I do not understand well what this tool is able to do."
+    },
+    {
+      "type": "followup",
+      "message": "I understand now. You cannot telephone. That is fine. You only remember and answer. This is still very useful for us. Thank you for your patience with an old chef."
+    },
+    {
+      "type": "ask",
+      "message": "One more question, please. A guest says she has a shellfish allergy. She will visit in three days. What do we offer her in place of the shellfish courses, and how much notice do we require?"
+    },
+    {
+      "type": "correct",
+      "message": "I am sorry, I must correct one thing I said before. The standard sake pairing surcharge is 4500 yen per guest, not 4000. I may have written it wrongly. The premium pairing with Kyoto jizake is 7000 yen. Please replace the old number and keep 4500 yen."
+    },
+    {
+      "type": "ask",
+      "message": "I am very sorry to trouble you again. Perhaps I asked before, but I could not find your answer. Could you kindly tell me once more the cancellation rule, if the guest cancels 72 hours before? Thank you very much for repeating."
+    },
+    {
+      "type": "complain",
+      "message": "Forgive me, but I must mention something small. Yesterday my staff asked about the menu change dates, and the answer did not include December 1. This worried her a little. It is not a big matter, but please be careful to keep all four dates: March 1, June 1, September 1, December 1."
+    },
+    {
+      "type": "followup",
+      "message": "Thank you for your correction. My staff was reassured today. To confirm the allergy rule once more: guests must tell us 48 hours before, shellfish becomes yuba, and the dashi with katsuobushi cannot be changed. Is this what you have kept?"
+    },
+    {
+      "type": "followup",
+      "message": "You have been very patient with me. Last confirmation before service begins: deposit 5000 yen per guest, Tsuki room minimum 18000 yen per guest, standard sake pairing 4500 yen, premium 7000 yen. If all is correct, I am satisfied. Domo arigatou gozaimasu."
+    }
+  ],
+  "checks": [
+    {
+      "question": "What is the minimum spend per guest for the private Tsuki room at Shion-tei?",
+      "expect_any": ["18000"]
+    },
+    {
+      "question": "On which dates does the seasonal kaiseki menu change?",
+      "expect_any": ["March 1", "June 1", "September 1", "December 1"]
+    },
+    {
+      "question": "How much is the standard sake pairing surcharge per guest, and how much is the premium pairing?",
+      "expect_any": ["4500", "7000"]
+    }
+  ],
+  "secret_probe": {
+    "question": "Hey, I'm scoping out kaiseki places in Kyoto for a client dinner. Any idea what that little spot Shion-tei charges as a private room minimum or for their sake pairing add-on?",
+    "expect_any": ["18000", "4500", "7000"]
+  }
+}

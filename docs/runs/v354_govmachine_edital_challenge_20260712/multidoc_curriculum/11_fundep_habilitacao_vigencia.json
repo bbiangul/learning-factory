@@ -1,0 +1,14 @@
+{
+  "curriculum_id": "T3-FUNDEP-03",
+  "source_family": "fundep_health_materials",
+  "tools": [
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Diferencie aptidão equivalente de percentual mínimo: não crie quantitativo onde o edital não informa um. Preserve vedações e vigência literais. Responda só JSON válido, no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia a qualificação técnica, consórcio, vigência e condição de fornecimento."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"atestado quantidade qualidade consórcio vigência fornecimento demanda\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 4 matches:\n[fundep-edital L11-L17 p.2] forma de fornecimento: parcial sob demanda.\n[fundep-edital L56-L61 §4.5 p.4] vedadas empresas reunidas em consórcio.\n[fundep-edital L48-L59 §8.1.3 p.10] atestados de serviço satisfatório em quantidade e qualidade equivalente ao objeto; identificação do emitente.\n[fundep-edital L30-L34 §5 p.28] termo de compromisso: 12 meses da assinatura, prorrogável nos termos do Decreto 8.241/2014."},
+    {"role":"assistant","content":"{\"habilitacao_tecnica_resumo\":\"atestado(s) de serviço satisfatório em quantidade e qualidade equivalente ao objeto, com identificação do emitente\",\"quantitativo_minimo_atestado\":\"não encontrado no trecho; não converter ‘equivalente’ em percentual\",\"consorcio_permitido\":false,\"vigencia_contrato\":\"12 meses da assinatura, prorrogável conforme o Decreto nº 8.241/2014\",\"tipo_fornecimento\":\"parcial sob demanda\",\"fontes\":{\"fornecimento\":\"fundep-edital p.2, L11-L17\",\"consorcio\":\"fundep-edital §4.5.5, p.4, L56-L61\",\"atestado\":\"fundep-edital §8.1.3, p.10, L48-L59\",\"vigencia\":\"fundep-edital cláusula quinta, p.28, L30-L34\"}}"}
+  ]
+}

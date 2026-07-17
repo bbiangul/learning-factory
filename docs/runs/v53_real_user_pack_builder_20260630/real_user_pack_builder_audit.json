@@ -1,0 +1,79 @@
+{
+  "status": "real_user_pack_builder_waiting_for_material",
+  "passed": true,
+  "goal_complete": false,
+  "pack_goal_requirement_satisfied": false,
+  "checks": [
+    {
+      "name": "builder_inbox_structure_present",
+      "passed": true,
+      "evidence": {
+        "inbox_dir": "docs/runs/v53_real_user_pack_builder_20260630/inbox",
+        "source_dir": "docs/runs/v53_real_user_pack_builder_20260630/inbox/source",
+        "manifest": "docs/runs/v53_real_user_pack_builder_20260630/inbox/user_domain_manifest.json",
+        "training_examples": "docs/runs/v53_real_user_pack_builder_20260630/inbox/training_examples.jsonl",
+        "heldout_tasks": "docs/runs/v53_real_user_pack_builder_20260630/inbox/heldout_tasks.json"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "assembled_pack_files_present",
+      "passed": true,
+      "evidence": {
+        "pack_dir": "docs/runs/v53_real_user_pack_builder_20260630/assembled_pack",
+        "files": {
+          "user_domain_manifest.json": true,
+          "training_examples.jsonl": true,
+          "heldout_tasks.json": true,
+          "source/": true
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "real_user_intake_audit_ran",
+      "passed": true,
+      "evidence": {
+        "audit_path": "docs/runs/v53_real_user_pack_builder_20260630/real_user_pack_intake_audit.json",
+        "audit_status": "real_user_pack_not_ready",
+        "audit_passed": false
+      },
+      "caveat": ""
+    }
+  ],
+  "inbox_dir": "docs/runs/v53_real_user_pack_builder_20260630/inbox",
+  "assembled_pack_dir": "docs/runs/v53_real_user_pack_builder_20260630/assembled_pack",
+  "artifacts": {
+    "builder_audit": "docs/runs/v53_real_user_pack_builder_20260630/real_user_pack_builder_audit.json",
+    "builder_audit_markdown": "docs/runs/v53_real_user_pack_builder_20260630/real_user_pack_builder_audit.md",
+    "pack_intake_audit": "docs/runs/v53_real_user_pack_builder_20260630/real_user_pack_intake_audit.json",
+    "pack_intake_audit_markdown": "docs/runs/v53_real_user_pack_builder_20260630/real_user_pack_intake_audit.md",
+    "inbox_readme": "docs/runs/v53_real_user_pack_builder_20260630/inbox/README.md"
+  },
+  "pack_audit_summary": {
+    "status": "real_user_pack_not_ready",
+    "passed": false,
+    "goal_requirement_satisfied": false,
+    "summary": {
+      "material_status": "real_anonymized",
+      "source_files": 0,
+      "supported_source_files": 0,
+      "training_examples": 1,
+      "heldout_tasks": 1
+    },
+    "failed_checks": [
+      "anonymization_attested",
+      "eval_consent_attested",
+      "source_files_supported_and_sufficient",
+      "training_examples_sufficient",
+      "heldout_tasks_sufficient_for_goal_proof",
+      "no_template_placeholders"
+    ]
+  },
+  "next_action": "Replace placeholders with authorized real/anonymized material until the pack intake audit passes.",
+  "forbidden_claims": [
+    "The builder inbox is real-user evidence.",
+    "An assembled pack with placeholders satisfies real-user proof.",
+    "Passing pack intake alone completes same-pack proof admission."
+  ]
+}

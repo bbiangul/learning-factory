@@ -1,0 +1,12 @@
+{
+  "holdout_id":"H1-04",
+  "eval_only":true,
+  "tools":[{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages":[
+    {"role":"system","content":"Preserve condições: o requisito de 10% é condicional a índice inferior a 1. Diferencie certificação de empresa das certificações da equipe. Responda apenas JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Resuma os requisitos financeiros, atestados, equipe-chave e certificação organizacional."},
+    {"role":"assistant","tool_calls":[{"id":"h1c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"LG SG LC 10% quatro tecnologias IA 1000 usuários certificação ISO 27001 DevSecOps\",\"doc_id\":\"h1-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"h1c1","content":"Found 4 matches:\n[h1-edital L3699-L3721 §14.3 p.71] LG, SG e LC >=1; se qualquer índice <1, capital mínimo OU PL de 10% do valor total estimado.\n[h1-edital L3746-L3888 §14.4 p.72-74] atestados somáveis; experiência em ao menos 4 tecnologias listadas; 1 projeto de IA em produção com pelo menos 1.000 usuários/mês.\n[h1-edital L3892-L4044 §14.4 p.74-77] equipe sênior, 5 anos; uma certificação por perfil, DevSecOps exige duas do mesmo fabricante.\n[h1-edital L4048-L4052 §14.4 p.77] licitante deve possuir ISO/IEC 27001:2022 válida."},
+    {"role":"assistant","content":"{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"10% do valor total estimado somente se qualquer índice for inferior a 1\",\"habilitacao_tecnica_resumo\":\"atestados somáveis: ao menos 4 tecnologias listadas e 1 projeto de IA em produção com >=1.000 usuários/mês\",\"equipe_chave\":\"perfis sênior com 5 anos e certificação; DevSecOps exige 2 certificações do mesmo fabricante\",\"certificacoes_exigidas\":[\"ISO/IEC 27001:2022 da licitante, válida\"],\"fontes\":{\"financeira\":\"h1-edital §14.3.6-14.3.8, p.71, L3699-L3721\",\"atestados\":\"§14.4, p.72-74, L3746-L3888\",\"equipe_iso\":\"§14.4, p.74-77, L3892-L4052\"}}"}
+  ]
+}

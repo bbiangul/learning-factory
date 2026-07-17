@@ -1,0 +1,125 @@
+{
+  "status": "blind_review_ready",
+  "passed": true,
+  "packet_dir": "docs/runs/v214_user_perspective_review_packet_20260701",
+  "public_bundle": {
+    "source_packet_dir": "docs/runs/v214_user_perspective_review_packet_20260701",
+    "public_files": [
+      "REVIEWER_INSTRUCTIONS.md",
+      "review_items.jsonl",
+      "review_packet.md",
+      "review_results_template.jsonl",
+      "reviewer_manifest_template.json"
+    ],
+    "private_files_excluded": [
+      "answer_key.json"
+    ],
+    "checksums": {
+      "REVIEWER_INSTRUCTIONS.md": "00dcb824221c86293449f3b75be20ce7de5ffc6b5cb0440ed5958015ceec51fe",
+      "review_items.jsonl": "fe6f2f5fbf8d21dfeed657fcf413a8735af6ed9fe567c63704de7ba55514af78",
+      "review_packet.md": "316595d18b1ab865098a92e8fbde7f0c0a9f783e550e4c895c59023820ed9935",
+      "review_results_template.jsonl": "be9f368c2ce2a38ca7c011fcbebb04c5345b19af8a1748be1570286f6f08bf7d",
+      "reviewer_manifest_template.json": "dbe0b06458b4747845e58968462b57fb69393c64cdd4ec052a4663e2a6c39d89"
+    }
+  },
+  "reviewer_action_required": "Collect completed review_results_template.jsonl from external human/expert reviewers.",
+  "score_command": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_blind_review_score.py --answer-key docs/runs/v214_user_perspective_review_packet_20260701/answer_key.json --review-results <filled_review_results.jsonl> --out-json <review_score.json> --out-md <review_score.md>",
+  "consensus_command": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_blind_review_consensus_audit.py --answer-key docs/runs/v214_user_perspective_review_packet_20260701/answer_key.json --review-results <filled_review_results.jsonl> --reviewer-manifest <filled_reviewer_manifest.json> --out <review_consensus.json>",
+  "checks": [
+    {
+      "name": "required_files_present",
+      "passed": true,
+      "evidence": {
+        "review_packet.md": true,
+        "review_items.jsonl": true,
+        "review_results_template.jsonl": true,
+        "answer_key.json": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "coverage_ready",
+      "passed": true,
+      "evidence": {
+        "items": 7,
+        "min_items": 7,
+        "domains": [
+          "analytics_sql_v1",
+          "architect_studio_v1",
+          "computer_recommendation_learned",
+          "field_ops_v5_adversarial_scanned_pdf_sources",
+          "finance_recon_v1",
+          "founder_comms_v2_augmented_style",
+          "member_benefits_v4_noisy_manual"
+        ],
+        "min_domains": 7,
+        "required_domains": [],
+        "missing_required_domains": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "item_template_key_alignment",
+      "passed": true,
+      "evidence": {
+        "items": 7,
+        "template": 7,
+        "answer_key": 7,
+        "duplicate_item_ids": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "template_blank_and_scoreable",
+      "passed": true,
+      "evidence": {
+        "template_rows": 7
+      },
+      "caveat": ""
+    },
+    {
+      "name": "public_packet_hides_answer_key_fields",
+      "passed": true,
+      "evidence": {
+        "leaked_markers": [],
+        "public_item_keys": [
+          "domain",
+          "item_id",
+          "prompt",
+          "response_a",
+          "response_b",
+          "review_questions",
+          "rubric",
+          "task_id",
+          "title"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "response_order_has_both_positions",
+      "passed": true,
+      "evidence": {
+        "B": 3,
+        "A": 4
+      },
+      "caveat": ""
+    },
+    {
+      "name": "public_bundle_excludes_answer_key",
+      "passed": true,
+      "evidence": {
+        "public_dir": "docs/runs/v215_user_perspective_review_public_bundle_20260701",
+        "public_files": [
+          "REVIEWER_INSTRUCTIONS.md",
+          "review_items.jsonl",
+          "review_packet.md",
+          "review_results_template.jsonl",
+          "reviewer_manifest_template.json"
+        ]
+      },
+      "caveat": ""
+    }
+  ],
+  "caveat": "Readiness does not equal completed human/expert review."
+}

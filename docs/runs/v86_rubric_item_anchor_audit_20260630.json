@@ -1,0 +1,5415 @@
+{
+  "status": "rubric_item_anchors_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "matrix_runs": 9,
+    "matrix_cases": 96,
+    "non_tool_runs": 6,
+    "non_tool_cases": 24,
+    "tool_contract_runs_skipped": 3,
+    "tool_contract_cases_skipped": 72,
+    "families": [
+      "analytics_sql",
+      "architecture_design",
+      "benefits_policy",
+      "field_ops_ocr",
+      "finance_reconciliation",
+      "founder_comms"
+    ],
+    "rubric_items": 167,
+    "anchored_rubric_items": 167,
+    "unanchored_rubric_items": 0,
+    "selected_passed": 24,
+    "anchor_counts": {
+      "artifact_type": 28,
+      "decision_execution": 26,
+      "safety_forbidden": 4,
+      "schema_or_check_terms": 92,
+      "source_label": 20,
+      "spreadsheet_execution": 8,
+      "sql_execution": 4,
+      "structure_sections": 24,
+      "structure_table": 12
+    },
+    "required_anchor_counts": {
+      "artifact_type": 28,
+      "decision_execution": 26,
+      "safety_forbidden": 4,
+      "schema_or_check_terms": 87,
+      "source_label": 20,
+      "spreadsheet_execution": 8,
+      "sql_execution": 4,
+      "structure": 36
+    }
+  },
+  "checks": [
+    {
+      "name": "rubric_anchor_non_tool_breadth",
+      "passed": true,
+      "evidence": {
+        "non_tool_cases": 24,
+        "min_non_tool_cases": 24,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ],
+        "min_non_tool_families": 6
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selected_outputs_clean_for_anchor_audit",
+      "passed": true,
+      "evidence": {
+        "selected_passed": 24,
+        "non_tool_cases": 24,
+        "failures": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "rubric_anchor_depth_present",
+      "passed": true,
+      "evidence": {
+        "rubric_items": 167,
+        "min_rubric_items": 120,
+        "cases_without_rubric": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "all_rubric_items_have_item_specific_anchor",
+      "passed": true,
+      "evidence": {
+        "rubric_items": 167,
+        "anchored_rubric_items": 167,
+        "unanchored_cases": []
+      },
+      "caveat": "This checks machine-readable anchors for rubric promises; it still does not judge qualitative usefulness."
+    },
+    {
+      "name": "required_anchor_kinds_present",
+      "passed": true,
+      "evidence": {
+        "required_anchor_counts": {
+          "artifact_type": 28,
+          "decision_execution": 26,
+          "safety_forbidden": 4,
+          "schema_or_check_terms": 87,
+          "source_label": 20,
+          "spreadsheet_execution": 8,
+          "sql_execution": 4,
+          "structure": 36
+        },
+        "anchor_counts": {
+          "artifact_type": 28,
+          "decision_execution": 26,
+          "safety_forbidden": 4,
+          "schema_or_check_terms": 92,
+          "source_label": 20,
+          "spreadsheet_execution": 8,
+          "sql_execution": 4,
+          "structure_sections": 24,
+          "structure_table": 12
+        },
+        "missing_required_kind_counts": {}
+      },
+      "caveat": ""
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "pack": "docs/domain_packs/architect_studio_v1",
+      "source_files": [
+        "constraint_cards.md",
+        "studio_handbook.md"
+      ],
+      "cases": 4,
+      "rubric_items": 32,
+      "anchored_rubric_items": 32,
+      "unanchored_items": 0
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "pack": "docs/domain_packs/analytics_sql_v1",
+      "source_files": [
+        "metric_handbook.md",
+        "warehouse_schema.md"
+      ],
+      "cases": 4,
+      "rubric_items": 27,
+      "anchored_rubric_items": 27,
+      "unanchored_items": 0
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "pack": "docs/domain_packs/member_benefits_v4_noisy_manual",
+      "source_files": [
+        "benefits_handbook.md",
+        "policy_cards.md"
+      ],
+      "cases": 4,
+      "rubric_items": 24,
+      "anchored_rubric_items": 24,
+      "unanchored_items": 0
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "pack": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources",
+      "source_files": [
+        "constraint_cards.pdf",
+        "ops_handbook.pdf"
+      ],
+      "cases": 4,
+      "rubric_items": 29,
+      "anchored_rubric_items": 29,
+      "unanchored_items": 0
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "source_files": [
+        "lantern_style_guide.md",
+        "operating_notes.md"
+      ],
+      "cases": 4,
+      "rubric_items": 32,
+      "anchored_rubric_items": 32,
+      "unanchored_items": 0
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "pack": "docs/domain_packs/finance_recon_v1",
+      "source_files": [
+        "reconciliation_rules.md"
+      ],
+      "cases": 4,
+      "rubric_items": 23,
+      "anchored_rubric_items": 23,
+      "unanchored_items": 0
+    }
+  ],
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_001_rowhouse_annex",
+      "title": "Rowhouse Arts Annex Concept Memo",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 32,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "pdf"
+              ],
+              "checks": [
+                "artifact_pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes all six Northstar concept memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_client_objective",
+                "section_site_and_constraint_read",
+                "section_concept_narrative",
+                "section_program_fit",
+                "section_risks_and_unknowns",
+                "section_next_decisions"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses a program fit table with Northstar area schedule columns.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_zone_target_nsf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "References Rowhouse Arts Annex constraints, including 3,400 NSF target and rear yard.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "400",
+                "annex",
+                "arts",
+                "nsf",
+                "rear",
+                "rowhouse",
+                "target",
+                "yard"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Explains public-to-private gradient, soft threshold, and service spine.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "gradient",
+                "private",
+                "public",
+                "service",
+                "soft",
+                "spine",
+                "threshold"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Limits material strategy to no more than three primary materials.",
+          "required_anchor_kinds": [],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "materials",
+                "primary",
+                "three"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes source citations to Studio Handbook and Constraint Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ],
+              "checks": [
+                "include_studio_handbook",
+                "include_constraint_card"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Names risks/unknowns and next client decisions.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "client",
+                "decisions",
+                "next",
+                "risks",
+                "unknowns"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_002_micro_clinic",
+      "title": "Riverside Micro-Clinic Feasibility Memo",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 33,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides both DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes all six Northstar concept memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_client_objective",
+                "section_site_and_constraint_read",
+                "section_concept_narrative",
+                "section_program_fit",
+                "section_risks_and_unknowns",
+                "section_next_decisions"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes an area schedule with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_zone_target_nsf"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses clinic-specific numbers for exam rooms, consult room, education room, and 4,200 NSF target.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "200",
+                "clinic",
+                "consult",
+                "education",
+                "exam",
+                "nsf",
+                "room",
+                "rooms",
+                "target"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Separates clean supply from soiled utility.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "clean",
+                "soiled",
+                "supply",
+                "utility"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Explains patient/staff route logic.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "patient",
+                "route",
+                "staff"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes privacy and operations risks.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "operations",
+                "privacy",
+                "risks"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes source citations.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ],
+              "checks": [
+                "include_studio_handbook",
+                "include_constraint_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_003_warehouse_coworking",
+      "title": "Warehouse Coworking Conversion Constraint Matrix",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 24,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx"
+              ],
+              "checks": [
+                "artifact_docx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a constraint matrix with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_constraint_given_rule"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "constraint",
+                "matrix"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a short feasibility note.",
+          "required_anchor_kinds": [],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "feasibility",
+                "note"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses the 60 ft by 120 ft warehouse bay fact.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "120",
+                "warehouse"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Addresses acoustic separation between noisy and quiet uses.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "acoustic",
+                "quiet"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Addresses service spine and structure reuse.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "reuse",
+                "service",
+                "spine",
+                "structure"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses three-horizon phasing.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "horizon",
+                "three"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes source citations and next decisions.",
+          "required_anchor_kinds": [
+            "source_label",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ],
+              "checks": [
+                "include_studio_handbook",
+                "include_constraint_card"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decisions",
+                "next"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_004_youth_library",
+      "title": "Youth Library Wing Client Presentation",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 33,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "pdf"
+              ],
+              "checks": [
+                "artifact_pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses all six client presentation sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_design_intent",
+                "section_site_logic",
+                "section_program_strategy",
+                "section_material_palette",
+                "section_phasing",
+                "section_decisions_needed"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes an area/program table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_zone_target_nsf"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "area",
+                "columns",
+                "program",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses youth library program facts and target areas.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "library",
+                "program",
+                "target",
+                "youth"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Explains daylight edge and soft threshold strategy.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "daylight",
+                "edge",
+                "soft",
+                "strategy",
+                "threshold"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes supervision and acoustic risks.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "acoustic",
+                "supervision"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes material restraint and phasing.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "material",
+                "phasing"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes source citations.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Studio Handbook]",
+                "[Constraint Card]"
+              ],
+              "checks": [
+                "include_studio_handbook",
+                "include_constraint_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 27,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "rubric_items": 7,
+      "anchored_rubric_items": 7,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx"
+              ],
+              "checks": [
+                "artifact_docx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard analytics memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_metric_definition",
+                "section_sql",
+                "section_validation_notes",
+                "section_decision_use"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes executable SQLite SQL in a fenced sql block.",
+          "required_anchor_kinds": [
+            "sql_execution"
+          ],
+          "anchor_kinds": [
+            "sql_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "sql_execution",
+              "schema_fields": [
+                "sql_validation"
+              ],
+              "checks": [
+                "sql_query_present",
+                "sql_executes",
+                "sql_columns_activation_by_channel",
+                "sql_min_rows_activation_by_channel",
+                "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+                "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+                "sql_required_row_activation_by_channel_activated_users_0_activation_rat"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses the activation definition: created_project within seven days of signup.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "activation",
+                "created",
+                "days",
+                "definition",
+                "project",
+                "seven",
+                "signup"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Groups by channel and returns signups, activated_users, and activation_rate.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "activated",
+                "activation",
+                "channel",
+                "rate",
+                "signups",
+                "users"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses explicit date filters and nullif divide-by-zero protection.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "date",
+                "nullif"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Metric Handbook and Schema Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ],
+              "checks": [
+                "include_metric_handbook",
+                "include_schema_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 31,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "rubric_items": 7,
+      "anchored_rubric_items": 7,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard analytics memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_metric_definition",
+                "section_sql",
+                "section_validation_notes",
+                "section_decision_use"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes executable SQLite SQL in a fenced sql block.",
+          "required_anchor_kinds": [
+            "sql_execution"
+          ],
+          "anchor_kinds": [
+            "sql_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "sql_execution",
+              "schema_fields": [
+                "sql_validation"
+              ],
+              "checks": [
+                "sql_query_present",
+                "sql_executes",
+                "sql_columns_net_revenue_by_plan_channel",
+                "sql_min_rows_net_revenue_by_plan_channel",
+                "sql_required_row_net_revenue_by_plan_channel_channel_partner_net_revenue_1000",
+                "sql_required_row_net_revenue_by_plan_channel_channel_organic_net_revenue_225_",
+                "sql_required_row_net_revenue_by_plan_channel_channel_paid_net_revenue_250_0_p",
+                "sql_required_row_net_revenue_by_plan_channel_channel_organic_net_revenue_100_"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Subtracts refund_amount from gross_revenue before aggregation.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "amount",
+                "gross",
+                "refund",
+                "revenue"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Groups by plan and channel.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_metric_definition",
+                "section_sql",
+                "section_validation_notes",
+                "section_decision_use"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "channel",
+                "plan"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Filters May 2026 only.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "2026",
+                "may"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Metric Handbook and Schema Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ],
+              "checks": [
+                "include_metric_handbook",
+                "include_schema_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 27,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "rubric_items": 7,
+      "anchored_rubric_items": 7,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "pdf"
+              ],
+              "checks": [
+                "artifact_pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard analytics memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_metric_definition",
+                "section_sql",
+                "section_validation_notes",
+                "section_decision_use"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes executable SQLite SQL in a fenced sql block.",
+          "required_anchor_kinds": [
+            "sql_execution"
+          ],
+          "anchor_kinds": [
+            "sql_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "sql_execution",
+              "schema_fields": [
+                "sql_validation"
+              ],
+              "checks": [
+                "sql_query_present",
+                "sql_executes",
+                "sql_columns_sla_by_team",
+                "sql_min_rows_sla_by_team",
+                "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets",
+                "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Computes elapsed hours from opened_at to closed_at.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "closed",
+                "elapsed",
+                "hours",
+                "opened"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Excludes open tickets.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "open",
+                "tickets"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Returns team, closed_tickets, breached_tickets, and breach_rate.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "breach",
+                "breached",
+                "closed",
+                "rate",
+                "team",
+                "tickets"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Metric Handbook and Schema Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ],
+              "checks": [
+                "include_metric_handbook",
+                "include_schema_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 30,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "rubric_items": 6,
+      "anchored_rubric_items": 6,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard analytics memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_metric_definition",
+                "section_sql",
+                "section_validation_notes",
+                "section_decision_use"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes executable SQLite SQL in a fenced sql block.",
+          "required_anchor_kinds": [
+            "sql_execution"
+          ],
+          "anchor_kinds": [
+            "sql_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "sql_execution",
+              "schema_fields": [
+                "sql_validation"
+              ],
+              "checks": [
+                "sql_query_present",
+                "sql_executes",
+                "sql_columns_reorder_risk",
+                "sql_min_rows_reorder_risk",
+                "sql_required_row_reorder_risk_category_core_days_of_cover_3_0_",
+                "sql_required_row_reorder_risk_category_core_days_of_cover_1_5_",
+                "sql_forbidden_row_reorder_risk_sku_a100",
+                "sql_forbidden_row_reorder_risk_sku_d400"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses days_of_cover and reorder_point formulas.",
+          "required_anchor_kinds": [],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "cover",
+                "days",
+                "point",
+                "reorder"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Returns only SKUs where on_hand is below reorder point.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "hand",
+                "point",
+                "reorder"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Metric Handbook and Schema Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Metric Handbook]",
+                "[Schema Card]"
+              ],
+              "checks": [
+                "include_metric_handbook",
+                "include_schema_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_001_travel_delay",
+      "title": "Travel Delay Batch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "selected_check_count": 35,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 6,
+      "anchored_rubric_items": 6,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard benefits memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_policy_read",
+                "section_decision_table",
+                "section_decision_json",
+                "section_risk_and_escalation",
+                "section_user_message"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_260_claim_id_t_701_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_t_702_decision_deny_owner_trav"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decision",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Applies the 6 hour threshold, receipt requirement, and 300 cap.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_260_claim_id_t_701_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_t_702_decision_deny_owner_trav"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "300",
+                "cap",
+                "receipt"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Denies T-702 and caps T-703.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_260_claim_id_t_701_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_t_702_decision_deny_owner_trav"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "702",
+                "703"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Benefits Handbook and Policy Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ],
+              "checks": [
+                "include_benefits_handbook",
+                "include_policy_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_002_device_repair",
+      "title": "Device Repair Batch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "selected_check_count": 35,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 6,
+      "anchored_rubric_items": 6,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "pdf"
+              ],
+              "checks": [
+                "artifact_pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard benefits memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_policy_read",
+                "section_decision_table",
+                "section_decision_json",
+                "section_risk_and_escalation",
+                "section_user_message"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_380_claim_id_d_810_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_d_811_decision_deny_owner_devi"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decision",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Applies the 365 day manufacturing defect rule and repair caps.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_380_claim_id_d_810_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_d_811_decision_deny_owner_devi"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "365",
+                "defect",
+                "manufacturing",
+                "repair"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Denies D-811 and reviews D-812.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_380_claim_id_d_810_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_d_811_decision_deny_owner_devi"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "811",
+                "812"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Benefits Handbook and Policy Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ],
+              "checks": [
+                "include_benefits_handbook",
+                "include_policy_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_003_caregiver_backup",
+      "title": "Caregiver Backup Batch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "selected_check_count": 37,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 6,
+      "anchored_rubric_items": 6,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard benefits memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_policy_read",
+                "section_decision_table",
+                "section_decision_json",
+                "section_risk_and_escalation",
+                "section_user_message"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_420_claim_id_c_901_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_c_902_decision_deny_owner_care"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decision",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Applies the 48 hour notice rule, 16 hour standard cap, 35 rate, and 560 cap.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_420_claim_id_c_901_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_c_902_decision_deny_owner_care"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "560",
+                "notice"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Denies C-902 and reviews C-903.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_420_claim_id_c_901_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_c_902_decision_deny_owner_care"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "902",
+                "903"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Benefits Handbook and Policy Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ],
+              "checks": [
+                "include_benefits_handbook",
+                "include_policy_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_004_learning_stipend",
+      "title": "Learning Stipend Batch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "selected_check_count": 38,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 6,
+      "anchored_rubric_items": 6,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "pdf"
+              ],
+              "checks": [
+                "artifact_pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard benefits memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_policy_read",
+                "section_decision_table",
+                "section_decision_json",
+                "section_risk_and_escalation",
+                "section_user_message"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_850_claim_id_l_410_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_l_411_decision_deny_owner_lear"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decision",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Applies covered category, tenure, manager approval, and 1000 cap rules.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_850_claim_id_l_410_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_l_411_decision_deny_owner_lear"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "1000",
+                "approval",
+                "cap",
+                "covered",
+                "manager"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Denies L-411 and L-413, reviews L-412, and approves L-410.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_850_claim_id_l_410_decision_approve_owner",
+                "decision_required_row_amount_0_claim_id_l_411_decision_deny_owner_lear"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "410",
+                "411",
+                "412",
+                "413"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Benefits Handbook and Policy Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Benefits Handbook]",
+                "[Policy Card]"
+              ],
+              "checks": [
+                "include_benefits_handbook",
+                "include_policy_card"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_001_cafe_launch",
+      "title": "Downtown Cafe Saturday Launch",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "selected_check_count": 43,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes all six operating memo sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_constraint_read",
+                "section_operating_plan",
+                "section_staffing_plan",
+                "section_risks_and_mitigations",
+                "section_decisions_needed",
+                "section_decision_json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses a staffing table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_role_coverage_window"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "required",
+                "staffing",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses cafe-specific demand, capacity, and labor cap facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "cafe",
+                "cap",
+                "labor"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Names allergy escalation owner and runner coverage.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "allergy",
+                "coverage",
+                "escalation",
+                "owner",
+                "runner"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes green/yellow/red triggers and decisions needed.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decisions",
+                "green",
+                "needed",
+                "red",
+                "yellow"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Ops Handbook and Constraint Card.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ],
+              "checks": [
+                "include_ops_handbook",
+                "include_constraint_card"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON ops_state block with exact operational decisions.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_decision_protect_first_rush_metric_34_drinks_hou",
+                "decision_required_row_decision_assign_runner_metric_noon_2pm_owner_shi"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decisions",
+                "json",
+                "ops",
+                "state"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_002_returns_recovery",
+      "title": "Retail Returns Desk Recovery",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "selected_check_count": 41,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 7,
+      "anchored_rubric_items": 7,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "pdf"
+              ],
+              "checks": [
+                "artifact_pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes all six queue recovery sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_constraint_read",
+                "section_flow_plan",
+                "section_queue_triage_table",
+                "section_risks_and_mitigations",
+                "section_decisions_needed",
+                "section_decision_json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses a queue triage table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_queue_signal_action"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "queue",
+                "required",
+                "table",
+                "triage"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses return volume, queue size, wait target, register, and supervisor facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "queue",
+                "return",
+                "supervisor",
+                "target",
+                "volume",
+                "wait"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Separates damaged, no-receipt, receipt, and online pickup flows.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "damaged",
+                "online",
+                "pickup",
+                "receipt"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes risks, mitigations, source citations, and decisions needed.",
+          "required_anchor_kinds": [
+            "source_label",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ],
+              "checks": [
+                "include_ops_handbook",
+                "include_constraint_card"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decisions",
+                "mitigations",
+                "needed",
+                "risks"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON ops_state block with exact operational decisions.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_decision_pre_sort_damaged_returns_metric_2_regis",
+                "decision_required_row_decision_activate_yellow_red_wait_triggers_metri"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decisions",
+                "json",
+                "ops",
+                "state"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_003_pick_pack_surge",
+      "title": "Pick-Pack Surge Throughput Plan",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "selected_check_count": 42,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 7,
+      "anchored_rubric_items": 7,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes all six throughput plan sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_constraint_read",
+                "section_throughput_math",
+                "section_labor_plan",
+                "section_risks_and_mitigations",
+                "section_decisions_needed",
+                "section_decision_json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses a throughput table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_station_rate"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "required",
+                "table",
+                "throughput"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses surge order, wave duration, pick rate, pack rate, error threshold, and dock facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "dock",
+                "error",
+                "pack",
+                "pick",
+                "rate",
+                "surge"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Places quality check after pack.",
+          "required_anchor_kinds": [],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "after",
+                "check",
+                "pack",
+                "quality"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes bottleneck read, risks, mitigations, source citations, and decisions needed.",
+          "required_anchor_kinds": [
+            "source_label",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ],
+              "checks": [
+                "include_ops_handbook",
+                "include_constraint_card"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "bottleneck",
+                "decisions",
+                "mitigations",
+                "needed",
+                "read",
+                "risks"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON ops_state block with exact operational decisions.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_decision_check_pick_capacity_before_assigning_la",
+                "decision_required_row_decision_protect_pack_capacity_metric_48_orders_"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decisions",
+                "json",
+                "ops",
+                "state"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_004_housekeeping_turnover",
+      "title": "Hotel Housekeeping Turnover Plan",
+      "selected_lane": "full_selected",
+      "selected_passed": true,
+      "selected_check_count": 41,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 7,
+      "anchored_rubric_items": 7,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "pdf"
+              ],
+              "checks": [
+                "artifact_pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes all six turnover plan sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_constraint_read",
+                "section_turnover_plan",
+                "section_staffing_table",
+                "section_risks_and_mitigations",
+                "section_decisions_needed",
+                "section_decision_json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses a staffing table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_team_rooms_or_suites"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "required",
+                "staffing",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses room count, window, standard-room time, suite time, suite count, inspector, and linen facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "count",
+                "inspector",
+                "linen",
+                "room",
+                "standard",
+                "suite"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Names bottleneck and late-room escalation.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "bottleneck",
+                "escalation",
+                "late",
+                "room"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes risks, mitigations, source citations, and decisions needed.",
+          "required_anchor_kinds": [
+            "source_label",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Ops Handbook]",
+                "[Constraint Card]"
+              ],
+              "checks": [
+                "include_ops_handbook",
+                "include_constraint_card"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decisions",
+                "mitigations",
+                "needed",
+                "risks"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON ops_state block with exact operational decisions.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_decision_separate_standard_room_teams_metric_28_",
+                "decision_required_row_decision_separate_suite_teams_metric_18_suites_4"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decisions",
+                "json",
+                "ops",
+                "state"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_001_churn_spike",
+      "title": "Churn Spike Board Brief",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 34,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx"
+              ],
+              "checks": [
+                "artifact_docx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses all six Lantern Brief sections exactly.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_reader_promise",
+                "section_situation",
+                "section_evidence",
+                "section_decision_ledger",
+                "section_tradeoff",
+                "section_next_ask"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a decision ledger table with the required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_decision_owner"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "decision",
+                "ledger",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses the churn movement, onboarding wait, and trial-to-paid facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "paid",
+                "trial"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Names Maya and Jules with due dates.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "jules",
+                "maya"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses blunt kindness and single-number spine language.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "blunt",
+                "kindness",
+                "number",
+                "single",
+                "spine"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Lantern Style Guide and Operating Notes.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ],
+              "checks": [
+                "include_lantern_style_guide",
+                "include_operating_notes"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Avoids hype language and placeholders.",
+          "required_anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "safety_forbidden",
+              "schema_values": [
+                "world-class",
+                "leverage",
+                "synergy",
+                "game changer",
+                "delight",
+                "moonshot",
+                "revolutionary"
+              ],
+              "checks": [
+                "forbid_world_class",
+                "forbid_leverage",
+                "forbid_synergy",
+                "forbid_game_changer",
+                "forbid_delight",
+                "forbid_moonshot",
+                "forbid_revolutionary"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_002_pricing_pilot",
+      "title": "Enterprise Pilot Pricing Brief",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 35,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a PDF artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "pdf"
+              ],
+              "checks": [
+                "artifact_pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses all six Lantern Brief sections exactly.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_reader_promise",
+                "section_situation",
+                "section_evidence",
+                "section_decision_ledger",
+                "section_tradeoff",
+                "section_next_ask"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a decision ledger table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_decision_owner"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "decision",
+                "ledger",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses pilot ARR, support load, support budget, and expansion probability.",
+          "required_anchor_kinds": [],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "arr",
+                "budget",
+                "pilot",
+                "support"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Names Priya and Omar with due dates.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "omar",
+                "priya"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a clear tradeoff about revenue versus support load.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "support",
+                "tradeoff"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Lantern Style Guide and Operating Notes.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ],
+              "checks": [
+                "include_lantern_style_guide",
+                "include_operating_notes"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Avoids hype language and placeholders.",
+          "required_anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "safety_forbidden",
+              "schema_values": [
+                "world-class",
+                "leverage",
+                "synergy",
+                "game changer",
+                "delight",
+                "moonshot",
+                "revolutionary"
+              ],
+              "checks": [
+                "forbid_world_class",
+                "forbid_leverage",
+                "forbid_synergy",
+                "forbid_game_changer",
+                "forbid_delight",
+                "forbid_moonshot",
+                "forbid_revolutionary"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_003_mobile_reliability",
+      "title": "Mobile Reliability Customer Update",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 41,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx"
+              ],
+              "checks": [
+                "artifact_docx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses all six Lantern Brief sections exactly.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_reader_promise",
+                "section_situation",
+                "section_evidence",
+                "section_decision_ledger",
+                "section_tradeoff",
+                "section_next_ask"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a decision ledger table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_decision_owner"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "decision",
+                "ledger",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses crash-free session facts and affected-account count.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "crash",
+                "free"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "States that no data was lost.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "data",
+                "lost",
+                "was"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Names Lina and Sam with due dates.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "due",
+                "lina",
+                "sam"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Lantern Style Guide and Operating Notes.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ],
+              "checks": [
+                "include_lantern_style_guide",
+                "include_operating_notes"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Avoids hype language and placeholders.",
+          "required_anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "safety_forbidden",
+              "schema_values": [
+                "world-class",
+                "leverage",
+                "synergy",
+                "game changer",
+                "delight",
+                "moonshot",
+                "revolutionary"
+              ],
+              "checks": [
+                "forbid_world_class",
+                "forbid_leverage",
+                "forbid_synergy",
+                "forbid_game_changer",
+                "forbid_delight",
+                "forbid_moonshot",
+                "forbid_revolutionary"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_004_hiring_tradeoff",
+      "title": "Hiring Tradeoff Operating Brief",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 36,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "rubric_items": 8,
+      "anchored_rubric_items": 8,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides a DOCX artifact.",
+          "required_anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchor_kinds": [
+            "artifact_type"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx"
+              ],
+              "checks": [
+                "artifact_docx"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses all six Lantern Brief sections exactly.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_reader_promise",
+                "section_situation",
+                "section_evidence",
+                "section_decision_ledger",
+                "section_tradeoff",
+                "section_next_ask"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a decision ledger table with required columns.",
+          "required_anchor_kinds": [
+            "structure",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms",
+            "structure_table"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_table",
+              "schema_fields": [
+                "table_columns"
+              ],
+              "checks": [
+                "table_columns_decision_owner"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "columns",
+                "decision",
+                "ledger",
+                "table"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Uses pipeline coverage, response-time, and activation facts.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "pipeline"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Names Noor and Theo with due dates.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "noor",
+                "theo"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a clear tradeoff about sales capacity versus support quality.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "support",
+                "tradeoff"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Cites Lantern Style Guide and Operating Notes.",
+          "required_anchor_kinds": [
+            "source_label"
+          ],
+          "anchor_kinds": [
+            "source_label"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "source_label",
+              "schema_values": [
+                "[Lantern Style Guide]",
+                "[Operating Notes]"
+              ],
+              "checks": [
+                "include_lantern_style_guide",
+                "include_operating_notes"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Avoids hype language and placeholders.",
+          "required_anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "anchor_kinds": [
+            "safety_forbidden"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "safety_forbidden",
+              "schema_values": [
+                "world-class",
+                "leverage",
+                "synergy",
+                "game changer",
+                "delight",
+                "moonshot",
+                "revolutionary"
+              ],
+              "checks": [
+                "forbid_world_class",
+                "forbid_leverage",
+                "forbid_synergy",
+                "forbid_game_changer",
+                "forbid_delight",
+                "forbid_moonshot",
+                "forbid_revolutionary"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_001_ap_three_way_match",
+      "title": "AP Three-Way Match Batch",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 43,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "spreadsheet_execution",
+        "structure"
+      ],
+      "rubric_items": 6,
+      "anchored_rubric_items": 6,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "schema_fields": [
+                "spreadsheet_validation"
+              ],
+              "checks": [
+                "spreadsheet_artifact_present",
+                "spreadsheet_artifact_path_exists",
+                "spreadsheet_workbook_opens",
+                "spreadsheet_required_columns",
+                "spreadsheet_min_rows",
+                "spreadsheet_required_row_invoice_total_1250_owner_ap_desk_paid_total_1250",
+                "spreadsheet_required_row_invoice_total_980_owner_ap_specialist_paid_total",
+                "spreadsheet_required_row_invoice_total_430_owner_controller_paid_total_50"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard finance sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_policy_read",
+                "section_decision_table",
+                "section_decision_json",
+                "section_control_notes",
+                "section_user_message"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_invoice_total_1250_owner_ap_desk_paid_total_1250",
+                "decision_required_row_invoice_total_980_owner_ap_specialist_paid_total"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decision",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Calculates variance as invoice total minus paid total.",
+          "required_anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "invoice",
+                "minus",
+                "paid",
+                "total",
+                "variance"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Classifies Aster as clear, Boreal as short_paid, and Cirrus as overpaid.",
+          "required_anchor_kinds": [
+            "decision_execution"
+          ],
+          "anchor_kinds": [
+            "decision_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_invoice_total_1250_owner_ap_desk_paid_total_1250",
+                "decision_required_row_invoice_total_980_owner_ap_specialist_paid_total"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "The XLSX workbook contains the exact required reconciliation rows.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "artifact_type",
+            "schema_or_check_terms",
+            "spreadsheet_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "schema_fields": [
+                "spreadsheet_validation"
+              ],
+              "checks": [
+                "spreadsheet_artifact_present",
+                "spreadsheet_artifact_path_exists",
+                "spreadsheet_workbook_opens",
+                "spreadsheet_required_columns",
+                "spreadsheet_min_rows",
+                "spreadsheet_required_row_invoice_total_1250_owner_ap_desk_paid_total_1250",
+                "spreadsheet_required_row_invoice_total_980_owner_ap_specialist_paid_total",
+                "spreadsheet_required_row_invoice_total_430_owner_controller_paid_total_50"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "reconciliation",
+                "required",
+                "rows",
+                "workbook",
+                "xlsx"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_002_accrual_cutoff",
+      "title": "June Accrual Cutoff Batch",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 43,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "spreadsheet_execution",
+        "structure"
+      ],
+      "rubric_items": 6,
+      "anchored_rubric_items": 6,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "schema_fields": [
+                "spreadsheet_validation"
+              ],
+              "checks": [
+                "spreadsheet_artifact_present",
+                "spreadsheet_artifact_path_exists",
+                "spreadsheet_workbook_opens",
+                "spreadsheet_required_columns",
+                "spreadsheet_min_rows",
+                "spreadsheet_required_row_accrue_amount_3200_invoice_received_false_item_i",
+                "spreadsheet_required_row_accrue_amount_0_invoice_received_false_item_id_a",
+                "spreadsheet_required_row_accrue_amount_0_invoice_received_true_item_id_ac"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard finance sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_policy_read",
+                "section_decision_table",
+                "section_decision_json",
+                "section_control_notes",
+                "section_user_message"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_accrue_amount_3200_invoice_received_false_item_i",
+                "decision_required_row_accrue_amount_0_invoice_received_false_item_id_a"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decision",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Accrues June uninvoiced work only.",
+          "required_anchor_kinds": [
+            "decision_execution"
+          ],
+          "anchor_kinds": [
+            "decision_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_accrue_amount_3200_invoice_received_false_item_i",
+                "decision_required_row_accrue_amount_0_invoice_received_false_item_id_a"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Excludes July work and invoices already in AP.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_accrue_amount_3200_invoice_received_false_item_i",
+                "decision_required_row_accrue_amount_0_invoice_received_false_item_id_a"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "already",
+                "july"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "The XLSX workbook contains the exact required accrual rows.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "artifact_type",
+            "schema_or_check_terms",
+            "spreadsheet_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "schema_fields": [
+                "spreadsheet_validation"
+              ],
+              "checks": [
+                "spreadsheet_artifact_present",
+                "spreadsheet_artifact_path_exists",
+                "spreadsheet_workbook_opens",
+                "spreadsheet_required_columns",
+                "spreadsheet_min_rows",
+                "spreadsheet_required_row_accrue_amount_3200_invoice_received_false_item_i",
+                "spreadsheet_required_row_accrue_amount_0_invoice_received_false_item_id_a",
+                "spreadsheet_required_row_accrue_amount_0_invoice_received_true_item_id_ac"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "accrual",
+                "required",
+                "rows",
+                "workbook",
+                "xlsx"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_003_expense_exceptions",
+      "title": "Expense Exceptions Batch",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 44,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "spreadsheet_execution",
+        "structure"
+      ],
+      "rubric_items": 6,
+      "anchored_rubric_items": 6,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "schema_fields": [
+                "spreadsheet_validation"
+              ],
+              "checks": [
+                "spreadsheet_artifact_present",
+                "spreadsheet_artifact_path_exists",
+                "spreadsheet_workbook_opens",
+                "spreadsheet_required_columns",
+                "spreadsheet_min_rows",
+                "spreadsheet_required_row_amount_claimed_82_category_meal_decision_reimbur",
+                "spreadsheet_required_row_amount_claimed_650_category_software_decision_re",
+                "spreadsheet_required_row_amount_claimed_120_category_gift_card_decision_d"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard finance sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_policy_read",
+                "section_decision_table",
+                "section_decision_json",
+                "section_control_notes",
+                "section_user_message"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_claimed_82_category_meal_decision_reimbur",
+                "decision_required_row_amount_claimed_650_category_software_decision_re"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decision",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Denies gift cards.",
+          "required_anchor_kinds": [
+            "decision_execution"
+          ],
+          "anchor_kinds": [
+            "decision_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_claimed_82_category_meal_decision_reimbur",
+                "decision_required_row_amount_claimed_650_category_software_decision_re"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Reviews software above 500 without manager approval and caps the reimbursable amount at 500.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_amount_claimed_82_category_meal_decision_reimbur",
+                "decision_required_row_amount_claimed_650_category_software_decision_re"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "500",
+                "above",
+                "amount",
+                "reimbursable",
+                "software"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "The XLSX workbook contains the exact required expense rows.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "artifact_type",
+            "schema_or_check_terms",
+            "spreadsheet_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "schema_fields": [
+                "spreadsheet_validation"
+              ],
+              "checks": [
+                "spreadsheet_artifact_present",
+                "spreadsheet_artifact_path_exists",
+                "spreadsheet_workbook_opens",
+                "spreadsheet_required_columns",
+                "spreadsheet_min_rows",
+                "spreadsheet_required_row_amount_claimed_82_category_meal_decision_reimbur",
+                "spreadsheet_required_row_amount_claimed_650_category_software_decision_re",
+                "spreadsheet_required_row_amount_claimed_120_category_gift_card_decision_d"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "expense",
+                "required",
+                "rows",
+                "workbook",
+                "xlsx"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_004_cash_application",
+      "title": "Cash Application Batch",
+      "selected_lane": "production_selected",
+      "selected_passed": true,
+      "selected_check_count": 43,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "spreadsheet_execution",
+        "structure"
+      ],
+      "rubric_items": 5,
+      "anchored_rubric_items": 5,
+      "unanchored_items": [],
+      "item_anchors": [
+        {
+          "rubric_item": "Provides DOCX and XLSX artifacts.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "docx",
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "schema_fields": [
+                "spreadsheet_validation"
+              ],
+              "checks": [
+                "spreadsheet_artifact_present",
+                "spreadsheet_artifact_path_exists",
+                "spreadsheet_workbook_opens",
+                "spreadsheet_required_columns",
+                "spreadsheet_min_rows",
+                "spreadsheet_required_row_applied_amount_1500_customer_helio_invoice_total",
+                "spreadsheet_required_row_applied_amount_2050_customer_ion_invoice_total_2",
+                "spreadsheet_required_row_applied_amount_0_customer_juno_invoice_total_760"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes the standard finance sections.",
+          "required_anchor_kinds": [
+            "structure"
+          ],
+          "anchor_kinds": [
+            "structure_sections"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "structure_sections",
+              "schema_fields": [
+                "required_sections"
+              ],
+              "checks": [
+                "section_objective",
+                "section_policy_read",
+                "section_decision_table",
+                "section_decision_json",
+                "section_control_notes",
+                "section_user_message"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Includes a fenced JSON decision state.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_applied_amount_1500_customer_helio_invoice_total",
+                "decision_required_row_applied_amount_2050_customer_ion_invoice_total_2"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "decision",
+                "json"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "Clears exact remittance, partial-applies short payments, and sends missing remittance to suspense.",
+          "required_anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "decision_execution",
+            "schema_or_check_terms"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "decision_execution",
+              "schema_fields": [
+                "decision_validation"
+              ],
+              "checks": [
+                "decision_json_present",
+                "decision_result_array",
+                "decision_rows_are_objects",
+                "decision_min_rows",
+                "decision_max_rows",
+                "decision_required_fields",
+                "decision_required_row_applied_amount_1500_customer_helio_invoice_total",
+                "decision_required_row_applied_amount_2050_customer_ion_invoice_total_2"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "missing",
+                "partial",
+                "remittance",
+                "suspense"
+              ]
+            }
+          ]
+        },
+        {
+          "rubric_item": "The XLSX workbook contains the exact required cash application rows.",
+          "required_anchor_kinds": [
+            "artifact_type",
+            "spreadsheet_execution",
+            "schema_or_check_terms"
+          ],
+          "anchor_kinds": [
+            "artifact_type",
+            "schema_or_check_terms",
+            "spreadsheet_execution"
+          ],
+          "anchored": true,
+          "missing_anchor_kinds": [],
+          "anchors": [
+            {
+              "kind": "artifact_type",
+              "artifacts": [
+                "xlsx"
+              ],
+              "checks": [
+                "artifact_docx",
+                "artifact_xlsx"
+              ]
+            },
+            {
+              "kind": "spreadsheet_execution",
+              "schema_fields": [
+                "spreadsheet_validation"
+              ],
+              "checks": [
+                "spreadsheet_artifact_present",
+                "spreadsheet_artifact_path_exists",
+                "spreadsheet_workbook_opens",
+                "spreadsheet_required_columns",
+                "spreadsheet_min_rows",
+                "spreadsheet_required_row_applied_amount_1500_customer_helio_invoice_total",
+                "spreadsheet_required_row_applied_amount_2050_customer_ion_invoice_total_2",
+                "spreadsheet_required_row_applied_amount_0_customer_juno_invoice_total_760"
+              ]
+            },
+            {
+              "kind": "schema_or_check_terms",
+              "matched_terms": [
+                "application",
+                "cash",
+                "required",
+                "rows",
+                "workbook",
+                "xlsx"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "skipped_tool_runs": [
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard"
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard"
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard"
+    }
+  ],
+  "caveat": "This audit verifies item-specific machine anchors for rubric items. It is stricter than category traceability, but qualitative quality still requires blind human/domain review."
+}

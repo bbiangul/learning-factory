@@ -1,0 +1,95 @@
+{
+  "manifest": "docs/runs/gdpval_fileaware_controls_smoke_20260628/manifest_snapshot.json",
+  "model": "google/gemma-4-E4B-it",
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "n_cases_run": 1,
+  "n_cases_manifest": 1,
+  "lane_structural_means": {
+    "base": 0.0,
+    "attachment_only": 0.787,
+    "attachment_artifact": 0.967,
+    "full_fileaware": 0.967
+  },
+  "structural_deltas_vs_base": {
+    "attachment_only": 0.787,
+    "attachment_artifact": 0.967,
+    "full_fileaware": 0.967
+  },
+  "artifact_failures_by_lane": {
+    "base": 0,
+    "attachment_only": 0,
+    "attachment_artifact": 0,
+    "full_fileaware": 0
+  },
+  "artifact_gate_passed_by_lane": {
+    "attachment_artifact": true,
+    "full_fileaware": true
+  },
+  "cases": [
+    {
+      "occupation": "Order Clerks",
+      "held_out_task_id": "f841ddcf-2a28-4f6d-bac3-61b607219d3e",
+      "requested_artifacts": [
+        "xlsx"
+      ],
+      "lane_structural": {
+        "base": 0.0,
+        "attachment_only": 0.787,
+        "attachment_artifact": 0.967,
+        "full_fileaware": 0.967
+      },
+      "artifact_validation": {
+        "attachment_artifact": {
+          "requested_artifacts": [
+            "xlsx"
+          ],
+          "issues": [],
+          "passed": true,
+          "inspection": {
+            "xlsx": {
+              "kind": "xlsx",
+              "path": "docs/runs/gdpval_fileaware_controls_smoke_20260628/artifacts/order_clerks_f841ddcf_attachment_artifact.xlsx",
+              "exists": true,
+              "bytes": 5733,
+              "ok": true,
+              "error": "",
+              "sheets": 2,
+              "nonempty_cells": 37,
+              "formula_cells": 2
+            }
+          }
+        },
+        "full_fileaware": {
+          "requested_artifacts": [
+            "xlsx"
+          ],
+          "issues": [],
+          "passed": true,
+          "inspection": {
+            "xlsx": {
+              "kind": "xlsx",
+              "path": "docs/runs/gdpval_fileaware_controls_smoke_20260628/artifacts/order_clerks_f841ddcf_full_fileaware.xlsx",
+              "exists": true,
+              "bytes": 4988,
+              "ok": true,
+              "error": "",
+              "sheets": 1,
+              "nonempty_cells": 8,
+              "formula_cells": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "base_structural_mean": 0.0,
+  "full_structural_mean": 0.967,
+  "structural_delta": 0.967,
+  "artifact_failures": 0,
+  "artifact_gate_passed": true
+}

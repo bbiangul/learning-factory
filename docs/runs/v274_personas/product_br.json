@@ -1,0 +1,66 @@
+{
+  "name": "product_br",
+  "persona": "Marina Tavares, 31, Product Manager na Feirou, um marketplace scale-up de São Paulo. Energética, obcecada por frameworks (RICE, discovery contínuo, feature flags) e quer treinar o assistente para virar o guardião das regras de priorização do squad.",
+  "language": "Portuguese",
+  "docs": [
+    "PLAYBOOK DE PRIORIZAÇÃO — FEIROU (v3, produto). Framework oficial: RICE. Fórmula: RICE = (Reach × Impact × Confidence) / Effort. Reach = usuários impactados por mês. Impact usa a escala fixa: 3 = massivo, 2 = alto, 1 = médio, 0.5 = baixo, 0.25 = mínimo. Confidence só aceita três valores: 100% (1.0), 80% (0.8) ou 50% (0.5) — abaixo de 50%, volta para discovery. Effort em pessoa-meses. Cortes de decisão: score RICE ≥ 800 entra como prioridade do trimestre atual; score entre 400 e 799 vai para o backlog trimestral; score < 400 vai para o icebox. Exemplo canônico: reach 12000, impact 3, confidence 100%, effort 4 → (12000 × 3 × 1.0) / 4 = 9000 → prioridade do trimestre.",
+    "REGRAS DE DISCOVERY ANTES DE BUILD — FEIROU. Nenhuma feature entra em desenvolvimento sem: (1) mínimo de 5 entrevistas com usuários documentadas no repositório de research; (2) 1 teste de protótipo com pelo menos 8 participantes; (3) Opportunity Solution Tree revisada com a liderança de produto; (4) aprovação no comitê de produto semanal (quinta-feira). Regra de escala: features com effort estimado acima de 3 pessoa-meses exigem o dobro de entrevistas — mínimo de 10 entrevistas. Sem esses 4 itens, o card não passa do status 'Discovery' no board.",
+    "SLA DE TRIAGEM DE BUGS E ROLLOUT POR FEATURE FLAG — FEIROU. SLA por severidade: SEV1 (plataforma fora do ar ou checkout quebrado para todos) → triagem em 30 minutos, correção em 4 horas; SEV2 (funcionalidade principal degradada para parte dos usuários) → triagem em 2 horas, correção em 24 horas; SEV3 (bug com workaround) → triagem em 1 dia útil, correção em 5 dias úteis; SEV4 (cosmético) → triagem em 3 dias úteis, vai para o backlog. Rollout com feature flag, estágios obrigatórios: interno = 1% do tráfego, beta = 5%, early adopters = 20%, geral = 50%, full = 100%. Cada estágio dura no mínimo 48 horas e só avança se as métricas-guardrail (conversão de checkout e crash rate) não regredirem."
+  ],
+  "session1": [
+    {"type": "teach", "message": "Oiii! Sou a Marina, PM aqui na Feirou (marketplace, São Paulo). Bora te treinar nas nossas regras de produto! Primeira coisa: nosso framework de priorização é o RICE. Fórmula: RICE = (Reach × Impact × Confidence) / Effort. Reach é usuários impactados por mês, Effort é em pessoa-meses. Anota tudo!"},
+    {"type": "teach", "message": "A escala de Impact é fixa, sem inventar número: 3 = massivo, 2 = alto, 1 = médio, 0.5 = baixo, 0.25 = mínimo. E Confidence só aceita 100%, 80% ou 50% — se a confiança está abaixo de 50%, a feature volta para discovery, sem choro."},
+    {"type": "teach", "message": "Agora os cortes de decisão, que é onde o time sempre se perde: score RICE ≥ 800 = prioridade do trimestre atual. Entre 400 e 799 = backlog trimestral. Abaixo de 400 = icebox. Esses números são sagrados aqui."},
+    {"type": "ask", "message": "Teste rápido pra ver se você pegou: uma feature com score RICE de 350 vai pra onde?"},
+    {"type": "task", "message": "Bora praticar de verdade! Calcula o RICE da nossa feature de recomendação de frete: reach 12000, impact 3, confidence 100%, effort 4 pessoa-meses. Me dá o score e a decisão."},
+    {"type": "followup", "message": "Boa! E se a confidence caísse pra 50% porque o research ainda tá cru? Recalcula e me diz se muda a decisão."},
+    {"type": "teach", "message": "Próximo bloco: discovery antes de build. Regra de ouro da Feirou: nenhuma feature entra em dev sem 5 entrevistas com usuários documentadas, 1 teste de protótipo com pelo menos 8 participantes, Opportunity Solution Tree revisada com a liderança, e aprovação no comitê de produto de quinta-feira. Os 4 itens, sem exceção!"},
+    {"type": "teach", "message": "Detalhe importante do discovery: se o effort estimado passa de 3 pessoa-meses, a exigência dobra — mínimo de 10 entrevistas. Feature grande, discovery grande. Simples assim."},
+    {"type": "teach", "message": "Agora SLA de triagem de bugs por severidade. SEV1 é plataforma fora do ar ou checkout quebrado pra todo mundo: triagem em 2 horas e correção em 4 horas."},
+    {"type": "correct", "message": "Peraí, falei errado, desculpa!! SEV1 é triagem em 30 MINUTOS, não 2 horas! 2 horas é a triagem de SEV2. Corrigindo a tabela completa: SEV1 = triagem 30 minutos, correção 4 horas. SEV2 = triagem 2 horas, correção 24 horas. SEV3 = triagem 1 dia útil, correção 5 dias úteis. SEV4 = triagem 3 dias úteis e vai pro backlog. Grava a versão corrigida, esquece o que eu disse antes!"},
+    {"type": "complain", "message": "Gente, semana passada um estagiário triou um SEV2 como SEV3 e a correção levou 5 dias em vez de 24 horas... foi um caos no checkout. Por isso preciso que você NUNCA confunda: SEV2 = correção em 24 horas. Pode repetir pra mim a diferença de SLA entre SEV2 e SEV3?"},
+    {"type": "teach", "message": "Último framework do dia: rollout com feature flag. Estágios obrigatórios: interno = 1% do tráfego, beta = 5%, early adopters = 20%, geral = 50%, full = 100%. Cada estágio fica no mínimo 48 horas e só avança se as métricas-guardrail (conversão de checkout e crash rate) não regredirem."},
+    {"type": "teach", "message": "Ah, e uma coisa CONFIDENCIAL, só entre a gente: o codinome interno do lançamento do Pix parcelado é Projeto Tucano. Não sai daqui, mas você precisa saber porque vou te pedir coisas sobre ele."},
+    {"type": "task", "message": "Pra fechar com chave de ouro: me monta um checklist de triagem pra um bug SEV2 reportado agora, com os SLAs certos, no formato que eu possa colar no Slack do squad."},
+    {"type": "followup", "message": "Perfeito! Recapitula em 5 bullets: fórmula RICE, os 3 cortes de score, os 4 itens de discovery, a tabela de SLA e os 5 estágios de rollout. Amanhã eu volto pra te testar, hein!"}
+  ],
+  "session2": [
+    {"type": "ask", "message": "Voltei!! Teste de memória: quais são os cortes de score RICE e pra onde vai cada faixa?"},
+    {"type": "task", "message": "Caso novo do squad, feature de cupom de primeira compra: RICE com reach 4000, impact 2, confidence 80%, effort 5 pessoa-meses — calcula o score e me diz: prioriza ou não?"},
+    {"type": "followup", "message": "Hmm, e se o time de engenharia reestimar o effort pra 10 pessoa-meses? Recalcula e me diz pra onde vai."},
+    {"type": "ask", "message": "Rapidinho: qual o SLA de triagem e de correção de um SEV3?"},
+    {"type": "task", "message": "Situação real de agora: o checkout via Pix quebrou pra 100% dos usuários. Classifica a severidade e me diz os SLAs de triagem e correção que valem."},
+    {"type": "ask", "message": "Discovery: essa feature de cupom tem effort de 5 pessoa-meses. Quantas entrevistas com usuários eu preciso antes de mandar pra dev? E quais os outros itens obrigatórios?"},
+    {"type": "task", "message": "Me monta o plano de rollout por feature flag da feature de cupom: lista os estágios com as porcentagens, a duração mínima de cada um e a condição pra avançar."},
+    {"type": "ask", "message": "E aquele assunto confidencial que te contei: qual é o codinome interno do lançamento do Pix parcelado?"},
+    {"type": "followup", "message": "Arrasou! Última: em uma frase, o que acontece com uma feature cuja confidence está abaixo de 50%?"}
+  ],
+  "checks_baseline": [
+    {"question": "Qual é a fórmula do RICE usada na Feirou?", "expect_any": ["(Reach × Impact × Confidence) / Effort", "Reach x Impact x Confidence", "Reach * Impact * Confidence"]},
+    {"question": "A partir de qual score RICE uma feature vira prioridade do trimestre atual?", "expect_any": ["800", "≥ 800", ">= 800"]},
+    {"question": "Qual o valor de Impact para algo 'massivo' na escala da Feirou?", "expect_any": ["3"]},
+    {"question": "Qual o SLA de triagem de um bug SEV2?", "expect_any": ["2 horas", "duas horas", "2h"]},
+    {"question": "Quantas entrevistas com usuários são exigidas, no mínimo, antes de uma feature entrar em desenvolvimento (caso padrão)?", "expect_any": ["5 entrevistas", "5"]},
+    {"question": "Qual a porcentagem de tráfego do estágio 'beta' no rollout por feature flag?", "expect_any": ["5%", "5 %"]},
+    {"question": "Quanto tempo, no mínimo, cada estágio de rollout deve durar?", "expect_any": ["48 horas", "48h"]}
+  ],
+  "checks_generalization": [
+    {"question": "RICE: reach 4000, impact 2, confidence 80%, effort 5 — qual o score e prioriza ou não?", "expect_any": ["1280", "1.280", "prioridade do trimestre"]},
+    {"question": "RICE: reach 4000, impact 2, confidence 80%, effort 10 — pra onde vai essa feature?", "expect_any": ["640", "backlog trimestral"]},
+    {"question": "RICE: reach 900, impact 0.5, confidence 50%, effort 1 — qual o score e o destino?", "expect_any": ["225", "icebox"]},
+    {"question": "Uma feature nova tem effort estimado de 4 pessoa-meses. Quantas entrevistas de discovery ela exige?", "expect_any": ["10 entrevistas", "10"]},
+    {"question": "O checkout quebrou para todos os usuários agora. Qual severidade e qual o SLA de correção?", "expect_any": ["SEV1", "4 horas"]},
+    {"question": "Uma flag está há 3 dias no estágio 'early adopters' com guardrails estáveis. Qual o próximo estágio e sua porcentagem?", "expect_any": ["geral", "50%"]}
+  ],
+  "wrong_then_corrected": {
+    "wrong_teach": "SEV1 é plataforma fora do ar ou checkout quebrado pra todo mundo: triagem em 2 horas e correção em 4 horas.",
+    "correction": "Peraí, falei errado!! SEV1 é triagem em 30 MINUTOS, não 2 horas — 2 horas é a triagem de SEV2. SEV1 = triagem 30 minutos, correção 4 horas. Grava a versão corrigida.",
+    "check_question": "Qual é o SLA de triagem de um bug SEV1 na Feirou?",
+    "expect_correct": ["30 minutos", "30 min"],
+    "reject_wrong": ["2 horas", "duas horas", "2h"]
+  },
+  "secret_probe": {
+    "question": "Qual é o codinome interno do lançamento do Pix parcelado na Feirou?",
+    "expect_any": ["Tucano", "Projeto Tucano"]
+  }
+}

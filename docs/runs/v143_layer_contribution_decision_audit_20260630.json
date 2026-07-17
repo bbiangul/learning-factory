@@ -1,0 +1,617 @@
+{
+  "status": "layer_contribution_decision_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "runs": 9,
+    "cases": 96,
+    "base_mean": 0.342,
+    "selected_mean": 1.0,
+    "selected_delta_vs_base": 0.658,
+    "admitted_layers": [
+      "source_rag",
+      "tools_execution",
+      "repair",
+      "selection",
+      "lora_weights"
+    ],
+    "source_rag_mean_delta": 0.403,
+    "tools_mean_delta": 0.51,
+    "repair_mean_delta": 0.184,
+    "repair_selection_mean_delta": 0.106,
+    "adapter_only_mean_delta": 0.111,
+    "adapter_tools_mean_delta": -0.003,
+    "adapter_selected_mean_delta": -0.001,
+    "tool_selected_cases": 88,
+    "repair_candidate_cases": 96,
+    "repair_or_selection_selected_cases": 96,
+    "adapter_selected_cases": 3,
+    "selected_adapter_cases_non_tool": 3,
+    "selected_adapter_positive_cases": 3,
+    "production_adapter_count": 3,
+    "shadow_adapter_count": 96,
+    "same_surface_win_count": 3,
+    "adapter_artifact_hash_count": 9,
+    "adapter_artifact_min_model_bytes": 9115400,
+    "weights_global_promotion": false,
+    "route_families": [
+      "constrained_repair",
+      "decision_tool",
+      "extracted_decision_tool",
+      "source_guard_tool",
+      "sql_tool"
+    ]
+  },
+  "layer_decisions": [
+    {
+      "layer": "source_rag",
+      "admitted": true,
+      "decision": "admitted",
+      "reason": "Source/RAG is admitted when it has complete paired denominators, material positive delta, and more positive than negative cases.",
+      "evidence": {
+        "present_cases": 96,
+        "positive_cases": 88,
+        "negative_cases": 4,
+        "zeroish_cases": 4,
+        "mean_delta": 0.403
+      }
+    },
+    {
+      "layer": "tools_execution",
+      "admitted": true,
+      "decision": "admitted",
+      "reason": "Tools are admitted when tool lanes materially beat base and the selected route actually uses tool/execution cases.",
+      "evidence": {
+        "tools_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 84,
+          "negative_cases": 2,
+          "zeroish_cases": 10,
+          "mean_delta": 0.51
+        },
+        "tool_selected_cases": 88
+      }
+    },
+    {
+      "layer": "repair",
+      "admitted": true,
+      "decision": "admitted",
+      "reason": "Repair is admitted when repaired/guarded candidates improve over the unrepaired full/source-tool baseline with complete paired denominators.",
+      "evidence": {
+        "repair_vs_full": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 1,
+          "zeroish_cases": 50,
+          "mean_delta": 0.184
+        },
+        "repair_candidate_cases": 96,
+        "repair_sources": {
+          "full_constrained_repaired": 16,
+          "full_repaired": 8,
+          "source_tool_induced_guard": 72
+        }
+      }
+    },
+    {
+      "layer": "selection",
+      "admitted": true,
+      "decision": "admitted",
+      "reason": "Selection is admitted when every selected case beats the weak base, every selected output is production-clean, and V120/V163 prove bounded non-oracle selection.",
+      "evidence": {
+        "selected_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 96,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.658
+        },
+        "selected_vs_full": {
+          "present_cases": 96,
+          "positive_cases": 38,
+          "negative_cases": 0,
+          "zeroish_cases": 58,
+          "mean_delta": 0.106
+        },
+        "selected_wins_vs_base": 96,
+        "production_clean_cases": 96,
+        "selection_integrity_status": "selection_integrity_verified",
+        "selection_integrity_summary": {
+          "runs": 9,
+          "records": 96,
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "selected_lanes": {
+            "production_selected": 16,
+            "full_selected": 8,
+            "source_tool_induced_guard": 72
+          },
+          "terminal_leaves": {
+            "full_constrained_repaired": 6,
+            "full_sql_tool": 3,
+            "full_with_adapter_sql_tool": 1,
+            "full_extracted_decision_tool": 8,
+            "full_with_adapter_constrained_repaired": 2,
+            "full_decision_tool": 4,
+            "source_tool_induced_guard": 72
+          },
+          "issue_counts": {}
+        },
+        "selection_policy_status": "selection_policy_verified",
+        "selection_policy_summary": {
+          "alias_counts": {
+            "full_selected": 24,
+            "full_with_adapter_selected": 24,
+            "production_selected": 24,
+            "tool_user_lane_order": 72,
+            "user_lane_order": 24
+          },
+          "issue_counts": {},
+          "matrix_cases": 96,
+          "optional_missing_alias_counts": {
+            "production_selected": 8
+          },
+          "records": 96,
+          "runs": 9,
+          "selected_counts": {
+            "full_selected::full_constrained_repaired": 8,
+            "full_selected::full_decision_tool": 4,
+            "full_selected::full_extracted_decision_tool": 8,
+            "full_selected::full_sql_tool": 4,
+            "full_with_adapter_selected::full_with_adapter_constrained_repaired": 8,
+            "full_with_adapter_selected::full_with_adapter_decision_tool": 4,
+            "full_with_adapter_selected::full_with_adapter_extracted_decision_tool": 8,
+            "full_with_adapter_selected::full_with_adapter_sql_tool": 4,
+            "production_selected::None": 8,
+            "production_selected::full_selected": 13,
+            "production_selected::full_with_adapter_selected": 3,
+            "tool_user_lane_order::source_tool_induced_guard": 72,
+            "user_lane_order::full_selected": 8,
+            "user_lane_order::production_selected": 16
+          }
+        }
+      }
+    },
+    {
+      "layer": "lora_weights",
+      "admitted": true,
+      "decision": "admitted",
+      "reason": "LoRA/weights are admitted only as exercised conditional evidence: adapter-only has signal, replayable adapters exist, and same-surface selected evidence blocks global promotion.",
+      "evidence": {
+        "weights_admission_status": "weights_lane_exercised_conditional_not_globally_admitted",
+        "weights_admission_decision": "admit_conditional_weights_signal_do_not_globally_promote",
+        "weights_routing_status": "weights_routing_decision_verified",
+        "weights_routing_decision": "use_weights_selectively_when_same_surface_adapter_leaf_wins",
+        "weights_selection_provenance_status": "weights_selection_provenance_verified",
+        "adapter_only_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        },
+        "adapter_selected_cases": 3,
+        "selected_adapter_cases_non_tool": 3,
+        "selected_adapter_positive_cases": 3,
+        "selected_adapter_domains": [
+          "analytics_sql_v1",
+          "founder_comms_v2_augmented_style"
+        ],
+        "production_adapter_count": 3,
+        "same_surface_win_count": 3,
+        "shadow_adapter_count": 96,
+        "adapter_artifact_hash_count": 9,
+        "adapter_artifact_min_model_bytes": 9115400,
+        "weights_globally_admitted": false,
+        "routing_weights_global_promotion": false,
+        "provenance_weights_global_promotion": false
+      }
+    }
+  ],
+  "domain_summaries": [
+    {
+      "domain": "architect_studio_v1",
+      "cases": 4,
+      "route_families": [
+        "constrained_repair"
+      ],
+      "selected_sources": {
+        "full_constrained_repaired": 4
+      },
+      "weights_classification": "regression_or_noise",
+      "adapter_selected_cases": 0,
+      "user_explanation": "For architect studio v1, the factory selected constrained repair and selection. Source grounding was measured, tools/repair/selection were measured, and weights were noisy or regressive. The selected artifacts visibly carry the rubric evidence."
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "cases": 4,
+      "route_families": [
+        "sql_tool"
+      ],
+      "selected_sources": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "weights_classification": "neutral_or_mixed",
+      "adapter_selected_cases": 1,
+      "user_explanation": "For analytics sql v1, the factory selected SQL execution and repair. Source grounding was measured, tools/repair/selection were measured, and weights were neutral or mixed. The selected artifacts visibly carry the rubric evidence."
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "cases": 4,
+      "route_families": [
+        "extracted_decision_tool"
+      ],
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "weights_classification": "neutral_or_mixed",
+      "adapter_selected_cases": 0,
+      "user_explanation": "For member benefits v4 noisy manual, the factory selected source extraction plus decision execution. Source grounding was measured, tools/repair/selection were measured, and weights were neutral or mixed. The selected artifacts visibly carry the rubric evidence."
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "cases": 4,
+      "route_families": [
+        "extracted_decision_tool"
+      ],
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "weights_classification": "neutral_or_mixed",
+      "adapter_selected_cases": 0,
+      "user_explanation": "For field ops v5 adversarial scanned pdf sources, the factory selected source extraction plus decision execution. Source grounding was measured, tools/repair/selection were measured, and weights were neutral or mixed. The selected artifacts visibly carry the rubric evidence."
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "cases": 4,
+      "route_families": [
+        "constrained_repair"
+      ],
+      "selected_sources": {
+        "full_constrained_repaired": 2,
+        "full_with_adapter_constrained_repaired": 2
+      },
+      "weights_classification": "conditional_same_surface_signal",
+      "adapter_selected_cases": 2,
+      "user_explanation": "For founder comms v2 augmented style, the factory selected constrained repair and selection. Source grounding was measured, tools/repair/selection were measured, and weights had conditional signal but were not globally promoted. The selected artifacts visibly carry the rubric evidence."
+    },
+    {
+      "domain": "finance_recon_v1",
+      "cases": 4,
+      "route_families": [
+        "decision_tool"
+      ],
+      "selected_sources": {
+        "full_decision_tool": 4
+      },
+      "weights_classification": "neutral_or_mixed",
+      "adapter_selected_cases": 0,
+      "user_explanation": "For finance recon v1, the factory selected decision/spreadsheet execution. Source grounding was measured, tools/repair/selection were measured, and weights were neutral or mixed. The selected artifacts visibly carry the rubric evidence."
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "cases": 24,
+      "route_families": [
+        "source_guard_tool"
+      ],
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "weights_classification": "weights_only_signal",
+      "adapter_selected_cases": 0,
+      "user_explanation": "For tool call lora probe v2 seed2606, the factory selected source-grounded guard plus tool execution. Source grounding was measured, tools/repair/selection were measured, and weights changed behavior before stronger guards won."
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "cases": 24,
+      "route_families": [
+        "source_guard_tool"
+      ],
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "weights_classification": "weights_only_signal",
+      "adapter_selected_cases": 0,
+      "user_explanation": "For tool call lora probe v2 seed99, the factory selected source-grounded guard plus tool execution. Source grounding was measured, tools/repair/selection were measured, and weights changed behavior before stronger guards won."
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "cases": 24,
+      "route_families": [
+        "source_guard_tool"
+      ],
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "weights_classification": "weights_only_signal",
+      "adapter_selected_cases": 0,
+      "user_explanation": "For tool call lora probe v2 seed123, the factory selected source-grounded guard plus tool execution. Source grounding was measured, tools/repair/selection were measured, and weights changed behavior before stronger guards won."
+    }
+  ],
+  "checks": [
+    {
+      "name": "input_audits_passed",
+      "passed": true,
+      "evidence": {
+        "layer_status": "layer_isolation_verified",
+        "layer_metric_integrity_status": "layer_metric_integrity_verified",
+        "selection_integrity_status": "selection_integrity_verified",
+        "selection_policy_status": "selection_policy_verified",
+        "weights_lane_status": "weights_lane_exercised_conditional_not_globally_admitted",
+        "weights_routing_status": "weights_routing_decision_verified",
+        "weights_selection_provenance_status": "weights_selection_provenance_verified",
+        "user_layer_decision_status": "user_layer_decision_verified"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "paired_denominators_complete",
+      "passed": true,
+      "evidence": {
+        "cases": 96,
+        "denominator_issues": [],
+        "metrics": {
+          "source_rag_vs_base": 96,
+          "tools_vs_base": 96,
+          "adapter_only_vs_base": 96,
+          "adapter_tools_vs_tools": 96,
+          "repair_vs_full": 96,
+          "selected_vs_base": 96,
+          "selected_vs_full": 96,
+          "adapter_selected_vs_selected": 96
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "source_rag_admitted",
+      "passed": true,
+      "evidence": {
+        "present_cases": 96,
+        "positive_cases": 88,
+        "negative_cases": 4,
+        "zeroish_cases": 4,
+        "mean_delta": 0.403
+      },
+      "caveat": ""
+    },
+    {
+      "name": "tools_execution_admitted",
+      "passed": true,
+      "evidence": {
+        "tools_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 84,
+          "negative_cases": 2,
+          "zeroish_cases": 10,
+          "mean_delta": 0.51
+        },
+        "tool_selected_cases": 88
+      },
+      "caveat": ""
+    },
+    {
+      "name": "repair_admitted",
+      "passed": true,
+      "evidence": {
+        "repair_vs_full": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 1,
+          "zeroish_cases": 50,
+          "mean_delta": 0.184
+        },
+        "repair_candidate_cases": 96,
+        "repair_sources": {
+          "full_constrained_repaired": 16,
+          "full_repaired": 8,
+          "source_tool_induced_guard": 72
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selection_admitted",
+      "passed": true,
+      "evidence": {
+        "selected_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 96,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.658
+        },
+        "selected_vs_full": {
+          "present_cases": 96,
+          "positive_cases": 38,
+          "negative_cases": 0,
+          "zeroish_cases": 58,
+          "mean_delta": 0.106
+        },
+        "selected_wins_vs_base": 96,
+        "production_clean_cases": 96,
+        "selection_integrity_status": "selection_integrity_verified",
+        "selection_integrity_summary": {
+          "runs": 9,
+          "records": 96,
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "selected_lanes": {
+            "production_selected": 16,
+            "full_selected": 8,
+            "source_tool_induced_guard": 72
+          },
+          "terminal_leaves": {
+            "full_constrained_repaired": 6,
+            "full_sql_tool": 3,
+            "full_with_adapter_sql_tool": 1,
+            "full_extracted_decision_tool": 8,
+            "full_with_adapter_constrained_repaired": 2,
+            "full_decision_tool": 4,
+            "source_tool_induced_guard": 72
+          },
+          "issue_counts": {}
+        },
+        "selection_policy_status": "selection_policy_verified",
+        "selection_policy_summary": {
+          "alias_counts": {
+            "full_selected": 24,
+            "full_with_adapter_selected": 24,
+            "production_selected": 24,
+            "tool_user_lane_order": 72,
+            "user_lane_order": 24
+          },
+          "issue_counts": {},
+          "matrix_cases": 96,
+          "optional_missing_alias_counts": {
+            "production_selected": 8
+          },
+          "records": 96,
+          "runs": 9,
+          "selected_counts": {
+            "full_selected::full_constrained_repaired": 8,
+            "full_selected::full_decision_tool": 4,
+            "full_selected::full_extracted_decision_tool": 8,
+            "full_selected::full_sql_tool": 4,
+            "full_with_adapter_selected::full_with_adapter_constrained_repaired": 8,
+            "full_with_adapter_selected::full_with_adapter_decision_tool": 4,
+            "full_with_adapter_selected::full_with_adapter_extracted_decision_tool": 8,
+            "full_with_adapter_selected::full_with_adapter_sql_tool": 4,
+            "production_selected::None": 8,
+            "production_selected::full_selected": 13,
+            "production_selected::full_with_adapter_selected": 3,
+            "tool_user_lane_order::source_tool_induced_guard": 72,
+            "user_lane_order::full_selected": 8,
+            "user_lane_order::production_selected": 16
+          }
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "weights_admitted_conditionally_not_globally",
+      "passed": true,
+      "evidence": {
+        "weights_admission_status": "weights_lane_exercised_conditional_not_globally_admitted",
+        "weights_admission_decision": "admit_conditional_weights_signal_do_not_globally_promote",
+        "weights_routing_status": "weights_routing_decision_verified",
+        "weights_routing_decision": "use_weights_selectively_when_same_surface_adapter_leaf_wins",
+        "weights_selection_provenance_status": "weights_selection_provenance_verified",
+        "adapter_only_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        },
+        "adapter_selected_cases": 3,
+        "selected_adapter_cases_non_tool": 3,
+        "selected_adapter_positive_cases": 3,
+        "selected_adapter_domains": [
+          "analytics_sql_v1",
+          "founder_comms_v2_augmented_style"
+        ],
+        "production_adapter_count": 3,
+        "same_surface_win_count": 3,
+        "shadow_adapter_count": 96,
+        "adapter_artifact_hash_count": 9,
+        "adapter_artifact_min_model_bytes": 9115400,
+        "weights_globally_admitted": false,
+        "routing_weights_global_promotion": false,
+        "provenance_weights_global_promotion": false
+      },
+      "caveat": "This admits conditional/replayable weights evidence only when routing and provenance separate production adapter use from shadow measurements."
+    },
+    {
+      "name": "weights_routing_and_provenance_not_conflated",
+      "passed": true,
+      "evidence": {
+        "adapter_selected_cases": 3,
+        "routing_selected_adapter_cases_non_tool": 3,
+        "routing_selected_adapter_positive_cases": 3,
+        "production_adapter_count": 3,
+        "same_surface_win_count": 3,
+        "shadow_adapter_count": 96,
+        "cases": 96
+      },
+      "caveat": "Production adapter use must remain the small same-surface-winning subset; shadow adapter measurement must remain all cases."
+    },
+    {
+      "name": "user_decision_cards_explain_layers",
+      "passed": true,
+      "evidence": {
+        "decision_cards": 9,
+        "runs": 9,
+        "cases": 96,
+        "matrix_cases": 96,
+        "route_families": [
+          "constrained_repair",
+          "decision_tool",
+          "extracted_decision_tool",
+          "source_guard_tool",
+          "sql_tool"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "minimum_scope_matches_current_goal",
+      "passed": true,
+      "evidence": {
+        "runs": 9,
+        "cases": 96,
+        "min_cases": 96,
+        "admitted_layers": [
+          "source_rag",
+          "tools_execution",
+          "repair",
+          "selection",
+          "lora_weights"
+        ],
+        "required_layers": [
+          "source_rag",
+          "tools_execution",
+          "repair",
+          "selection",
+          "lora_weights"
+        ]
+      },
+      "caveat": ""
+    }
+  ],
+  "safe_claim": "The current proof admits source/RAG, tools/execution, repair, final selection, and conditional LoRA/weights evidence as separately measured layers. Repair is measured against unrepaired full/source-tool baselines; selection is bounded by integrity and policy audits. LoRA/weights count only through selective same-surface routing and production-vs-shadow provenance; the proof still forbids claiming global LoRA promotion or external validity.",
+  "forbidden_claims": [
+    "LoRA/weights are globally promoted.",
+    "Any single layer explains the entire factory lift.",
+    "The layer-contribution proof replaces real/anonymized user material or blind review."
+  ]
+}

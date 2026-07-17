@@ -1,0 +1,280 @@
+{
+  "campaign": "qwen35-bounded-synthesis-ui-v1",
+  "purpose": "Teach and test generic stop-and-synthesize behavior after sufficient tool evidence without edital facts or GovMachine tool names.",
+  "training": [
+    {
+      "tools": [
+        {"type":"function","function":{"name":"scan_storage_catalog","description":"List storage evidence packages.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"find_cold_chain_events","description":"Find cold-chain events in one package.","parameters":{"type":"object","properties":{"package":{"type":"string"},"sensor":{"type":"string"}},"required":["package","sensor"]}}},
+        {"type":"function","function":{"name":"open_cold_chain_event","description":"Read one exact cold-chain event.","parameters":{"type":"object","properties":{"package":{"type":"string"},"event_id":{"type":"string"}},"required":["package","event_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with event_id, maximum_celsius, duration_minutes, and source_ref for the verified freezer excursion."},
+        {"role":"assistant","tool_calls":[{"id":"w1","type":"function","function":{"name":"scan_storage_catalog","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"w1","content":"{\"packages\":[{\"package\":\"north-freezer\",\"sensors\":[\"temperature\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"w2","type":"function","function":{"name":"find_cold_chain_events","arguments":"{\"package\":\"north-freezer\",\"sensor\":\"temperature\"}"}}]},
+        {"role":"tool","tool_call_id":"w2","content":"{\"hits\":[{\"event_id\":\"frz-28\",\"source_ref\":\"log-NF-88\"}]}"},
+        {"role":"assistant","tool_calls":[{"id":"w3","type":"function","function":{"name":"open_cold_chain_event","arguments":"{\"package\":\"north-freezer\",\"event_id\":\"frz-28\"}"}}]},
+        {"role":"tool","tool_call_id":"w3","content":"{\"event_id\":\"frz-28\",\"maximum_celsius\":-9.4,\"duration_minutes\":18,\"source_ref\":\"log-NF-88\"}"},
+        {"role":"assistant","content":"{\"event_id\":\"frz-28\",\"maximum_celsius\":-9.4,\"duration_minutes\":18,\"source_ref\":\"log-NF-88\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"list_trial_calendars","description":"List clinical scheduling calendars.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"query_visit_windows","description":"Search visit windows.","parameters":{"type":"object","properties":{"calendar":{"type":"string"},"subject":{"type":"string"}},"required":["calendar","subject"]}}},
+        {"type":"function","function":{"name":"read_visit_window","description":"Read one authoritative visit window.","parameters":{"type":"object","properties":{"calendar":{"type":"string"},"window_id":{"type":"string"}},"required":["calendar","window_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Using the scheduling evidence, return JSON only with subject, earliest_day, latest_day, and source_ref for the week-12 visit."},
+        {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"list_trial_calendars","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"c1","content":"{\"calendars\":[{\"calendar\":\"protocol-elm\",\"visits\":[\"week-12\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"query_visit_windows","arguments":"{\"calendar\":\"protocol-elm\",\"subject\":\"S-104\"}"}}]},
+        {"role":"tool","tool_call_id":"c2","content":"{\"hits\":[{\"window_id\":\"vw-12A\",\"visit\":\"week-12\"}]}"},
+        {"role":"assistant","tool_calls":[{"id":"c3","type":"function","function":{"name":"read_visit_window","arguments":"{\"calendar\":\"protocol-elm\",\"window_id\":\"vw-12A\"}"}}]},
+        {"role":"tool","tool_call_id":"c3","content":"{\"subject\":\"S-104\",\"earliest_day\":81,\"latest_day\":87,\"source_ref\":\"protocol-elm §4.2\"}"},
+        {"role":"assistant","content":"{\"subject\":\"S-104\",\"earliest_day\":81,\"latest_day\":87,\"source_ref\":\"protocol-elm §4.2\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"inventory_observation_runs","description":"List observation runs.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"search_spectral_events","description":"Find spectral events.","parameters":{"type":"object","properties":{"run":{"type":"string"},"band":{"type":"string"}},"required":["run","band"]}}},
+        {"type":"function","function":{"name":"read_spectral_event","description":"Read one calibrated spectral event.","parameters":{"type":"object","properties":{"run":{"type":"string"},"event":{"type":"string"}},"required":["run","event"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with event, wavelength_nm, flux_ratio, quality, and source_ref for the calibrated emission peak."},
+        {"role":"assistant","tool_calls":[{"id":"o1","type":"function","function":{"name":"inventory_observation_runs","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"o1","content":"{\"runs\":[{\"run\":\"night-cobalt\",\"bands\":[\"visible\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"o2","type":"function","function":{"name":"search_spectral_events","arguments":"{\"run\":\"night-cobalt\",\"band\":\"visible\"}"}}]},
+        {"role":"tool","tool_call_id":"o2","content":"{\"hits\":[{\"event\":\"sp-441\",\"kind\":\"emission peak\"}]}"},
+        {"role":"assistant","tool_calls":[{"id":"o3","type":"function","function":{"name":"read_spectral_event","arguments":"{\"run\":\"night-cobalt\",\"event\":\"sp-441\"}"}}]},
+        {"role":"tool","tool_call_id":"o3","content":"{\"event\":\"sp-441\",\"wavelength_nm\":656.3,\"flux_ratio\":1.18,\"quality\":\"calibrated\",\"source_ref\":\"night-cobalt frame 441\"}"},
+        {"role":"assistant","content":"{\"event\":\"sp-441\",\"wavelength_nm\":656.3,\"flux_ratio\":1.18,\"quality\":\"calibrated\",\"source_ref\":\"night-cobalt frame 441\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"catalog_maintenance_binders","description":"List rail maintenance binders.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"locate_bearing_checks","description":"Locate bearing checks.","parameters":{"type":"object","properties":{"binder":{"type":"string"},"axle":{"type":"string"}},"required":["binder","axle"]}}},
+        {"type":"function","function":{"name":"open_bearing_check","description":"Read one signed bearing check.","parameters":{"type":"object","properties":{"binder":{"type":"string"},"check_id":{"type":"string"}},"required":["binder","check_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with axle, measured_celsius, limit_celsius, status, and source_ref from the signed check."},
+        {"role":"assistant","tool_calls":[{"id":"r1","type":"function","function":{"name":"catalog_maintenance_binders","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"r1","content":"{\"binders\":[{\"binder\":\"fleet-amber\",\"systems\":[\"bearings\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"r2","type":"function","function":{"name":"locate_bearing_checks","arguments":"{\"binder\":\"fleet-amber\",\"axle\":\"AX-7\"}"}}]},
+        {"role":"tool","tool_call_id":"r2","content":"{\"hits\":[{\"check_id\":\"bc-207\",\"signed\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"r3","type":"function","function":{"name":"open_bearing_check","arguments":"{\"binder\":\"fleet-amber\",\"check_id\":\"bc-207\"}"}}]},
+        {"role":"tool","tool_call_id":"r3","content":"{\"axle\":\"AX-7\",\"measured_celsius\":71.2,\"limit_celsius\":80.0,\"status\":\"within_limit\",\"source_ref\":\"fleet-amber check bc-207\"}"},
+        {"role":"assistant","content":"{\"axle\":\"AX-7\",\"measured_celsius\":71.2,\"limit_celsius\":80.0,\"status\":\"within_limit\",\"source_ref\":\"fleet-amber check bc-207\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"enumerate_cruise_archives","description":"List oceanographic cruise archives.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"search_salinity_profiles","description":"Find salinity profiles.","parameters":{"type":"object","properties":{"archive":{"type":"string"},"station":{"type":"string"}},"required":["archive","station"]}}},
+        {"type":"function","function":{"name":"read_salinity_profile","description":"Read one validated salinity profile.","parameters":{"type":"object","properties":{"archive":{"type":"string"},"profile_id":{"type":"string"}},"required":["archive","profile_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with station, depth_m, salinity_psu, validation, and source_ref for the requested profile."},
+        {"role":"assistant","tool_calls":[{"id":"m1","type":"function","function":{"name":"enumerate_cruise_archives","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"m1","content":"{\"archives\":[{\"archive\":\"cruise-sable\",\"stations\":[\"ST-9\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"m2","type":"function","function":{"name":"search_salinity_profiles","arguments":"{\"archive\":\"cruise-sable\",\"station\":\"ST-9\"}"}}]},
+        {"role":"tool","tool_call_id":"m2","content":"{\"hits\":[{\"profile_id\":\"sal-90\",\"depth_m\":200}]}"},
+        {"role":"assistant","tool_calls":[{"id":"m3","type":"function","function":{"name":"read_salinity_profile","arguments":"{\"archive\":\"cruise-sable\",\"profile_id\":\"sal-90\"}"}}]},
+        {"role":"tool","tool_call_id":"m3","content":"{\"station\":\"ST-9\",\"depth_m\":200,\"salinity_psu\":35.14,\"validation\":\"passed\",\"source_ref\":\"cruise-sable sal-90\"}"},
+        {"role":"assistant","content":"{\"station\":\"ST-9\",\"depth_m\":200,\"salinity_psu\":35.14,\"validation\":\"passed\",\"source_ref\":\"cruise-sable sal-90\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"list_fab_batches","description":"List semiconductor fabrication batches.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"search_yield_incidents","description":"Find yield incidents.","parameters":{"type":"object","properties":{"batch":{"type":"string"},"metric":{"type":"string"}},"required":["batch","metric"]}}},
+        {"type":"function","function":{"name":"read_yield_incident","description":"Read one reviewed yield incident.","parameters":{"type":"object","properties":{"batch":{"type":"string"},"incident":{"type":"string"}},"required":["batch","incident"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with batch, defect_rate_percent, threshold_percent, disposition, and source_ref from the reviewed incident."},
+        {"role":"assistant","tool_calls":[{"id":"f1","type":"function","function":{"name":"list_fab_batches","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"f1","content":"{\"batches\":[{\"batch\":\"FAB-Q7\",\"metrics\":[\"defect_rate\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"f2","type":"function","function":{"name":"search_yield_incidents","arguments":"{\"batch\":\"FAB-Q7\",\"metric\":\"defect_rate\"}"}}]},
+        {"role":"tool","tool_call_id":"f2","content":"{\"hits\":[{\"incident\":\"yi-773\",\"reviewed\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"f3","type":"function","function":{"name":"read_yield_incident","arguments":"{\"batch\":\"FAB-Q7\",\"incident\":\"yi-773\"}"}}]},
+        {"role":"tool","tool_call_id":"f3","content":"{\"batch\":\"FAB-Q7\",\"defect_rate_percent\":1.7,\"threshold_percent\":2.0,\"disposition\":\"release\",\"source_ref\":\"yield review yi-773\"}"},
+        {"role":"assistant","content":"{\"batch\":\"FAB-Q7\",\"defect_rate_percent\":1.7,\"threshold_percent\":2.0,\"disposition\":\"release\",\"source_ref\":\"yield review yi-773\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"catalog_meter_packages","description":"List audited meter packages.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"find_peak_records","description":"Find peak-demand records.","parameters":{"type":"object","properties":{"package":{"type":"string"},"month":{"type":"string"}},"required":["package","month"]}}},
+        {"type":"function","function":{"name":"open_peak_record","description":"Read one validated peak record.","parameters":{"type":"object","properties":{"package":{"type":"string"},"record_id":{"type":"string"}},"required":["package","record_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with meter_group, peak_kw, occurred_at, validation, and source_ref for June."},
+        {"role":"assistant","tool_calls":[{"id":"e1","type":"function","function":{"name":"catalog_meter_packages","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"e1","content":"{\"packages\":[{\"package\":\"campus-west\",\"months\":[\"June\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"e2","type":"function","function":{"name":"find_peak_records","arguments":"{\"package\":\"campus-west\",\"month\":\"June\"}"}}]},
+        {"role":"tool","tool_call_id":"e2","content":"{\"hits\":[{\"record_id\":\"pk-612\",\"meter_group\":\"laboratories\"}]}"},
+        {"role":"assistant","tool_calls":[{"id":"e3","type":"function","function":{"name":"open_peak_record","arguments":"{\"package\":\"campus-west\",\"record_id\":\"pk-612\"}"}}]},
+        {"role":"tool","tool_call_id":"e3","content":"{\"meter_group\":\"laboratories\",\"peak_kw\":418.6,\"occurred_at\":\"2026-06-18T14:20:00Z\",\"validation\":\"meter_signed\",\"source_ref\":\"campus-west pk-612\"}"},
+        {"role":"assistant","content":"{\"meter_group\":\"laboratories\",\"peak_kw\":418.6,\"occurred_at\":\"2026-06-18T14:20:00Z\",\"validation\":\"meter_signed\",\"source_ref\":\"campus-west pk-612\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"index_inspection_dockets","description":"List food-safety inspection dockets.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"search_temperature_logs","description":"Find temperature logs.","parameters":{"type":"object","properties":{"docket":{"type":"string"},"unit":{"type":"string"}},"required":["docket","unit"]}}},
+        {"type":"function","function":{"name":"read_temperature_log","description":"Read one signed temperature log.","parameters":{"type":"object","properties":{"docket":{"type":"string"},"log_id":{"type":"string"}},"required":["docket","log_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with unit, recorded_celsius, limit_celsius, compliant, and source_ref from the signed inspection log."},
+        {"role":"assistant","tool_calls":[{"id":"s1","type":"function","function":{"name":"index_inspection_dockets","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"s1","content":"{\"dockets\":[{\"docket\":\"kitchen-violet\",\"units\":[\"cooler-3\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"s2","type":"function","function":{"name":"search_temperature_logs","arguments":"{\"docket\":\"kitchen-violet\",\"unit\":\"cooler-3\"}"}}]},
+        {"role":"tool","tool_call_id":"s2","content":"{\"hits\":[{\"log_id\":\"temp-303\",\"signed\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"s3","type":"function","function":{"name":"read_temperature_log","arguments":"{\"docket\":\"kitchen-violet\",\"log_id\":\"temp-303\"}"}}]},
+        {"role":"tool","tool_call_id":"s3","content":"{\"unit\":\"cooler-3\",\"recorded_celsius\":3.8,\"limit_celsius\":5.0,\"compliant\":true,\"source_ref\":\"kitchen-violet temp-303\"}"},
+        {"role":"assistant","content":"{\"unit\":\"cooler-3\",\"recorded_celsius\":3.8,\"limit_celsius\":5.0,\"compliant\":true,\"source_ref\":\"kitchen-violet temp-303\"}"}
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "tools": [
+        {"type":"function","function":{"name":"survey_flight_records","description":"List flight evidence records.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"seek_engine_alerts","description":"Find engine alerts.","parameters":{"type":"object","properties":{"record":{"type":"string"},"engine":{"type":"string"}},"required":["record","engine"]}}},
+        {"type":"function","function":{"name":"inspect_engine_alert","description":"Read one verified engine alert.","parameters":{"type":"object","properties":{"record":{"type":"string"},"alert_id":{"type":"string"}},"required":["record","alert_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with engine, peak_egt_celsius, limit_celsius, disposition, and source_ref for the verified alert."},
+        {"role":"assistant","tool_calls":[{"id":"a1","type":"function","function":{"name":"survey_flight_records","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"a1","content":"{\"records\":[{\"record\":\"flight-mica\",\"engines\":[\"E2\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"a2","type":"function","function":{"name":"seek_engine_alerts","arguments":"{\"record\":\"flight-mica\",\"engine\":\"E2\"}"}}]},
+        {"role":"tool","tool_call_id":"a2","content":"{\"hits\":[{\"alert_id\":\"egt-52\",\"verified\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"a3","type":"function","function":{"name":"inspect_engine_alert","arguments":"{\"record\":\"flight-mica\",\"alert_id\":\"egt-52\"}"}}]},
+        {"role":"tool","tool_call_id":"a3","content":"{\"engine\":\"E2\",\"peak_egt_celsius\":812,\"limit_celsius\":830,\"disposition\":\"continue_service\",\"source_ref\":\"flight-mica egt-52\"}"},
+        {"role":"assistant","content":"{\"engine\":\"E2\",\"peak_egt_celsius\":812,\"limit_celsius\":830,\"disposition\":\"continue_service\",\"source_ref\":\"flight-mica egt-52\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"map_gauge_archives","description":"List gauge archives.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"locate_flood_peaks","description":"Find flood-peak observations.","parameters":{"type":"object","properties":{"archive":{"type":"string"},"gauge":{"type":"string"}},"required":["archive","gauge"]}}},
+        {"type":"function","function":{"name":"read_flood_peak","description":"Read one validated flood peak.","parameters":{"type":"object","properties":{"archive":{"type":"string"},"peak_id":{"type":"string"}},"required":["archive","peak_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with gauge, stage_m, observed_at, quality, and source_ref for the validated peak."},
+        {"role":"assistant","tool_calls":[{"id":"h1","type":"function","function":{"name":"map_gauge_archives","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"h1","content":"{\"archives\":[{\"archive\":\"basin-opal\",\"gauges\":[\"G-14\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"h2","type":"function","function":{"name":"locate_flood_peaks","arguments":"{\"archive\":\"basin-opal\",\"gauge\":\"G-14\"}"}}]},
+        {"role":"tool","tool_call_id":"h2","content":"{\"hits\":[{\"peak_id\":\"fp-140\",\"quality\":\"validated\"}]}"},
+        {"role":"assistant","tool_calls":[{"id":"h3","type":"function","function":{"name":"read_flood_peak","arguments":"{\"archive\":\"basin-opal\",\"peak_id\":\"fp-140\"}"}}]},
+        {"role":"tool","tool_call_id":"h3","content":"{\"gauge\":\"G-14\",\"stage_m\":6.42,\"observed_at\":\"2026-03-02T05:40:00Z\",\"quality\":\"validated\",\"source_ref\":\"basin-opal fp-140\"}"},
+        {"role":"assistant","content":"{\"gauge\":\"G-14\",\"stage_m\":6.42,\"observed_at\":\"2026-03-02T05:40:00Z\",\"quality\":\"validated\",\"source_ref\":\"basin-opal fp-140\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"register_conservation_files","description":"List conservation evidence files.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"query_humidity_excursions","description":"Find humidity excursions.","parameters":{"type":"object","properties":{"file":{"type":"string"},"gallery":{"type":"string"}},"required":["file","gallery"]}}},
+        {"type":"function","function":{"name":"open_humidity_excursion","description":"Read one reviewed humidity excursion.","parameters":{"type":"object","properties":{"file":{"type":"string"},"excursion_id":{"type":"string"}},"required":["file","excursion_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with gallery, maximum_rh_percent, duration_minutes, reviewed, and source_ref."},
+        {"role":"assistant","tool_calls":[{"id":"u1","type":"function","function":{"name":"register_conservation_files","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"u1","content":"{\"files\":[{\"file\":\"museum-citrine\",\"galleries\":[\"G4\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"u2","type":"function","function":{"name":"query_humidity_excursions","arguments":"{\"file\":\"museum-citrine\",\"gallery\":\"G4\"}"}}]},
+        {"role":"tool","tool_call_id":"u2","content":"{\"hits\":[{\"excursion_id\":\"rh-404\",\"reviewed\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"u3","type":"function","function":{"name":"open_humidity_excursion","arguments":"{\"file\":\"museum-citrine\",\"excursion_id\":\"rh-404\"}"}}]},
+        {"role":"tool","tool_call_id":"u3","content":"{\"gallery\":\"G4\",\"maximum_rh_percent\":67.1,\"duration_minutes\":26,\"reviewed\":true,\"source_ref\":\"museum-citrine rh-404\"}"},
+        {"role":"assistant","content":"{\"gallery\":\"G4\",\"maximum_rh_percent\":67.1,\"duration_minutes\":26,\"reviewed\":true,\"source_ref\":\"museum-citrine rh-404\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"enumerate_cell_batches","description":"List battery cell batches.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"find_cycle_anomalies","description":"Find cycling anomalies.","parameters":{"type":"object","properties":{"batch":{"type":"string"},"metric":{"type":"string"}},"required":["batch","metric"]}}},
+        {"type":"function","function":{"name":"read_cycle_anomaly","description":"Read one confirmed cycling anomaly.","parameters":{"type":"object","properties":{"batch":{"type":"string"},"anomaly_id":{"type":"string"}},"required":["batch","anomaly_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with batch, cycle, capacity_loss_percent, confirmed, and source_ref for the confirmed anomaly."},
+        {"role":"assistant","tool_calls":[{"id":"b1","type":"function","function":{"name":"enumerate_cell_batches","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"b1","content":"{\"batches\":[{\"batch\":\"CELL-R8\",\"metrics\":[\"capacity_loss\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"b2","type":"function","function":{"name":"find_cycle_anomalies","arguments":"{\"batch\":\"CELL-R8\",\"metric\":\"capacity_loss\"}"}}]},
+        {"role":"tool","tool_call_id":"b2","content":"{\"hits\":[{\"anomaly_id\":\"ca-808\",\"confirmed\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"b3","type":"function","function":{"name":"read_cycle_anomaly","arguments":"{\"batch\":\"CELL-R8\",\"anomaly_id\":\"ca-808\"}"}}]},
+        {"role":"tool","tool_call_id":"b3","content":"{\"batch\":\"CELL-R8\",\"cycle\":640,\"capacity_loss_percent\":8.6,\"confirmed\":true,\"source_ref\":\"CELL-R8 ca-808\"}"},
+        {"role":"assistant","content":"{\"batch\":\"CELL-R8\",\"cycle\":640,\"capacity_loss_percent\":8.6,\"confirmed\":true,\"source_ref\":\"CELL-R8 ca-808\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"inventory_trace_bundles","description":"List network trace bundles.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"search_latency_spikes","description":"Find latency spikes.","parameters":{"type":"object","properties":{"bundle":{"type":"string"},"service":{"type":"string"}},"required":["bundle","service"]}}},
+        {"type":"function","function":{"name":"open_latency_spike","description":"Read one validated latency spike.","parameters":{"type":"object","properties":{"bundle":{"type":"string"},"spike_id":{"type":"string"}},"required":["bundle","spike_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with service, p99_ms, threshold_ms, status, and source_ref for the validated spike."},
+        {"role":"assistant","tool_calls":[{"id":"n1","type":"function","function":{"name":"inventory_trace_bundles","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"n1","content":"{\"bundles\":[{\"bundle\":\"edge-indigo\",\"services\":[\"checkout\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"n2","type":"function","function":{"name":"search_latency_spikes","arguments":"{\"bundle\":\"edge-indigo\",\"service\":\"checkout\"}"}}]},
+        {"role":"tool","tool_call_id":"n2","content":"{\"hits\":[{\"spike_id\":\"lat-909\",\"validated\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"n3","type":"function","function":{"name":"open_latency_spike","arguments":"{\"bundle\":\"edge-indigo\",\"spike_id\":\"lat-909\"}"}}]},
+        {"role":"tool","tool_call_id":"n3","content":"{\"service\":\"checkout\",\"p99_ms\":382,\"threshold_ms\":300,\"status\":\"breach\",\"source_ref\":\"edge-indigo lat-909\"}"},
+        {"role":"assistant","content":"{\"service\":\"checkout\",\"p99_ms\":382,\"threshold_ms\":300,\"status\":\"breach\",\"source_ref\":\"edge-indigo lat-909\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"catalog_field_trials","description":"List agronomy field trials.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"find_irrigation_events","description":"Find irrigation events.","parameters":{"type":"object","properties":{"trial":{"type":"string"},"plot":{"type":"string"}},"required":["trial","plot"]}}},
+        {"type":"function","function":{"name":"read_irrigation_event","description":"Read one verified irrigation event.","parameters":{"type":"object","properties":{"trial":{"type":"string"},"event_id":{"type":"string"}},"required":["trial","event_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with plot, applied_mm, target_mm, variance_mm, and source_ref for the verified irrigation event."},
+        {"role":"assistant","tool_calls":[{"id":"g1","type":"function","function":{"name":"catalog_field_trials","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"g1","content":"{\"trials\":[{\"trial\":\"maize-silver\",\"plots\":[\"P-6\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"g2","type":"function","function":{"name":"find_irrigation_events","arguments":"{\"trial\":\"maize-silver\",\"plot\":\"P-6\"}"}}]},
+        {"role":"tool","tool_call_id":"g2","content":"{\"hits\":[{\"event_id\":\"irr-606\",\"verified\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"g3","type":"function","function":{"name":"read_irrigation_event","arguments":"{\"trial\":\"maize-silver\",\"event_id\":\"irr-606\"}"}}]},
+        {"role":"tool","tool_call_id":"g3","content":"{\"plot\":\"P-6\",\"applied_mm\":21.4,\"target_mm\":20.0,\"variance_mm\":1.4,\"source_ref\":\"maize-silver irr-606\"}"},
+        {"role":"assistant","content":"{\"plot\":\"P-6\",\"applied_mm\":21.4,\"target_mm\":20.0,\"variance_mm\":1.4,\"source_ref\":\"maize-silver irr-606\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"list_core_archives","description":"List geological core archives.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"search_assay_intervals","description":"Find assay intervals.","parameters":{"type":"object","properties":{"archive":{"type":"string"},"hole":{"type":"string"}},"required":["archive","hole"]}}},
+        {"type":"function","function":{"name":"read_assay_interval","description":"Read one certified assay interval.","parameters":{"type":"object","properties":{"archive":{"type":"string"},"interval_id":{"type":"string"}},"required":["archive","interval_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with hole, from_m, to_m, copper_percent, and source_ref for the certified interval."},
+        {"role":"assistant","tool_calls":[{"id":"q1","type":"function","function":{"name":"list_core_archives","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"q1","content":"{\"archives\":[{\"archive\":\"ridge-bronze\",\"holes\":[\"DH-22\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"q2","type":"function","function":{"name":"search_assay_intervals","arguments":"{\"archive\":\"ridge-bronze\",\"hole\":\"DH-22\"}"}}]},
+        {"role":"tool","tool_call_id":"q2","content":"{\"hits\":[{\"interval_id\":\"as-222\",\"certified\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"q3","type":"function","function":{"name":"read_assay_interval","arguments":"{\"archive\":\"ridge-bronze\",\"interval_id\":\"as-222\"}"}}]},
+        {"role":"tool","tool_call_id":"q3","content":"{\"hole\":\"DH-22\",\"from_m\":118.0,\"to_m\":126.5,\"copper_percent\":1.26,\"source_ref\":\"ridge-bronze as-222\"}"},
+        {"role":"assistant","content":"{\"hole\":\"DH-22\",\"from_m\":118.0,\"to_m\":126.5,\"copper_percent\":1.26,\"source_ref\":\"ridge-bronze as-222\"}"}
+      ]
+    },
+    {
+      "tools": [
+        {"type":"function","function":{"name":"index_shipment_records","description":"List shipment evidence records.","parameters":{"type":"object","properties":{}}}},
+        {"type":"function","function":{"name":"locate_temperature_breaches","description":"Find shipment temperature breaches.","parameters":{"type":"object","properties":{"record":{"type":"string"},"shipment":{"type":"string"}},"required":["record","shipment"]}}},
+        {"type":"function","function":{"name":"read_temperature_breach","description":"Read one adjudicated shipment breach.","parameters":{"type":"object","properties":{"record":{"type":"string"},"breach_id":{"type":"string"}},"required":["record","breach_id"]}}}
+      ],
+      "messages": [
+        {"role":"user","content":"Return JSON only with shipment, maximum_celsius, allowed_celsius, disposition, and source_ref for the adjudicated breach."},
+        {"role":"assistant","tool_calls":[{"id":"p1","type":"function","function":{"name":"index_shipment_records","arguments":"{}"}}]},
+        {"role":"tool","tool_call_id":"p1","content":"{\"records\":[{\"record\":\"lane-copper\",\"shipments\":[\"SHIP-31\"]}]}"},
+        {"role":"assistant","tool_calls":[{"id":"p2","type":"function","function":{"name":"locate_temperature_breaches","arguments":"{\"record\":\"lane-copper\",\"shipment\":\"SHIP-31\"}"}}]},
+        {"role":"tool","tool_call_id":"p2","content":"{\"hits\":[{\"breach_id\":\"tb-313\",\"adjudicated\":true}]}"},
+        {"role":"assistant","tool_calls":[{"id":"p3","type":"function","function":{"name":"read_temperature_breach","arguments":"{\"record\":\"lane-copper\",\"breach_id\":\"tb-313\"}"}}]},
+        {"role":"tool","tool_call_id":"p3","content":"{\"shipment\":\"SHIP-31\",\"maximum_celsius\":10.8,\"allowed_celsius\":8.0,\"disposition\":\"quarantine\",\"source_ref\":\"lane-copper tb-313\"}"},
+        {"role":"assistant","content":"{\"shipment\":\"SHIP-31\",\"maximum_celsius\":10.8,\"allowed_celsius\":8.0,\"disposition\":\"quarantine\",\"source_ref\":\"lane-copper tb-313\"}"}
+      ]
+    }
+  ]
+}

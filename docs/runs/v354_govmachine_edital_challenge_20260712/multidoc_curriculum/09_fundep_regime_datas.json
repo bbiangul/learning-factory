@@ -1,0 +1,17 @@
+{
+  "curriculum_id": "T3-FUNDEP-01",
+  "source_family": "fundep_health_materials",
+  "tools": [
+    {"type":"function","function":{"name":"get_bundle_index","description":"Returns the bundle documents and their structure. Call first when document roles are unknown.","parameters":{"type":"object","properties":{}}}},
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Classifique o regime pelo preâmbulo, não pelo tipo usual do órgão. Mantenha datas de recebimento e abertura separadas. Responda só JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia regime, modalidade operacional, julgamento, portal e datas desta seleção."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"get_bundle_index","arguments":"{}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Bundle: fundep-health (1 document)\n=== fundep-edital [role: edital] [source: Seleção Pública RP5.2026.pdf] [35 pages] ==="},
+    {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Decreto 8.241 seleção pública menor preço item abertura Portal\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c2","content":"Found 2 matches:\n[fundep-edital L11-L33 §Preâmbulo p.2] Seleção Pública de Fornecedores RP*5.2026/SEDE; Termo de Compromisso; menor preço por item; Decreto 8.241/2014; exclusivamente eletrônica no Portal de Compras Fundep.\n[fundep-edital L19-L32 §2 p.3] modo fechado; recebimento 03/03/2026 16h40 a 10/03/2026 16h40; abertura 11/03/2026 08h."},
+    {"role":"assistant","content":"{\"lei_aplicavel\":\"outro\",\"regime_principal\":\"Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores para termo de compromisso\",\"tipo_julgamento\":\"menor preço por item\",\"sistema_e_datas\":{\"portal\":\"Portal de Compras da Fundep\",\"recebimento_propostas\":\"03/03/2026 16:40 a 10/03/2026 16:40\",\"abertura\":\"11/03/2026 08:00\",\"modo_disputa\":\"fechado\"},\"fontes\":{\"regime\":\"fundep-edital preâmbulo, p.2, L11-L33\",\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"}
+  ]
+}

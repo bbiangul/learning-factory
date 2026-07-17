@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-TIC-IDENTITY-ATOMIC",
+  "source_family": "federal_tic_pe390004",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Preserve literal number conflicts. Use exactly numero_edital, orgao_licitante and fontes. Respond only with valid JSON."},
+    {"role":"user","content":"Record the edital number and buyer without silently choosing one conflicting number."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"pregão número órgão\",\"doc_id\":\"tic-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[tic-edital L1-L29 p.1] capa: PREGÃO ELETRÔNICO 390004-78/2026; Ministério dos Transportes (390004).\n[tic-edital L13-L35 §1 p.3] miolo: PREGÃO ELETRÔNICO Nº 390004-54/2026."},
+    {"role":"assistant","content":"{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"fontes\":{\"identidade\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "model_requested": "anthropic/claude-sonnet-5",
+  "model_returned": "anthropic/claude-sonnet-5-20260630",
+  "content": "{\"domain\": {\"id\": \"brenwick_cask_tempering\", \"title\": \"Brenwick Cask Tempering\", \"kind\": \"numeric\", \"source\": \"The Brenwick Cask Tempering handbook governs calibration of the Sarnovyx forge casks used to harden bonded alloy batches before shipment. Every batch is tempered under a core temperature (core_temp, in drel) that first establishes a base thermal load equal to core_temp multiplied by 0.35. If the cask's vent is open (vent_open true), the base load is reduced by 4.2 drel to account for heat bleed; if closed, the base load is increased by 6.8 drel because trapped heat intensifies the reaction. This yields the adjusted load. Each alloy_grade carries its own resonance factor: ferex resonates at 1.05, cindal dampens at 0.92, and olmyra amplifies at 1.15. The adjusted load is multiplied by this resonance factor to produce the resonant load. Separately, the pressure_load (5-95) contributes a pressure_term equal to pressure_load divided by 10, and the batch_size (2-60) contributes a batch_term equal to batch_size multiplied by 0.15. The final Tempering Index equals the resonant load plus the pressure_term plus the batch_term, rounded to two decimals, expressed in qel. Technicians must record this Tempering Index before releasing any batch from the Brenwick line, since it determines whether the cask seal held proper resonance throughout the cycle.\", \"fields\": [{\"name\": \"alloy_grade\", \"type\": \"enum\", \"values\": [\"ferex\", \"cindal\", \"olmyra\"]}, {\"name\": \"core_temp\", \"type\": \"float\", \"min\": 20.0, \"max\": 200.0, \"decimals\": 1}, {\"name\": \"pressure_load\", \"type\": \"int\", \"min\": 5, \"max\": 95}, {\"name\": \"vent_open\", \"type\": \"bool\"}, {\"name\": \"batch_size\", \"type\": \"int\", \"min\": 2, \"max\": 60}], \"oracle\": {\"op\": \"round\", \"args\": [{\"op\": \"add\", \"args\": [{\"op\": \"mul\", \"args\": [{\"op\": \"if\", \"args\": [{\"op\": \"eq\", \"args\": [{\"field\": \"vent_open\"}, true]}, {\"op\": \"sub\", \"args\": [{\"op\": \"mul\", \"args\": [{\"field\": \"core_temp\"}, 0.35]}, 4.2]}, {\"op\": \"add\", \"args\": [{\"op\": \"mul\", \"args\": [{\"field\": \"core_temp\"}, 0.35]}, 6.8]}]}, {\"op\": \"if\", \"args\": [{\"op\": \"eq\", \"args\": [{\"field\": \"alloy_grade\"}, \"ferex\"]}, 1.05, {\"op\": \"if\", \"args\": [{\"op\": \"eq\", \"args\": [{\"field\": \"alloy_grade\"}, \"cindal\"]}, 0.92, 1.15]}]}]}, {\"op\": \"add\", \"args\": [{\"op\": \"div\", \"args\": [{\"field\": \"pressure_load\"}, 10]}, {\"op\": \"mul\", \"args\": [{\"field\": \"batch_size\"}, 0.15]}]}]}, 2]}, \"unit\": \"qel\", \"tolerance\": 0.05, \"answer_format\": \"ANSWER: <number> <unit>\", \"train_templates\": [\"A technician at Brenwick Cask Tempering logs an alloy_grade of {alloy_grade} with core_temp reading {core_temp} drel, pressure_load at {pressure_load}, vent_open set to {vent_open}, and batch_size of {batch_size}. What Tempering Index should be recorded before release?\", \"During a Brenwick Cask Tempering cycle, the cask holds {alloy_grade} alloy at {core_temp} drel with pressure_load {pressure_load} and batch_size {batch_size}; the vent status is vent_open={vent_open}. Determine the resulting index value.\", \"The Brenwick Cask Tempering line flagged a batch for review: alloy_grade={alloy_grade}, core_temp={core_temp}, pressure_load={pressure_load}, batch_size={batch_size}, vent_open={vent_open}. Compute the Tempering Index for this batch.\", \"For quality control under the Brenwick Cask Tempering protocol, record the index given alloy_grade {alloy_grade}, a measured core_temp of {core_temp} drel, pressure_load {pressure_load}, batch_size {batch_size} units, and vent_open equal to {vent_open}.\", \"Before sealing, a Brenwick Cask Tempering supervisor reviews the batch: alloy_grade {alloy_grade}, core_temp {core_temp} drel, pressure_load {pressure_load}, vent_open {vent_open}, batch_size {batch_size}. What index value must be logged?\", \"In the Brenwick Cask Tempering archive, a new entry lists alloy_grade={alloy_grade}, core_temp={core_temp} drel, pressure_load={pressure_load}, batch_size={batch_size}, and vent_open={vent_open}; calculate the corresponding Tempering Index.\"]}}",
+  "usage": {
+    "prompt_tokens": 1300,
+    "completion_tokens": 2491,
+    "total_tokens": 3791,
+    "cost": 0.0272349,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.02751,
+      "upstream_inference_prompt_cost": 0.0026,
+      "upstream_inference_completions_cost": 0.02491
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "latency_s": 25.11
+}

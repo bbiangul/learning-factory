@@ -1,0 +1,161 @@
+{
+  "created_at": "2026-06-28T16:10:57.288840+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "manifest_size": 4,
+  "selection_rule": "Explicit task IDs provided by the operator before generation.",
+  "selection_metadata": {
+    "selection_mode": "explicit_task_ids",
+    "requested_n": 4
+  },
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "lane_definitions": {
+    "base": "prompt only; no attachment extracts; no artifact tools",
+    "attachment_only": "prompt plus extracted attachment context; no artifact tools",
+    "attachment_artifact": "prompt plus extracted attachment context plus minimal artifact wrapper/tools",
+    "full_fileaware": "prompt plus extracted attachment context plus generic document skill plus artifact tools"
+  },
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "all lane generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "attachment_only generation",
+      "attachment_artifact generation",
+      "full_fileaware generation"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "Accountants and Auditors",
+      "held_out_task_id": "7b08cd4d-df60-41ae-9102-8aaa49306ba2",
+      "held_out_prompt_hash": "71bdc1610cf1299a",
+      "held_out_rubric_hash": "3f6d435aa7d9719a",
+      "reference_file_names": [
+        "reference_files/4e6e2b8d17f751e483aad52c109813b4/Fall Music Tour Ref File.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/4e6e2b8d17f751e483aad52c109813b4/Fall%20Music%20Tour%20Ref%20File.xlsx"
+      ],
+      "reference_context_hash": "539b97f12a92ac80",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/4e6e2b8d17f751e483aad52c109813b4/Fall Music Tour Ref File.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/4e6e2b8d17f751e483aad52c109813b4/Fall%20Music%20Tour%20Ref%20File.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/4e6e2b8d17f751e483aad52c109813b4/Fall Music Tour Ref File.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "61ffc36c4fb574d1"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Administrative Services Managers",
+      "held_out_task_id": "17111c03-aac7-45c2-857d-c06d8223d6ad",
+      "held_out_prompt_hash": "af3addde20388039",
+      "held_out_rubric_hash": "b5305761bc1b4081",
+      "reference_file_names": [
+        "reference_files/909eb6688d89bc67287d523a9fa2d2e9/TENTATIVE CLEANUP SCHEDULE.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/909eb6688d89bc67287d523a9fa2d2e9/TENTATIVE%20CLEANUP%20SCHEDULE.pdf"
+      ],
+      "reference_context_hash": "9e9a7e1ecbc32d3e",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/909eb6688d89bc67287d523a9fa2d2e9/TENTATIVE CLEANUP SCHEDULE.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/909eb6688d89bc67287d523a9fa2d2e9/TENTATIVE%20CLEANUP%20SCHEDULE.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/909eb6688d89bc67287d523a9fa2d2e9/TENTATIVE CLEANUP SCHEDULE.pdf",
+          "chars_extracted": 1950,
+          "sha16": "83db4af72418fc49"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf",
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Administrative Services Managers",
+      "held_out_task_id": "c44e9b62-7cd8-4f72-8ad9-f8fbddb94083",
+      "held_out_prompt_hash": "23f1b0f2b7f67d4d",
+      "held_out_rubric_hash": "0926e01cbdda8708",
+      "reference_file_names": [
+        "reference_files/d460ca9c47e44fbd248a60a92bba8c75/Budget Planning Principles.pdf",
+        "reference_files/876735afc566b3b7fa2cfae8a382b793/Fulltime Equivalent Report Administrative Support Services.xlsx",
+        "reference_files/c2e469f0e82ba3cad84c1f45984793a4/Organizational Chart Administrative Support Services Branch.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/d460ca9c47e44fbd248a60a92bba8c75/Budget%20Planning%20Principles.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/876735afc566b3b7fa2cfae8a382b793/Fulltime%20Equivalent%20Report%20Administrative%20Support%20Services.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/c2e469f0e82ba3cad84c1f45984793a4/Organizational%20Chart%20Administrative%20Support%20Services%20Branch.pdf"
+      ],
+      "reference_context_hash": "8b684692354086fe",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/d460ca9c47e44fbd248a60a92bba8c75/Budget Planning Principles.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/d460ca9c47e44fbd248a60a92bba8c75/Budget%20Planning%20Principles.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/d460ca9c47e44fbd248a60a92bba8c75/Budget Planning Principles.pdf",
+          "chars_extracted": 1903,
+          "sha16": "8a128958da2d8ec9"
+        },
+        {
+          "name": "reference_files/876735afc566b3b7fa2cfae8a382b793/Fulltime Equivalent Report Administrative Support Services.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/876735afc566b3b7fa2cfae8a382b793/Fulltime%20Equivalent%20Report%20Administrative%20Support%20Services.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/876735afc566b3b7fa2cfae8a382b793/Fulltime Equivalent Report Administrative Support Services.xlsx",
+          "chars_extracted": 476,
+          "sha16": "b4cb53f7a0ccb65d"
+        },
+        {
+          "name": "reference_files/c2e469f0e82ba3cad84c1f45984793a4/Organizational Chart Administrative Support Services Branch.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/c2e469f0e82ba3cad84c1f45984793a4/Organizational%20Chart%20Administrative%20Support%20Services%20Branch.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/c2e469f0e82ba3cad84c1f45984793a4/Organizational Chart Administrative Support Services Branch.pdf",
+          "chars_extracted": 919,
+          "sha16": "654628efe59a5095"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf",
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Production and Operating Workers",
+      "held_out_task_id": "efca245f-c24f-4f75-a9d5-59201330ab7a",
+      "held_out_prompt_hash": "31c4239eaffb68ad",
+      "held_out_rubric_hash": "a70e8132fb4a6a03",
+      "reference_file_names": [
+        "reference_files/a4c80d328b4344f2aff2e2c1b0f0e44c/Open Purchase Orders Listing.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/a4c80d328b4344f2aff2e2c1b0f0e44c/Open%20Purchase%20Orders%20Listing.xlsx"
+      ],
+      "reference_context_hash": "842927a4046b2a48",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/a4c80d328b4344f2aff2e2c1b0f0e44c/Open Purchase Orders Listing.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/a4c80d328b4344f2aff2e2c1b0f0e44c/Open%20Purchase%20Orders%20Listing.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/a4c80d328b4344f2aff2e2c1b0f0e44c/Open Purchase Orders Listing.xlsx",
+          "chars_extracted": 1127,
+          "sha16": "3d0cee7176993284"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    }
+  ]
+}

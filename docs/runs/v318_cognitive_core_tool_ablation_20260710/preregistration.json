@@ -1,0 +1,52 @@
+{
+  "protocol": "learned_rule_verified_tool_ablation_v1",
+  "created_before_ablation_model_load": true,
+  "model": "google/gemma-4-E4B-it",
+  "adapter_seed": 91031,
+  "adapter_model_sha256": "b49d8a7f8bd19720c7e7ccba9ad266088b248aa4f1aed4ffe1661000619f0dd6",
+  "effective_external_packet_sha256": "8687087fe0d88b1d4cdd25ed67b2fc66bc27f659ec0b0d35ba6834f67fd20131",
+  "domain_id": "brenwick_cask_tempering",
+  "case_ids": [
+    "numeric_heldout_001",
+    "numeric_heldout_002",
+    "numeric_heldout_003",
+    "numeric_heldout_004",
+    "numeric_heldout_005",
+    "numeric_heldout_006",
+    "numeric_heldout_007",
+    "numeric_heldout_008",
+    "numeric_heldout_009",
+    "numeric_heldout_010",
+    "numeric_heldout_011",
+    "numeric_heldout_012"
+  ],
+  "case_sha256": "be0e965af06866d8ca975929bf31b765b8ed0c7fe858351d670249cc52d20750",
+  "lanes": [
+    {
+      "id": "base_no_source",
+      "adapter": false,
+      "source": false
+    },
+    {
+      "id": "adapter_no_source",
+      "adapter": true,
+      "source": false
+    },
+    {
+      "id": "base_with_source",
+      "adapter": false,
+      "source": true
+    },
+    {
+      "id": "adapter_with_source",
+      "adapter": true,
+      "source": true
+    }
+  ],
+  "source_on_context_sha256": "f9b8fe2c8242c380d2a12891a131e26055dac2cacbcb138a7591bbccd01f471d",
+  "source_off_context": "",
+  "retries": 2,
+  "tolerance": 0.05,
+  "full_system_gate": "adapter_with_source accuracy >= 0.75",
+  "interpretation": "retrieval alone is not learning; source+tool success identifies verified execution as the productive layer, while adapter-no-source tests whether weight-internalized rules can drive that tool without retrieval."
+}

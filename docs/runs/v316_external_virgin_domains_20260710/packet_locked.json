@@ -1,0 +1,544 @@
+{
+  "protocol": "external_virgin_domains_v1",
+  "created_before_local_model_load": true,
+  "author_models": [
+    "anthropic/claude-sonnet-5-20260630"
+  ],
+  "reviewer_models": [
+    "deepseek/deepseek-v4-pro-20260423"
+  ],
+  "author_spec_sha256": "daa48487f49b88ae68414234b9d02fba389bfc766e3887dd347826ccbfae2fc4",
+  "review_issues": {
+    "varnholt_grain_silos": [],
+    "brenwick_cask_tempering": [],
+    "quenlith_spindle_dossier": []
+  },
+  "domains": [
+    {
+      "id": "varnholt_grain_silos",
+      "title": "Varnholt Grain Silos",
+      "kind": "classification",
+      "source": "Varnholt Grain Silos Handbook, Section 4: Batch Stability Classification. Every grain batch entering a Varnholt silo is graded VERELITH or KRENDAL based on four operational readings taken at intake: moisture percentage, core temperature, grain density, silo age, plus a pest inspection flag. A batch is classified KRENDAL (volatile) if any of the following holds: (1) the pest inspection flag (pest_flag) is true, indicating active infestation risk; (2) moisture exceeds 15.0 percent AND core temperature exceeds 30 degrees, signalling fermentation risk; (3) grain density falls below 0.65 AND the silo housing the batch is older than 20 years, indicating structural leakage risk. If none of these three conditions apply, the batch is classified VERELITH (stable). Inspectors must evaluate all three conditions independently; a single trigger is sufficient for a KRENDAL verdict, and satisfying none of them guarantees VERELITH. All readings are recorded precisely at intake: moisture to one decimal percent, density to two decimal units (g per cubic centimeter), and temperature and silo age as whole numbers. This classification determines whether a batch proceeds to standard storage (VERELITH) or requires immediate remediation handling (KRENDAL) before shelving.",
+      "fields": [
+        {
+          "name": "moisture",
+          "type": "float",
+          "min": 8.0,
+          "max": 22.0,
+          "decimals": 1
+        },
+        {
+          "name": "core_temp",
+          "type": "int",
+          "min": 10,
+          "max": 45
+        },
+        {
+          "name": "density",
+          "type": "float",
+          "min": 0.55,
+          "max": 1.05,
+          "decimals": 2
+        },
+        {
+          "name": "pest_flag",
+          "type": "bool"
+        },
+        {
+          "name": "silo_age",
+          "type": "int",
+          "min": 1,
+          "max": 30
+        }
+      ],
+      "labels": [
+        "VERELITH",
+        "KRENDAL"
+      ],
+      "oracle": {
+        "op": "if",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "field": "pest_flag"
+              },
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "gt",
+                        "args": [
+                          {
+                            "field": "moisture"
+                          },
+                          15
+                        ]
+                      },
+                      {
+                        "op": "gt",
+                        "args": [
+                          {
+                            "field": "core_temp"
+                          },
+                          30
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "lt",
+                        "args": [
+                          {
+                            "field": "density"
+                          },
+                          0.65
+                        ]
+                      },
+                      {
+                        "op": "gt",
+                        "args": [
+                          {
+                            "field": "silo_age"
+                          },
+                          20
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "KRENDAL",
+          "VERELITH"
+        ]
+      },
+      "answer_format": "VERDICT: <LABEL>",
+      "train_templates": [
+        "At Varnholt Grain Silos, batch intake shows moisture at {moisture}%, core temperature of {core_temp}°C, density {density} g/cm³, pest flag set to {pest_flag}, and silo age {silo_age} years. Determine the stability verdict.",
+        "Varnholt Grain Silos inspection log: silo_age={silo_age} yrs, density={density}, core_temp={core_temp}°C, moisture={moisture}%, pest_flag={pest_flag}. Classify this batch.",
+        "A technician at Varnholt Grain Silos records the following intake readings — moisture: {moisture}%, temperature: {core_temp}, density: {density}, infestation flag: {pest_flag}, silo age: {silo_age}. What is the verdict?",
+        "For the Varnholt Grain Silos quality report, evaluate a batch with pest_flag={pest_flag}, moisture={moisture}%, core_temp={core_temp}, silo_age={silo_age} years, and density={density}.",
+        "Varnholt Grain Silos daily audit sheet: Entry shows core_temp of {core_temp} degrees, moisture of {moisture} percent, silo_age of {silo_age}, pest_flag reading {pest_flag}, and density {density}. Provide the classification.",
+        "New batch arriving at Varnholt Grain Silos — density {density}, moisture {moisture}%, core_temp {core_temp}°C, silo_age {silo_age} years, pest_flag {pest_flag}. State the verdict."
+      ],
+      "holdout_templates": [
+        "At the Varnholt Grain Silos intake desk, the operator sees these numbers on the display: moisture={moisture}% core_temp={core_temp}°C density={density} pest_flag={pest_flag} silo_age={silo_age}y. What classification should be logged?",
+        "A new grain shipment enters Varnholt Grain Silos. The sensor array reports: [M:{moisture}%, T:{core_temp}C, D:{density}g/cc, P:{pest_flag}, A:{silo_age}yr]. Output the stability label per the silo handbook.",
+        "The Varnholt Grain Silos system warns of a borderline batch: moisture is exactly at the alert level, core temperature is just above the caution point, density is right at the structural minimum, the silo is on the verge of aging out, and pest_flag={pest_flag}. The exact readings are moisture={moisture}% core_temp={core_temp} density={density} silo_age={silo_age}. What is the batch's classification?",
+        "Imagine a Varnholt Grain Silos batch that would be stable under all but one factor: pest_flag is false, moisture and temperature are safe, but density and silo age are just one increment away from triggering the structural rule. The actual batch shows moisture={moisture}%, core_temp={core_temp}, density={density}, pest_flag={pest_flag}, silo_age={silo_age}. What classification does the system assign?",
+        "A shift log at Varnholt Grain Silos reads: 'moisture {moisture} pct, core {core_temp} deg, density {density}, pests {pest_flag}, silo {silo_age} yrs.' The supervisor needs to decide whether to divert to remediation. According to the handbook, what is the verdict?",
+        "While auditing Varnholt Grain Silos records, you find a batch entry: pest_flag={pest_flag}, silo_age={silo_age}, density={density}, moisture={moisture}, core_temp={core_temp}. No verdict is recorded. Fill in the missing stability classification."
+      ]
+    },
+    {
+      "id": "brenwick_cask_tempering",
+      "title": "Brenwick Cask Tempering",
+      "kind": "numeric",
+      "source": "The Brenwick Cask Tempering handbook governs calibration of the Sarnovyx forge casks used to harden bonded alloy batches before shipment. Every batch is tempered under a core temperature (core_temp, in drel) that first establishes a base thermal load equal to core_temp multiplied by 0.35. If the cask's vent is open (vent_open true), the base load is reduced by 4.2 drel to account for heat bleed; if closed, the base load is increased by 6.8 drel because trapped heat intensifies the reaction. This yields the adjusted load. Each alloy_grade carries its own resonance factor: ferex resonates at 1.05, cindal dampens at 0.92, and olmyra amplifies at 1.15. The adjusted load is multiplied by this resonance factor to produce the resonant load. Separately, the pressure_load (5-95) contributes a pressure_term equal to pressure_load divided by 10, and the batch_size (2-60) contributes a batch_term equal to batch_size multiplied by 0.15. The final Tempering Index equals the resonant load plus the pressure_term plus the batch_term, rounded to two decimals, expressed in qel. Technicians must record this Tempering Index before releasing any batch from the Brenwick line, since it determines whether the cask seal held proper resonance throughout the cycle.",
+      "fields": [
+        {
+          "name": "alloy_grade",
+          "type": "enum",
+          "values": [
+            "ferex",
+            "cindal",
+            "olmyra"
+          ]
+        },
+        {
+          "name": "core_temp",
+          "type": "float",
+          "min": 20.0,
+          "max": 200.0,
+          "decimals": 1
+        },
+        {
+          "name": "pressure_load",
+          "type": "int",
+          "min": 5,
+          "max": 95
+        },
+        {
+          "name": "vent_open",
+          "type": "bool"
+        },
+        {
+          "name": "batch_size",
+          "type": "int",
+          "min": 2,
+          "max": 60
+        }
+      ],
+      "oracle": {
+        "op": "round",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "field": "vent_open"
+                          },
+                          true
+                        ]
+                      },
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "field": "core_temp"
+                              },
+                              0.35
+                            ]
+                          },
+                          4.2
+                        ]
+                      },
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "field": "core_temp"
+                              },
+                              0.35
+                            ]
+                          },
+                          6.8
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "field": "alloy_grade"
+                          },
+                          "ferex"
+                        ]
+                      },
+                      1.05,
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "field": "alloy_grade"
+                              },
+                              "cindal"
+                            ]
+                          },
+                          0.92,
+                          1.15
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "field": "pressure_load"
+                      },
+                      10
+                    ]
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "field": "batch_size"
+                      },
+                      0.15
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          2
+        ]
+      },
+      "unit": "qel",
+      "tolerance": 0.05,
+      "answer_format": "ANSWER: <number> <unit>",
+      "train_templates": [
+        "A technician at Brenwick Cask Tempering logs an alloy_grade of {alloy_grade} with core_temp reading {core_temp} drel, pressure_load at {pressure_load}, vent_open set to {vent_open}, and batch_size of {batch_size}. What Tempering Index should be recorded before release?",
+        "During a Brenwick Cask Tempering cycle, the cask holds {alloy_grade} alloy at {core_temp} drel with pressure_load {pressure_load} and batch_size {batch_size}; the vent status is vent_open={vent_open}. Determine the resulting index value.",
+        "The Brenwick Cask Tempering line flagged a batch for review: alloy_grade={alloy_grade}, core_temp={core_temp}, pressure_load={pressure_load}, batch_size={batch_size}, vent_open={vent_open}. Compute the Tempering Index for this batch.",
+        "For quality control under the Brenwick Cask Tempering protocol, record the index given alloy_grade {alloy_grade}, a measured core_temp of {core_temp} drel, pressure_load {pressure_load}, batch_size {batch_size} units, and vent_open equal to {vent_open}.",
+        "Before sealing, a Brenwick Cask Tempering supervisor reviews the batch: alloy_grade {alloy_grade}, core_temp {core_temp} drel, pressure_load {pressure_load}, vent_open {vent_open}, batch_size {batch_size}. What index value must be logged?",
+        "In the Brenwick Cask Tempering archive, a new entry lists alloy_grade={alloy_grade}, core_temp={core_temp} drel, pressure_load={pressure_load}, batch_size={batch_size}, and vent_open={vent_open}; calculate the corresponding Tempering Index."
+      ],
+      "holdout_templates": [
+        "Per the Brenwick Cask Tempering protocol, a batch with alloy_grade {alloy_grade}, core_temp {core_temp} drel, pressure_load {pressure_load}, vent_open {vent_open}, and batch_size {batch_size} requires a Tempering Index. What is it?",
+        "The Brenwick Cask Tempering system is processing a batch at the operational limits: alloy_grade {alloy_grade}, core_temp {core_temp} drel (near the maximum thermal threshold), pressure_load {pressure_load} at extreme, vent_open {vent_open}, and batch_size {batch_size} at the lower bound. Calculate the Tempering Index.",
+        "A Brenwick Cask Tempering entry shows vent_open={vent_open} for alloy_grade {alloy_grade}, core_temp {core_temp} drel, pressure_load {pressure_load}, batch_size {batch_size}. But the vent actually stuck in the opposite position. Determine the correct Tempering Index.",
+        "For a Brenwick Cask Tempering batch where the resonance of the alloy is the dominant concern, the logged parameters are alloy_grade {alloy_grade}, core_temp {core_temp} drel, pressure_load {pressure_load}, vent_open {vent_open}, batch_size {batch_size}. What index should be filed?",
+        "After discovering a 5% understatement in the core_temp sensor, the Brenwick Cask Tempering records for a batch show alloy_grade {alloy_grade}, core_temp {core_temp} drel, pressure_load {pressure_load}, vent_open {vent_open}, batch_size {batch_size}. Compute the index using the true core temperature.",
+        "The Brenwick Cask Tempering line supervisor enters the final readings: alloy_grade {alloy_grade}, core_temp {core_temp} drel, pressure_load {pressure_load}, vent_open {vent_open}, batch_size {batch_size}. What Tempering Index must be stamped on the cask?"
+      ]
+    },
+    {
+      "id": "quenlith_spindle_dossier",
+      "title": "Quenlith Spindle",
+      "kind": "artifact",
+      "source": "The Quenlith Spindle is a private precision textile instrument used to test fiber cohesion under variable tension and humidity. Each calibration record reports five operator-set inputs: tension_kpa (spindle line tension in kilopascals), rotation_rate (rotations per minute), fiber_grade (one of silken, coarse, hybrid), coil_count (number of coils wound per session), and humidity_pct (ambient humidity percentage). From these inputs, five derived diagnostics are computed. Torque Index equals the product of tension_kpa and rotation_rate divided by 12, rounded to two decimals. Grade Multiplier is 1.15 for silken fiber, 0.85 for coarse fiber, and 1.00 for hybrid fiber. Coil Density equals coil_count divided by rotation_rate, rounded to three decimals. Stability Flag is true only when coil_count exceeds 40 and humidity_pct is below 55. Risk Level is HIGH when humidity_pct exceeds 70, MODERATE when humidity_pct exceeds 50 but is at most 70, and LOW otherwise. Every calibration dossier compiled from a Quenlith Spindle session must present, in order: an overview of the session inputs, an analysis of torque and coil density, an interpretation of the derived risk level, a stability verdict citing the flag, and a final structured data block. Analysts must cite the Quenlith Field Manual when describing torque behavior and the Halvorn Spindle Codex when interpreting risk and stability. The final structured block must be a single fenced JSON object containing a nested object under the key quenlith_report with every input and derived field present, using the same numeric precision as computed above.",
+      "fields": [
+        {
+          "name": "tension_kpa",
+          "type": "float",
+          "min": 2.0,
+          "max": 18.0,
+          "decimals": 1
+        },
+        {
+          "name": "rotation_rate",
+          "type": "int",
+          "min": 10,
+          "max": 90
+        },
+        {
+          "name": "fiber_grade",
+          "type": "enum",
+          "values": [
+            "silken",
+            "coarse",
+            "hybrid"
+          ]
+        },
+        {
+          "name": "coil_count",
+          "type": "int",
+          "min": 5,
+          "max": 90
+        },
+        {
+          "name": "humidity_pct",
+          "type": "float",
+          "min": 20.0,
+          "max": 90.0,
+          "decimals": 1
+        }
+      ],
+      "train_templates": [
+        "During a Quenlith Spindle calibration run, the operator recorded a tension of {tension_kpa} kPa at {rotation_rate} rpm using {fiber_grade} fiber, winding {coil_count} coils in a room at {humidity_pct}% humidity. Draft the calibration dossier.",
+        "A technician is reviewing a Quenlith Spindle session where tension_kpa={tension_kpa}, rotation_rate={rotation_rate}, fiber_grade={fiber_grade}, coil_count={coil_count}, and humidity_pct={humidity_pct}. Prepare the full report.",
+        "For the Quenlith Spindle unit under test, tension measured {tension_kpa} kPa, rotation held at {rotation_rate} rpm, the fiber grade was {fiber_grade}, coil_count reached {coil_count}, and humidity_pct stood at {humidity_pct}. Compile the dossier.",
+        "The Quenlith Spindle logbook shows: tension_kpa {tension_kpa}, rotation_rate {rotation_rate}, fiber_grade {fiber_grade}, coil_count {coil_count}, humidity_pct {humidity_pct}. Produce the calibration write-up.",
+        "Given a Quenlith Spindle test where tension_kpa is {tension_kpa}, the spindle turns at {rotation_rate} rotations per minute with {fiber_grade} fiber, coil_count of {coil_count}, and humidity_pct of {humidity_pct}, generate the analyst dossier.",
+        "Quenlith Spindle field notes list tension_kpa={tension_kpa}, rotation_rate={rotation_rate}, fiber_grade={fiber_grade}, coil_count={coil_count}, humidity_pct={humidity_pct}. Write the structured calibration report."
+      ],
+      "derived_fields": [
+        {
+          "name": "torque_index",
+          "expr": {
+            "op": "round",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "field": "tension_kpa"
+                      },
+                      {
+                        "field": "rotation_rate"
+                      }
+                    ]
+                  },
+                  12
+                ]
+              },
+              2
+            ]
+          }
+        },
+        {
+          "name": "grade_multiplier",
+          "expr": {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "field": "fiber_grade"
+                  },
+                  "silken"
+                ]
+              },
+              1.15,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "field": "fiber_grade"
+                      },
+                      "coarse"
+                    ]
+                  },
+                  0.85,
+                  1.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "coil_density",
+          "expr": {
+            "op": "round",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "field": "coil_count"
+                  },
+                  {
+                    "field": "rotation_rate"
+                  }
+                ]
+              },
+              3
+            ]
+          }
+        },
+        {
+          "name": "stability_flag",
+          "expr": {
+            "op": "and",
+            "args": [
+              {
+                "op": "gt",
+                "args": [
+                  {
+                    "field": "coil_count"
+                  },
+                  40
+                ]
+              },
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "field": "humidity_pct"
+                  },
+                  55
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "risk_level",
+          "expr": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gt",
+                "args": [
+                  {
+                    "field": "humidity_pct"
+                  },
+                  70
+                ]
+              },
+              "HIGH",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "field": "humidity_pct"
+                      },
+                      50
+                    ]
+                  },
+                  "MODERATE",
+                  "LOW"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "contract": {
+        "sections": [
+          "## Calibration Overview",
+          "## Torque and Density Analysis",
+          "## Risk Assessment",
+          "## Stability Verdict",
+          "## Structured Output"
+        ],
+        "citations": [
+          "[Quenlith Field Manual]",
+          "[Halvorn Spindle Codex]"
+        ],
+        "json_key": "quenlith_report",
+        "json_fields": [
+          "tension_kpa",
+          "rotation_rate",
+          "fiber_grade",
+          "coil_count",
+          "humidity_pct",
+          "torque_index",
+          "grade_multiplier",
+          "coil_density",
+          "stability_flag",
+          "risk_level"
+        ],
+        "render_template": "## Calibration Overview\nThe Quenlith Spindle session was logged with tension_kpa={tension_kpa} kPa, rotation_rate={rotation_rate} rpm, fiber_grade={fiber_grade}, coil_count={coil_count}, and humidity_pct={humidity_pct}%. These five readings form the basis for the diagnostics below.\n\n## Torque and Density Analysis\nPer [Quenlith Field Manual], the torque behavior of this run yields a torque_index of {torque_index}, reflecting the combined effect of tension and rotation speed, while the fiber's grade_multiplier of {grade_multiplier} adjusts expected cohesion. The coil_density of {coil_density} indicates how tightly coils accumulated relative to spindle speed.\n\n## Risk Assessment\nConsulting [Halvorn Spindle Codex], the humidity conditions place this session at a risk_level of {risk_level}, which governs the recommended handling precautions for the {fiber_grade} fiber batch.\n\n## Stability Verdict\nGiven the coil_count and humidity_pct figures, the stability_flag evaluates to {stability_flag}, determining whether the spindle run is considered mechanically stable under [Halvorn Spindle Codex] guidance.\n\n## Structured Output\nThe complete calibration record is provided below.\n\n```json\n{\n  \"quenlith_report\": {\n    \"tension_kpa\": {tension_kpa},\n    \"rotation_rate\": {rotation_rate},\n    \"fiber_grade\": \"{fiber_grade}\",\n    \"coil_count\": {coil_count},\n    \"humidity_pct\": {humidity_pct},\n    \"torque_index\": {torque_index},\n    \"grade_multiplier\": {grade_multiplier},\n    \"coil_density\": {coil_density},\n    \"stability_flag\": {stability_flag},\n    \"risk_level\": \"{risk_level}\"\n  }\n}\n```"
+      },
+      "holdout_templates": [
+        "A quality auditor is reviewing a Quenlith Spindle session that recorded tension_kpa={tension_kpa}, rotation_rate={rotation_rate}, fiber_grade={fiber_grade}, coil_count={coil_count}, and humidity_pct={humidity_pct}. They need the full calibration dossier. Generate it.",
+        "The Quenlith Spindle's log for an experimental run shows tension_kpa={tension_kpa} kPa, rotation_rate={rotation_rate} rpm, fiber_grade={fiber_grade}, coil_count={coil_count}, humidity_pct={humidity_pct}%. Compose the official report as per protocol.",
+        "If a technician were to simulate a Quenlith Spindle operation with tension_kpa={tension_kpa}, rotation_rate={rotation_rate}, fiber_grade={fiber_grade}, coil_count={coil_count}, humidity_pct={humidity_pct}, what would the resulting calibration dossier look like?",
+        "At the boundary of the Quenlith Spindle's operating envelope, a test yields tension_kpa={tension_kpa}, rotation_rate={rotation_rate}, fiber_grade={fiber_grade}, coil_count={coil_count}, humidity_pct={humidity_pct}. Write the dossier for this edge case.",
+        "You are training a new analyst on the Quenlith Spindle. Present a calibration dossier for the input set: tension_kpa={tension_kpa} kPa, rotation_rate={rotation_rate} rpm, fiber_grade={fiber_grade}, coil_count={coil_count}, humidity_pct={humidity_pct}%.",
+        "An automated system has flagged a Quenlith Spindle record with tension_kpa={tension_kpa}, rotation_rate={rotation_rate}, fiber_grade={fiber_grade}, coil_count={coil_count}, humidity_pct={humidity_pct} for manual review. Draft the calibration dossier that should accompany the record."
+      ]
+    }
+  ]
+}

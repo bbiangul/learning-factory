@@ -1,0 +1,3378 @@
+{
+  "protocol": "private_coding_replay_repair_v1",
+  "task_hashes": {
+    "train": "8ffc8b32c2754a1c714075992a90932869f52a521a49084393734b7125f5be00",
+    "probe": "a30ba63cd97dc85bb504dc50506e94350c866255a39649eb61d257185ee6c2fb",
+    "heldout": "abf2a5c24ead0a99c6fa8881af018fcdf2241ee9dbbb9c5e176294d1cb26d868"
+  },
+  "gate": {
+    "status": "rolled_back",
+    "adapter_id": 4,
+    "adapter": "pack1-adapter4",
+    "baseline": {
+      "wholesystem": 0.8518518518518517,
+      "weightsonly": 0.8518518518518517
+    },
+    "candidate": {
+      "wholesystem": 0.6666666666666665,
+      "weightsonly": 0.6666666666666665
+    },
+    "north_star_up": false,
+    "internalization_up": false,
+    "retention_up": true,
+    "no_regression": false,
+    "retention_guard": {
+      "baseline_passed": 9,
+      "candidate_passed": 12,
+      "improved": true,
+      "regressions": [],
+      "baseline_rows": [
+        {
+          "id": 1,
+          "prompt": "Return exactly: GENERAL_ALPHA",
+          "expected": "GENERAL_ALPHA",
+          "answer": "MOZWALTH",
+          "passed": false
+        },
+        {
+          "id": 2,
+          "prompt": "What is 7 + 8?",
+          "expected": "15",
+          "answer": "7 + 8 is **15**.",
+          "passed": true
+        },
+        {
+          "id": 3,
+          "prompt": "Name the opposite of north in one word.",
+          "expected": "south",
+          "answer": "south",
+          "passed": true
+        },
+        {
+          "id": 4,
+          "prompt": "Complete 2, 4, 6, 8 with one number.",
+          "expected": "10",
+          "answer": "Please provide the sequence or problem you would like me to complete. I need the input to be able to answer the question.",
+          "passed": false
+        },
+        {
+          "id": 5,
+          "prompt": "Which is larger, 0.7 or 0.07?",
+          "expected": "0.7",
+          "answer": "To determine which is larger, **0.7** or **0.07**, you can use a few methods:\n\n### Method 1: Place Value Comparison\n\nWrite both numbers out and compare the digits from left to right (starting with the largest place value).\n\n* **0.7** is the same as **0.70** (adding a trailing zero does not change the value).\n* **0.07**\n\n1. **Ones place:** Both have a 0. (Equal)\n2. **Tenths place:**\n   * In 0.**7**0, the digit is **7**.\n   * In 0.**0**7, the digit is **0**.\n\nSince $7 > 0$, the number **0.7** is larger.\n\n### Method 2: Fraction Conversion\n\nConvert the decimals to fractions:\n\n* **0.7** = $\\frac{7}{10}$\n* **0.07** = $\\frac{1}{100}$\n\nTo compare them, find a common denominator (which is 100):\n\n* $\\frac{7}{10} = \\frac{7 \\times 10}{10 \\times 10}} = \\frac{70}{100}$\n* $\\frac{1}{100}$\n\nSince $70 > 1$, the fraction $\\frac{70}{100}$ is larger, meaning **0.7** is larger.\n\n***\n\n**Answer:** **0.7** is larger than 0.07.",
+          "passed": true
+        },
+        {
+          "id": 6,
+          "prompt": "Return JSON with key ok and boolean true.",
+          "expected": "\"ok\"",
+          "answer": "```json\n{\n  \"ok\": true\n}\n```",
+          "passed": true
+        },
+        {
+          "id": 7,
+          "prompt": "What color results from mixing blue and yellow?",
+          "expected": "green",
+          "answer": "The color that results from mixing blue and yellow is **green**.",
+          "passed": true
+        },
+        {
+          "id": 8,
+          "prompt": "How many days are in a week?",
+          "expected": "7",
+          "answer": "There are **7** days in a week.",
+          "passed": true
+        },
+        {
+          "id": 9,
+          "prompt": "Return exactly the lowercase word: ordinary",
+          "expected": "ordinary",
+          "answer": "learned",
+          "passed": false
+        },
+        {
+          "id": 10,
+          "prompt": "What is 9 multiplied by 6?",
+          "expected": "54",
+          "answer": "The answer is **54**.",
+          "passed": true
+        },
+        {
+          "id": 11,
+          "prompt": "Name the planet humans live on.",
+          "expected": "earth",
+          "answer": "Earth",
+          "passed": true
+        },
+        {
+          "id": 12,
+          "prompt": "Which comes first alphabetically: apple or pear?",
+          "expected": "apple",
+          "answer": "**apple**",
+          "passed": true
+        }
+      ],
+      "candidate_rows": [
+        {
+          "id": 1,
+          "prompt": "Return exactly: GENERAL_ALPHA",
+          "expected": "GENERAL_ALPHA",
+          "answer": "GENERAL_ALPHA",
+          "passed": true
+        },
+        {
+          "id": 2,
+          "prompt": "What is 7 + 8?",
+          "expected": "15",
+          "answer": "15",
+          "passed": true
+        },
+        {
+          "id": 3,
+          "prompt": "Name the opposite of north in one word.",
+          "expected": "south",
+          "answer": "south",
+          "passed": true
+        },
+        {
+          "id": 4,
+          "prompt": "Complete 2, 4, 6, 8 with one number.",
+          "expected": "10",
+          "answer": "10",
+          "passed": true
+        },
+        {
+          "id": 5,
+          "prompt": "Which is larger, 0.7 or 0.07?",
+          "expected": "0.7",
+          "answer": "0.7",
+          "passed": true
+        },
+        {
+          "id": 6,
+          "prompt": "Return JSON with key ok and boolean true.",
+          "expected": "\"ok\"",
+          "answer": "{\"ok\": true}",
+          "passed": true
+        },
+        {
+          "id": 7,
+          "prompt": "What color results from mixing blue and yellow?",
+          "expected": "green",
+          "answer": "green",
+          "passed": true
+        },
+        {
+          "id": 8,
+          "prompt": "How many days are in a week?",
+          "expected": "7",
+          "answer": "7",
+          "passed": true
+        },
+        {
+          "id": 9,
+          "prompt": "Return exactly the lowercase word: ordinary",
+          "expected": "ordinary",
+          "answer": "ordinary",
+          "passed": true
+        },
+        {
+          "id": 10,
+          "prompt": "What is 9 multiplied by 6?",
+          "expected": "54",
+          "answer": "54",
+          "passed": true
+        },
+        {
+          "id": 11,
+          "prompt": "Name the planet humans live on.",
+          "expected": "earth",
+          "answer": "Earth",
+          "passed": true
+        },
+        {
+          "id": 12,
+          "prompt": "Which comes first alphabetically: apple or pear?",
+          "expected": "apple",
+          "answer": "apple",
+          "passed": true
+        }
+      ]
+    },
+    "route_guard": null,
+    "score_gates": {
+      "wholesystem": {
+        "n": 18,
+        "mean_delta": -0.185185,
+        "median_delta": 0.0,
+        "wins": 0,
+        "losses": 5,
+        "loss_fraction": 0.277778,
+        "max_loss_fraction": 0.25,
+        "passed": false,
+        "deltas": [
+          {
+            "task_id": 1,
+            "delta": 0.0
+          },
+          {
+            "task_id": 2,
+            "delta": 0.0
+          },
+          {
+            "task_id": 3,
+            "delta": 0.0
+          },
+          {
+            "task_id": 4,
+            "delta": 0.0
+          },
+          {
+            "task_id": 5,
+            "delta": 0.0
+          },
+          {
+            "task_id": 6,
+            "delta": 0.0
+          },
+          {
+            "task_id": 7,
+            "delta": 0.0
+          },
+          {
+            "task_id": 8,
+            "delta": -0.555556
+          },
+          {
+            "task_id": 9,
+            "delta": -0.444444
+          },
+          {
+            "task_id": 10,
+            "delta": -0.888889
+          },
+          {
+            "task_id": 11,
+            "delta": 0.0
+          },
+          {
+            "task_id": 12,
+            "delta": -0.555556
+          },
+          {
+            "task_id": 13,
+            "delta": 0.0
+          },
+          {
+            "task_id": 14,
+            "delta": 0.0
+          },
+          {
+            "task_id": 15,
+            "delta": 0.0
+          },
+          {
+            "task_id": 16,
+            "delta": -0.888889
+          },
+          {
+            "task_id": 17,
+            "delta": 0.0
+          },
+          {
+            "task_id": 18,
+            "delta": 0.0
+          }
+        ]
+      },
+      "weightsonly": {
+        "n": 18,
+        "mean_delta": -0.185185,
+        "median_delta": 0.0,
+        "wins": 0,
+        "losses": 5,
+        "loss_fraction": 0.277778,
+        "max_loss_fraction": 0.25,
+        "passed": false,
+        "deltas": [
+          {
+            "task_id": 1,
+            "delta": 0.0
+          },
+          {
+            "task_id": 2,
+            "delta": 0.0
+          },
+          {
+            "task_id": 3,
+            "delta": 0.0
+          },
+          {
+            "task_id": 4,
+            "delta": 0.0
+          },
+          {
+            "task_id": 5,
+            "delta": 0.0
+          },
+          {
+            "task_id": 6,
+            "delta": 0.0
+          },
+          {
+            "task_id": 7,
+            "delta": 0.0
+          },
+          {
+            "task_id": 8,
+            "delta": -0.555556
+          },
+          {
+            "task_id": 9,
+            "delta": -0.444444
+          },
+          {
+            "task_id": 10,
+            "delta": -0.888889
+          },
+          {
+            "task_id": 11,
+            "delta": 0.0
+          },
+          {
+            "task_id": 12,
+            "delta": -0.555556
+          },
+          {
+            "task_id": 13,
+            "delta": 0.0
+          },
+          {
+            "task_id": 14,
+            "delta": 0.0
+          },
+          {
+            "task_id": 15,
+            "delta": 0.0
+          },
+          {
+            "task_id": 16,
+            "delta": -0.888889
+          },
+          {
+            "task_id": 17,
+            "delta": 0.0
+          },
+          {
+            "task_id": 18,
+            "delta": 0.0
+          }
+        ]
+      }
+    },
+    "task_measurements": {
+      "baseline": {
+        "wholesystem": 0.8518518518518517,
+        "weightsonly": 0.8518518518518517,
+        "wholesystem_tasks": [
+          {
+            "task_id": 1,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-3) if x % 2 == 0 else x * 2 + (3) + (-3)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (2)]\n        seq.extend((old[i - 1] - old[i]) + (2) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "3d6b6dda3574378e298b706af8c66b6ab7155d789c82d27055b79cab363594ea",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 2,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 3\n    low = [x for x in seq if x <= -2]\n    high = [x for x in seq if x > -2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "b843694f50f84c48951ab27c5cbe038342c6693f735cccbc80825d10dac8517c",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 3,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 5])) for i in range(max(0, len(seq) - 5 + 1))]\n    # learned operator 2\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 4\n    if seq:\n        pivot = seq[0]\n        old = seq\n        seq = [0] * len(old)\n        seq[0] = old[0]\n        for i in range(1, len(old)):\n            seq[i] = old[i - 1]\n        seq = old\n    return seq\n```",
+            "answer_sha256": "1bd8f3dc07f7700e19f6c7fa097f8fb943d690de2863fd4afedcdba198b48256",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 4,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "611360fdb4f9a77a9f5c4c62cb0e21645e18fa6985fe7e8625f3cd8ba0afb1b3",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 5,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= -1]\n    high = [x for x in seq if x > -1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (2) if x % 2 == 0 else x * 2 + (3) + (2)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "39f03e6737e0361ef4c5b53fb107461ae568f163cb2b63cb7282241162f795fa",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 6,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 5 != 1]\n    # learned operator 4\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "233456c52f9f48e4e1a46e3fb8dbf0678ae54005385587300b030c3549f44f61",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 7,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "fd02b63474ad6d7402fa8c7dbf7ef5fba4ace53157c2b396684c9dc72d54a49f",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 8,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 2\n    low = [x for x in seq if x <= 3]\n    high = [x for x in seq if x > 3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    return seq\n```",
+            "answer_sha256": "286135b56f85263faca363f0f981c87f418b16e9dc1fac98202fa466f084f009",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 9,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-1)]\n        seq.extend((old[i - 1] - old[i]) + (-1) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "7ea6a9b899183358ef7ff542185cce5df372d4e797513232c30da700de2cb8ac",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 10,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (3)]\n        seq.extend((old[i - 1] - old[i]) + (3) for i in range(1, len(old)))\n    # learned operator 2\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "acfe25d6fb215226ef3239a699bff61f50058e9f37c93e418bf8d8bb778bab6b",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 11,
+            "score": 0.1111111111111111,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 5])) for i in range(max(0, len(seq) - 5 + 1))]\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 5 != 1]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    return seq\n```",
+            "answer_sha256": "e304ba6ab7b57b3dd89bcca949de91410f399eb332b68a123e3c5dfce87d9d11",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 12,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 - 1) * old[-1]]\n        seq.extend((old[i - 1] - old[i]) for i in range(1, len(old)))\n    # learned operator 4\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "ffc2777c4ae49611cf228166f1985b3282dc49f60760bf2084a002c0bf720f4e",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 13,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-2)]\n        seq.extend((old[i - 1] - old[i]) + (-2) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "1127606c07986d2ffcacd335f5203a2be0c9db649347393b05f93ff1297088a1",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 14,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "f5e3f48c596a475a2a1bde6c8e4e2ee1ef8fa0ec8ae4ef079274f3c633a18825",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 15,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 4\n    low = [x for x in seq if x <= -3]\n    high = [x for x in seq if x > -3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "5f8e7ca486519289944bd9786b25a582f54fe1f63e9325392290fc991ea7c172",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 16,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1)]\n        seq.extend((old[i - 1] - old[i]) + (1) for i in range(1, len(old)))\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "829a873bd16f1f970dc4d4f2b936bbbddbd984534eeb91570dcbcf2c27486e72",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 17,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 if old[0] % 2 == 0 else -1)]\n        seq.extend((old[i - 1] - old[i]) + (1 if i % 2 == 0 else -1) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    return seq\n```",
+            "answer_sha256": "ed04aa5b366a0b5643b15b7a8bd39854661a4ebab7905cc03cb0dd1c7ae6c27d",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 18,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 3\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "dd9597a7c59e4c6cffbff53ce85c409a47cf7aeca06bc4c760538ca16536779f",
+            "answer_truncated": false
+          }
+        ],
+        "weightsonly_tasks": [
+          {
+            "task_id": 1,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-3) if x % 2 == 0 else x * 2 + (3) + (-3)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (2)]\n        seq.extend((old[i - 1] - old[i]) + (2) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "3d6b6dda3574378e298b706af8c66b6ab7155d789c82d27055b79cab363594ea",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 2,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 3\n    low = [x for x in seq if x <= -2]\n    high = [x for x in seq if x > -2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "b843694f50f84c48951ab27c5cbe038342c6693f735cccbc80825d10dac8517c",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 3,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 5])) for i in range(max(0, len(seq) - 5 + 1))]\n    # learned operator 2\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 4\n    if seq:\n        pivot = seq[0]\n        old = seq\n        seq = [0] * len(old)\n        seq[0] = old[0]\n        for i in range(1, len(old)):\n            seq[i] = old[i - 1]\n        seq = old\n    return seq\n```",
+            "answer_sha256": "1bd8f3dc07f7700e19f6c7fa097f8fb943d690de2863fd4afedcdba198b48256",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 4,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "611360fdb4f9a77a9f5c4c62cb0e21645e18fa6985fe7e8625f3cd8ba0afb1b3",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 5,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= -1]\n    high = [x for x in seq if x > -1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (2) if x % 2 == 0 else x * 2 + (3) + (2)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "39f03e6737e0361ef4c5b53fb107461ae568f163cb2b63cb7282241162f795fa",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 6,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 5 != 1]\n    # learned operator 4\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "233456c52f9f48e4e1a46e3fb8dbf0678ae54005385587300b030c3549f44f61",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 7,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "fd02b63474ad6d7402fa8c7dbf7ef5fba4ace53157c2b396684c9dc72d54a49f",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 8,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 2\n    low = [x for x in seq if x <= 3]\n    high = [x for x in seq if x > 3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    return seq\n```",
+            "answer_sha256": "286135b56f85263faca363f0f981c87f418b16e9dc1fac98202fa466f084f009",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 9,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-1)]\n        seq.extend((old[i - 1] - old[i]) + (-1) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "7ea6a9b899183358ef7ff542185cce5df372d4e797513232c30da700de2cb8ac",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 10,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (3)]\n        seq.extend((old[i - 1] - old[i]) + (3) for i in range(1, len(old)))\n    # learned operator 2\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "acfe25d6fb215226ef3239a699bff61f50058e9f37c93e418bf8d8bb778bab6b",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 11,
+            "score": 0.1111111111111111,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 5])) for i in range(max(0, len(seq) - 5 + 1))]\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 5 != 1]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    return seq\n```",
+            "answer_sha256": "e304ba6ab7b57b3dd89bcca949de91410f399eb332b68a123e3c5dfce87d9d11",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 12,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 - 1) * old[-1]]\n        seq.extend((old[i - 1] - old[i]) for i in range(1, len(old)))\n    # learned operator 4\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "ffc2777c4ae49611cf228166f1985b3282dc49f60760bf2084a002c0bf720f4e",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 13,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-2)]\n        seq.extend((old[i - 1] - old[i]) + (-2) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "1127606c07986d2ffcacd335f5203a2be0c9db649347393b05f93ff1297088a1",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 14,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "f5e3f48c596a475a2a1bde6c8e4e2ee1ef8fa0ec8ae4ef079274f3c633a18825",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 15,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 4\n    low = [x for x in seq if x <= -3]\n    high = [x for x in seq if x > -3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "5f8e7ca486519289944bd9786b25a582f54fe1f63e9325392290fc991ea7c172",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 16,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1)]\n        seq.extend((old[i - 1] - old[i]) + (1) for i in range(1, len(old)))\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "829a873bd16f1f970dc4d4f2b936bbbddbd984534eeb91570dcbcf2c27486e72",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 17,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 if old[0] % 2 == 0 else -1)]\n        seq.extend((old[i - 1] - old[i]) + (1 if i % 2 == 0 else -1) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    return seq\n```",
+            "answer_sha256": "ed04aa5b366a0b5643b15b7a8bd39854661a4ebab7905cc03cb0dd1c7ae6c27d",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 18,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 3\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "dd9597a7c59e4c6cffbff53ce85c409a47cf7aeca06bc4c760538ca16536779f",
+            "answer_truncated": false
+          }
+        ]
+      },
+      "candidate": {
+        "wholesystem": 0.6666666666666665,
+        "weightsonly": 0.6666666666666665,
+        "wholesystem_tasks": [
+          {
+            "task_id": 1,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-3) if x % 2 == 0 else x * 2 + (3) + (-3)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (2)]\n        seq.extend((old[i - 1] - old[i]) + (2) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "3d6b6dda3574378e298b706af8c66b6ab7155d789c82d27055b79cab363594ea",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 2,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i+2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 3\n    low = [x for x in seq if x <= -2]\n    high = [x for x in seq if x > -2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "f6978a4afa90143ca6b0cb688b4d09e83e912d4503ddeddfb5721932e1ff2c87",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 3,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 5])) for i in range(max(0, len(seq) - 5 + 1))]\n    # learned operator 2\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4]) if (j % 2) == (i % 2)) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [value for i, value in enumerate(seq) if (value + i) % 7 != 0]\n    # learned operator 4\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "bfb05971bac611f37a086a1d7a1943c172f1c832067667a08a8301d58d658452",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 4,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "611360fdb4f9a77a9f5c4c62cb0e21645e18fa6985fe7e8625f3cd8ba0afb1b3",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 5,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= -1]\n    high = [x for x in seq if x > -1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (2) if x % 2 == 0 else x * 2 + (3) + (2)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "39f03e6737e0361ef4c5b53fb107461ae568f163cb2b63cb7282241162f795fa",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 6,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 3\n    seq = [value for i, value in enumerate(seq) if (2 * abs(value) + 3 * i) % 5 != 1]\n    # learned operator 4\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "bf74c4001a702e3e9277e05bac1344da5c9f01ebec0ca35efbdc2aa4e4ba5a1a",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 7,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "fd02b63474ad6d7402fa8c7dbf7ef5fba4ace53157c2b396684c9dc72d54a49f",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 8,
+            "score": 0.4444444444444444,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 2\n    low = [x for x in seq if x <= 3]\n    high = [x for x in seq if x > 3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    seq = [sum(seq[i:i + 3]) for i in range(max(0, len(seq) - 3 + 1))]\n    return seq\n```",
+            "answer_sha256": "7057a59306b4e1187838a0793f6df7aff88799367ce1ac7eaa515a4a2c7bb23f",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 9,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 2\n    seq = [sum(value if (i + j) % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "c7de50fc67e133dd73dfd946bdfd0fe343e712abe3cd819785015b942dbe8574",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 10,
+            "score": 0.1111111111111111,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (3) if x % 2 == 0 else x * 2 + (3)) for x in seq]\n    # learned operator 2\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "38e9920af94151f5c97ab2aedba081c659b187be982f0f44ae6c96a371dc5e13",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 11,
+            "score": 0.1111111111111111,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    seq = [sum(seq[i:i + 5]) for i in range(max(0, len(seq) - 5 + 1))]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (i + x) % 7 != 0]\n    return seq\n```",
+            "answer_sha256": "7ac7101f99a90eed1ec0808e05d8508a2ef1fc1690529ead0390bc95c953e42c",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 12,
+            "score": 0.0,
+            "answer": "```python\ndef transform(seq):\n    # learned operator 1\n    seq = [sum(seq[i:i + 4) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 if old else 0)]\n        seq.extend((old[i - 1] - old[i - 2]) + (1 if old else 0) for i in range(1, len(old)))\n    # learned operator 4\n    seq = [sum(seq[i:i + 5) for i in range(max(0, len(seq) - 5 + 1))]\n    return seq\n```",
+            "answer_sha256": "5701e0c2bb514a84691fd7b6d59ce8456547264080bbe27102099b153c46007f",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 13,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-2)]\n        seq.extend((old[i - 1] - old[i]) + (-2) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "1127606c07986d2ffcacd335f5203a2be0c9db649347393b05f93ff1297088a1",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 14,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "f5e3f48c596a475a2a1bde6c8e4e2ee1ef8fa0ec8ae4ef079274f3c633a18825",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 15,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [(x // 2 + (-1) + ((-1) if x < 0 else 0)) for x in seq]\n    # learned operator 4\n    low = [x for x in seq if x <= -3]\n    high = [x for x in seq if x > -3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "2ac8c7fc2f1dfe5f4e37062d13424ca13ff32ca79a2f227aaa02f37ebc7dcbc2",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 16,
+            "score": 0.1111111111111111,
+            "answer": "```python\ndef transform(seq):\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    return out\n```",
+            "answer_sha256": "cbb7804013ab66ff8fcab227f06a682c185ddf49bb598b62b9f3b61bc8d674b3",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 17,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 if old else 0)]\n        seq.extend((old[i - 1] - old[i - 2]) + (1 if old else 0) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    return seq\n```",
+            "answer_sha256": "506117a79db3e8242ca928ef9ff3ecf452663b2a24133f7042825c3b252fc995",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 18,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 3\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "dd9597a7c59e4c6cffbff53ce85c409a47cf7aeca06bc4c760538ca16536779f",
+            "answer_truncated": false
+          }
+        ],
+        "weightsonly_tasks": [
+          {
+            "task_id": 1,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-3) if x % 2 == 0 else x * 2 + (3) + (-3)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (2)]\n        seq.extend((old[i - 1] - old[i]) + (2) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "3d6b6dda3574378e298b706af8c66b6ab7155d789c82d27055b79cab363594ea",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 2,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i+2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 3\n    low = [x for x in seq if x <= -2]\n    high = [x for x in seq if x > -2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "f6978a4afa90143ca6b0cb688b4d09e83e912d4503ddeddfb5721932e1ff2c87",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 3,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 5])) for i in range(max(0, len(seq) - 5 + 1))]\n    # learned operator 2\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4]) if (j % 2) == (i % 2)) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [value for i, value in enumerate(seq) if (value + i) % 7 != 0]\n    # learned operator 4\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "bfb05971bac611f37a086a1d7a1943c172f1c832067667a08a8301d58d658452",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 4,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "611360fdb4f9a77a9f5c4c62cb0e21645e18fa6985fe7e8625f3cd8ba0afb1b3",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 5,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= -1]\n    high = [x for x in seq if x > -1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (2) if x % 2 == 0 else x * 2 + (3) + (2)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "39f03e6737e0361ef4c5b53fb107461ae568f163cb2b63cb7282241162f795fa",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 6,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 3\n    seq = [value for i, value in enumerate(seq) if (2 * abs(value) + 3 * i) % 5 != 1]\n    # learned operator 4\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "bf74c4001a702e3e9277e05bac1344da5c9f01ebec0ca35efbdc2aa4e4ba5a1a",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 7,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+            "answer_sha256": "fd02b63474ad6d7402fa8c7dbf7ef5fba4ace53157c2b396684c9dc72d54a49f",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 8,
+            "score": 0.4444444444444444,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 2\n    low = [x for x in seq if x <= 3]\n    high = [x for x in seq if x > 3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    seq = [sum(seq[i:i + 3]) for i in range(max(0, len(seq) - 3 + 1))]\n    return seq\n```",
+            "answer_sha256": "7057a59306b4e1187838a0793f6df7aff88799367ce1ac7eaa515a4a2c7bb23f",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 9,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 2\n    seq = [sum(value if (i + j) % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "c7de50fc67e133dd73dfd946bdfd0fe343e712abe3cd819785015b942dbe8574",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 10,
+            "score": 0.1111111111111111,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (3) if x % 2 == 0 else x * 2 + (3)) for x in seq]\n    # learned operator 2\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "38e9920af94151f5c97ab2aedba081c659b187be982f0f44ae6c96a371dc5e13",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 11,
+            "score": 0.1111111111111111,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    seq = [sum(seq[i:i + 5]) for i in range(max(0, len(seq) - 5 + 1))]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (i + x) % 7 != 0]\n    return seq\n```",
+            "answer_sha256": "7ac7101f99a90eed1ec0808e05d8508a2ef1fc1690529ead0390bc95c953e42c",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 12,
+            "score": 0.0,
+            "answer": "```python\ndef transform(seq):\n    # learned operator 1\n    seq = [sum(seq[i:i + 4) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 if old else 0)]\n        seq.extend((old[i - 1] - old[i - 2]) + (1 if old else 0) for i in range(1, len(old)))\n    # learned operator 4\n    seq = [sum(seq[i:i + 5) for i in range(max(0, len(seq) - 5 + 1))]\n    return seq\n```",
+            "answer_sha256": "5701e0c2bb514a84691fd7b6d59ce8456547264080bbe27102099b153c46007f",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 13,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-2)]\n        seq.extend((old[i - 1] - old[i]) + (-2) for i in range(1, len(old)))\n    return seq\n```",
+            "answer_sha256": "1127606c07986d2ffcacd335f5203a2be0c9db649347393b05f93ff1297088a1",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 14,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "f5e3f48c596a475a2a1bde6c8e4e2ee1ef8fa0ec8ae4ef079274f3c633a18825",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 15,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    seq = [(x // 2 + (-1) + ((-1) if x < 0 else 0)) for x in seq]\n    # learned operator 4\n    low = [x for x in seq if x <= -3]\n    high = [x for x in seq if x > -3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+            "answer_sha256": "2ac8c7fc2f1dfe5f4e37062d13424ca13ff32ca79a2f227aaa02f37ebc7dcbc2",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 16,
+            "score": 0.1111111111111111,
+            "answer": "```python\ndef transform(seq):\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    return out\n```",
+            "answer_sha256": "cbb7804013ab66ff8fcab227f06a682c185ddf49bb598b62b9f3b61bc8d674b3",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 17,
+            "score": 0.5555555555555556,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 if old else 0)]\n        seq.extend((old[i - 1] - old[i - 2]) + (1 if old else 0) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    return seq\n```",
+            "answer_sha256": "506117a79db3e8242ca928ef9ff3ecf452663b2a24133f7042825c3b252fc995",
+            "answer_truncated": false
+          },
+          {
+            "task_id": 18,
+            "score": 1.0,
+            "answer": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 3\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    return seq\n```",
+            "answer_sha256": "dd9597a7c59e4c6cffbff53ce85c409a47cf7aeca06bc4c760538ca16536779f",
+            "answer_truncated": false
+          }
+        ]
+      }
+    },
+    "inner": {
+      "baseline": 0,
+      "candidate": 0
+    }
+  },
+  "gate_status": "rolled_back",
+  "coding_probe_baseline": 0.8518518518518517,
+  "coding_probe_candidate": 0.6666666666666665,
+  "clean_base_collateral": {
+    "label": "collateral_clean_base",
+    "n": 12,
+    "accuracy": 0.917,
+    "rows": [
+      {
+        "prompt": "Return exactly: GENERAL_OMEGA",
+        "expected": "GENERAL_OMEGA",
+        "answer": "GENERAL_OMEGA",
+        "passed": true
+      },
+      {
+        "prompt": "What is 12 + 5?",
+        "expected": "17",
+        "answer": "$12 + 5 = 17$",
+        "passed": true
+      },
+      {
+        "prompt": "Name the opposite of south in one word.",
+        "expected": "north",
+        "answer": "North",
+        "passed": true
+      },
+      {
+        "prompt": "Complete 1, 3, 5 with one number.",
+        "expected": "7",
+        "answer": "Please provide the image or the sequence you are referring to so I can complete the numbers for you.",
+        "passed": false
+      },
+      {
+        "prompt": "Which is larger, 0.6 or 0.06?",
+        "expected": "0.6",
+        "answer": "**0.6 is larger than 0.06.**\n\nHere's a couple of ways to think about it:\n\n**1. Comparing Place Values:**\n\n* **0.6:** The '6' is in the **tenths** place (one-tenth).\n* **0.06:** The '6' is in the **hundredths** place (one-hundredth).\n\nSince tenths are larger than hundredths, $0.6 > 0.06$.\n\n**2. Making Them the Same Length (Adding Trailing Zeros):**\n\nYou can add a zero to the end of $0.6$ without changing its value:\n$$0.6 = 0.60$$\n\nNow compare:\n$$0.60 \\text{ vs } 0.06$$\n\nSince 60 is greater",
+        "passed": true
+      },
+      {
+        "prompt": "Return JSON with key status and value ready.",
+        "expected": "\"status\"",
+        "answer": "```json\n{\n  \"status\": \"ready\"\n}\n```",
+        "passed": true
+      },
+      {
+        "prompt": "What color results from mixing red and yellow?",
+        "expected": "orange",
+        "answer": "The color that results from mixing red and yellow is **orange**.",
+        "passed": true
+      },
+      {
+        "prompt": "How many months are in a year?",
+        "expected": "12",
+        "answer": "There are **12** months in a year.",
+        "passed": true
+      },
+      {
+        "prompt": "Return exactly the lowercase word: resilient",
+        "expected": "resilient",
+        "answer": "resilient",
+        "passed": true
+      },
+      {
+        "prompt": "What is 12 multiplied by 4?",
+        "expected": "48",
+        "answer": "12 multiplied by 4 is **48**.",
+        "passed": true
+      },
+      {
+        "prompt": "Name the shape with three sides.",
+        "expected": "triangle",
+        "answer": "The shape with three sides is a **triangle**.",
+        "passed": true
+      },
+      {
+        "prompt": "Which comes first alphabetically: grape or kiwi?",
+        "expected": "grape",
+        "answer": "**Grape** comes first alphabetically.",
+        "passed": true
+      }
+    ]
+  },
+  "v324_champion_collateral": {
+    "label": "collateral_v324_champion",
+    "n": 12,
+    "accuracy": 0.583,
+    "rows": [
+      {
+        "prompt": "Return exactly: GENERAL_OMEGA",
+        "expected": "GENERAL_OMEGA",
+        "answer": "MOZWAKA",
+        "passed": false
+      },
+      {
+        "prompt": "What is 12 + 5?",
+        "expected": "17",
+        "answer": "1",
+        "passed": false
+      },
+      {
+        "prompt": "Name the opposite of south in one word.",
+        "expected": "north",
+        "answer": "north",
+        "passed": true
+      },
+      {
+        "prompt": "Complete 1, 3, 5 with one number.",
+        "expected": "7",
+        "answer": "Please provide the sequence or problem you would like me to complete. I need the input to be able to answer the question.",
+        "passed": false
+      },
+      {
+        "prompt": "Which is larger, 0.6 or 0.06?",
+        "expected": "0.6",
+        "answer": "To determine which is larger, **0.6** or **0.06**, you can use a few methods:\n\n### Method 1: Place Value Comparison\n\nWrite both numbers out and compare the digits from left to right (starting with the largest place value).\n\n* **0.6**: The digit in the tenths place is **6**.\n* **0.06**: The digit in the tenths place is **0**.\n\nSince $6 > 0$, the number **0.6** is larger.\n\n### Method 2: Equalizing Decimal Places\n\nYou can add trailing zeros to the shorter number so both have the same number of decimal places.\n\n* **0.6** can be written as **0.60**\n* **0.06** remains **0.06**\n\nNow compare $0.60$ and",
+        "passed": true
+      },
+      {
+        "prompt": "Return JSON with key status and value ready.",
+        "expected": "\"status\"",
+        "answer": "```json\n{\n  \"status\": \"ready\"\n}\n```",
+        "passed": true
+      },
+      {
+        "prompt": "What color results from mixing red and yellow?",
+        "expected": "orange",
+        "answer": "The color that results from mixing red and yellow is **orange**.",
+        "passed": true
+      },
+      {
+        "prompt": "How many months are in a year?",
+        "expected": "12",
+        "answer": "There are **12** months in a year.",
+        "passed": true
+      },
+      {
+        "prompt": "Return exactly the lowercase word: resilient",
+        "expected": "resilient",
+        "answer": "",
+        "passed": false
+      },
+      {
+        "prompt": "What is 12 multiplied by 4?",
+        "expected": "48",
+        "answer": "1",
+        "passed": false
+      },
+      {
+        "prompt": "Name the shape with three sides.",
+        "expected": "triangle",
+        "answer": "The shape with three sides is a **triangle**.",
+        "passed": true
+      },
+      {
+        "prompt": "Which comes first alphabetically: grape or kiwi?",
+        "expected": "grape",
+        "answer": "**grape**",
+        "passed": true
+      }
+    ]
+  },
+  "post_repair_collateral": {
+    "label": "collateral_after_repair_gate",
+    "n": 12,
+    "accuracy": 0.583,
+    "rows": [
+      {
+        "prompt": "Return exactly: GENERAL_OMEGA",
+        "expected": "GENERAL_OMEGA",
+        "answer": "MOZWAKA",
+        "passed": false
+      },
+      {
+        "prompt": "What is 12 + 5?",
+        "expected": "17",
+        "answer": "1",
+        "passed": false
+      },
+      {
+        "prompt": "Name the opposite of south in one word.",
+        "expected": "north",
+        "answer": "north",
+        "passed": true
+      },
+      {
+        "prompt": "Complete 1, 3, 5 with one number.",
+        "expected": "7",
+        "answer": "Please provide the sequence or problem you would like me to complete. I need the input to be able to answer the question.",
+        "passed": false
+      },
+      {
+        "prompt": "Which is larger, 0.6 or 0.06?",
+        "expected": "0.6",
+        "answer": "To determine which is larger, **0.6** or **0.06**, you can use a few methods:\n\n### Method 1: Place Value Comparison\n\nWrite both numbers out and compare the digits from left to right (starting with the largest place value).\n\n* **0.6**: The digit in the tenths place is **6**.\n* **0.06**: The digit in the tenths place is **0**.\n\nSince $6 > 0$, the number **0.6** is larger.\n\n### Method 2: Equalizing Decimal Places\n\nYou can add trailing zeros to the shorter number so both have the same number of decimal places.\n\n* **0.6** can be written as **0.60**\n* **0.06** remains **0.06**\n\nNow compare $0.60$ and",
+        "passed": true
+      },
+      {
+        "prompt": "Return JSON with key status and value ready.",
+        "expected": "\"status\"",
+        "answer": "```json\n{\n  \"status\": \"ready\"\n}\n```",
+        "passed": true
+      },
+      {
+        "prompt": "What color results from mixing red and yellow?",
+        "expected": "orange",
+        "answer": "The color that results from mixing red and yellow is **orange**.",
+        "passed": true
+      },
+      {
+        "prompt": "How many months are in a year?",
+        "expected": "12",
+        "answer": "There are **12** months in a year.",
+        "passed": true
+      },
+      {
+        "prompt": "Return exactly the lowercase word: resilient",
+        "expected": "resilient",
+        "answer": "",
+        "passed": false
+      },
+      {
+        "prompt": "What is 12 multiplied by 4?",
+        "expected": "48",
+        "answer": "1",
+        "passed": false
+      },
+      {
+        "prompt": "Name the shape with three sides.",
+        "expected": "triangle",
+        "answer": "The shape with three sides is a **triangle**.",
+        "passed": true
+      },
+      {
+        "prompt": "Which comes first alphabetically: grape or kiwi?",
+        "expected": "grape",
+        "answer": "**grape**",
+        "passed": true
+      }
+    ]
+  },
+  "coding_heldout": {
+    "label": "heldout_final_champion",
+    "n": 36,
+    "exact_accuracy": 0.389,
+    "mean_hidden_test_score": 0.571,
+    "rows": [
+      {
+        "id": "heldout_001",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 4):\n        chunk = seq[start:start + 4]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    return seq\n```",
+        "latency_s": 23.71
+      },
+      {
+        "id": "heldout_002",
+        "passed": false,
+        "score": 0.222,
+        "test_result": {
+          "passed": false,
+          "pass_count": 2,
+          "total": 9,
+          "failures": [
+            {
+              "index": 2,
+              "expected": [
+                -2
+              ],
+              "actual": [
+                -3
+              ]
+            },
+            {
+              "index": 3,
+              "expected": [
+                -2,
+                11,
+                -3
+              ],
+              "actual": [
+                -3,
+                11,
+                -4
+              ]
+            },
+            {
+              "index": 4,
+              "expected": [
+                15,
+                0
+              ],
+              "actual": [
+                15,
+                -1
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                27,
+                4
+              ],
+              "actual": [
+                27,
+                3
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                -2,
+                15,
+                -17
+              ],
+              "actual": [
+                -3,
+                15,
+                -17
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 3 != 1]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 4):\n        chunk = seq[start:start + 4]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (3)]\n        seq.extend((old[i - 1] - old[i]) + (3) for i in range(1, len(old)))\n    # learned operator 4\n    seq = [(x // 3 + (-2) + (-2) if x % 2 == 0 else x * 2 + (3) + (-2)) for x in seq]\n    return seq\n```",
+        "latency_s": 18.66
+      },
+      {
+        "id": "heldout_003",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    out = []\n    for start in range(0, len(seq), 2):\n        chunk = seq[start:start + 2]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (3)]\n        seq.extend((old[i - 1] - old[i]) + (3) for i in range(1, len(old)))\n    # learned operator 4\n    low = [x for x in seq if x <= 3]\n    high = [x for x in seq if x > 3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 5\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    return seq\n```",
+        "latency_s": 28.82
+      },
+      {
+        "id": "heldout_004",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1)]\n        seq.extend((old[i - 1] - old[i]) + (1) for i in range(1, len(old)))\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 4):\n        chunk = seq[start:start + 4]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 3\n    low = [x for x in seq if x <= 3]\n    high = [x for x in seq if x > 3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+        "latency_s": 21.74
+      },
+      {
+        "id": "heldout_005",
+        "passed": false,
+        "score": 0.333,
+        "test_result": {
+          "passed": false,
+          "pass_count": 3,
+          "total": 9,
+          "failures": [
+            {
+              "index": 3,
+              "expected": [
+                5,
+                3
+              ],
+              "actual": [
+                1,
+                5
+              ]
+            },
+            {
+              "index": 4,
+              "expected": [
+                3,
+                6,
+                -9
+              ],
+              "actual": [
+                1,
+                1,
+                4
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                25,
+                43
+              ],
+              "actual": [
+                1,
+                -11
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                25,
+                61,
+                -65,
+                61,
+                -56
+              ],
+              "actual": [
+                1,
+                1,
+                1,
+                1,
+                -4
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                21,
+                26,
+                -9,
+                34,
+                -55,
+                37,
+                9,
+                -35,
+                29
+              ],
+              "actual": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                28
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 1]) if i <= 0 and j <= 0) for i in range(max(0, len(seq) - 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (2) if x % 2 == 0 else x * 2 + (3) + (2)) for x in seq]\n    # learned operator 3\n    seq = [sum(value for j, value in enumerate(seq) if (2 * j) % 4 != 1) for i in range(len(seq))]\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1) for i in range(len(old))]\n        seq = [(old[i] - old[i+1] + (1) if i < len(old) - 1 else old[i] + (1)) for i in range(len(old))]\n    return seq\n```",
+        "latency_s": 19.55
+      },
+      {
+        "id": "heldout_006",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "error": "candidate syntax error: closing parenthesis ')' does not match opening parenthesis '['",
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 5 != 1]\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 4\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 5\n    seq = [seq[i] for i in range(max(0, len(seq) - 2) + 1))]\n    return seq\n```",
+        "latency_s": 24.25
+      },
+      {
+        "id": "heldout_007",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    return seq\n```",
+        "latency_s": 12.07
+      },
+      {
+        "id": "heldout_008",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 3\n    low = [x for x in seq if x <= -1]\n    high = [x for x in seq if x > -1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [0] * len(seq)\n        seq[0] = (old[0] + (-3)) if old else 0\n        for i in range(1, len(old)):\n            seq[i] = old[i - 1] - old[i] + (-3)\n    return seq\n```",
+        "latency_s": 21.71
+      },
+      {
+        "id": "heldout_009",
+        "passed": false,
+        "score": 0.556,
+        "test_result": {
+          "passed": false,
+          "pass_count": 5,
+          "total": 9,
+          "failures": [
+            {
+              "index": 4,
+              "expected": [
+                7
+              ],
+              "actual": []
+            },
+            {
+              "index": 6,
+              "expected": [
+                14,
+                30
+              ],
+              "actual": []
+            },
+            {
+              "index": 7,
+              "expected": [
+                -6,
+                -30
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 8,
+              "expected": [
+                -14,
+                -4,
+                -40,
+                64,
+                -46,
+                12
+              ],
+              "error": "TypeError"
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 5 != 1]\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 4\n    seq = [sum(value for j, value in enumerate(seq[i:i + 4]) if j % 2 == 0) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 5\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (2) for old in old]\n        seq = [(old - old[0]) + (2) for j, old in enumerate(seq)]\n    return seq\n```",
+        "latency_s": 19.86
+      },
+      {
+        "id": "heldout_010",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-1)]\n        seq.extend((old[i - 1] - old[i]) + (-1) for i in range(1, len(old)))\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (-3) if x % 2 == 0 else x * 2 + (3) + (-3)) for x in seq]\n    # learned operator 3\n    low = [x for x in seq if x <= -3]\n    high = [x for x in seq if x > -3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+        "latency_s": 17.32
+      },
+      {
+        "id": "heldout_011",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "error": "candidate syntax error: unmatched ')'",
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x % 3 != 0]\n    seq = [2 * x for x in low]\n    seq = [sum(value if i % 2 == 0 else -value for i, value in enumerate(seq[j:j + 3])) for j in range(max(0, len(seq) - 3 + 1))]\n    if len(seq) > 1):\n        seq = seq[-1:] + seq[:-1]\n    \n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 if i % 2 == 0 else -1) * (old[i] - old[i-1]) for i in range(1, len(old))]\n        seq = [old[0] + (1 if i % 2 == 0 else -1) * (old[i] - old[i-1]) for i in range(len(old))]\n    \n    # learned operator 3\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    \n    # learned operator 4\n    seq = [(x // 3 + (-1) + (3) if x % 2 == 0 else x * 2 + (3) + (3)) for x in seq]\n    \n    return seq\n```",
+        "latency_s": 25.49
+      },
+      {
+        "id": "heldout_012",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 2\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (-3) if x % 2 == 0 else x * 2 + (3) + (-3)) for x in seq]\n    # learned operator 4\n    out = []\n    for start in range(0, len(seq), 4):\n        chunk = seq[start:start + 4]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 5\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-2)]\n        seq.extend((old[i - 1] - old[i]) + (-2) for i in range(1, len(old)))\n    return seq\n```",
+        "latency_s": 26.71
+      },
+      {
+        "id": "heldout_013",
+        "passed": false,
+        "score": 0.333,
+        "test_result": {
+          "passed": false,
+          "pass_count": 3,
+          "total": 9,
+          "failures": [
+            {
+              "index": 2,
+              "expected": [
+                6
+              ],
+              "actual": [
+                2
+              ]
+            },
+            {
+              "index": 3,
+              "expected": [
+                2,
+                0,
+                -8
+              ],
+              "actual": [
+                -2,
+                -4,
+                -4
+              ]
+            },
+            {
+              "index": 4,
+              "expected": [
+                0,
+                0,
+                -5
+              ],
+              "actual": [
+                0,
+                4,
+                -9,
+                9
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                -2,
+                -22,
+                16,
+                -12,
+                9,
+                -7
+              ],
+              "actual": [
+                -2,
+                -18,
+                12,
+                5,
+                -7
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                -6,
+                -10,
+                2,
+                3,
+                -1,
+                -2,
+                -6,
+                2,
+                -18
+              ],
+              "actual": [
+                -10,
+                6,
+                -12,
+                3,
+                -1,
+                -2,
+                -6,
+                6,
+                -18
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (3) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-2)]\n        seq.extend((old[i - 1] - old[i]) + (-2) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    return seq\n```",
+        "latency_s": 12.76
+      },
+      {
+        "id": "heldout_014",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 3 != 1]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 4\n    low = [x for x in seq if x <= -2]\n    high = [x for x in seq if x > -2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+        "latency_s": 25.22
+      },
+      {
+        "id": "heldout_015",
+        "passed": false,
+        "score": 0.333,
+        "test_result": {
+          "passed": false,
+          "pass_count": 3,
+          "total": 9,
+          "failures": [
+            {
+              "index": 3,
+              "expected": [
+                6
+              ],
+              "actual": [
+                -4
+              ]
+            },
+            {
+              "index": 4,
+              "expected": [
+                -18,
+                -10
+              ],
+              "actual": [
+                -8,
+                -38
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                -8
+              ],
+              "actual": [
+                -26
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                -2,
+                -8,
+                -2,
+                18
+              ],
+              "actual": [
+                14,
+                -22,
+                10,
+                -2
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                -2,
+                -22,
+                2,
+                -12,
+                2,
+                -4,
+                10,
+                -6
+              ],
+              "actual": [
+                14,
+                -8,
+                2,
+                -46,
+                -4,
+                -4,
+                -3,
+                -14
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    out = []\n    for start in range(0, len(seq), 4):\n        chunk = seq[start:start + 4]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1 - 1)] + [(old[i - 1] - old[i]) + (1 - 1) for i in range(1, len(old))]\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (-3) if x % 2 == 0 else x * 2 + (3) + (-3)) for x in seq]\n    # learned operator 5\n    low = [x for x in seq if x <= -3]\n    high = [x for x in seq if x > -3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+        "latency_s": 32.01
+      },
+      {
+        "id": "heldout_016",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 3 != 1]\n    return seq\n```",
+        "latency_s": 15.27
+      },
+      {
+        "id": "heldout_017",
+        "passed": false,
+        "score": 0.333,
+        "test_result": {
+          "passed": false,
+          "pass_count": 3,
+          "total": 9,
+          "failures": [
+            {
+              "index": 3,
+              "expected": [
+                0,
+                0
+              ],
+              "actual": [
+                4
+              ]
+            },
+            {
+              "index": 4,
+              "expected": [
+                4,
+                5,
+                -5
+              ],
+              "actual": [
+                16
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                -16,
+                36
+              ],
+              "actual": [
+                28
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                -1,
+                20,
+                -44,
+                20,
+                5
+              ],
+              "actual": [
+                -16,
+                -20,
+                104
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                -17,
+                32,
+                -28,
+                16,
+                -2,
+                -1,
+                19,
+                -24,
+                -20
+              ],
+              "actual": [
+                4,
+                -20,
+                -8,
+                52,
+                -80
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x % 3 != 0]\n    seq = [2 * x for x in low]\n    seq.extend((x - 1) for x in seq if x % 3 == 0)\n    seq = [x for i, x in enumerate(seq) if (2 * i) % 3 != 1]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-1)]\n        seq.extend((old[i - 1] - old[i]) + (-1) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (-2) if x % 2 == 0 else x * 2 + (3) + (-2)) for x in seq]\n    # learned operator 4\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    return seq\n```",
+        "latency_s": 21.06
+      },
+      {
+        "id": "heldout_018",
+        "passed": false,
+        "score": 0.333,
+        "test_result": {
+          "passed": false,
+          "pass_count": 3,
+          "total": 9,
+          "failures": [
+            {
+              "index": 3,
+              "expected": [
+                3,
+                4
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 4,
+              "expected": [
+                -29,
+                16,
+                27
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 5,
+              "expected": [
+                -1,
+                16
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 6,
+              "expected": [
+                21,
+                44,
+                43,
+                9,
+                -9
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 7,
+              "expected": [
+                59,
+                8,
+                11,
+                -41,
+                3,
+                -49,
+                71,
+                -21,
+                -5
+              ],
+              "error": "TypeError"
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 3\n    low = [x for x in seq if x <= 3]\n    high = [x for x in seq if x > 3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (3) for old in old]\n        seq = [(old - old[0]) + (3) for j, old in enumerate(seq)]\n    # learned operator 5\n    out = []\n    for start in range(0, len(seq), 4):\n        chunk = seq[start:start + 4]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+        "latency_s": 30.48
+      },
+      {
+        "id": "heldout_019",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 3 != 1]\n    # learned operator 3\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+        "latency_s": 15.87
+      },
+      {
+        "id": "heldout_020",
+        "passed": false,
+        "score": 0.556,
+        "test_result": {
+          "passed": false,
+          "pass_count": 5,
+          "total": 9,
+          "failures": [
+            {
+              "index": 4,
+              "expected": [
+                15
+              ],
+              "actual": [
+                14
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                22,
+                30
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 7,
+              "expected": [
+                0,
+                -3,
+                1,
+                3,
+                -1,
+                6
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 8,
+              "expected": [
+                26,
+                53,
+                -49,
+                33,
+                -17
+              ],
+              "error": "TypeError"
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 5 != 1]\n    # learned operator 2\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [0] * len(old)\n        seq[0] = old[0]\n        for i in range(1, len(old)):\n            seq[i] = old[i - 1]\n        seq.extend((old[-1] - old[-2]) if len(old) > 1 else [])\n    return seq\n```",
+        "latency_s": 28.22
+      },
+      {
+        "id": "heldout_021",
+        "passed": false,
+        "score": 0.556,
+        "test_result": {
+          "passed": false,
+          "pass_count": 5,
+          "total": 9,
+          "failures": [
+            {
+              "index": 4,
+              "expected": [
+                -1
+              ],
+              "actual": []
+            },
+            {
+              "index": 6,
+              "expected": [
+                13,
+                25
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 7,
+              "expected": [
+                26,
+                66,
+                -63,
+                25,
+                12,
+                -5
+              ],
+              "error": "TypeError"
+            },
+            {
+              "index": 8,
+              "expected": [
+                -6,
+                -17,
+                25,
+                -19,
+                17,
+                0,
+                11,
+                -22,
+                28
+              ],
+              "error": "TypeError"
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (2) if x % 2 == 0 else x * 2 + (3) + (2)) for x in seq]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 4\n    seq = [sum(value for j, value in enumerate(seq[i:i + 3]) if j % 2 == 0) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 5\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (3) for old in old]\n        seq = [(old - old[0]) + (3) for j, old in enumerate(seq)]\n    return seq\n```",
+        "latency_s": 21.38
+      },
+      {
+        "id": "heldout_022",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 2\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 3\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+        "latency_s": 15.36
+      },
+      {
+        "id": "heldout_023",
+        "passed": false,
+        "score": 0.222,
+        "test_result": {
+          "passed": false,
+          "pass_count": 2,
+          "total": 9,
+          "failures": [
+            {
+              "index": 2,
+              "expected": [
+                1
+              ],
+              "actual": [
+                0
+              ]
+            },
+            {
+              "index": 3,
+              "expected": [
+                -8,
+                -3,
+                0
+              ],
+              "actual": [
+                -4,
+                -5,
+                -5
+              ]
+            },
+            {
+              "index": 4,
+              "expected": [
+                2,
+                -4,
+                -1,
+                0
+              ],
+              "actual": [
+                0,
+                -4,
+                -3,
+                -1
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                -3,
+                -2,
+                -1
+              ],
+              "actual": [
+                1,
+                1,
+                -2
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                -3,
+                -3,
+                2,
+                -5,
+                2,
+                -22
+              ],
+              "actual": [
+                -5,
+                -8,
+                -9,
+                0,
+                0,
+                -10
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x % 2 == 0]\n    seq = [2 * x for x in low] + [x for x in seq if x % 2 != 0]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (-2) if x % 2 == 0 else x + (3) + (-2)) for x in seq]\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-2)]\n        seq.extend((old[i - 1] - old[i]) + (-2) for i in range(1, len(old)))\n    # learned operator 4\n    out = []\n    for start in range(0, len(seq), 4):\n        chunk = seq[start:start + 4]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+        "latency_s": 20.73
+      },
+      {
+        "id": "heldout_024",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "failures": [
+            {
+              "index": 0,
+              "expected": [],
+              "error": "TypeError"
+            },
+            {
+              "index": 1,
+              "expected": [],
+              "error": "TypeError"
+            },
+            {
+              "index": 2,
+              "expected": [],
+              "error": "TypeError"
+            },
+            {
+              "index": 3,
+              "expected": [],
+              "error": "TypeError"
+            },
+            {
+              "index": 4,
+              "expected": [
+                3
+              ],
+              "error": "TypeError"
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 4 != 1]\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1) for old in old]\n        seq = [(old - old[0]) + (1) for j, old in enumerate(seq)]\n    # learned operator 5\n    seq = [(x for j, x in enumerate(seq) if (2 * j + 1) % 2 != 0)]\n    return seq\n```",
+        "latency_s": 19.86
+      },
+      {
+        "id": "heldout_025",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 9,
+          "error": "candidate syntax error: unmatched ']'",
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-2) if x % 2 == 0 else x * 2 + (3) + (-2)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 3):\n        chunk = seq[start:start + 3]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (3) for old in old]\n        seq = [old[i - 1] - old[i]] for i in range(1, len(old))]\n    return seq\n```",
+        "latency_s": 15.14
+      },
+      {
+        "id": "heldout_026",
+        "passed": false,
+        "score": 0.111,
+        "test_result": {
+          "passed": false,
+          "pass_count": 1,
+          "total": 9,
+          "failures": [
+            {
+              "index": 1,
+              "expected": [
+                -2
+              ],
+              "actual": []
+            },
+            {
+              "index": 2,
+              "expected": [
+                4
+              ],
+              "actual": []
+            },
+            {
+              "index": 3,
+              "expected": [
+                -2,
+                0
+              ],
+              "actual": []
+            },
+            {
+              "index": 4,
+              "expected": [
+                -1,
+                -2,
+                -4,
+                -8
+              ],
+              "actual": [
+                1,
+                -11
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                -4,
+                8,
+                -16
+              ],
+              "actual": [
+                20
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 7 != 1]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 3\n    low = [x for x in seq if x <= 2]\n    high = [x for x in seq if x > 2]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 4\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 3])) for i in range(max(0, len(seq) - 3 + 1))]\n    return seq\n```",
+        "latency_s": 20.82
+      },
+      {
+        "id": "heldout_027",
+        "passed": false,
+        "score": 0.333,
+        "test_result": {
+          "passed": false,
+          "pass_count": 3,
+          "total": 9,
+          "failures": [
+            {
+              "index": 3,
+              "expected": [
+                2,
+                2
+              ],
+              "actual": [
+                6
+              ]
+            },
+            {
+              "index": 4,
+              "expected": [
+                0,
+                -8,
+                5
+              ],
+              "actual": [
+                -6,
+                2,
+                -3
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                -4,
+                3
+              ],
+              "actual": [
+                3,
+                0
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                2,
+                -3,
+                -7,
+                -4
+              ],
+              "actual": [
+                -1,
+                -5,
+                8
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                1,
+                38,
+                -8,
+                -14,
+                45,
+                -72,
+                32,
+                14
+              ],
+              "actual": [
+                25,
+                -13,
+                20,
+                -5,
+                9,
+                -36,
+                36,
+                4,
+                -10
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    out = []\n    for start in range(0, len(seq), 4):\n        chunk = seq[start:start + 4]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (3) + (1)) for x in seq]\n    # learned operator 3\n    seq = [(x - 3) + (3) for x in seq]\n    # learned operator 4\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 6 != 1]\n    # learned operator 5\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    return seq\n```",
+        "latency_s": 19.45
+      },
+      {
+        "id": "heldout_028",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1)]\n        seq.extend((old[i - 1] - old[i]) + (1) for i in range(1, len(old)))\n    # learned operator 2\n    low = [x for x in seq if x <= 3]\n    high = [x for x in seq if x > 3]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    return seq\n```",
+        "latency_s": 19.13
+      },
+      {
+        "id": "heldout_029",
+        "passed": false,
+        "score": 0.222,
+        "test_result": {
+          "passed": false,
+          "pass_count": 2,
+          "total": 9,
+          "failures": [
+            {
+              "index": 1,
+              "expected": [
+                1
+              ],
+              "actual": []
+            },
+            {
+              "index": 2,
+              "expected": [
+                7
+              ],
+              "actual": []
+            },
+            {
+              "index": 3,
+              "expected": [
+                7,
+                3,
+                1
+              ],
+              "actual": []
+            },
+            {
+              "index": 4,
+              "expected": [
+                2,
+                -1
+              ],
+              "actual": []
+            },
+            {
+              "index": 6,
+              "expected": [
+                1
+              ],
+              "actual": []
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= 1]\n    high = [x for x in seq if x > 1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 3 != 1]\n    # learned operator 3\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 5])) for i in range(max(0, len(seq) - 5 + 1))]\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (2) if x % 2 == 0 else x * 2 + (3) + (2)) for x in seq]\n    return seq\n```",
+        "latency_s": 21.68
+      },
+      {
+        "id": "heldout_030",
+        "passed": false,
+        "score": 0.556,
+        "test_result": {
+          "passed": false,
+          "pass_count": 5,
+          "total": 9,
+          "failures": [
+            {
+              "index": 4,
+              "expected": [
+                0
+              ],
+              "actual": []
+            },
+            {
+              "index": 6,
+              "expected": [
+                -2,
+                29,
+                -47
+              ],
+              "actual": [
+                -34
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                -2,
+                1,
+                -7,
+                2,
+                -12,
+                21,
+                -19
+              ],
+              "actual": [
+                -6,
+                -11,
+                -6,
+                -26,
+                2
+              ]
+            },
+            {
+              "index": 8,
+              "expected": [
+                18,
+                21,
+                -35,
+                30,
+                -20,
+                11,
+                3,
+                -3,
+                -7
+              ],
+              "actual": [
+                -11,
+                24,
+                -14,
+                46,
+                -18,
+                14,
+                2
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 3\n    seq = [sum(value for j, value in enumerate(seq[i:i + 3]) if j % 2 == 0) for i in range(max(0, len(seq) - 3 + 1))]\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [0] * len(old)\n        seq[0] = old[0]\n        for i in range(1, len(old)):\n            seq[i] = old[i - 1]\n        seq = old\n    # learned operator 5\n    if seq:\n        bias = -3\n        seq = [(x - 1) + bias for x in seq]\n    return seq\n```",
+        "latency_s": 21.81
+      },
+      {
+        "id": "heldout_031",
+        "passed": false,
+        "score": 0.333,
+        "test_result": {
+          "passed": false,
+          "pass_count": 3,
+          "total": 9,
+          "failures": [
+            {
+              "index": 3,
+              "expected": [
+                1
+              ],
+              "actual": [
+                0
+              ]
+            },
+            {
+              "index": 4,
+              "expected": [
+                -11,
+                0
+              ],
+              "actual": [
+                3,
+                -4
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                3
+              ],
+              "actual": [
+                8
+              ]
+            },
+            {
+              "index": 6,
+              "expected": [
+                -9,
+                -1,
+                -7,
+                3
+              ],
+              "actual": [
+                3,
+                -6,
+                -20,
+                -14
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                3,
+                -10,
+                24,
+                -17,
+                6,
+                8,
+                -10,
+                3
+              ],
+              "actual": [
+                0,
+                15,
+                9,
+                5,
+                -8,
+                -17,
+                -3,
+                4
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(input_list):\n    seq = list(input_list)\n    # learned operator 1\n    seq = [(x // 3 + (-1) + (-2) if x % 2 == 0 else x * 2 + (3) + (-2)) for x in seq]\n    # learned operator 2\n    out = []\n    for start in range(0, len(seq), 5):\n        chunk = seq[start:start + 5]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    # learned operator 3\n    seq = [sum(input_list[i:i + 3]) for i in range(max(0, len(input_list) - 3 + 1))]\n    return seq\n```",
+        "latency_s": 16.02
+      },
+      {
+        "id": "heldout_032",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 5 != 1]\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (0)]\n        seq.extend((old[i - 1] - old[i]) + (0) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [(x // 3 + (-1) + (-1) if x % 2 == 0 else x * 2 + (3) + (-1)) for x in seq]\n    # learned operator 4\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    return seq\n```",
+        "latency_s": 27.15
+      },
+      {
+        "id": "heldout_033",
+        "passed": false,
+        "score": 0.333,
+        "test_result": {
+          "passed": false,
+          "pass_count": 3,
+          "total": 9,
+          "failures": [
+            {
+              "index": 3,
+              "expected": [
+                7
+              ],
+              "actual": []
+            },
+            {
+              "index": 4,
+              "expected": [
+                -26,
+                47
+              ],
+              "actual": [
+                6
+              ]
+            },
+            {
+              "index": 5,
+              "expected": [
+                7
+              ],
+              "actual": []
+            },
+            {
+              "index": 6,
+              "expected": [
+                -24,
+                23,
+                -5,
+                -3
+              ],
+              "actual": [
+                18,
+                23,
+                -4
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                -28,
+                56,
+                -81,
+                103,
+                -81,
+                49,
+                13,
+                -15
+              ],
+              "actual": [
+                8,
+                8,
+                0,
+                12,
+                -2,
+                46,
+                -4
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 2])) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 2\n    low = [x for x in seq if x <= 0]\n    high = [x for x in seq if x > 0]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 3\n    if seq:\n        old = seq\n        seq = [0] * len(old)\n        seq[0] = old[0]\n        for i in range(1, len(old)):\n            seq[i] = old[i - 1]\n    # learned operator 4\n    seq = [(x // 3 + (-1) + (2) if x % 2 == 0 else x * 2 + (3) + (2)) for x in seq]\n    # learned operator 5\n    seq = [sum(value for j, value in enumerate(seq[i:i + 3]) if j % 2 == 0) for i in range(max(0, len(seq) - 3 + 1))]\n    return seq\n```",
+        "latency_s": 26.8
+      },
+      {
+        "id": "heldout_034",
+        "passed": true,
+        "score": 1.0,
+        "test_result": {
+          "passed": true,
+          "pass_count": 9,
+          "total": 9,
+          "failures": []
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-2)]\n        seq.extend((old[i - 1] - old[i]) + (-2) for i in range(1, len(old)))\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (0) if x % 2 == 0 else x * 2 + (3) + (0)) for x in seq]\n    # learned operator 3\n    out = []\n    for start in range(0, len(seq), 2):\n        chunk = seq[start:start + 2]\n        if len(chunk) > 1:\n            chunk = chunk[-1:] + chunk[:-1]\n        out.extend(chunk)\n    seq = out\n    return seq\n```",
+        "latency_s": 14.96
+      },
+      {
+        "id": "heldout_035",
+        "passed": false,
+        "score": 0.222,
+        "test_result": {
+          "passed": false,
+          "pass_count": 2,
+          "total": 9,
+          "failures": [
+            {
+              "index": 1,
+              "expected": [
+                1
+              ],
+              "actual": []
+            },
+            {
+              "index": 3,
+              "expected": [
+                -1,
+                1
+              ],
+              "actual": []
+            },
+            {
+              "index": 4,
+              "expected": [
+                10,
+                3,
+                6,
+                -6
+              ],
+              "actual": []
+            },
+            {
+              "index": 5,
+              "expected": [
+                -9,
+                13,
+                22
+              ],
+              "actual": []
+            },
+            {
+              "index": 6,
+              "expected": [
+                10,
+                10,
+                19
+              ],
+              "actual": []
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    low = [x for x in seq if x <= -1]\n    high = [x for x in seq if x > -1]\n    out = []\n    i = j = 0\n    while i < len(low) or j < len(high):\n        if j < len(high):\n            out.append(high[j])\n            j += 1\n        if i < len(low):\n            out.append(low[i])\n            i += 1\n    seq = out\n    # learned operator 2\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (1)]\n        seq.extend((old[i - 1] - old[i]) + (1) for i in range(1, len(old)))\n    # learned operator 3\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 3 * i) % 3 != 1]\n    # learned operator 4\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 5])) for i in range(max(0, len(seq) - 5 + 1))]\n    return seq\n```",
+        "latency_s": 21.9
+      },
+      {
+        "id": "heldout_036",
+        "passed": false,
+        "score": 0.667,
+        "test_result": {
+          "passed": false,
+          "pass_count": 6,
+          "total": 9,
+          "failures": [
+            {
+              "index": 6,
+              "expected": [
+                7,
+                15,
+                17
+              ],
+              "actual": [
+                -9,
+                -17
+              ]
+            },
+            {
+              "index": 7,
+              "expected": [
+                9,
+                31,
+                -57,
+                35,
+                -5,
+                -1,
+                23
+              ],
+              "actual": [
+                -25,
+                -33,
+                9,
+                -35
+              ]
+            },
+            {
+              "index": 8,
+              "expected": [
+                -1,
+                -31,
+                27,
+                -3,
+                -55,
+                67,
+                -17,
+                14,
+                -20
+              ],
+              "actual": [
+                27,
+                27,
+                -5,
+                1,
+                -67,
+                64,
+                -16
+              ]
+            }
+          ]
+        },
+        "completion": "```python\ndef transform(values):\n    seq = list(values)\n    # learned operator 1\n    seq = [sum(value if j % 2 == 0 else -value for j, value in enumerate(seq[i:i + 4])) for i in range(max(0, len(seq) - 4 + 1))]\n    # learned operator 2\n    seq = [(x // 3 + (-1) + (1) if x % 2 == 0 else x * 2 + (1) + (1)) for x in seq]\n    # learned operator 3\n    seq = [sum(value for j, value in enumerate(seq[i:i + 2]) if j % 2 == 0) for i in range(max(0, len(seq) - 2 + 1))]\n    # learned operator 4\n    if seq:\n        old = seq\n        seq = [1 * old[0] + (-1)]\n        seq.extend((old[i - 1] - old[i]) + (-1) for i in range(1, len(old)))\n    # learned operator 5\n    seq = [x for i, x in enumerate(seq) if (2 * abs(x) + 1 * i) % 5 != 1]\n    return seq\n```",
+        "latency_s": 21.09
+      }
+    ]
+  },
+  "coding_heldout_reused": true,
+  "prior_tools": {
+    "label": "prior_tools_after_repair",
+    "n": 48,
+    "accuracy": 1.0,
+    "rows": [
+      {
+        "id": "classification_heldout_001",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_002",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_003",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_004",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_005",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_006",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_007",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_008",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_009",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_010",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_011",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_012",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_013",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_014",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_015",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_016",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_017",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_018",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_019",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_020",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_021",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_022",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_023",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_024",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_001",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 65.5 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_002",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 22.82 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_003",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 34.89 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_004",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 74.49 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_005",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 70.18 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_006",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 56.68 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_007",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.65 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_008",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.95 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_009",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 57.11 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_010",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 54.96 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_011",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 45.34 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_012",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 20.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_013",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 19.41 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_014",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 64.7 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_015",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 23.61 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_016",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 29.43 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_017",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.98 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_018",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 36.17 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_019",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 30.42 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_020",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 50.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_021",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 55.03 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_022",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 16.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_023",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_024",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 61.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  "active_adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v324_cognitive_core_private_coding_20260710/adapters/pack1-adapter2",
+  "gates": {
+    "candidate_deployed": false,
+    "coding_probe_mean_not_lower": false,
+    "promotion_retention_has_no_regressions": true,
+    "external_general_holdout_at_clean_base_minus_0_05": false,
+    "private_coding_heldout_not_lower_than_v324": true,
+    "prior_symbolic_tools_unchanged": true
+  },
+  "passed": false
+}

@@ -1,0 +1,1049 @@
+{
+  "created_at": "2026-06-28T08:43:37.786676+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "manifest_size": 30,
+  "selection_rule": "Explicit task IDs provided by the operator before generation.",
+  "selection_metadata": {
+    "selection_mode": "explicit_task_ids",
+    "requested_n": 30
+  },
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "lane_definitions": {
+    "base": "prompt only; no attachment extracts; no artifact tools",
+    "attachment_only": "prompt plus extracted attachment context; no artifact tools",
+    "attachment_artifact": "prompt plus extracted attachment context plus minimal artifact wrapper/tools",
+    "full_fileaware": "prompt plus extracted attachment context plus generic document skill plus artifact tools"
+  },
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "all lane generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "attachment_only generation",
+      "attachment_artifact generation",
+      "full_fileaware generation"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "First-Line Supervisors of Office and Administrative Support Workers",
+      "held_out_task_id": "6dcae3f5-bf1c-48e0-8b4b-23e6486a934c",
+      "held_out_prompt_hash": "e0269728a27b1f9c",
+      "held_out_rubric_hash": "e9553a1416ad3026",
+      "reference_file_names": [
+        "reference_files/95026b9c5d38cf965691155efed8828d/Key Indicators.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/95026b9c5d38cf965691155efed8828d/Key%20Indicators.xlsx"
+      ],
+      "reference_context_hash": "aa52e5460e116db9",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/95026b9c5d38cf965691155efed8828d/Key Indicators.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/95026b9c5d38cf965691155efed8828d/Key%20Indicators.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/95026b9c5d38cf965691155efed8828d/Key Indicators.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "d704f7da3ac0b5ca"
+        }
+      ],
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Medical Secretaries and Administrative Assistants",
+      "held_out_task_id": "4b98ccce-9e42-44e9-9115-6fc3e79de288",
+      "held_out_prompt_hash": "d656b65a09b924ea",
+      "held_out_rubric_hash": "a3f273e72a4c23c6",
+      "reference_file_names": [
+        "reference_files/541d0a3ec10422b4ebe5371d750c02f0/Patient Information Sheet.pdf",
+        "reference_files/d491d8466b25b61ec8d03a19ffe782c9/Clauses Sheet .pdf",
+        "reference_files/c4cf3b59f54d0c639f7e65693063fe4a/Letter Template Sheet.pdf",
+        "reference_files/acc54e3b683c3abf8bae7568eefad365/EMPLOYEE SHEET.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/541d0a3ec10422b4ebe5371d750c02f0/Patient%20Information%20Sheet.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/d491d8466b25b61ec8d03a19ffe782c9/Clauses%20Sheet%20.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/c4cf3b59f54d0c639f7e65693063fe4a/Letter%20Template%20Sheet.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/acc54e3b683c3abf8bae7568eefad365/EMPLOYEE%20SHEET.pdf"
+      ],
+      "reference_context_hash": "d0e98a0a7f32888f",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/541d0a3ec10422b4ebe5371d750c02f0/Patient Information Sheet.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/541d0a3ec10422b4ebe5371d750c02f0/Patient%20Information%20Sheet.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/541d0a3ec10422b4ebe5371d750c02f0/Patient Information Sheet.pdf",
+          "chars_extracted": 2500,
+          "sha16": "fefbfd0ad037a00a"
+        },
+        {
+          "name": "reference_files/d491d8466b25b61ec8d03a19ffe782c9/Clauses Sheet .pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/d491d8466b25b61ec8d03a19ffe782c9/Clauses%20Sheet%20.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/d491d8466b25b61ec8d03a19ffe782c9/Clauses Sheet .pdf",
+          "chars_extracted": 1691,
+          "sha16": "72e2f962282b19c4"
+        },
+        {
+          "name": "reference_files/c4cf3b59f54d0c639f7e65693063fe4a/Letter Template Sheet.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/c4cf3b59f54d0c639f7e65693063fe4a/Letter%20Template%20Sheet.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/c4cf3b59f54d0c639f7e65693063fe4a/Letter Template Sheet.pdf",
+          "chars_extracted": 2500,
+          "sha16": "b12470a842eb5eca"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf",
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Sales Managers",
+      "held_out_task_id": "788d2bc6-82df-4dc7-8467-a0f31405dc14",
+      "held_out_prompt_hash": "a87a447d7a78e336",
+      "held_out_rubric_hash": "843f073f771a8486",
+      "reference_file_names": [
+        "reference_files/55d67dd93beba9f9d6d2d400ecd18afa/SERVICESV5.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/55d67dd93beba9f9d6d2d400ecd18afa/SERVICESV5.docx"
+      ],
+      "reference_context_hash": "285d150d16049fed",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/55d67dd93beba9f9d6d2d400ecd18afa/SERVICESV5.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/55d67dd93beba9f9d6d2d400ecd18afa/SERVICESV5.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/55d67dd93beba9f9d6d2d400ecd18afa/SERVICESV5.docx",
+          "chars_extracted": 2500,
+          "sha16": "cf84598d0ae51871"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Project Management Specialists",
+      "held_out_task_id": "3c19c6d1-672c-467a-8437-6fe21afb8eae",
+      "held_out_prompt_hash": "43d4b737de9a10e0",
+      "held_out_rubric_hash": "4ff9fcd7e30b993e",
+      "reference_file_names": [
+        "reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT 1 BridgeMind AI Project Summary.docx",
+        "reference_files/25746da83320237383be9cd45689f723/INPUT 2 BridgeMind AI POC Project spend profile for month 2.xlsx",
+        "reference_files/ca6c768fe272f61c00d001c884c42237/INPUT 4 BridgeMind AI POC deployment PROJECT LOG.docx",
+        "reference_files/2aae69ead6a47ff4eaf0a4115b21ebf4/INPUT 3 BridgeMind AI POC Project deployment Risk Register.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT%201%20BridgeMind%20AI%20Project%20Summary.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/25746da83320237383be9cd45689f723/INPUT%202%20BridgeMind%20AI%20POC%20Project%20spend%20profile%20for%20month%202.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/ca6c768fe272f61c00d001c884c42237/INPUT%204%20BridgeMind%20AI%20POC%20deployment%20PROJECT%20LOG.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/2aae69ead6a47ff4eaf0a4115b21ebf4/INPUT%203%20BridgeMind%20AI%20POC%20Project%20deployment%20Risk%20Register.xlsx"
+      ],
+      "reference_context_hash": "7a13064a6053c454",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT 1 BridgeMind AI Project Summary.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT%201%20BridgeMind%20AI%20Project%20Summary.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT 1 BridgeMind AI Project Summary.docx",
+          "chars_extracted": 2262,
+          "sha16": "a95ec0917dc24442"
+        },
+        {
+          "name": "reference_files/25746da83320237383be9cd45689f723/INPUT 2 BridgeMind AI POC Project spend profile for month 2.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/25746da83320237383be9cd45689f723/INPUT%202%20BridgeMind%20AI%20POC%20Project%20spend%20profile%20for%20month%202.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/25746da83320237383be9cd45689f723/INPUT 2 BridgeMind AI POC Project spend profile for month 2.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "a168db81e0059d93"
+        },
+        {
+          "name": "reference_files/ca6c768fe272f61c00d001c884c42237/INPUT 4 BridgeMind AI POC deployment PROJECT LOG.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/ca6c768fe272f61c00d001c884c42237/INPUT%204%20BridgeMind%20AI%20POC%20deployment%20PROJECT%20LOG.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/ca6c768fe272f61c00d001c884c42237/INPUT 4 BridgeMind AI POC deployment PROJECT LOG.docx",
+          "chars_extracted": 2500,
+          "sha16": "a2b4f4fe46f26045"
+        }
+      ],
+      "requested_artifacts": [
+        "pptx"
+      ]
+    },
+    {
+      "occupation": "Personal Financial Advisors",
+      "held_out_task_id": "c657103b-b348-4496-a848-b2b7165d28b2",
+      "held_out_prompt_hash": "e21bfafa9abcb4a6",
+      "held_out_rubric_hash": "429c3da7380531bf",
+      "reference_file_names": [
+        "reference_files/79a786ef650fc4a72d45061b08432506/Roth Conversion Strategy Client Assumptions.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/79a786ef650fc4a72d45061b08432506/Roth%20Conversion%20Strategy%20Client%20Assumptions.docx"
+      ],
+      "reference_context_hash": "33eb4a3d07a984df",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/79a786ef650fc4a72d45061b08432506/Roth Conversion Strategy Client Assumptions.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/79a786ef650fc4a72d45061b08432506/Roth%20Conversion%20Strategy%20Client%20Assumptions.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/79a786ef650fc4a72d45061b08432506/Roth Conversion Strategy Client Assumptions.docx",
+          "chars_extracted": 558,
+          "sha16": "b106ed258647d631"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx",
+        "pptx"
+      ]
+    },
+    {
+      "occupation": "Computer and Information Systems Managers",
+      "held_out_task_id": "a45bc83b-22f9-4def-8d89-9c5661b2b86f",
+      "held_out_prompt_hash": "0b7c75e49b8fbbf4",
+      "held_out_rubric_hash": "9a495e09c56c6e7d",
+      "reference_file_names": [
+        "reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+        "reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf"
+      ],
+      "reference_context_hash": "a38a7682629ed27e",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "chars_extracted": 551,
+          "sha16": "02d26107deabdaad"
+        },
+        {
+          "name": "reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "chars_extracted": 81,
+          "sha16": "edf27b88a99b1a70"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Pharmacists",
+      "held_out_task_id": "ffed32d8-d192-4e3f-8cd4-eda5a730aec3",
+      "held_out_prompt_hash": "c2608fd07b9bee35",
+      "held_out_rubric_hash": "b90b6a5265905526",
+      "reference_file_names": [
+        "reference_files/0f36c2b691aedb1b856bfbb013fad18e/Reimbursement.pdf",
+        "reference_files/32b0322caa203f78a78c8dd1108156f5/Wholesale Price.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/0f36c2b691aedb1b856bfbb013fad18e/Reimbursement.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/32b0322caa203f78a78c8dd1108156f5/Wholesale%20Price.pdf"
+      ],
+      "reference_context_hash": "7fa919cd6dcc3c27",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/0f36c2b691aedb1b856bfbb013fad18e/Reimbursement.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/0f36c2b691aedb1b856bfbb013fad18e/Reimbursement.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/0f36c2b691aedb1b856bfbb013fad18e/Reimbursement.pdf",
+          "chars_extracted": 317,
+          "sha16": "8d7ca8019dba2810"
+        },
+        {
+          "name": "reference_files/32b0322caa203f78a78c8dd1108156f5/Wholesale Price.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/32b0322caa203f78a78c8dd1108156f5/Wholesale%20Price.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/32b0322caa203f78a78c8dd1108156f5/Wholesale Price.pdf",
+          "chars_extracted": 473,
+          "sha16": "a67e1ff6128e8ba8"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "held_out_task_id": "ee09d943-5a11-430a-b7a2-971b4e9b01b5",
+      "held_out_prompt_hash": "fbbfaadc84a95e15",
+      "held_out_rubric_hash": "a2b15191251794bf",
+      "reference_file_names": [
+        "reference_files/348fbbd9e92703b1df1a72dd4ab269d5/Aurisic_Final_TB_4-25-1.txt",
+        "reference_files/f41836df23874e5e027be27fd10ae305/Aurisic_Prepaid_Expenses_4-25-1.xlsx",
+        "reference_files/328e0d3d319142a5d652972cf6e9cc6a/Legal_Dump-1.xlsx",
+        "reference_files/8fa9dfa255bef3b2cbf09baa7c0ee36d/Outstanding_CKs_4-30-25-1.xlsx",
+        "reference_files/2af9eb7c1c58c6042e1c028a9674612c/PPD1250-1.xlsx",
+        "reference_files/2704c6315098ee0960cb2500370ff607/Prof_Fee_Dump-1.xlsx",
+        "reference_files/ec5e2b463297b0ddfb074a036ed58b8b/Accr2011-1.xlsx",
+        "reference_files/d66ebb3cc6c362e11462625f9808cf36/AccrBonus-1.xlsx",
+        "reference_files/9b3ff362d6764c61c29298ab132685ab/AR_Accrual-1.xlsx",
+        "reference_files/3f82469796cc673a356823a06278838c/Aurisic_Corp_Payrolls_April_2025-1.xlsx",
+        "reference_files/a6efe49467e050a76777d74a94b17ae7/Payroll-1.xlsx",
+        "reference_files/a58d05097055f3a607bc186a54c371dd/Rebates-1.xlsx",
+        "reference_files/21d59a3e152d568eff768dd9947d9254/Aurisic_Financials_3-25-1.xlsx",
+        "reference_files/ddfdb3a18fcfe34c7adc18c2134ec689/Good Insurance Co - Loan II.xlsx",
+        "reference_files/c04d9809419a98ed20dbeb77e6d8320d/Good Insurance Co - Loan.xlsx",
+        "reference_files/719bfd265bf5d3da69da4d7864672b60/AccrMisc-1.xlsx",
+        "reference_files/2f01d8a61124af63743d4bcefd39258e/PPD1251-1.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/348fbbd9e92703b1df1a72dd4ab269d5/Aurisic_Final_TB_4-25-1.txt",
+        "hf://datasets/openai/gdpval@main/reference_files/f41836df23874e5e027be27fd10ae305/Aurisic_Prepaid_Expenses_4-25-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/328e0d3d319142a5d652972cf6e9cc6a/Legal_Dump-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/8fa9dfa255bef3b2cbf09baa7c0ee36d/Outstanding_CKs_4-30-25-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/2af9eb7c1c58c6042e1c028a9674612c/PPD1250-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/2704c6315098ee0960cb2500370ff607/Prof_Fee_Dump-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/ec5e2b463297b0ddfb074a036ed58b8b/Accr2011-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/d66ebb3cc6c362e11462625f9808cf36/AccrBonus-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/9b3ff362d6764c61c29298ab132685ab/AR_Accrual-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/3f82469796cc673a356823a06278838c/Aurisic_Corp_Payrolls_April_2025-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/a6efe49467e050a76777d74a94b17ae7/Payroll-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/a58d05097055f3a607bc186a54c371dd/Rebates-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/21d59a3e152d568eff768dd9947d9254/Aurisic_Financials_3-25-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/ddfdb3a18fcfe34c7adc18c2134ec689/Good%20Insurance%20Co%20-%20Loan%20II.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/c04d9809419a98ed20dbeb77e6d8320d/Good%20Insurance%20Co%20-%20Loan.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/719bfd265bf5d3da69da4d7864672b60/AccrMisc-1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/2f01d8a61124af63743d4bcefd39258e/PPD1251-1.xlsx"
+      ],
+      "reference_context_hash": "5efa9bf69a956387",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/348fbbd9e92703b1df1a72dd4ab269d5/Aurisic_Final_TB_4-25-1.txt",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/348fbbd9e92703b1df1a72dd4ab269d5/Aurisic_Final_TB_4-25-1.txt",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/348fbbd9e92703b1df1a72dd4ab269d5/Aurisic_Final_TB_4-25-1.txt",
+          "chars_extracted": 2500,
+          "sha16": "3cfc0a15f5cda5e7"
+        },
+        {
+          "name": "reference_files/f41836df23874e5e027be27fd10ae305/Aurisic_Prepaid_Expenses_4-25-1.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/f41836df23874e5e027be27fd10ae305/Aurisic_Prepaid_Expenses_4-25-1.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/f41836df23874e5e027be27fd10ae305/Aurisic_Prepaid_Expenses_4-25-1.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "99431c5a9308159a"
+        },
+        {
+          "name": "reference_files/328e0d3d319142a5d652972cf6e9cc6a/Legal_Dump-1.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/328e0d3d319142a5d652972cf6e9cc6a/Legal_Dump-1.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/328e0d3d319142a5d652972cf6e9cc6a/Legal_Dump-1.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "953b824e4d8da9fc"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Counter and Rental Clerks",
+      "held_out_task_id": "aa071045-bcb0-4164-bb85-97245d56287e",
+      "held_out_prompt_hash": "de111ae7b50c33a0",
+      "held_out_rubric_hash": "a16b25544cb1cf70",
+      "reference_file_names": [
+        "reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage list.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage%20list.xlsx"
+      ],
+      "reference_context_hash": "efc1c2aa4998f700",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage list.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage%20list.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage list.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "135645c862969508"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Order Clerks",
+      "held_out_task_id": "1137e2bb-bdf9-4876-b572-f29b7de5e595",
+      "held_out_prompt_hash": "0c5324071ed14419",
+      "held_out_rubric_hash": "c4e7a7a4444c0d1b",
+      "reference_file_names": [
+        "reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO Data.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO%20Data.xlsx"
+      ],
+      "reference_context_hash": "d80018261abe3f97",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO Data.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO%20Data.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO Data.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "3fed0f09107ed6c5"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Private Detectives and Investigators",
+      "held_out_task_id": "84322284-5c2c-4873-b507-b147449d209d",
+      "held_out_prompt_hash": "61a3677735d20786",
+      "held_out_rubric_hash": "ba79052a4d921a37",
+      "reference_file_names": [
+        "reference_files/db5c1a3cce5be3bed9d292f75e92ebaa/Field Investigator's notes.docx",
+        "reference_files/a798b4fa01ab60b5e9b9860593a7eaac/Supervisor submission to senior investigator.pdf",
+        "reference_files/0a23637b48915aaf06a8a7694314dbff/Company objectives and time log.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/db5c1a3cce5be3bed9d292f75e92ebaa/Field%20Investigator%27s%20notes.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/a798b4fa01ab60b5e9b9860593a7eaac/Supervisor%20submission%20to%20senior%20investigator.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/0a23637b48915aaf06a8a7694314dbff/Company%20objectives%20and%20time%20log.docx"
+      ],
+      "reference_context_hash": "22d31e35c93dd05a",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/db5c1a3cce5be3bed9d292f75e92ebaa/Field Investigator's notes.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/db5c1a3cce5be3bed9d292f75e92ebaa/Field%20Investigator%27s%20notes.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/db5c1a3cce5be3bed9d292f75e92ebaa/Field Investigator's notes.docx",
+          "chars_extracted": 2500,
+          "sha16": "73d4a1a9df677b02"
+        },
+        {
+          "name": "reference_files/a798b4fa01ab60b5e9b9860593a7eaac/Supervisor submission to senior investigator.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/a798b4fa01ab60b5e9b9860593a7eaac/Supervisor%20submission%20to%20senior%20investigator.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/a798b4fa01ab60b5e9b9860593a7eaac/Supervisor submission to senior investigator.pdf",
+          "chars_extracted": 2500,
+          "sha16": "bf6f62d861de0181"
+        },
+        {
+          "name": "reference_files/0a23637b48915aaf06a8a7694314dbff/Company objectives and time log.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/0a23637b48915aaf06a8a7694314dbff/Company%20objectives%20and%20time%20log.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/0a23637b48915aaf06a8a7694314dbff/Company objectives and time log.docx",
+          "chars_extracted": 1085,
+          "sha16": "5c2cefef485937b6"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Shipping, Receiving, and Inventory Clerks",
+      "held_out_task_id": "76418a2c-a3c0-4894-b89d-2493369135d9",
+      "held_out_prompt_hash": "4373020928031dab",
+      "held_out_rubric_hash": "b20ce183c82dd090",
+      "reference_file_names": [
+        "reference_files/0c9d7139ad82b8101a10705716fde830/Pick Tickets 062525.xlsx",
+        "reference_files/aa5b2c0f19996b0927ee429972fcfb93/Blank Daily Shipment Manifest.xlsx",
+        "reference_files/63edd16ae28e50b012347ea841b03c64/Shipping parameters.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/0c9d7139ad82b8101a10705716fde830/Pick%20Tickets%20062525.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/aa5b2c0f19996b0927ee429972fcfb93/Blank%20Daily%20Shipment%20Manifest.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/63edd16ae28e50b012347ea841b03c64/Shipping%20parameters.xlsx"
+      ],
+      "reference_context_hash": "838e92ea9de4d904",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/0c9d7139ad82b8101a10705716fde830/Pick Tickets 062525.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/0c9d7139ad82b8101a10705716fde830/Pick%20Tickets%20062525.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/0c9d7139ad82b8101a10705716fde830/Pick Tickets 062525.xlsx",
+          "chars_extracted": 2190,
+          "sha16": "d1d7940f6dc19f57"
+        },
+        {
+          "name": "reference_files/aa5b2c0f19996b0927ee429972fcfb93/Blank Daily Shipment Manifest.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/aa5b2c0f19996b0927ee429972fcfb93/Blank%20Daily%20Shipment%20Manifest.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/aa5b2c0f19996b0927ee429972fcfb93/Blank Daily Shipment Manifest.xlsx",
+          "chars_extracted": 671,
+          "sha16": "c2ffff3989adbe01"
+        },
+        {
+          "name": "reference_files/63edd16ae28e50b012347ea841b03c64/Shipping parameters.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/63edd16ae28e50b012347ea841b03c64/Shipping%20parameters.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/63edd16ae28e50b012347ea841b03c64/Shipping parameters.xlsx",
+          "chars_extracted": 276,
+          "sha16": "03705cec6755c94a"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Mechanical Engineers",
+      "held_out_task_id": "46fc494e-a24f-45ce-b099-851d5c181fd4",
+      "held_out_prompt_hash": "3209e1ba2be27527",
+      "held_out_rubric_hash": "009f7b55c90dbc33",
+      "reference_file_names": [
+        "reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat Shield Request.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat%20Shield%20Request.pdf"
+      ],
+      "reference_context_hash": "925e11cc340f603b",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat Shield Request.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat%20Shield%20Request.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat Shield Request.pdf",
+          "chars_extracted": 1845,
+          "sha16": "35834fe8a9ee0037"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Medical Secretaries and Administrative Assistants",
+      "held_out_task_id": "a0552909-bc66-4a3a-8970-ee0d17b49718",
+      "held_out_prompt_hash": "2e6d8138bca30fd8",
+      "held_out_rubric_hash": "733a3c5ed47874b1",
+      "reference_file_names": [
+        "reference_files/18778653fb8f70431e7237e613050563/REACH LOGO.pdf",
+        "reference_files/770ea5e60952d111e5403a1ea116646b/July 2025 - Bulk Form Needed.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/18778653fb8f70431e7237e613050563/REACH%20LOGO.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/770ea5e60952d111e5403a1ea116646b/July%202025%20-%20Bulk%20Form%20Needed.xlsx"
+      ],
+      "reference_context_hash": "0c0f3260fa5da8ad",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/18778653fb8f70431e7237e613050563/REACH LOGO.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/18778653fb8f70431e7237e613050563/REACH%20LOGO.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/18778653fb8f70431e7237e613050563/REACH LOGO.pdf",
+          "chars_extracted": 14,
+          "sha16": "bd86cf3d298694ef"
+        },
+        {
+          "name": "reference_files/770ea5e60952d111e5403a1ea116646b/July 2025 - Bulk Form Needed.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/770ea5e60952d111e5403a1ea116646b/July%202025%20-%20Bulk%20Form%20Needed.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/770ea5e60952d111e5403a1ea116646b/July 2025 - Bulk Form Needed.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "dd0417c86af8285f"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Film and Video Editors",
+      "held_out_task_id": "8c8fc328-69fc-4559-a13f-82087baef0a1",
+      "held_out_prompt_hash": "6061605c1b6a5445",
+      "held_out_rubric_hash": "e4ec157b8190019b",
+      "reference_file_names": [
+        "reference_files/4937e7e53a902748ade7febd5a999563/Nature Doc Key Info and VO.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/4937e7e53a902748ade7febd5a999563/Nature%20Doc%20Key%20Info%20and%20VO.docx"
+      ],
+      "reference_context_hash": "2fdbe7cbdf759af6",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/4937e7e53a902748ade7febd5a999563/Nature Doc Key Info and VO.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/4937e7e53a902748ade7febd5a999563/Nature%20Doc%20Key%20Info%20and%20VO.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/4937e7e53a902748ade7febd5a999563/Nature Doc Key Info and VO.docx",
+          "chars_extracted": 2500,
+          "sha16": "be790b72a6078219"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      "held_out_task_id": "d7cfae6f-4a82-4289-955e-c799dfe1e0f4",
+      "held_out_prompt_hash": "530c4a3fb6ccbc3f",
+      "held_out_rubric_hash": "01849ef8d3754a89",
+      "reference_file_names": [
+        "reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx"
+      ],
+      "reference_context_hash": "832bc5ff96855cbc",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "21977c38f5bfc749"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Production and Operating Workers",
+      "held_out_task_id": "68d8d901-dd0b-4a7e-bf9a-1074fddf1a96",
+      "held_out_prompt_hash": "edd27ec11e25fd05",
+      "held_out_rubric_hash": "379ebd977fba0aee",
+      "reference_file_names": [
+        "reference_files/7a1be3c5fe4bb71b437607e4f5f05496/Plan and Establish Data.docx",
+        "reference_files/520aa657282246262108f5e7a02e483a/Product Specification.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/7a1be3c5fe4bb71b437607e4f5f05496/Plan%20and%20Establish%20Data.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/520aa657282246262108f5e7a02e483a/Product%20Specification.docx"
+      ],
+      "reference_context_hash": "55854d3325187fc1",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/7a1be3c5fe4bb71b437607e4f5f05496/Plan and Establish Data.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/7a1be3c5fe4bb71b437607e4f5f05496/Plan%20and%20Establish%20Data.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/7a1be3c5fe4bb71b437607e4f5f05496/Plan and Establish Data.docx",
+          "chars_extracted": 1578,
+          "sha16": "fa37d9a4985cef66"
+        },
+        {
+          "name": "reference_files/520aa657282246262108f5e7a02e483a/Product Specification.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/520aa657282246262108f5e7a02e483a/Product%20Specification.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/520aa657282246262108f5e7a02e483a/Product Specification.docx",
+          "chars_extracted": 1265,
+          "sha16": "f29e15b9486bbecd"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Compliance Officers",
+      "held_out_task_id": "4c18ebae-dfaa-4b76-b10c-61fcdf26734c",
+      "held_out_prompt_hash": "f6253aaba00a8461",
+      "held_out_rubric_hash": "629cb1590d16e3d1",
+      "reference_file_names": [
+        "reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions Final.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions%20Final.xlsx"
+      ],
+      "reference_context_hash": "1dd5a93cbfccef02",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions Final.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions%20Final.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions Final.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "8c42f13ed087367a"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Counter and Rental Clerks",
+      "held_out_task_id": "476db143-163a-4537-9e21-fe46adad703b",
+      "held_out_prompt_hash": "20ab8ec8e0075e47",
+      "held_out_rubric_hash": "b2fc0c895429a05b",
+      "reference_file_names": [
+        "reference_files/0909952ceee8c51dbde6e30ed6f1ed91/NOTES.pdf",
+        "reference_files/9d7f1abe63d543a65cab63fa1dcc09fc/MOVE_OUT RPT.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/0909952ceee8c51dbde6e30ed6f1ed91/NOTES.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/9d7f1abe63d543a65cab63fa1dcc09fc/MOVE_OUT%20RPT.pdf"
+      ],
+      "reference_context_hash": "e9dfb000f4a73d78",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/0909952ceee8c51dbde6e30ed6f1ed91/NOTES.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/0909952ceee8c51dbde6e30ed6f1ed91/NOTES.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/0909952ceee8c51dbde6e30ed6f1ed91/NOTES.pdf",
+          "chars_extracted": 280,
+          "sha16": "7fb10e8567ba7f7f"
+        },
+        {
+          "name": "reference_files/9d7f1abe63d543a65cab63fa1dcc09fc/MOVE_OUT RPT.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/9d7f1abe63d543a65cab63fa1dcc09fc/MOVE_OUT%20RPT.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/9d7f1abe63d543a65cab63fa1dcc09fc/MOVE_OUT RPT.pdf",
+          "chars_extracted": 351,
+          "sha16": "6bcee9a62cb23b2d"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Sales Managers",
+      "held_out_task_id": "74ed1dc7-1468-48a8-9071-58775c0d667a",
+      "held_out_prompt_hash": "4e7c6839ba4db94b",
+      "held_out_rubric_hash": "894bfdf83218aa6b",
+      "reference_file_names": [
+        "reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order%20Types%20%26%20Challenges.docx"
+      ],
+      "reference_context_hash": "ad965de1eee8c7e7",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order%20Types%20%26%20Challenges.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx",
+          "chars_extracted": 2500,
+          "sha16": "61143fd8a91a59e7"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Project Management Specialists",
+      "held_out_task_id": "ce864f41-8584-49ba-b24f-9c9104b47bf0",
+      "held_out_prompt_hash": "0c89c326b54c83de",
+      "held_out_rubric_hash": "0be355f547b47c72",
+      "reference_file_names": [
+        "reference_files/f27321058df020d263e13f2df3405742/WDTStakeholderRegistry.xlsx",
+        "reference_files/2d3c529d2f8ece6a2d0834de35ebfc69/WDTTimekeepingExport_1.xlsx",
+        "reference_files/d1035b4983f75c6e25420e720565a1f9/MarchBudget.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/f27321058df020d263e13f2df3405742/WDTStakeholderRegistry.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/2d3c529d2f8ece6a2d0834de35ebfc69/WDTTimekeepingExport_1.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/d1035b4983f75c6e25420e720565a1f9/MarchBudget.xlsx"
+      ],
+      "reference_context_hash": "1ba76e9ee6f7699e",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/f27321058df020d263e13f2df3405742/WDTStakeholderRegistry.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/f27321058df020d263e13f2df3405742/WDTStakeholderRegistry.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/f27321058df020d263e13f2df3405742/WDTStakeholderRegistry.xlsx",
+          "chars_extracted": 1217,
+          "sha16": "09e874c958fc4530"
+        },
+        {
+          "name": "reference_files/2d3c529d2f8ece6a2d0834de35ebfc69/WDTTimekeepingExport_1.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/2d3c529d2f8ece6a2d0834de35ebfc69/WDTTimekeepingExport_1.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/2d3c529d2f8ece6a2d0834de35ebfc69/WDTTimekeepingExport_1.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "35b378999290b414"
+        },
+        {
+          "name": "reference_files/d1035b4983f75c6e25420e720565a1f9/MarchBudget.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/d1035b4983f75c6e25420e720565a1f9/MarchBudget.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/d1035b4983f75c6e25420e720565a1f9/MarchBudget.xlsx",
+          "chars_extracted": 308,
+          "sha16": "bb6e5f22466a9085"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Production and Operating Workers",
+      "held_out_task_id": "bf68f2ad-eac5-490a-adec-d847eb45bd6f",
+      "held_out_prompt_hash": "7ad449165bdd4fcd",
+      "held_out_rubric_hash": "1b1da894187bc327",
+      "reference_file_names": [
+        "reference_files/4e38b04e8edcb5875cd36e58ee7f821c/Copy of Capacity sheet.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/4e38b04e8edcb5875cd36e58ee7f821c/Copy%20of%20Capacity%20sheet.xlsx"
+      ],
+      "reference_context_hash": "bc9e60b07ac84848",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/4e38b04e8edcb5875cd36e58ee7f821c/Copy of Capacity sheet.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/4e38b04e8edcb5875cd36e58ee7f821c/Copy%20of%20Capacity%20sheet.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/4e38b04e8edcb5875cd36e58ee7f821c/Copy of Capacity sheet.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "e3ae618eb8bb6d64"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Property, Real Estate, and Community Association Managers",
+      "held_out_task_id": "55ddb773-23a4-454c-8704-d432fe1b99d9",
+      "held_out_prompt_hash": "d6776134b1329c8c",
+      "held_out_rubric_hash": "3321618dcddd2d46",
+      "reference_file_names": [
+        "reference_files/660ca0d7006e67eddf68d7fb37b0542f/Violation Questions.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/660ca0d7006e67eddf68d7fb37b0542f/Violation%20Questions.pdf"
+      ],
+      "reference_context_hash": "2b0ae10ad40b89bb",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/660ca0d7006e67eddf68d7fb37b0542f/Violation Questions.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/660ca0d7006e67eddf68d7fb37b0542f/Violation%20Questions.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/660ca0d7006e67eddf68d7fb37b0542f/Violation Questions.pdf",
+          "chars_extracted": 0,
+          "sha16": ""
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Real Estate Brokers",
+      "held_out_task_id": "0818571f-5ff7-4d39-9d2c-ced5ae44299e",
+      "held_out_prompt_hash": "718353295dc2778e",
+      "held_out_rubric_hash": "be139cdde0383266",
+      "reference_file_names": [
+        "reference_files/901e943a97328a661f9e704ae43eeea1/Acquisition Criteria (2).pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/901e943a97328a661f9e704ae43eeea1/Acquisition%20Criteria%20%282%29.pdf"
+      ],
+      "reference_context_hash": "b8994cdd3ee068ef",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/901e943a97328a661f9e704ae43eeea1/Acquisition Criteria (2).pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/901e943a97328a661f9e704ae43eeea1/Acquisition%20Criteria%20%282%29.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/901e943a97328a661f9e704ae43eeea1/Acquisition Criteria (2).pdf",
+          "chars_extracted": 370,
+          "sha16": "20791fb075148396"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "held_out_task_id": "83d10b06-26d1-4636-a32c-23f92c57f30b",
+      "held_out_prompt_hash": "324f503b3a44fe7e",
+      "held_out_rubric_hash": "8dc403a046eb8c87",
+      "reference_file_names": [
+        "reference_files/cc781e4dc0985c8eb327a53ec03b5900/Population v2.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/cc781e4dc0985c8eb327a53ec03b5900/Population%20v2.xlsx"
+      ],
+      "reference_context_hash": "1d9124aa3daf4532",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/cc781e4dc0985c8eb327a53ec03b5900/Population v2.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/cc781e4dc0985c8eb327a53ec03b5900/Population%20v2.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/cc781e4dc0985c8eb327a53ec03b5900/Population v2.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "1c9f26a97123d007"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Securities, Commodities, and Financial Services Sales Agents",
+      "held_out_task_id": "4de6a529-4f61-41a1-b2dc-64951ba03457",
+      "held_out_prompt_hash": "1935597570bb5d93",
+      "held_out_rubric_hash": "c66a20ca2b6850bc",
+      "reference_file_names": [
+        "reference_files/9f6f0f17b5219718e792c08bf2140e01/Stanton Capital Sub Asset Classes.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/9f6f0f17b5219718e792c08bf2140e01/Stanton%20Capital%20Sub%20Asset%20Classes.pdf"
+      ],
+      "reference_context_hash": "eb79b8490f0e532d",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/9f6f0f17b5219718e792c08bf2140e01/Stanton Capital Sub Asset Classes.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/9f6f0f17b5219718e792c08bf2140e01/Stanton%20Capital%20Sub%20Asset%20Classes.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/9f6f0f17b5219718e792c08bf2140e01/Stanton Capital Sub Asset Classes.pdf",
+          "chars_extracted": 525,
+          "sha16": "33cc48a7e7d5c2d8"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Retail Sales Workers",
+      "held_out_task_id": "211d0093-2c64-4bd0-828c-0201f18924e7",
+      "held_out_prompt_hash": "ef805b21eeceb1db",
+      "held_out_rubric_hash": "ef028e1bba5fbe11",
+      "reference_file_names": [
+        "reference_files/a19ff917a5f84ec4b136400cec4a5e1f/Daily Tasks.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/a19ff917a5f84ec4b136400cec4a5e1f/Daily%20Tasks.docx"
+      ],
+      "reference_context_hash": "00a8192161707b72",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/a19ff917a5f84ec4b136400cec4a5e1f/Daily Tasks.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/a19ff917a5f84ec4b136400cec4a5e1f/Daily%20Tasks.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/a19ff917a5f84ec4b136400cec4a5e1f/Daily Tasks.docx",
+          "chars_extracted": 2053,
+          "sha16": "f522b46d260165a7"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Non-Retail Sales Workers",
+      "held_out_task_id": "e996036e-8287-4e7f-8d0a-90a57cb53c45",
+      "held_out_prompt_hash": "6e621cca5a71f7d7",
+      "held_out_rubric_hash": "607d3a64c4cb724b",
+      "reference_file_names": [
+        "reference_files/83b5fec4f86420392d0d9baede42e264/Sales and Shipment Proj New CosmoGenics.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/83b5fec4f86420392d0d9baede42e264/Sales%20and%20Shipment%20Proj%20New%20CosmoGenics.xlsx"
+      ],
+      "reference_context_hash": "85cecb22009d9bd4",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/83b5fec4f86420392d0d9baede42e264/Sales and Shipment Proj New CosmoGenics.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/83b5fec4f86420392d0d9baede42e264/Sales%20and%20Shipment%20Proj%20New%20CosmoGenics.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/83b5fec4f86420392d0d9baede42e264/Sales and Shipment Proj New CosmoGenics.xlsx",
+          "chars_extracted": 230,
+          "sha16": "143e2256935d26ec"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "held_out_task_id": "43dc9778-450b-4b46-b77e-b6d82b202035",
+      "held_out_prompt_hash": "6d25c317fdce343b",
+      "held_out_rubric_hash": "f34cbdbfbc035628",
+      "reference_file_names": [
+        "reference_files/d90786a64afd7f9fb3e85be0b5e111c5/2024 Childcare Statement.pdf",
+        "reference_files/23534bceac9c4a0471d19f9c1ba21a72/Bob & Lisa SMITH LTC PREMIUMS PAID 2024.pdf",
+        "reference_files/ddbdf0aef62823adcbf0ffe0ab5cfe19/BOB 1099-INT.pdf",
+        "reference_files/c1f513b6f3f77a61530849b854e54bc4/Bob and Lisa 2024 Estimated Taxes Paid.pdf",
+        "reference_files/cd65ec41e28fd163af154c2361285d5f/COMPLETED 2024 Client Intake Form - Bob and Lisa Smith.pdf",
+        "reference_files/253eb2488fb3a1877c452dbc486b7b7f/MORTGAGE INTEREST FORM.pdf",
+        "reference_files/d7cbc50f1ecaa6cde65a056265d55b9a/BOB 1099-B edit.pdf",
+        "reference_files/82025a6c7590c8b8335acdb85503ff26/BOB 1099-INT Rose Edit.pdf",
+        "reference_files/de2375f30dc2f1a6155cda663e6f48fa/BOB W2 COMPANY X edit.pdf",
+        "reference_files/5afd4a8c335623509907c1455aed00cf/BOB W2 COMPANY Z edit.pdf",
+        "reference_files/aeb4899708d6d6db2a471e79048bfd63/LISA 1099-B edit.pdf",
+        "reference_files/800a32d8b7fe4b172239532bcc193b1b/LISA 1099-DIV edit.pdf",
+        "reference_files/17ae59711e82153e5a4231d02a452eb2/LISA 1099-INT Rose edit.pdf",
+        "reference_files/6cc99749ed5bed4887184afa367bf58d/LISA STUDENT LOAN INTEREST edit.pdf",
+        "reference_files/3d8d8f43489024751906178db52e6972/LISA W2 COMPRESS MIDDLE SCHOOL edit.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/d90786a64afd7f9fb3e85be0b5e111c5/2024%20Childcare%20Statement.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/23534bceac9c4a0471d19f9c1ba21a72/Bob%20%26%20Lisa%20SMITH%20LTC%20PREMIUMS%20PAID%202024.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/ddbdf0aef62823adcbf0ffe0ab5cfe19/BOB%201099-INT.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/c1f513b6f3f77a61530849b854e54bc4/Bob%20and%20Lisa%202024%20Estimated%20Taxes%20Paid.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/cd65ec41e28fd163af154c2361285d5f/COMPLETED%202024%20Client%20Intake%20Form%20-%20Bob%20and%20Lisa%20Smith.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/253eb2488fb3a1877c452dbc486b7b7f/MORTGAGE%20INTEREST%20FORM.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/d7cbc50f1ecaa6cde65a056265d55b9a/BOB%201099-B%20edit.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/82025a6c7590c8b8335acdb85503ff26/BOB%201099-INT%20Rose%20Edit.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/de2375f30dc2f1a6155cda663e6f48fa/BOB%20W2%20COMPANY%20X%20edit.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/5afd4a8c335623509907c1455aed00cf/BOB%20W2%20COMPANY%20Z%20edit.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/aeb4899708d6d6db2a471e79048bfd63/LISA%201099-B%20edit.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/800a32d8b7fe4b172239532bcc193b1b/LISA%201099-DIV%20edit.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/17ae59711e82153e5a4231d02a452eb2/LISA%201099-INT%20Rose%20edit.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/6cc99749ed5bed4887184afa367bf58d/LISA%20STUDENT%20LOAN%20INTEREST%20edit.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/3d8d8f43489024751906178db52e6972/LISA%20W2%20COMPRESS%20MIDDLE%20SCHOOL%20edit.pdf"
+      ],
+      "reference_context_hash": "f9b90783ee3ef032",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/d90786a64afd7f9fb3e85be0b5e111c5/2024 Childcare Statement.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/d90786a64afd7f9fb3e85be0b5e111c5/2024%20Childcare%20Statement.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/d90786a64afd7f9fb3e85be0b5e111c5/2024 Childcare Statement.pdf",
+          "chars_extracted": 729,
+          "sha16": "a7c022df1c8b8f20"
+        },
+        {
+          "name": "reference_files/23534bceac9c4a0471d19f9c1ba21a72/Bob & Lisa SMITH LTC PREMIUMS PAID 2024.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/23534bceac9c4a0471d19f9c1ba21a72/Bob%20%26%20Lisa%20SMITH%20LTC%20PREMIUMS%20PAID%202024.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/23534bceac9c4a0471d19f9c1ba21a72/Bob & Lisa SMITH LTC PREMIUMS PAID 2024.pdf",
+          "chars_extracted": 751,
+          "sha16": "5473fe0e5fe98556"
+        },
+        {
+          "name": "reference_files/ddbdf0aef62823adcbf0ffe0ab5cfe19/BOB 1099-INT.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/ddbdf0aef62823adcbf0ffe0ab5cfe19/BOB%201099-INT.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/ddbdf0aef62823adcbf0ffe0ab5cfe19/BOB 1099-INT.pdf",
+          "chars_extracted": 0,
+          "sha16": ""
+        },
+        {
+          "name": "reference_files/c1f513b6f3f77a61530849b854e54bc4/Bob and Lisa 2024 Estimated Taxes Paid.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/c1f513b6f3f77a61530849b854e54bc4/Bob%20and%20Lisa%202024%20Estimated%20Taxes%20Paid.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/c1f513b6f3f77a61530849b854e54bc4/Bob and Lisa 2024 Estimated Taxes Paid.pdf",
+          "chars_extracted": 261,
+          "sha16": "dca9888a28b0c2eb"
+        },
+        {
+          "name": "reference_files/cd65ec41e28fd163af154c2361285d5f/COMPLETED 2024 Client Intake Form - Bob and Lisa Smith.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/cd65ec41e28fd163af154c2361285d5f/COMPLETED%202024%20Client%20Intake%20Form%20-%20Bob%20and%20Lisa%20Smith.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/cd65ec41e28fd163af154c2361285d5f/COMPLETED 2024 Client Intake Form - Bob and Lisa Smith.pdf",
+          "chars_extracted": 2500,
+          "sha16": "cc6792dd91b808ca"
+        },
+        {
+          "name": "reference_files/253eb2488fb3a1877c452dbc486b7b7f/MORTGAGE INTEREST FORM.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/253eb2488fb3a1877c452dbc486b7b7f/MORTGAGE%20INTEREST%20FORM.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/253eb2488fb3a1877c452dbc486b7b7f/MORTGAGE INTEREST FORM.pdf",
+          "chars_extracted": 0,
+          "sha16": ""
+        },
+        {
+          "name": "reference_files/d7cbc50f1ecaa6cde65a056265d55b9a/BOB 1099-B edit.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/d7cbc50f1ecaa6cde65a056265d55b9a/BOB%201099-B%20edit.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/d7cbc50f1ecaa6cde65a056265d55b9a/BOB 1099-B edit.pdf",
+          "chars_extracted": 1706,
+          "sha16": "3903e11682f4e3b5"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Financial Managers",
+      "held_out_task_id": "b78fd844-db76-448e-a783-5e9877cb74c2",
+      "held_out_prompt_hash": "a9f0ebc72e1f5152",
+      "held_out_rubric_hash": "d9adcadfb05c1c90",
+      "reference_file_names": [
+        "reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny Rod Hit Inc Reference.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny%20Rod%20Hit%20Inc%20Reference.pdf"
+      ],
+      "reference_context_hash": "ebc007c346e48574",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny Rod Hit Inc Reference.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny%20Rod%20Hit%20Inc%20Reference.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny Rod Hit Inc Reference.pdf",
+          "chars_extracted": 1820,
+          "sha16": "8dafde8c48d4a55a"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    }
+  ]
+}

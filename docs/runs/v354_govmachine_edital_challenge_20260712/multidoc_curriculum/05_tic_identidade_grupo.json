@@ -1,0 +1,17 @@
+{
+  "curriculum_id": "T2-TIC-01",
+  "source_family": "federal_tic_pe390004_78",
+  "tools": [
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}},
+    {"type":"function","function":{"name":"read_lines","description":"Read an exact line range for source-grounded extraction.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Não esconda inconsistências de identificação entre capa e miolo. Para agrupamento, use a obrigação literal de cotação. Responda só JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia número, órgão, sessão e estrutura de disputa deste edital."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"PREGÃO 390004 grupo único itens proposta sessão\",\"doc_id\":\"tic-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[tic-edital L1-L29 p.1] capa: PREGÃO ELETRÔNICO 390004-78/2026; Ministério dos Transportes (390004); sessão 23/07/2026 10h; menor preço por grupo; aberto.\n[tic-edital L13-L35 §1 p.3] miolo: PREGÃO ELETRÔNICO Nº 390004-54/2026; grupo único com 10 itens, proposta para todos; SICAF e Compras.gov."},
+    {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"read_lines","arguments":"{\"doc_id\":\"tic-edital\",\"start_line\":13,\"end_line\":35}"}}]},
+    {"role":"tool","tool_call_id":"c2","content":"[tic-edital L13-L35 §1 p.3]\n  13: PREGÃO ELETRÔNICO Nº 390004-54/2026\n  18: Ministério dos Transportes\n  28: A licitação será realizada em grupo único, formados por 10 (dez) itens\n  29: devendo o licitante oferecer proposta para todos os itens que o compõem\n  34: Sistema de Cadastramento Unificado de Fornecedores - SICAF e Sistema de Compras do Governo Federal"},
+    {"role":"assistant","content":"{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"tipo_sessao\":\"eletronica\",\"tipo_julgamento\":\"menor preço por grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; obrigatório oferecer proposta para todos\",\"fontes\":{\"capa\":\"tic-edital p.1, L1-L29\",\"miolo_e_grupo\":\"tic-edital §1, p.3, L13-L35\"}}"}
+  ]
+}

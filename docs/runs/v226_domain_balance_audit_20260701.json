@@ -1,0 +1,553 @@
+{
+  "status": "domain_balance_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "matrix_runs": 9,
+    "matrix_cases": 96,
+    "runs": 9,
+    "cases": 96,
+    "non_tool_runs": 6,
+    "non_tool_cases": 24,
+    "tool_contract_runs": 3,
+    "tool_contract_cases": 72,
+    "families": [
+      "analytics_sql",
+      "architecture_design",
+      "benefits_policy",
+      "field_ops_ocr",
+      "finance_reconciliation",
+      "founder_comms"
+    ],
+    "selected_wins_vs_base_non_tool": 24,
+    "selected_passes_non_tool": 24,
+    "min_domain_delta_vs_base": 0.515,
+    "min_case_delta_vs_base": 0.44,
+    "max_domain_base_mean": 0.485,
+    "min_domain_selected_mean": 1.0,
+    "source_positive_domains": 6,
+    "min_source_delta_vs_base": 0.13,
+    "repair_selection_positive_domains": 6,
+    "min_selected_delta_vs_full": 0.209,
+    "tool_selected_non_tool_domains": 4,
+    "tool_selected_non_tool_cases": 16,
+    "non_tool_route_families": [
+      "constrained_repair",
+      "decision_tool",
+      "extracted_decision_tool",
+      "sql_tool"
+    ],
+    "adapter_selected_non_tool_domains": 2,
+    "adapter_selected_non_tool_cases": 3,
+    "weights_global_promotion": false
+  },
+  "checks": [
+    {
+      "name": "domain_balance_matches_matrix",
+      "passed": true,
+      "evidence": {
+        "matrix_runs": 9,
+        "matrix_cases": 96,
+        "runs": 9,
+        "cases": 96,
+        "non_tool_runs": 6,
+        "non_tool_cases": 24,
+        "tool_contract_runs": 3,
+        "tool_contract_cases": 72,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ],
+        "selected_wins_vs_base_non_tool": 24,
+        "selected_passes_non_tool": 24,
+        "min_domain_delta_vs_base": 0.515,
+        "min_case_delta_vs_base": 0.44,
+        "max_domain_base_mean": 0.485,
+        "min_domain_selected_mean": 1.0,
+        "source_positive_domains": 6,
+        "min_source_delta_vs_base": 0.13,
+        "repair_selection_positive_domains": 6,
+        "min_selected_delta_vs_full": 0.209,
+        "tool_selected_non_tool_domains": 4,
+        "tool_selected_non_tool_cases": 16,
+        "non_tool_route_families": [
+          "constrained_repair",
+          "decision_tool",
+          "extracted_decision_tool",
+          "sql_tool"
+        ],
+        "adapter_selected_non_tool_domains": 2,
+        "adapter_selected_non_tool_cases": 3,
+        "weights_global_promotion": false
+      },
+      "caveat": ""
+    },
+    {
+      "name": "non_tool_domain_lift_is_broad",
+      "passed": true,
+      "evidence": {
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ],
+        "non_tool_runs": 6,
+        "non_tool_cases": 24,
+        "selected_wins_vs_base": 24,
+        "selected_passes": 24,
+        "max_domain_base_mean": 0.485,
+        "min_domain_selected_mean": 1.0,
+        "min_domain_delta_vs_base": 0.515,
+        "min_case_delta_vs_base": 0.44
+      },
+      "caveat": "This is per-domain balance over local/synthetic GDP-style cases, not external representativeness."
+    },
+    {
+      "name": "source_rag_lift_is_broad_across_non_tool_domains",
+      "passed": true,
+      "evidence": {
+        "source_positive_domains": [
+          "architect_studio_v1",
+          "analytics_sql_v1",
+          "member_benefits_v4_noisy_manual",
+          "field_ops_v5_adversarial_scanned_pdf_sources",
+          "founder_comms_v2_augmented_style",
+          "finance_recon_v1"
+        ],
+        "min_source_delta_vs_base": 0.13,
+        "threshold": 0.1
+      },
+      "caveat": ""
+    },
+    {
+      "name": "repair_selection_lift_is_broad_across_non_tool_domains",
+      "passed": true,
+      "evidence": {
+        "repair_selection_positive_domains": [
+          "architect_studio_v1",
+          "analytics_sql_v1",
+          "member_benefits_v4_noisy_manual",
+          "field_ops_v5_adversarial_scanned_pdf_sources",
+          "founder_comms_v2_augmented_style",
+          "finance_recon_v1"
+        ],
+        "min_selected_delta_vs_full": 0.209,
+        "threshold": 0.15
+      },
+      "caveat": "This checks the selected/repair path beats the unrepaired full baseline per domain; selection policy integrity remains audited separately."
+    },
+    {
+      "name": "tool_contract_cases_are_accounted_separately",
+      "passed": true,
+      "evidence": {
+        "non_tool_cases": 24,
+        "tool_contract_runs": 3,
+        "tool_contract_cases": 72,
+        "threshold": 72
+      },
+      "caveat": "Tool-contract probes may support weights/tool evidence, but they are not counted as GDP-style non-tool domain balance."
+    },
+    {
+      "name": "selected_route_breadth_is_not_one_trick",
+      "passed": true,
+      "evidence": {
+        "tool_selected_domains": [
+          "analytics_sql_v1",
+          "member_benefits_v4_noisy_manual",
+          "field_ops_v5_adversarial_scanned_pdf_sources",
+          "finance_recon_v1"
+        ],
+        "tool_selected_non_tool_cases": 16,
+        "route_families": [
+          "constrained_repair",
+          "decision_tool",
+          "extracted_decision_tool",
+          "sql_tool"
+        ],
+        "min_tool_selected_non_tool_domains": 4,
+        "min_route_families": 4
+      },
+      "caveat": "Some domains legitimately use constrained repair rather than tools; this check requires route breadth, not tools everywhere."
+    },
+    {
+      "name": "weights_signal_is_bounded_not_global",
+      "passed": true,
+      "evidence": {
+        "adapter_selected_domains": [
+          "analytics_sql_v1",
+          "founder_comms_v2_augmented_style"
+        ],
+        "adapter_selected_non_tool_cases": 3,
+        "routing_summary": {
+          "adapter_only_non_tool_mean_delta": -0.008,
+          "adapter_only_tool_contract_mean_delta": 0.151,
+          "adapter_selected_non_tool_mean_delta": -0.005,
+          "neutral_or_regressive_non_tool_domains": [
+            "architect_studio_v1",
+            "field_ops_v5_adversarial_scanned_pdf_sources",
+            "finance_recon_v1",
+            "member_benefits_v4_noisy_manual"
+          ],
+          "non_tool_cases": 24,
+          "non_tool_runs": 6,
+          "routing_decision": "use_weights_selectively_when_same_surface_adapter_leaf_wins",
+          "runs": 9,
+          "selected_adapter_cases_non_tool": 3,
+          "selected_adapter_domains": [
+            "analytics_sql_v1",
+            "founder_comms_v2_augmented_style"
+          ],
+          "selected_adapter_positive_cases": 3,
+          "tool_contract_cases": 72,
+          "tool_contract_runs": 3,
+          "weights_global_promotion": false
+        },
+        "provenance_summary": {
+          "adapter_artifact_hash_count": 9,
+          "adapter_artifact_identity_sha256": [
+            "1679fb0bf92c1cd7c511d7e9ca252ae710f302b0dd955f7fded7cbf92c7a6dfe",
+            "20411186104990a9e50e9cf9bafb141ffc3b7ca8664f8d1c510983b9741d742f",
+            "4411f49e2012fcd5b734b3ef340ec474bc96038e8221865e0cd8dad1243b093b",
+            "661be6762b80ea0a9fdd60e55c8426e07157ebe4ef2f75992598272e339ff5bc",
+            "a3f2707b045854c420b5c75c34d9d4e68baaa8b30b3d448aca4f81d25f1280a8",
+            "bb37328489d98fe66a5ed5848b0040c43dde54e0d1a452a07b4d444024c27b2d",
+            "ca9e965f3e1ffbda9aaf3062c627e40b47173097522ff921e47ee2ae147713f3",
+            "ea8aad53c60eab840f705e0b114528afc3826b7761fb3f38c5432e2c9a15c3a9",
+            "f5672d48de03746667f756ce6a5f9fb78d9438d97b7151673b3274c052710a25"
+          ],
+          "adapter_artifact_min_model_bytes": 9115400,
+          "artifact_issue_count": 0,
+          "cases": 96,
+          "count_mismatch_count": 0,
+          "production_adapter_count": 3,
+          "required_min_adapter_model_bytes": 1000000,
+          "runs": 9,
+          "same_surface_win_count": 3,
+          "shadow_adapter_count": 96,
+          "weights_global_promotion": false
+        },
+        "gdp_layer_summary": {
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "non_tool_runs": 6,
+          "non_tool_cases": 24,
+          "tool_contract_runs": 3,
+          "tool_contract_cases": 72,
+          "gdp_style_ready_cases": 24,
+          "source_rag_non_tool_mean_delta": 0.241,
+          "tools_non_tool_mean_delta": 0.056,
+          "repair_non_tool_mean_delta": 0.123,
+          "repair_selection_non_tool_mean_delta": 0.291,
+          "selection_non_tool_mean_delta": 0.645,
+          "adapter_only_non_tool_mean_delta": -0.008,
+          "adapter_selected_non_tool_mean_delta": -0.005,
+          "adapter_only_tool_contract_mean_delta": 0.151,
+          "non_tool_tool_selected_cases": 16,
+          "non_tool_repair_candidate_cases": 24,
+          "non_tool_repair_or_selection_selected_cases": 24,
+          "non_tool_adapter_selected_cases": 3,
+          "weights_global_promotion": false
+        },
+        "weights_global_promotion": false
+      },
+      "caveat": "LoRA/weights are exercised and selectively routed; this check blocks treating them as the global source of the gain."
+    },
+    {
+      "name": "gdp_layer_coverage_matches_domain_balance",
+      "passed": true,
+      "evidence": {
+        "domain_balance_non_tool_cases": 24,
+        "domain_balance_tool_contract_cases": 72,
+        "domain_balance_tool_selected_cases": 16,
+        "domain_balance_adapter_selected_cases": 3,
+        "gdp_layer_summary": {
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "non_tool_runs": 6,
+          "non_tool_cases": 24,
+          "tool_contract_runs": 3,
+          "tool_contract_cases": 72,
+          "gdp_style_ready_cases": 24,
+          "source_rag_non_tool_mean_delta": 0.241,
+          "tools_non_tool_mean_delta": 0.056,
+          "repair_non_tool_mean_delta": 0.123,
+          "repair_selection_non_tool_mean_delta": 0.291,
+          "selection_non_tool_mean_delta": 0.645,
+          "adapter_only_non_tool_mean_delta": -0.008,
+          "adapter_selected_non_tool_mean_delta": -0.005,
+          "adapter_only_tool_contract_mean_delta": 0.151,
+          "non_tool_tool_selected_cases": 16,
+          "non_tool_repair_candidate_cases": 24,
+          "non_tool_repair_or_selection_selected_cases": 24,
+          "non_tool_adapter_selected_cases": 3,
+          "weights_global_promotion": false
+        }
+      },
+      "caveat": ""
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "tool_contract": false,
+      "cases": 4,
+      "base_mean": 0.41,
+      "selected_mean": 1.0,
+      "source_mean": 0.65,
+      "full_mean": 0.711,
+      "selected_delta_vs_base": 0.59,
+      "min_selected_delta_vs_base": 0.44,
+      "source_delta_vs_base": 0.24,
+      "selected_delta_vs_full": 0.289,
+      "min_selected_delta_vs_full": 0.208,
+      "selected_wins_vs_base": 4,
+      "selected_passes": 4,
+      "selected_sources": {
+        "full_constrained_repaired": 4
+      },
+      "route_families": {
+        "constrained_repair": 4
+      },
+      "tool_selected_cases": 0,
+      "adapter_selected_cases": 0,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "tool_contract": false,
+      "cases": 4,
+      "base_mean": 0.351,
+      "selected_mean": 1.0,
+      "source_mean": 0.647,
+      "full_mean": 0.767,
+      "selected_delta_vs_base": 0.649,
+      "min_selected_delta_vs_base": 0.609,
+      "source_delta_vs_base": 0.296,
+      "selected_delta_vs_full": 0.233,
+      "min_selected_delta_vs_full": 0.185,
+      "selected_wins_vs_base": 4,
+      "selected_passes": 4,
+      "selected_sources": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "route_families": {
+        "sql_tool": 4
+      },
+      "tool_selected_cases": 4,
+      "adapter_selected_cases": 1,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "tool_contract": false,
+      "cases": 4,
+      "base_mean": 0.318,
+      "selected_mean": 1.0,
+      "source_mean": 0.615,
+      "full_mean": 0.76,
+      "selected_delta_vs_base": 0.682,
+      "min_selected_delta_vs_base": 0.633,
+      "source_delta_vs_base": 0.298,
+      "selected_delta_vs_full": 0.24,
+      "min_selected_delta_vs_full": 0.114,
+      "selected_wins_vs_base": 4,
+      "selected_passes": 4,
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "route_families": {
+        "extracted_decision_tool": 4
+      },
+      "tool_selected_cases": 4,
+      "adapter_selected_cases": 0,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "tool_contract": false,
+      "cases": 4,
+      "base_mean": 0.271,
+      "selected_mean": 1.0,
+      "source_mean": 0.53,
+      "full_mean": 0.591,
+      "selected_delta_vs_base": 0.729,
+      "min_selected_delta_vs_base": 0.692,
+      "source_delta_vs_base": 0.26,
+      "selected_delta_vs_full": 0.409,
+      "min_selected_delta_vs_full": 0.297,
+      "selected_wins_vs_base": 4,
+      "selected_passes": 4,
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "route_families": {
+        "extracted_decision_tool": 4
+      },
+      "tool_selected_cases": 4,
+      "adapter_selected_cases": 0,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "tool_contract": false,
+      "cases": 4,
+      "base_mean": 0.485,
+      "selected_mean": 1.0,
+      "source_mean": 0.705,
+      "full_mean": 0.791,
+      "selected_delta_vs_base": 0.515,
+      "min_selected_delta_vs_base": 0.444,
+      "source_delta_vs_base": 0.22,
+      "selected_delta_vs_full": 0.209,
+      "min_selected_delta_vs_full": 0.083,
+      "selected_wins_vs_base": 4,
+      "selected_passes": 4,
+      "selected_sources": {
+        "full_constrained_repaired": 2,
+        "full_with_adapter_constrained_repaired": 2
+      },
+      "route_families": {
+        "constrained_repair": 4
+      },
+      "tool_selected_cases": 0,
+      "adapter_selected_cases": 2,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "tool_contract": false,
+      "cases": 4,
+      "base_mean": 0.293,
+      "selected_mean": 1.0,
+      "source_mean": 0.424,
+      "full_mean": 0.632,
+      "selected_delta_vs_base": 0.707,
+      "min_selected_delta_vs_base": 0.679,
+      "source_delta_vs_base": 0.13,
+      "selected_delta_vs_full": 0.368,
+      "min_selected_delta_vs_full": 0.324,
+      "selected_wins_vs_base": 4,
+      "selected_passes": 4,
+      "selected_sources": {
+        "full_decision_tool": 4
+      },
+      "route_families": {
+        "decision_tool": 4
+      },
+      "tool_selected_cases": 4,
+      "adapter_selected_cases": 0,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "family": "induced_tool_contract",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+      "tool_contract": true,
+      "cases": 24,
+      "base_mean": 0.347,
+      "selected_mean": 1.0,
+      "source_mean": 0.684,
+      "full_mean": 0.934,
+      "selected_delta_vs_base": 0.653,
+      "min_selected_delta_vs_base": 0.455,
+      "source_delta_vs_base": 0.337,
+      "selected_delta_vs_full": 0.066,
+      "min_selected_delta_vs_full": 0.0,
+      "selected_wins_vs_base": 24,
+      "selected_passes": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "route_families": {
+        "source_guard_tool": 24
+      },
+      "tool_selected_cases": 24,
+      "adapter_selected_cases": 0,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "family": "induced_tool_contract",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+      "tool_contract": true,
+      "cases": 24,
+      "base_mean": 0.299,
+      "selected_mean": 1.0,
+      "source_mean": 1.0,
+      "full_mean": 1.0,
+      "selected_delta_vs_base": 0.701,
+      "min_selected_delta_vs_base": 0.417,
+      "source_delta_vs_base": 0.701,
+      "selected_delta_vs_full": 0.0,
+      "min_selected_delta_vs_full": 0.0,
+      "selected_wins_vs_base": 24,
+      "selected_passes": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "route_families": {
+        "source_guard_tool": 24
+      },
+      "tool_selected_cases": 24,
+      "adapter_selected_cases": 0,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "family": "induced_tool_contract",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+      "tool_contract": true,
+      "cases": 24,
+      "base_mean": 0.368,
+      "selected_mean": 1.0,
+      "source_mean": 0.702,
+      "full_mean": 0.934,
+      "selected_delta_vs_base": 0.632,
+      "min_selected_delta_vs_base": 0.364,
+      "source_delta_vs_base": 0.333,
+      "selected_delta_vs_full": 0.066,
+      "min_selected_delta_vs_full": 0.0,
+      "selected_wins_vs_base": 24,
+      "selected_passes": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "route_families": {
+        "source_guard_tool": 24
+      },
+      "tool_selected_cases": 24,
+      "adapter_selected_cases": 0,
+      "missing_source_scores": 0,
+      "missing_full_scores": 0
+    }
+  ],
+  "caveat": "This verifies no aggregate masking inside the current local/synthetic matrix. It does not replace real/anonymized user material or blind human/domain review."
+}

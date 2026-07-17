@@ -1,0 +1,227 @@
+{
+  "created_at": "2026-06-27T21:16:14.872315+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "selection_rule": "Preselected fresh GDPval tasks with reference files, one attachment where possible, diverse occupations, and requested DOCX/PDF/XLSX artifacts. Base lane sees prompt only; factory lane sees extracted reference context.",
+  "lanes": [
+    "base",
+    "full_fileaware"
+  ],
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "base generation",
+      "factory generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "factory generation only"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "Order Clerks",
+      "held_out_task_id": "f841ddcf-2a28-4f6d-bac3-61b607219d3e",
+      "held_out_prompt_hash": "69a8efb123161b5e",
+      "held_out_rubric_hash": "126b9fbc3b14b6b1",
+      "reference_file_names": [
+        "reference_files/aa14b39d08640f4f7bcfcfc0d6a4cde9/PO Log.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/aa14b39d08640f4f7bcfcfc0d6a4cde9/PO%20Log.xlsx"
+      ],
+      "reference_context_hash": "35164efd7608a050",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/aa14b39d08640f4f7bcfcfc0d6a4cde9/PO Log.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/aa14b39d08640f4f7bcfcfc0d6a4cde9/PO%20Log.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/aa14b39d08640f4f7bcfcfc0d6a4cde9/PO Log.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "5028e3919ceafb49"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Counter and Rental Clerks",
+      "held_out_task_id": "b7a5912e-0e63-41f5-8c22-9cdb8f46ab01",
+      "held_out_prompt_hash": "0b536303c618a986",
+      "held_out_rubric_hash": "ff47ce8b119b3642",
+      "reference_file_names": [
+        "reference_files/ce62841ec25ee0ab1874df6d1bb383e0/Closed Rental Agreements- June 27, 2025.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/ce62841ec25ee0ab1874df6d1bb383e0/Closed%20Rental%20Agreements-%20June%2027%2C%202025.xlsx"
+      ],
+      "reference_context_hash": "11eb1b0970ce74c4",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/ce62841ec25ee0ab1874df6d1bb383e0/Closed Rental Agreements- June 27, 2025.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/ce62841ec25ee0ab1874df6d1bb383e0/Closed%20Rental%20Agreements-%20June%2027%2C%202025.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/ce62841ec25ee0ab1874df6d1bb383e0/Closed Rental Agreements- June 27, 2025.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "e4c1c3c9243bec8f"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Order Clerks",
+      "held_out_task_id": "b5d2e6f1-62a2-433a-bcdd-95b260cdd860",
+      "held_out_prompt_hash": "8d5b8aea3ec5bc0e",
+      "held_out_rubric_hash": "f51fe2fc2670f4fc",
+      "reference_file_names": [
+        "reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly Sales Data.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly%20Sales%20Data.xlsx"
+      ],
+      "reference_context_hash": "f377e5bba4e9246f",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly Sales Data.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly%20Sales%20Data.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly Sales Data.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "a6f5902505578e31"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      "held_out_task_id": "7ed932dd-244f-4d61-bf02-1bc3bab1af14",
+      "held_out_prompt_hash": "da9165b81d34a222",
+      "held_out_rubric_hash": "34eff6c62327e3cb",
+      "reference_file_names": [
+        "reference_files/915c72afa404c96174d69e03b74c6454/Inventory_and_Shipments Latest.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/915c72afa404c96174d69e03b74c6454/Inventory_and_Shipments%20Latest.xlsx"
+      ],
+      "reference_context_hash": "bd683121a9bd2238",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/915c72afa404c96174d69e03b74c6454/Inventory_and_Shipments Latest.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/915c72afa404c96174d69e03b74c6454/Inventory_and_Shipments%20Latest.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/915c72afa404c96174d69e03b74c6454/Inventory_and_Shipments Latest.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "44563cdff00a8c87"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Medical and Health Services Managers",
+      "held_out_task_id": "61e7b9c6-0051-429f-a341-fda9b6578a84",
+      "held_out_prompt_hash": "2e1acc0924afe6c6",
+      "held_out_rubric_hash": "e372798736921659",
+      "reference_file_names": [
+        "reference_files/f9fdcb0f25bfa8fa49bd09c04414f739/Menopause Formulary template.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/f9fdcb0f25bfa8fa49bd09c04414f739/Menopause%20Formulary%20template.xlsx"
+      ],
+      "reference_context_hash": "fceb23ae85851e04",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/f9fdcb0f25bfa8fa49bd09c04414f739/Menopause Formulary template.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/f9fdcb0f25bfa8fa49bd09c04414f739/Menopause%20Formulary%20template.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/f9fdcb0f25bfa8fa49bd09c04414f739/Menopause Formulary template.xlsx",
+          "chars_extracted": 867,
+          "sha16": "208dc40d33ef237e"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Office and Administrative Support Workers",
+      "held_out_task_id": "1aecc095-4d76-4b89-b752-1a0f870502cd",
+      "held_out_prompt_hash": "d0a424cdd551ae9d",
+      "held_out_rubric_hash": "0140e85b2cb898aa",
+      "reference_file_names": [
+        "reference_files/b49a208f6f0e9dd3dc94dc2820b89489/Telehealth with Doxy.me.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/b49a208f6f0e9dd3dc94dc2820b89489/Telehealth%20with%20Doxy.me.docx"
+      ],
+      "reference_context_hash": "7b12962c3f283e1e",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/b49a208f6f0e9dd3dc94dc2820b89489/Telehealth with Doxy.me.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/b49a208f6f0e9dd3dc94dc2820b89489/Telehealth%20with%20Doxy.me.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/b49a208f6f0e9dd3dc94dc2820b89489/Telehealth with Doxy.me.docx",
+          "chars_extracted": 1359,
+          "sha16": "b03942e9670d7aff"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Real Estate Brokers",
+      "held_out_task_id": "fd3ad420-6f7d-43b1-a990-c0c5c047d071",
+      "held_out_prompt_hash": "c239a4da36ee4f86",
+      "held_out_rubric_hash": "0e93a68bbeee7cf5",
+      "reference_file_names": [
+        "reference_files/0608371b74fb5d30da16ce261aede297/Compensation Model Ideas.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/0608371b74fb5d30da16ce261aede297/Compensation%20Model%20Ideas.docx"
+      ],
+      "reference_context_hash": "21406f8572d44146",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/0608371b74fb5d30da16ce261aede297/Compensation Model Ideas.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/0608371b74fb5d30da16ce261aede297/Compensation%20Model%20Ideas.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/0608371b74fb5d30da16ce261aede297/Compensation Model Ideas.docx",
+          "chars_extracted": 503,
+          "sha16": "51a840fbb84e1f13"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf",
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Sales Managers",
+      "held_out_task_id": "74ed1dc7-1468-48a8-9071-58775c0d667a",
+      "held_out_prompt_hash": "4e7c6839ba4db94b",
+      "held_out_rubric_hash": "894bfdf83218aa6b",
+      "reference_file_names": [
+        "reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order%20Types%20%26%20Challenges.docx"
+      ],
+      "reference_context_hash": "ad965de1eee8c7e7",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order%20Types%20%26%20Challenges.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx",
+          "chars_extracted": 2500,
+          "sha16": "61143fd8a91a59e7"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    }
+  ]
+}

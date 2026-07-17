@@ -1,0 +1,23 @@
+[   0.00m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 967/2076 [00:00<00:00, 9662.27it/s]Loading weights:  93%|█████████▎| 1934/2076 [00:00<00:00, 8828.35it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9128.12it/s]
+[   0.31m] boot           engine up on mps
+[   0.31m] phase          P0 baseline
+[   5.65m] heldout        baseline: heldout ws=0.6 wo=0.575 bench ws=0.167 wo=0.250
+[   5.65m] phase          P1 owner uploads handbook + exemplars -> learn()
+[  49.31m] learn          routing decisions
+[  49.31m] learn          applied
+[  49.31m] learn          gate
+[  49.31m] learn          engine score before/after
+[  49.31m] learn          post-learn snapshot
+[  49.31m] expectation    E1_docs_routed_to_rag: PASS
+[  49.31m] expectation    E2_weights_examples_staged: PASS
+[  49.31m] expectation    E3_adapter_trained_and_gated: PASS
+[  49.31m] expectation    E4_playbook_learned: PASS
+[  49.31m] expectation    E10_wholesystem_not_worse: PASS
+[  55.28m] heldout        after_docs: heldout ws=0.79 wo=0.6 bench ws=0.917 wo=0.167
+[  55.28m] phase          P2 underspecified request -> interview -> context
+[  55.28m] interview      first request decision=ask_clarifying_questions
+[  55.28m] interview      owner answers persisted
+[  55.76m] interview      second request decision=answer
+[  55.76m] expectation    E5_ask_then_answer_from_learned_context: PASS

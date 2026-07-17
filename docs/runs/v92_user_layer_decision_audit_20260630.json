@@ -1,0 +1,423 @@
+{
+  "status": "user_layer_decision_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "runs": 9,
+    "cases": 96,
+    "decision_cards": 9,
+    "base_mean": 0.342,
+    "selected_mean": 1.0,
+    "selected_delta_vs_base": 0.658,
+    "selected_clean_cases": 96,
+    "selected_wins_vs_base": 96,
+    "route_families": [
+      "constrained_repair",
+      "decision_tool",
+      "extracted_decision_tool",
+      "source_guard_tool",
+      "sql_tool"
+    ],
+    "non_tool_domains": 6,
+    "non_tool_artifact_visible_domains": 6,
+    "artifact_evidenced_rubric_items": 167,
+    "rubric_items": 167,
+    "weights_promotion_decision": "do_not_globally_promote_lora"
+  },
+  "checks": [
+    {
+      "name": "input_audits_passed",
+      "passed": true,
+      "evidence": {
+        "layer_status": "layer_isolation_verified",
+        "user_contribution_status": "user_contribution_view_verified",
+        "weights_status": "weights_contribution_audited_not_promoted",
+        "artifact_rubric_evidence_status": "artifact_rubric_evidence_verified"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "decision_cards_cover_current_matrix",
+      "passed": true,
+      "evidence": {
+        "decision_cards": 9,
+        "min_domains": 9,
+        "decision_card_cases": 96,
+        "min_cases": 96,
+        "matrix_runs": 9,
+        "matrix_cases": 96,
+        "layer_cases": 96,
+        "missing_contribution_cards": [],
+        "missing_layer_cards": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selected_route_is_user_safe_every_case",
+      "passed": true,
+      "evidence": {
+        "selected_clean_cases": 96,
+        "selected_wins_vs_base": 96,
+        "matrix_cases": 96,
+        "base_mean": 0.342,
+        "selected_delta_vs_base": 0.658
+      },
+      "caveat": ""
+    },
+    {
+      "name": "all_learning_layers_are_exercised_per_domain",
+      "passed": true,
+      "evidence": {
+        "cards_with_all_capability_layers": 9,
+        "decision_cards": 9,
+        "capability_layer_keys": [
+          "source_rag_measured",
+          "tools_execution_measured",
+          "repair_selection_measured",
+          "adapter_only_measured",
+          "adapter_tools_measured",
+          "final_selection_measured"
+        ],
+        "missing": []
+      },
+      "caveat": "This checks layer exercise and measurement, not that every layer was selected as final route."
+    },
+    {
+      "name": "route_policy_is_not_one_trick",
+      "passed": true,
+      "evidence": {
+        "route_families": [
+          "constrained_repair",
+          "decision_tool",
+          "extracted_decision_tool",
+          "source_guard_tool",
+          "sql_tool"
+        ],
+        "min_route_families": 5
+      },
+      "caveat": ""
+    },
+    {
+      "name": "weights_are_accounted_for_not_overpromoted",
+      "passed": true,
+      "evidence": {
+        "promotion_decision": "do_not_globally_promote_lora",
+        "weights_promoted_runs": 0,
+        "weights_explained_cards": 9,
+        "decision_cards": 9,
+        "weight_classifications": {
+          "architect_studio_v1": "regression_or_noise",
+          "analytics_sql_v1": "neutral_or_mixed",
+          "member_benefits_v4_noisy_manual": "neutral_or_mixed",
+          "field_ops_v5_adversarial_scanned_pdf_sources": "neutral_or_mixed",
+          "founder_comms_v2_augmented_style": "conditional_same_surface_signal",
+          "finance_recon_v1": "neutral_or_mixed",
+          "tool_call_lora_probe_v2_seed2606": "weights_only_signal",
+          "tool_call_lora_probe_v2_seed99": "weights_only_signal",
+          "tool_call_lora_probe_v2_seed123": "weights_only_signal"
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "artifact_evidence_is_visible_for_non_tool_user_domains",
+      "passed": true,
+      "evidence": {
+        "non_tool_artifact_cards": 6,
+        "non_tool_cards": 6,
+        "artifact_non_tool_cases": 24,
+        "min_non_tool_artifact_cases": 24,
+        "rubric_items": 167,
+        "artifact_evidenced_rubric_items": 167,
+        "unevidenced_rubric_items": 0
+      },
+      "caveat": ""
+    },
+    {
+      "name": "nontechnical_explanations_present",
+      "passed": true,
+      "evidence": {
+        "explanation_cards": 9,
+        "decision_cards": 9,
+        "missing": []
+      },
+      "caveat": ""
+    }
+  ],
+  "decision_cards": [
+    {
+      "domain": "architect_studio_v1",
+      "display_domain": "architect studio v1",
+      "cases": 4,
+      "selected_sources": {
+        "full_constrained_repaired": 4
+      },
+      "route_families": [
+        "constrained_repair"
+      ],
+      "selected_clean_cases": 4,
+      "selected_wins_vs_base": 4,
+      "source_rag_positive": true,
+      "tools_execution_positive": true,
+      "repair_selection_positive": true,
+      "weights_classification": "regression_or_noise",
+      "adapter_selected_cases": 0,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": true
+      },
+      "user_reading": "architect_studio_v1: source grounding plus tools were measured but not the lead route; repair/selection carried the user-safe route; weights were noisy or regressive.",
+      "user_explanation": "For architect studio v1, the factory selected constrained repair and selection. Source grounding was measured, tools/repair/selection were measured, and weights were noisy or regressive. The selected artifacts visibly carry the rubric evidence.",
+      "nontechnical_explanation_present": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "display_domain": "analytics sql v1",
+      "cases": 4,
+      "selected_sources": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "route_families": [
+        "sql_tool"
+      ],
+      "selected_clean_cases": 4,
+      "selected_wins_vs_base": 4,
+      "source_rag_positive": true,
+      "tools_execution_positive": true,
+      "repair_selection_positive": true,
+      "weights_classification": "neutral_or_mixed",
+      "adapter_selected_cases": 1,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": true
+      },
+      "user_reading": "analytics_sql_v1: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights were neutral or mixed.",
+      "user_explanation": "For analytics sql v1, the factory selected SQL execution and repair. Source grounding was measured, tools/repair/selection were measured, and weights were neutral or mixed. The selected artifacts visibly carry the rubric evidence.",
+      "nontechnical_explanation_present": true
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "display_domain": "member benefits v4 noisy manual",
+      "cases": 4,
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "route_families": [
+        "extracted_decision_tool"
+      ],
+      "selected_clean_cases": 4,
+      "selected_wins_vs_base": 4,
+      "source_rag_positive": true,
+      "tools_execution_positive": true,
+      "repair_selection_positive": true,
+      "weights_classification": "neutral_or_mixed",
+      "adapter_selected_cases": 0,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": true
+      },
+      "user_reading": "member_benefits_v4_noisy_manual: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights were neutral or mixed.",
+      "user_explanation": "For member benefits v4 noisy manual, the factory selected source extraction plus decision execution. Source grounding was measured, tools/repair/selection were measured, and weights were neutral or mixed. The selected artifacts visibly carry the rubric evidence.",
+      "nontechnical_explanation_present": true
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "display_domain": "field ops v5 adversarial scanned pdf sources",
+      "cases": 4,
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "route_families": [
+        "extracted_decision_tool"
+      ],
+      "selected_clean_cases": 4,
+      "selected_wins_vs_base": 4,
+      "source_rag_positive": true,
+      "tools_execution_positive": false,
+      "repair_selection_positive": true,
+      "weights_classification": "neutral_or_mixed",
+      "adapter_selected_cases": 0,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": true
+      },
+      "user_reading": "field_ops_v5_adversarial_scanned_pdf_sources: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights were neutral or mixed.",
+      "user_explanation": "For field ops v5 adversarial scanned pdf sources, the factory selected source extraction plus decision execution. Source grounding was measured, tools/repair/selection were measured, and weights were neutral or mixed. The selected artifacts visibly carry the rubric evidence.",
+      "nontechnical_explanation_present": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "display_domain": "founder comms v2 augmented style",
+      "cases": 4,
+      "selected_sources": {
+        "full_constrained_repaired": 2,
+        "full_with_adapter_constrained_repaired": 2
+      },
+      "route_families": [
+        "constrained_repair"
+      ],
+      "selected_clean_cases": 4,
+      "selected_wins_vs_base": 4,
+      "source_rag_positive": true,
+      "tools_execution_positive": false,
+      "repair_selection_positive": true,
+      "weights_classification": "conditional_same_surface_signal",
+      "adapter_selected_cases": 2,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": true
+      },
+      "user_reading": "founder_comms_v2_augmented_style: source grounding plus tools were measured but not the lead route; repair/selection carried the user-safe route; weights helped locally but stayed behind the same strict selector.",
+      "user_explanation": "For founder comms v2 augmented style, the factory selected constrained repair and selection. Source grounding was measured, tools/repair/selection were measured, and weights had conditional signal but were not globally promoted. The selected artifacts visibly carry the rubric evidence.",
+      "nontechnical_explanation_present": true
+    },
+    {
+      "domain": "finance_recon_v1",
+      "display_domain": "finance recon v1",
+      "cases": 4,
+      "selected_sources": {
+        "full_decision_tool": 4
+      },
+      "route_families": [
+        "decision_tool"
+      ],
+      "selected_clean_cases": 4,
+      "selected_wins_vs_base": 4,
+      "source_rag_positive": true,
+      "tools_execution_positive": true,
+      "repair_selection_positive": true,
+      "weights_classification": "neutral_or_mixed",
+      "adapter_selected_cases": 0,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": true
+      },
+      "user_reading": "finance_recon_v1: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights were neutral or mixed.",
+      "user_explanation": "For finance recon v1, the factory selected decision/spreadsheet execution. Source grounding was measured, tools/repair/selection were measured, and weights were neutral or mixed. The selected artifacts visibly carry the rubric evidence.",
+      "nontechnical_explanation_present": true
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "display_domain": "tool call lora probe v2 seed2606",
+      "cases": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "route_families": [
+        "source_guard_tool"
+      ],
+      "selected_clean_cases": 24,
+      "selected_wins_vs_base": 24,
+      "source_rag_positive": true,
+      "tools_execution_positive": true,
+      "repair_selection_positive": true,
+      "weights_classification": "weights_only_signal",
+      "adapter_selected_cases": 0,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": false
+      },
+      "user_reading": "tool_call_lora_probe_v2_seed2606: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights changed behavior before stronger factory controls.",
+      "user_explanation": "For tool call lora probe v2 seed2606, the factory selected source-grounded guard plus tool execution. Source grounding was measured, tools/repair/selection were measured, and weights changed behavior before stronger guards won.",
+      "nontechnical_explanation_present": true
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "display_domain": "tool call lora probe v2 seed99",
+      "cases": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "route_families": [
+        "source_guard_tool"
+      ],
+      "selected_clean_cases": 24,
+      "selected_wins_vs_base": 24,
+      "source_rag_positive": true,
+      "tools_execution_positive": true,
+      "repair_selection_positive": false,
+      "weights_classification": "weights_only_signal",
+      "adapter_selected_cases": 0,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": false
+      },
+      "user_reading": "tool_call_lora_probe_v2_seed99: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights changed behavior before stronger factory controls.",
+      "user_explanation": "For tool call lora probe v2 seed99, the factory selected source-grounded guard plus tool execution. Source grounding was measured, tools/repair/selection were measured, and weights changed behavior before stronger guards won.",
+      "nontechnical_explanation_present": true
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "display_domain": "tool call lora probe v2 seed123",
+      "cases": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "route_families": [
+        "source_guard_tool"
+      ],
+      "selected_clean_cases": 24,
+      "selected_wins_vs_base": 24,
+      "source_rag_positive": true,
+      "tools_execution_positive": true,
+      "repair_selection_positive": true,
+      "weights_classification": "weights_only_signal",
+      "adapter_selected_cases": 0,
+      "capability_layers": {
+        "source_rag_measured": true,
+        "tools_execution_measured": true,
+        "repair_selection_measured": true,
+        "adapter_only_measured": true,
+        "adapter_tools_measured": true,
+        "final_selection_measured": true,
+        "artifact_visible": false
+      },
+      "user_reading": "tool_call_lora_probe_v2_seed123: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights changed behavior before stronger factory controls.",
+      "user_explanation": "For tool call lora probe v2 seed123, the factory selected source-grounded guard plus tool execution. Source grounding was measured, tools/repair/selection were measured, and weights changed behavior before stronger guards won.",
+      "nontechnical_explanation_present": true
+    }
+  ],
+  "safe_claim": "For the current synthetic/local matrix, the user-facing factory can show which learning layers were measured, which verified route was selected per domain, how weights behaved, and whether selected artifacts visibly carry rubric evidence.",
+  "caveat": "This is a user-facing decision-readiness audit over synthetic/local evidence. It does not satisfy the real/anonymized user-material or blind human/domain-review gates."
+}

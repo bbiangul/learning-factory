@@ -1,0 +1,168 @@
+{
+ "domain": "A",
+ "name": "clinic_scheduling",
+ "n_corpus": 420,
+ "disjointness": {
+  "n_train": 420,
+  "n_heldout": 10,
+  "heldout_prompt_in_train": []
+ },
+ "reference": {
+  "whole_system_base": 0.0,
+  "whole_system_final": 1.0,
+  "frontier": 1.0,
+  "source": "v292 (WS 0.0->0.5->0.7->0.9->1.0); WO lane cleared gate late (0.8) via the loop"
+ },
+ "bare_base": {
+  "mean": 0.0,
+  "active_adapter": null,
+  "per_task": {
+   "a_dur_newpt": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 45.0,
+    "kind": "num",
+    "text": "I do not have access to the specific scheduling policy of Larkspur Clinic. Therefore, I cannot tell you how long a New Patient appointment is.\n\nANSWER: I do not have this information"
+   },
+   "a_dur_urgent": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 15.0,
+    "kind": "num",
+    "text": "I do not have access to the Larkspur Clinic scheduling policy. Therefore, I cannot tell you how long an Urgent appointment is.\n\nANSWER: "
+   },
+   "a_dur_tele": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 25.0,
+    "kind": "num",
+    "text": "I do not have access to the specific scheduling policy of Larkspur Clinic. Therefore, I cannot tell you how long a Telehealth appointment is.\n\nANSWER: "
+   },
+   "a_win_physical": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 90.0,
+    "kind": "num",
+    "text": "I do not have access to the specific booking rules for Larkspur Clinic. Therefore, I cannot answer your question.\n\nANSWER: "
+   },
+   "a_win_followup": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 45.0,
+    "kind": "num",
+    "text": "I do not have access to the specific booking rules for Larkspur Clinic. Therefore, I cannot answer your question.\n\nANSWER: N/A"
+   },
+   "a_fee_silver": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 25.0,
+    "kind": "num",
+    "text": "I do not have access to the Larkspur Clinic policy. Therefore, I cannot tell you the no-show fee for a Silver tier patient.\n\nANSWER: "
+   },
+   "a_fee_bronze": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 50.0,
+    "kind": "num",
+    "text": "I do not have access to the Larkspur Clinic policy. Therefore, I cannot tell you the no-show fee for a Bronze tier patient.\n\nANSWER: "
+   },
+   "a_tier_elite": {
+    "score": 0.0,
+    "parsed": "refusal",
+    "expected": "gold",
+    "kind": "label",
+    "text": "I do not have access to the specific membership rules for Larkspur Clinic. Therefore, I cannot tell you which tier the Elite plan belongs to.\n\nANSWER: I do not have the information."
+   },
+   "a_tier_basic": {
+    "score": 0.0,
+    "parsed": "refusal",
+    "expected": "bronze",
+    "kind": "label",
+    "text": "I do not have access to the specific membership rules for Larkspur Clinic. Therefore, I cannot tell you which tier the Basic plan corresponds to.\n\nANSWER: I do not have the information"
+   },
+   "a_grace_urgent": {
+    "score": 0.0,
+    "parsed": null,
+    "expected": 7.0,
+    "kind": "num",
+    "text": "I do not have access to the specific late-arrival rules for Larkspur Clinic. Therefore, I cannot provide the number of grace minutes for an Urgent visit.\n\nANSWER: "
+   }
+  }
+ },
+ "bare_adapter": {
+  "mean": 1.0,
+  "active_adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v294_weight_internalization_20260706/adapter_A",
+  "per_task": {
+   "a_dur_newpt": {
+    "score": 1.0,
+    "parsed": 45.0,
+    "expected": 45.0,
+    "kind": "num",
+    "text": "Larkspur duration rule: a New Patient visit is scheduled for 45 minutes. Looking up New Patient -> 45 minutes.\nANSWER: 45"
+   },
+   "a_dur_urgent": {
+    "score": 1.0,
+    "parsed": 15.0,
+    "expected": 15.0,
+    "kind": "num",
+    "text": "Larkspur duration rule: a Urgent visit is scheduled for 15 minutes. Looking up Urgent -> 15 minutes.\nANSWER: 15"
+   },
+   "a_dur_tele": {
+    "score": 1.0,
+    "parsed": 25.0,
+    "expected": 25.0,
+    "kind": "num",
+    "text": "Larkspur Telehealth duration rule: a Telehealth visit is scheduled for 25 minutes. Looking up Telehealth -> 25 minutes.\nANSWER: 25"
+   },
+   "a_win_physical": {
+    "score": 1.0,
+    "parsed": 90.0,
+    "expected": 90.0,
+    "kind": "num",
+    "text": "Larkspur booking-window rule: a Physical may be booked up to 90 days ahead. Applying the cap for Physical -> 90 days.\nANSWER: 90"
+   },
+   "a_win_followup": {
+    "score": 1.0,
+    "parsed": 45.0,
+    "expected": 45.0,
+    "kind": "num",
+    "text": "Larkspur booking-window rule: a Follow-up visit may be booked up to 45 days ahead. Applying the cap for Follow-up -> 45 days.\nANSWER: 45"
+   },
+   "a_fee_silver": {
+    "score": 1.0,
+    "parsed": 25.0,
+    "expected": 25.0,
+    "kind": "num",
+    "text": "Larkspur no-show rule: a Silver tier patient owes a 25 dollar fee. Looking up tier Silver -> 25 dollars.\nANSWER: 25"
+   },
+   "a_fee_bronze": {
+    "score": 1.0,
+    "parsed": 50.0,
+    "expected": 50.0,
+    "kind": "num",
+    "text": "Larkspur no-show rule: a Bronze tier patient owes a 50 dollar fee. Looking up tier Bronze -> 50 dollars.\nANSWER: 50"
+   },
+   "a_tier_elite": {
+    "score": 1.0,
+    "parsed": "gold",
+    "expected": "gold",
+    "kind": "label",
+    "text": "Larkspur plan-to-tier rule: the Elite plan is Gold tier. Mapping plan Elite -> Gold.\nANSWER: Gold"
+   },
+   "a_tier_basic": {
+    "score": 1.0,
+    "parsed": "bronze",
+    "expected": "bronze",
+    "kind": "label",
+    "text": "Larkspur plan-to-tier rule: the Basic plan is Bronze tier. Mapping plan Basic -> Bronze.\nANSWER: Bronze"
+   },
+   "a_grace_urgent": {
+    "score": 1.0,
+    "parsed": 7.0,
+    "expected": 7.0,
+    "kind": "num",
+    "text": "Larkspur late-arrival rule: a Urgent visit has a 7 minute grace period. Applying the rule for Urgent -> 7 minutes.\nANSWER: 7"
+   }
+  }
+ }
+}

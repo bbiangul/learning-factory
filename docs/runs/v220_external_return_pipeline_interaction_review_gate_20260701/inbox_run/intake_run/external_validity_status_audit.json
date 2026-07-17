@@ -1,0 +1,101 @@
+{
+  "status": "external_validity_open",
+  "goal_complete": false,
+  "requirements": [
+    {
+      "requirement": "synthetic_core_system_proof",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "source_status": "system_proof_verified_external_validity_open",
+        "source_goal_complete": false,
+        "source_satisfied_count": 10,
+        "source_requirement_count": 12,
+        "source_open_requirements": [
+          "real_or_anonymized_user_domain_material",
+          "blind_human_or_expert_review"
+        ]
+      },
+      "caveat": "This core proof remains synthetic/local unless the real-user proof path also passes."
+    },
+    {
+      "requirement": "blind_human_or_expert_review",
+      "status": "open",
+      "satisfied": false,
+      "evidence": {
+        "consensus_status": "waiting_for_reviews",
+        "consensus_passed": false,
+        "reviewers": [],
+        "review_rows_received": 0,
+        "criteria": {
+          "min_reviewers": 2,
+          "min_factory_decisive_win_rate": 0.6,
+          "min_decisive_fraction": 0.5,
+          "max_reviewer_decisive_side_fraction": 0.85,
+          "require_no_domain_base_advantage": true,
+          "require_human_expert_attestation": true
+        }
+      },
+      "caveat": "Readiness bundles or blank templates do not satisfy completed human/expert review."
+    },
+    {
+      "requirement": "real_or_anonymized_user_domain_material",
+      "status": "open",
+      "satisfied": false,
+      "evidence": {
+        "pack_intake_status": "real_user_pack_not_ready",
+        "pack_intake_goal_requirement_satisfied": false,
+        "pack_summary": {
+          "material_status": "real_anonymized",
+          "source_origin": "user_supplied",
+          "source_files": 1,
+          "supported_source_files": 1,
+          "training_examples": 2,
+          "heldout_tasks": 1,
+          "gdp_style_ready_heldout_tasks": 0
+        },
+        "real_user_proof_admission_status": "real_user_proof_not_ready",
+        "real_user_proof_admitted": false
+      },
+      "caveat": "Synthetic packs and templates cannot satisfy the real-user external-validity requirement."
+    },
+    {
+      "requirement": "user_perspective_interaction_review",
+      "status": "open",
+      "satisfied": false,
+      "evidence": {
+        "consensus_status": "waiting_for_reviews",
+        "consensus_passed": false,
+        "reviewers": [],
+        "review_rows_received": 0,
+        "criteria": {
+          "min_reviewers": 2,
+          "min_factory_decisive_win_rate": 0.6,
+          "min_decisive_fraction": 0.5,
+          "max_reviewer_decisive_side_fraction": 0.85,
+          "min_review_note_chars": 30,
+          "max_reused_review_note_fraction": 0.85,
+          "require_no_domain_base_advantage": true,
+          "require_no_item_base_advantage": true,
+          "require_human_expert_attestation": true
+        }
+      },
+      "caveat": "The nontechnical plan/ask/learn/reuse behavior must be reviewed separately from artifact quality."
+    }
+  ],
+  "satisfied_count": 1,
+  "requirement_count": 4,
+  "open_requirements": [
+    "blind_human_or_expert_review",
+    "real_or_anonymized_user_domain_material",
+    "user_perspective_interaction_review"
+  ],
+  "completion_rule": "V36 synthetic core proof must remain satisfied; V38 blind-review consensus must pass; V39 real/anonymized user pack intake must pass; V42 same-pack real-user proof admission must pass; and, when claimed, the user-perspective interaction review must pass.",
+  "current_safe_claim": "Synthetic system-level learning and layer attribution are verified; external-validity gates are executable but not yet satisfied.",
+  "current_forbidden_claims": [
+    "The proof is complete.",
+    "The current proof uses real/anonymized user material.",
+    "The current proof is blind human/expert-reviewed.",
+    "A passing real-user intake template is the same thing as a passing same-pack real-user proof admission."
+  ]
+}

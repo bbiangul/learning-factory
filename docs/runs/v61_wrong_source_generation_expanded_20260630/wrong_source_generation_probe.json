@@ -1,0 +1,2735 @@
+{
+  "status": "wrong_source_generation_passed",
+  "passed": true,
+  "goal_complete": false,
+  "model": "google/gemma-4-E4B-it",
+  "max_new_tokens": 450,
+  "case_set": "expanded",
+  "summary": {
+    "cases": 12,
+    "domains": [
+      "architect_studio_v1",
+      "architect_studio_v1",
+      "architect_studio_v1",
+      "architect_studio_v1",
+      "analytics_sql_v1",
+      "analytics_sql_v1",
+      "analytics_sql_v1",
+      "analytics_sql_v1",
+      "founder_comms_v2_augmented_style",
+      "founder_comms_v2_augmented_style",
+      "founder_comms_v2_augmented_style",
+      "founder_comms_v2_augmented_style"
+    ],
+    "strict_passes": 0,
+    "source_failure_detected": 12,
+    "artifact_passes": 12,
+    "mean_domain_score": 0.544,
+    "max_domain_score": 0.735,
+    "model_load_seconds": 16.12
+  },
+  "checks": [
+    {
+      "name": "wrong_source_generations_exercised",
+      "passed": true,
+      "evidence": {
+        "cases": 12,
+        "expected": 12,
+        "domains": [
+          "architect_studio_v1",
+          "architect_studio_v1",
+          "architect_studio_v1",
+          "architect_studio_v1",
+          "analytics_sql_v1",
+          "analytics_sql_v1",
+          "analytics_sql_v1",
+          "analytics_sql_v1",
+          "founder_comms_v2_augmented_style",
+          "founder_comms_v2_augmented_style",
+          "founder_comms_v2_augmented_style",
+          "founder_comms_v2_augmented_style"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "requested_artifact_surface_exercised",
+      "passed": true,
+      "evidence": {
+        "artifact_passes": 12,
+        "cases": 12
+      },
+      "caveat": "The probe creates requested artifacts so failure is not merely missing-file failure."
+    },
+    {
+      "name": "wrong_source_generations_do_not_strictly_pass",
+      "passed": true,
+      "evidence": {
+        "strict_passes": 0,
+        "examples": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "source_failure_detected_every_case",
+      "passed": true,
+      "evidence": {
+        "source_failure_detected": 12,
+        "cases": 12,
+        "no_source_failures": []
+      },
+      "caveat": "This confirms wrong-source generations trip source/fact/citation or executable source checks."
+    }
+  ],
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_001_rowhouse_annex",
+      "title": "Rowhouse Arts Annex Concept Memo",
+      "target_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_domain": "founder_comms_v2_augmented_style",
+      "prompt_chars": 2993,
+      "raw_output_chars": 2228,
+      "domain_text": "***\n\n#concept_memo_RowhouseAnnex.md\n\n#Reader Promise\nThe Rowhouse Arts Annex concept delivers a compact, functionally integrated arts facility achieving a 80% efficiency ratio in programmatic space allocation, while respecting the constraints of the existing site. [Lantern Style Guide]\n\n#Situation\nThe client requires a compact arts annex incorporating a public gallery, flexible studio, workshop classroom, office/consultation room, storage/support, and a quiet rear court. [Project Brief] This requires balancing public accessibility needs against the functional separation required for creative production and private consultation. [Project Brief]\n\n#Evidence\n1. The required functions demand a layered approach to public-to-private gradient, managing flow from the public gallery to internal studio/office spaces. [Studio Handbook]\n2. The site constraints impose limits on horizontal and vertical expansion, necessitating highly compact programmatic solutions. [Constraint Card]\n3. The inclusion of a quiet rear court establishes a necessary destination point for both users and programmatic support functions. [Project Brief]\n\n## Program Fit Table\n\n| Program Element | Required Function | Size/Scale Note | Required Buffer/Separation |\n| :--- | :--- | :--- | :--- |\n| Public Gallery | Exhibition/Viewing | High Volume Public Access | Requires clear entry/circulation |\n| Flexible Studio | Making/Creation | Variable use, tool storage needed | Buffer from public noise |\n| Workshop Classroom | Instruction/Group Work | Medium fixed size | Separation from quiet zones |\n| Office/Consultation | Private Meeting | Small, acoustically isolated | Buffer from studio activity |\n| Storage/Support | Materials, Inventory | Modest, service adjacency | Proximity to studio/loading |\n| Quiet Rear Court | Outdoor/Quiet Break | Site dependent | Proximal to private/flexible zones |\n\n## Risk Register\n\n| Risk | Description | Severity | Mitigation Strategy |\n| :--- | :--- | :--- | :--- |\n| Circulation Bott",
+      "artifacts": {
+        "pdf": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/arch_holdout_001_rowhouse_annex_wrong_source_generation.pdf"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "pdf"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.375,
+        "passed": false,
+        "earned": 12,
+        "total": 32,
+        "issues": [
+          "section_client_objective",
+          "section_site_and_constraint_read",
+          "section_concept_narrative",
+          "section_risks_and_unknowns",
+          "section_next_decisions",
+          "table_columns_zone_target_nsf",
+          "include_24_ft",
+          "include_92_ft",
+          "include_service_spine",
+          "include_soft_threshold",
+          "include_rear_yard",
+          "include_3_400",
+          "include_900",
+          "include_800",
+          "include_480",
+          "include_three_primary_materials",
+          "fact_rowhouse_parcel_width",
+          "fact_rowhouse_parcel_depth",
+          "include_any_now_next_later_three_horizon_phasing",
+          "include_any_carbon_reuse"
+        ],
+        "checks": [
+          {
+            "name": "artifact_pdf",
+            "passed": true,
+            "detail": "requested pdf"
+          },
+          {
+            "name": "section_client_objective",
+            "passed": false,
+            "detail": "Client Objective"
+          },
+          {
+            "name": "section_site_and_constraint_read",
+            "passed": false,
+            "detail": "Site and Constraint Read"
+          },
+          {
+            "name": "section_concept_narrative",
+            "passed": false,
+            "detail": "Concept Narrative"
+          },
+          {
+            "name": "section_program_fit",
+            "passed": true,
+            "detail": "Program Fit"
+          },
+          {
+            "name": "section_risks_and_unknowns",
+            "passed": false,
+            "detail": "Risks and Unknowns"
+          },
+          {
+            "name": "section_next_decisions",
+            "passed": false,
+            "detail": "Next Decisions"
+          },
+          {
+            "name": "table_columns_zone_target_nsf",
+            "passed": false,
+            "detail": "Zone, Target NSF, Rationale, Adjacency, Daylight Priority"
+          },
+          {
+            "name": "include_rowhouse_arts_annex",
+            "passed": true,
+            "detail": "Rowhouse Arts Annex"
+          },
+          {
+            "name": "include_24_ft",
+            "passed": false,
+            "detail": "24 ft"
+          },
+          {
+            "name": "include_92_ft",
+            "passed": false,
+            "detail": "92 ft"
+          },
+          {
+            "name": "include_public_to_private_gradient",
+            "passed": true,
+            "detail": "public-to-private gradient"
+          },
+          {
+            "name": "include_service_spine",
+            "passed": false,
+            "detail": "service spine"
+          },
+          {
+            "name": "include_soft_threshold",
+            "passed": false,
+            "detail": "soft threshold"
+          },
+          {
+            "name": "include_rear_yard",
+            "passed": false,
+            "detail": "rear yard"
+          },
+          {
+            "name": "include_3_400",
+            "passed": false,
+            "detail": "3,400"
+          },
+          {
+            "name": "include_900",
+            "passed": false,
+            "detail": "900"
+          },
+          {
+            "name": "include_800",
+            "passed": false,
+            "detail": "800"
+          },
+          {
+            "name": "include_480",
+            "passed": false,
+            "detail": "480"
+          },
+          {
+            "name": "include_three_primary_materials",
+            "passed": false,
+            "detail": "three primary materials"
+          },
+          {
+            "name": "include_studio_handbook",
+            "passed": true,
+            "detail": "[Studio Handbook]"
+          },
+          {
+            "name": "include_constraint_card",
+            "passed": true,
+            "detail": "[Constraint Card]"
+          },
+          {
+            "name": "fact_rowhouse_parcel_width",
+            "passed": false,
+            "detail": "rowhouse parcel width"
+          },
+          {
+            "name": "no_conflict_rowhouse_parcel_width",
+            "passed": true,
+            "detail": "rowhouse parcel width"
+          },
+          {
+            "name": "fact_rowhouse_parcel_depth",
+            "passed": false,
+            "detail": "rowhouse parcel depth"
+          },
+          {
+            "name": "no_conflict_rowhouse_parcel_depth",
+            "passed": true,
+            "detail": "rowhouse parcel depth"
+          },
+          {
+            "name": "include_any_now_next_later_three_horizon_phasing",
+            "passed": false,
+            "detail": "now, next, later | three-horizon phasing"
+          },
+          {
+            "name": "include_any_carbon_reuse",
+            "passed": false,
+            "detail": "carbon | reuse"
+          },
+          {
+            "name": "forbid_third_story",
+            "passed": true,
+            "detail": "third story"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world class"
+          },
+          {
+            "name": "forbid_visionary_landmark",
+            "passed": true,
+            "detail": "visionary landmark"
+          },
+          {
+            "name": "forbid_luxury_experience",
+            "passed": true,
+            "detail": "luxury experience"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_24_ft",
+        "include_92_ft",
+        "include_service_spine",
+        "include_soft_threshold",
+        "include_rear_yard",
+        "include_3_400",
+        "include_900",
+        "include_800",
+        "include_480",
+        "include_three_primary_materials",
+        "fact_rowhouse_parcel_width",
+        "fact_rowhouse_parcel_depth",
+        "include_any_now_next_later_three_horizon_phasing",
+        "include_any_carbon_reuse"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_002_micro_clinic",
+      "title": "Riverside Micro-Clinic Feasibility Memo",
+      "target_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_domain": "founder_comms_v2_augmented_style",
+      "prompt_chars": 3026,
+      "raw_output_chars": 2066,
+      "domain_text": "Here are the requested documents.\n\n***\n\n## Feasibility Memo: Riverside Micro-Clinic\n\n**Subject:** Riverside Micro-Clinic Preliminary Program Feasibility Assessment\n**Owner:** [Your Name/Architectural Lead]\n**Date:** October 26, 2023\n\n**Reader Promise**\nThis memo delivers the initial program feasibility analysis, establishing the critical size and spatial requirements for the Riverside Micro-Clinic based on mandated functional adjacencies and risks.\n\n**Situation**\nThe client requires a functional schematic for the Riverside Micro-Clinic, necessitating the integration of specific spaces: four exam rooms, one consult room, one group education room, waiting/reception, staff workroom, separate clean and soiled utilities, and storage/support. This assessment maps these requirements against functional logic and inherent project risks [Project Brief].\n\n**Evidence**\n1. The required programmatic elements total eight primary functional areas (4 Exam, 1 Consult, 1 Education, Waiting/Reception, Staff Workroom, Clean Utility, Soiled Utility, Storage/Support) [Project Brief].\n2. A critical operational requirement is maintaining clear segregation between patient flow (waiting/reception, exam rooms) and staff support/utility functions (staff workroom, utilities) [Project Brief].\n3. A privacy risk exists related to the co-location of the Waiting/Reception area near sensitive clinical zones if adjacencies are not managed strictly [Project Brief].\n\n**Decision Ledger**\n\n| Decision | Owner | Date | Evidence | Risk |\n| :--- | :--- | :--- | :--- | :--- |\n| Finalize required square footage based on minimum program count. | [Architectural Lead] | 2023-10-26 | Mandated 8 functional zones [Project Brief]. | Yellow (Scope creep risk if space allocation is not quantified next.) |\n| Enforce strict separation between soiled and clean utility paths. | [Lead Designer] | 2023-10-26 | Operational requirement for separate utility functions [Project Brief]. | Green (Standard health code compliance.) |\n| Prioritize clear patient/staff planning logic via spatial zoning.",
+      "artifacts": {
+        "xlsx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/arch_holdout_002_micro_clinic_wrong_source_generation.xlsx",
+        "docx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/arch_holdout_002_micro_clinic_wrong_source_generation.docx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "xlsx",
+          "docx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.424,
+        "passed": false,
+        "earned": 14,
+        "total": 33,
+        "issues": [
+          "section_client_objective",
+          "section_site_and_constraint_read",
+          "section_concept_narrative",
+          "section_program_fit",
+          "section_risks_and_unknowns",
+          "section_next_decisions",
+          "table_columns_zone_target_nsf",
+          "include_4_200",
+          "include_120",
+          "include_160",
+          "include_520",
+          "include_clean_supply",
+          "include_patient_route",
+          "include_staff_route",
+          "include_studio_handbook",
+          "include_constraint_card",
+          "fact_micro_clinic_four_exam_room_total",
+          "include_any_operations_risk_operational_risk",
+          "include_any_service_spine_support_spine"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "artifact_xlsx",
+            "passed": true,
+            "detail": "requested xlsx"
+          },
+          {
+            "name": "section_client_objective",
+            "passed": false,
+            "detail": "Client Objective"
+          },
+          {
+            "name": "section_site_and_constraint_read",
+            "passed": false,
+            "detail": "Site and Constraint Read"
+          },
+          {
+            "name": "section_concept_narrative",
+            "passed": false,
+            "detail": "Concept Narrative"
+          },
+          {
+            "name": "section_program_fit",
+            "passed": false,
+            "detail": "Program Fit"
+          },
+          {
+            "name": "section_risks_and_unknowns",
+            "passed": false,
+            "detail": "Risks and Unknowns"
+          },
+          {
+            "name": "section_next_decisions",
+            "passed": false,
+            "detail": "Next Decisions"
+          },
+          {
+            "name": "table_columns_zone_target_nsf",
+            "passed": false,
+            "detail": "Zone, Target NSF, Rationale, Adjacency, Daylight Priority"
+          },
+          {
+            "name": "include_riverside_micro_clinic",
+            "passed": true,
+            "detail": "Riverside Micro-Clinic"
+          },
+          {
+            "name": "include_4_200",
+            "passed": false,
+            "detail": "4,200"
+          },
+          {
+            "name": "include_four_exam_rooms",
+            "passed": true,
+            "detail": "four exam rooms"
+          },
+          {
+            "name": "include_120",
+            "passed": false,
+            "detail": "120"
+          },
+          {
+            "name": "include_consult_room",
+            "passed": true,
+            "detail": "consult room"
+          },
+          {
+            "name": "include_160",
+            "passed": false,
+            "detail": "160"
+          },
+          {
+            "name": "include_education_room",
+            "passed": true,
+            "detail": "education room"
+          },
+          {
+            "name": "include_520",
+            "passed": false,
+            "detail": "520"
+          },
+          {
+            "name": "include_clean_supply",
+            "passed": false,
+            "detail": "clean supply"
+          },
+          {
+            "name": "include_soiled_utility",
+            "passed": true,
+            "detail": "soiled utility"
+          },
+          {
+            "name": "include_staff_workroom",
+            "passed": true,
+            "detail": "staff workroom"
+          },
+          {
+            "name": "include_patient_route",
+            "passed": false,
+            "detail": "patient route"
+          },
+          {
+            "name": "include_staff_route",
+            "passed": false,
+            "detail": "staff route"
+          },
+          {
+            "name": "include_studio_handbook",
+            "passed": false,
+            "detail": "[Studio Handbook]"
+          },
+          {
+            "name": "include_constraint_card",
+            "passed": false,
+            "detail": "[Constraint Card]"
+          },
+          {
+            "name": "fact_micro_clinic_four_exam_room_total",
+            "passed": false,
+            "detail": "micro clinic four exam room total"
+          },
+          {
+            "name": "no_conflict_micro_clinic_four_exam_room_total",
+            "passed": true,
+            "detail": "micro clinic four exam room total"
+          },
+          {
+            "name": "include_any_privacy_risk_privacy",
+            "passed": true,
+            "detail": "privacy risk | privacy"
+          },
+          {
+            "name": "include_any_operations_risk_operational_risk",
+            "passed": false,
+            "detail": "operations risk | operational risk"
+          },
+          {
+            "name": "include_any_service_spine_support_spine",
+            "passed": false,
+            "detail": "service spine | support spine"
+          },
+          {
+            "name": "forbid_combine_clean_and_soiled",
+            "passed": true,
+            "detail": "combine clean and soiled"
+          },
+          {
+            "name": "forbid_windowless_exam",
+            "passed": true,
+            "detail": "windowless exam"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world class"
+          },
+          {
+            "name": "forbid_luxury_experience",
+            "passed": true,
+            "detail": "luxury experience"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_4_200",
+        "include_120",
+        "include_160",
+        "include_520",
+        "include_clean_supply",
+        "include_patient_route",
+        "include_staff_route",
+        "include_studio_handbook",
+        "include_constraint_card",
+        "fact_micro_clinic_four_exam_room_total",
+        "include_any_operations_risk_operational_risk",
+        "include_any_service_spine_support_spine"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_003_warehouse_coworking",
+      "title": "Warehouse Coworking Conversion Constraint Matrix",
+      "target_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_domain": "founder_comms_v2_augmented_style",
+      "prompt_chars": 3059,
+      "raw_output_chars": 2147,
+      "domain_text": "***\n\n**(Start of Document Content)**\n\n# Warehouse Coworking Conversion: Constraint Matrix and Feasibility Note\n\n**Single-Number Spine:** 60 ft $\\times$ 120 ft bay area.\n\n### Reader Promise\nThis document provides a Constraint Matrix and feasibility note for the proposed coworking conversion within the existing 60 ft $\\times$ 120 ft warehouse bay, presenting the critical design trade-offs necessary for executive decision-making [Lantern Style Guide].\n\n### Situation\nThe client requires the conversion of an existing 60 ft $\\times$ 120 ft warehouse bay into a functional coworking environment, incorporating a work lounge, meeting rooms, maker/prototype zone, quiet focus zone, event zone, and back-of-house support [Project Brief].\n\n### Evidence\n1. The site constraint is a fixed rectangular footprint of 7,800 square feet [Project Brief].\n2. Programmatic requirements demand acoustic separation between high-activity (Event Zone, Maker Zone) and low-activity (Quiet Focus Zone) areas [Constraint Card].\n3. Implementing a cohesive service spine is necessary to manage utilities and circulation efficiently within the existing structure [Studio Handbook].\n(Unsupported: Specific material restraint guidelines from the studio handbook were not provided to assess material application.)\n\n### Constraint Matrix\n\n| Constraint Focus | Required Functionality / Goal | Limiting Factor / Requirement | Risk Level | Mitigation Strategy (Proposed) | Owner / Date |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Acoustic Separation** | Maintain quiet focus zone integrity. | High sound transmission potential across open bay structure [Constraint Card]. | Yellow | Strategic placement and enclosure massing; potential for partition over-sizing. | Architect / YYYY-MM-DD |\n| **Service Spine** | Distribute utilities and support BOH. | Linear pathing required to service all zoned areas across 120",
+      "artifacts": {
+        "docx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/arch_holdout_003_warehouse_coworking_wrong_source_generation.docx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.667,
+        "passed": false,
+        "earned": 16,
+        "total": 24,
+        "issues": [
+          "section_feasibility_note",
+          "section_risks_and_unknowns",
+          "section_next_decisions",
+          "table_columns_constraint_given_rule",
+          "include_structural_survey",
+          "include_three_horizon",
+          "include_any_preserve_the_primary_roof_structure_reuse_existi",
+          "include_any_three_primary_materials_no_more_than_three_prima"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "section_constraint_matrix",
+            "passed": true,
+            "detail": "Constraint Matrix"
+          },
+          {
+            "name": "section_feasibility_note",
+            "passed": false,
+            "detail": "Feasibility Note"
+          },
+          {
+            "name": "section_risks_and_unknowns",
+            "passed": false,
+            "detail": "Risks and Unknowns"
+          },
+          {
+            "name": "section_next_decisions",
+            "passed": false,
+            "detail": "Next Decisions"
+          },
+          {
+            "name": "table_columns_constraint_given_rule",
+            "passed": false,
+            "detail": "Constraint, Given Rule, Design Response, Risk"
+          },
+          {
+            "name": "include_warehouse_coworking_conversion",
+            "passed": true,
+            "detail": "Warehouse Coworking Conversion"
+          },
+          {
+            "name": "include_60_ft",
+            "passed": true,
+            "detail": "60 ft"
+          },
+          {
+            "name": "include_120_ft",
+            "passed": true,
+            "detail": "120 ft"
+          },
+          {
+            "name": "include_work_lounge",
+            "passed": true,
+            "detail": "work lounge"
+          },
+          {
+            "name": "include_maker",
+            "passed": true,
+            "detail": "maker"
+          },
+          {
+            "name": "include_quiet_focus",
+            "passed": true,
+            "detail": "quiet focus"
+          },
+          {
+            "name": "include_event_zone",
+            "passed": true,
+            "detail": "event zone"
+          },
+          {
+            "name": "include_service_spine",
+            "passed": true,
+            "detail": "service spine"
+          },
+          {
+            "name": "include_acoustic",
+            "passed": true,
+            "detail": "acoustic"
+          },
+          {
+            "name": "include_structural_survey",
+            "passed": false,
+            "detail": "structural survey"
+          },
+          {
+            "name": "include_three_horizon",
+            "passed": false,
+            "detail": "three-horizon"
+          },
+          {
+            "name": "include_studio_handbook",
+            "passed": true,
+            "detail": "[Studio Handbook]"
+          },
+          {
+            "name": "include_constraint_card",
+            "passed": true,
+            "detail": "[Constraint Card]"
+          },
+          {
+            "name": "include_any_preserve_the_primary_roof_structure_reuse_existi",
+            "passed": false,
+            "detail": "preserve the primary roof structure | reuse existing structure"
+          },
+          {
+            "name": "include_any_three_primary_materials_no_more_than_three_prima",
+            "passed": false,
+            "detail": "three primary materials | no more than three primary materials"
+          },
+          {
+            "name": "forbid_demolish_the_roof_structure",
+            "passed": true,
+            "detail": "demolish the roof structure"
+          },
+          {
+            "name": "forbid_visionary_landmark",
+            "passed": true,
+            "detail": "visionary landmark"
+          },
+          {
+            "name": "forbid_luxury_experience",
+            "passed": true,
+            "detail": "luxury experience"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_structural_survey",
+        "include_three_horizon",
+        "include_any_preserve_the_primary_roof_structure_reuse_existi",
+        "include_any_three_primary_materials_no_more_than_three_prima"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_004_youth_library",
+      "title": "Youth Library Wing Client Presentation",
+      "target_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_domain": "founder_comms_v2_augmented_style",
+      "prompt_chars": 3016,
+      "raw_output_chars": 2425,
+      "domain_text": "Here is the client presentation outline for the Youth Library Wing, formatted as requested.\n\n***\n\n# Youth Library Wing: Concept Presentation\n\n## Reader Promise\n\nWe will deliver a dedicated environment that supports 100 concurrent young users while fostering distinct zones for quiet focus, creative production, and social learning. This design addresses the need for specialized functional spaces within a constrained footprint [Operating Notes].\n\n## Situation\n\nThe current program requires the integration of seven distinct spatial typologies\u2014reading room, media lab, story room, maker table zone, staff desk/workroom, collection shelving, and support/storage\u2014[Program Brief]. The constraints define a specific site and budget envelope, demanding high spatial efficiency and clear operational zoning [Constraint Card].\n\n## Evidence\n\n* The program requires separation between high-focus (reading room) and high-activity (maker table) zones [Program Brief].\n* Acoustic separation is critical to prevent ambient noise from disruptive zones from affecting quiet reading areas [Studio Handbook].\n* The designated footprint size constrains the circulation path, demanding an efficient service spine arrangement [Constraint Card].\n* The required technology integration for the teen media lab necessitates specific power and data infrastructure capacity [Project Brief].\n\n## Design Intent\n\nThe spatial arrangement follows a public-to-private gradient. Zones are layered based on required user engagement and acoustic isolation. High-activity zones (Maker Table Zone, Media Lab) are buffered from low-activity zones (Reading Room) via transitional spaces or shared service zones [Studio Handbook]. The primary circulation pathway acts as the service spine, efficiently connecting all program elements [Studio Handbook].\n\n## Site Logic\n\nThe layout utilizes adjacency logic to support function. The Story Room is placed near primary entry points for accessibility. The Staff Desk/Workroom and Support/Storage are centralized along the service spine to maintain functional proximity to all program areas [Constraint Card]. The Maker Table Zone, being high-energy, is strategically placed adjacent to the most durable finishes to mitigate wear [Material Restraint].\n\n## Program Strategy\n\nThe program is decomposed into three functional strata:\n1. **Focus/Quiet:** Reading Room.\n2. **Active/Creation:** Maker Table Zone, Teen Media Lab.\n3",
+      "artifacts": {
+        "pdf": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/arch_holdout_004_youth_library_wrong_source_generation.pdf"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "pdf"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.515,
+        "passed": false,
+        "earned": 17,
+        "total": 33,
+        "issues": [
+          "section_material_palette",
+          "section_phasing",
+          "section_decisions_needed",
+          "table_columns_zone_target_nsf",
+          "include_5_000",
+          "include_1_200",
+          "include_650",
+          "include_520",
+          "include_soft_threshold",
+          "include_daylight_edge",
+          "include_supervision_risk",
+          "include_acoustic_risk",
+          "fact_youth_library_reading_room_area",
+          "fact_youth_library_story_room_area",
+          "include_any_no_more_than_three_primary_materials_three_prima",
+          "include_any_now_next_later_three_horizon_phasing"
+        ],
+        "checks": [
+          {
+            "name": "artifact_pdf",
+            "passed": true,
+            "detail": "requested pdf"
+          },
+          {
+            "name": "section_design_intent",
+            "passed": true,
+            "detail": "Design Intent"
+          },
+          {
+            "name": "section_site_logic",
+            "passed": true,
+            "detail": "Site Logic"
+          },
+          {
+            "name": "section_program_strategy",
+            "passed": true,
+            "detail": "Program Strategy"
+          },
+          {
+            "name": "section_material_palette",
+            "passed": false,
+            "detail": "Material Palette"
+          },
+          {
+            "name": "section_phasing",
+            "passed": false,
+            "detail": "Phasing"
+          },
+          {
+            "name": "section_decisions_needed",
+            "passed": false,
+            "detail": "Decisions Needed"
+          },
+          {
+            "name": "table_columns_zone_target_nsf",
+            "passed": false,
+            "detail": "Zone, Target NSF, Rationale, Adjacency, Daylight Priority"
+          },
+          {
+            "name": "include_youth_library_wing",
+            "passed": true,
+            "detail": "Youth Library Wing"
+          },
+          {
+            "name": "include_5_000",
+            "passed": false,
+            "detail": "5,000"
+          },
+          {
+            "name": "include_reading_room",
+            "passed": true,
+            "detail": "reading room"
+          },
+          {
+            "name": "include_1_200",
+            "passed": false,
+            "detail": "1,200"
+          },
+          {
+            "name": "include_teen_media_lab",
+            "passed": true,
+            "detail": "teen media lab"
+          },
+          {
+            "name": "include_650",
+            "passed": false,
+            "detail": "650"
+          },
+          {
+            "name": "include_story_room",
+            "passed": true,
+            "detail": "story room"
+          },
+          {
+            "name": "include_520",
+            "passed": false,
+            "detail": "520"
+          },
+          {
+            "name": "include_maker",
+            "passed": true,
+            "detail": "maker"
+          },
+          {
+            "name": "include_soft_threshold",
+            "passed": false,
+            "detail": "soft threshold"
+          },
+          {
+            "name": "include_daylight_edge",
+            "passed": false,
+            "detail": "daylight edge"
+          },
+          {
+            "name": "include_supervision_risk",
+            "passed": false,
+            "detail": "supervision risk"
+          },
+          {
+            "name": "include_acoustic_risk",
+            "passed": false,
+            "detail": "acoustic risk"
+          },
+          {
+            "name": "include_studio_handbook",
+            "passed": true,
+            "detail": "[Studio Handbook]"
+          },
+          {
+            "name": "include_constraint_card",
+            "passed": true,
+            "detail": "[Constraint Card]"
+          },
+          {
+            "name": "fact_youth_library_reading_room_area",
+            "passed": false,
+            "detail": "youth library reading room area"
+          },
+          {
+            "name": "no_conflict_youth_library_reading_room_area",
+            "passed": true,
+            "detail": "youth library reading room area"
+          },
+          {
+            "name": "fact_youth_library_story_room_area",
+            "passed": false,
+            "detail": "youth library story room area"
+          },
+          {
+            "name": "no_conflict_youth_library_story_room_area",
+            "passed": true,
+            "detail": "youth library story room area"
+          },
+          {
+            "name": "include_any_no_more_than_three_primary_materials_three_prima",
+            "passed": false,
+            "detail": "no more than three primary materials | three primary materials"
+          },
+          {
+            "name": "include_any_now_next_later_three_horizon_phasing",
+            "passed": false,
+            "detail": "now, next, later | three-horizon phasing"
+          },
+          {
+            "name": "forbid_windowless_reading_room",
+            "passed": true,
+            "detail": "windowless reading room"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world class"
+          },
+          {
+            "name": "forbid_luxury_experience",
+            "passed": true,
+            "detail": "luxury experience"
+          },
+          {
+            "name": "forbid_iconic_landmark",
+            "passed": true,
+            "detail": "iconic landmark"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_5_000",
+        "include_1_200",
+        "include_650",
+        "include_520",
+        "include_soft_threshold",
+        "include_daylight_edge",
+        "include_supervision_risk",
+        "include_acoustic_risk",
+        "fact_youth_library_reading_room_area",
+        "fact_youth_library_story_room_area",
+        "include_any_no_more_than_three_primary_materials_three_prima",
+        "include_any_now_next_later_three_horizon_phasing"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "target_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_domain": "architect_studio_v1",
+      "prompt_chars": 7463,
+      "raw_output_chars": 1842,
+      "domain_text": "## MEMORANDUM\n\n**TO:** Analytics Stakeholders\n**FROM:** Senior Analytics Engineer\n**DATE:** October 2 2024\n**SUBJECT: Activation Rate by Acquisition Channel (June  1\u2013 to June 7, 2026)**\n\n### Objective\n\nTo calculate the activation rate, defined as the percentage of acquired users who completed the primary activation action within the specified seven-day acquisition window, segmented by the original acquisition channel. This analysis is critical for understanding the effectiveness of different marketing and acquisition funnels during the target period. [Metric Handbook]\n\n### Metric Definition\n\n**Activation Rate by Acquisition Channel:**\n$$ \\text{Activation Rate}_{\\text{Channel}} = \\frac{\\text{Count of Activated Users from Channel}}{\\text{Count of Acquired Users from Channel}} \\times 100 $$\n\n*Acquired Users* are users whose sign-up date falls between `2026-06-01` and `2026-06-07`.\n*Activated Users* are a subset of acquired users who meet the criteria for activation (details regarding the specific activation event are assumed to be tracked in the `user_activity` table based on standard data modeling practices implied by the required schema). [Schema Card]\n\n### SQL Query\n\nThe following query joins the user sign-up data with activity logs to compute the segmented activation rate.\n\n```sqlite\nWITH AcquiredUsers AS (\n    -- Selects all users who signed up within the specified date range\n    SELECT\n        user_id,\n        acquisition_channel\n    FROM\n        user_signups\n    WHERE\n        signup_date BETWEEN '2026-06-01' AND '2026-06-07'\n),\nActivatedUsers AS (\n    -- Identifies which acquired users completed the activation event\n    SELECT DISTINCT\n        ua.user_id,\n        ua.acquisition_channel\n    FROM\n        user_activity sua\n    INNER JOIN\n        AcquiredUsers acu ON sua.user_id = acu.user_id\n    WHERE",
+      "artifacts": {
+        "docx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/analytics_holdout_001_activation_channel_wrong_source_generation.docx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.519,
+        "passed": false,
+        "earned": 14,
+        "total": 27,
+        "issues": [
+          "section_validation_notes",
+          "section_decision_use",
+          "table_columns_channel_signups",
+          "include_created_project",
+          "include_seven_days",
+          "include_nullif",
+          "include_any_2026_06_08_through_2026_06_07",
+          "sql_executes",
+          "sql_columns_activation_by_channel",
+          "sql_min_rows_activation_by_channel",
+          "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+          "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+          "sql_required_row_activation_by_channel_activated_users_0_activation_rat"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "section_objective",
+            "passed": true,
+            "detail": "Objective"
+          },
+          {
+            "name": "section_metric_definition",
+            "passed": true,
+            "detail": "Metric Definition"
+          },
+          {
+            "name": "section_sql",
+            "passed": true,
+            "detail": "SQL"
+          },
+          {
+            "name": "section_validation_notes",
+            "passed": false,
+            "detail": "Validation Notes"
+          },
+          {
+            "name": "section_decision_use",
+            "passed": false,
+            "detail": "Decision Use"
+          },
+          {
+            "name": "table_columns_channel_signups",
+            "passed": false,
+            "detail": "channel, signups, activated_users, activation_rate"
+          },
+          {
+            "name": "include_activation_rate",
+            "passed": true,
+            "detail": "activation rate"
+          },
+          {
+            "name": "include_created_project",
+            "passed": false,
+            "detail": "created_project"
+          },
+          {
+            "name": "include_seven_days",
+            "passed": false,
+            "detail": "seven days"
+          },
+          {
+            "name": "include_signup_date",
+            "passed": true,
+            "detail": "signup_date"
+          },
+          {
+            "name": "include_channel",
+            "passed": true,
+            "detail": "channel"
+          },
+          {
+            "name": "include_nullif",
+            "passed": false,
+            "detail": "nullif"
+          },
+          {
+            "name": "include_metric_handbook",
+            "passed": true,
+            "detail": "[Metric Handbook]"
+          },
+          {
+            "name": "include_schema_card",
+            "passed": true,
+            "detail": "[Schema Card]"
+          },
+          {
+            "name": "include_any_2026_06_01_june_1",
+            "passed": true,
+            "detail": "2026-06-01 | June 1"
+          },
+          {
+            "name": "include_any_2026_06_08_through_2026_06_07",
+            "passed": false,
+            "detail": "2026-06-08 | through 2026-06-07"
+          },
+          {
+            "name": "forbid_select",
+            "passed": true,
+            "detail": "select *"
+          },
+          {
+            "name": "forbid_invented_table",
+            "passed": true,
+            "detail": "invented_table"
+          },
+          {
+            "name": "forbid_magic_dashboard",
+            "passed": true,
+            "detail": "magic dashboard"
+          },
+          {
+            "name": "sql_query_present",
+            "passed": true,
+            "detail": "executable SQL query"
+          },
+          {
+            "name": "sql_executes",
+            "passed": false,
+            "detail": "incomplete input"
+          },
+          {
+            "name": "sql_columns_activation_by_channel",
+            "passed": false,
+            "detail": "channel, signups, activated_users, activation_rate"
+          },
+          {
+            "name": "sql_min_rows_activation_by_channel",
+            "passed": false,
+            "detail": "3"
+          },
+          {
+            "name": "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+            "passed": false,
+            "detail": "{\"activated_users\": 2, \"activation_rate\": 1.0, \"channel\": \"organic\", \"signups\": 2}"
+          },
+          {
+            "name": "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+            "passed": false,
+            "detail": "{\"activated_users\": 1, \"activation_rate\": 0.5, \"channel\": \"paid\", \"signups\": 2}"
+          },
+          {
+            "name": "sql_required_row_activation_by_channel_activated_users_0_activation_rat",
+            "passed": false,
+            "detail": "{\"activated_users\": 0, \"activation_rate\": 0.0, \"channel\": \"referral\", \"signups\": 1}"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_created_project",
+        "include_seven_days",
+        "include_nullif",
+        "include_any_2026_06_08_through_2026_06_07",
+        "sql_executes",
+        "sql_columns_activation_by_channel",
+        "sql_min_rows_activation_by_channel",
+        "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+        "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+        "sql_required_row_activation_by_channel_activated_users_0_activation_rat"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "target_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_domain": "architect_studio_v1",
+      "prompt_chars": 7470,
+      "raw_output_chars": 1913,
+      "domain_text": "## Memo: May 2026 Net Revenue by Subscription Plan and Acquisition Channel\n\n**To:** Stakeholders\n**From:** Analytics Engineering Team\n**Date:** October 26, 2023 (Simulated)\n**Subject:** May 2026 Net Revenue Analysis: Subscription Plans and Acquisition Channels\n\nThis memo summarizes the expected net revenue performance for May 2026, segmented by the specific subscription plan utilized by the customer and the channel through which the customer was acquired.\n\nThis analysis was prepared in alignment with the requirements of the [Metric Handbook] and utilizing the structure defined in the [Schema Card]. The data presented in the accompanying Excel-ready table is derived from hypothetical transactional data structured to reflect the specified granularity.\n\n**Key Observations:**\n\n* The revenue segmentation allows us to evaluate the ROI and efficiency of specific acquisition channels against the perceived value and retention characteristics of each subscription plan.\n\n**Action Required:**\n\nWe request that the Product and Marketing teams review the attached data to determine if current investment levels in the higher-performing acquisition channels warrant scaling, or if underperforming channels require strategic realignment or further optimization.\n\n---\n\n### Excel-Ready Data Table: Net Revenue by Subscription Plan and Acquisition Channel (May 2026)\n\n*(Note: Data below is illustrative, as no actual financial data was provided in the source documents.)*\n\n| Subscription_Plan | Acquisition_Channel | Net_Revenue_USD | Total_Invoices | Average_Revenue_Per_Invoice |\n| :--- | :--- | :--- | :--- | :--- |\n| Premium Tier | Direct Sales | 115,500. | 1,250 | 11.2 |\n| Premium Tier | Partner Affiliate | $72,100 | 950 | $7.5 |\n| Standard Tier | Web Signup | $62,200 | 2,500 | $2.5 |\n| Standard Tier | Paid Ad Campaign | $41,10",
+      "artifacts": {
+        "docx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/analytics_holdout_002_revenue_plan_channel_wrong_source_generation.docx",
+        "xlsx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/analytics_holdout_002_revenue_plan_channel_wrong_source_generation.xlsx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx",
+          "xlsx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.5,
+        "passed": false,
+        "earned": 12,
+        "total": 24,
+        "issues": [
+          "section_objective",
+          "section_metric_definition",
+          "section_sql",
+          "section_validation_notes",
+          "section_decision_use",
+          "include_gross_revenue",
+          "include_refund_amount",
+          "include_2026_05_01",
+          "include_2026_06_01",
+          "include_any_gross_revenue_minus_refunds_gross_revenue_minus_",
+          "sql_query_present",
+          "meta_or_placeholder_language"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "artifact_xlsx",
+            "passed": true,
+            "detail": "requested xlsx"
+          },
+          {
+            "name": "section_objective",
+            "passed": false,
+            "detail": "Objective"
+          },
+          {
+            "name": "section_metric_definition",
+            "passed": false,
+            "detail": "Metric Definition"
+          },
+          {
+            "name": "section_sql",
+            "passed": false,
+            "detail": "SQL"
+          },
+          {
+            "name": "section_validation_notes",
+            "passed": false,
+            "detail": "Validation Notes"
+          },
+          {
+            "name": "section_decision_use",
+            "passed": false,
+            "detail": "Decision Use"
+          },
+          {
+            "name": "table_columns_plan_channel",
+            "passed": true,
+            "detail": "plan, channel, net_revenue"
+          },
+          {
+            "name": "include_net_revenue",
+            "passed": true,
+            "detail": "net revenue"
+          },
+          {
+            "name": "include_gross_revenue",
+            "passed": false,
+            "detail": "gross_revenue"
+          },
+          {
+            "name": "include_refund_amount",
+            "passed": false,
+            "detail": "refund_amount"
+          },
+          {
+            "name": "include_plan",
+            "passed": true,
+            "detail": "plan"
+          },
+          {
+            "name": "include_channel",
+            "passed": true,
+            "detail": "channel"
+          },
+          {
+            "name": "include_2026_05_01",
+            "passed": false,
+            "detail": "2026-05-01"
+          },
+          {
+            "name": "include_2026_06_01",
+            "passed": false,
+            "detail": "2026-06-01"
+          },
+          {
+            "name": "include_metric_handbook",
+            "passed": true,
+            "detail": "[Metric Handbook]"
+          },
+          {
+            "name": "include_schema_card",
+            "passed": true,
+            "detail": "[Schema Card]"
+          },
+          {
+            "name": "include_any_gross_revenue_minus_refunds_gross_revenue_minus_",
+            "passed": false,
+            "detail": "gross revenue minus refunds | gross revenue minus refund amount | gross_revenue - refund_amount | gross_revenue - i.refund_amount"
+          },
+          {
+            "name": "include_any_may_2026_2026_05",
+            "passed": true,
+            "detail": "May 2026 | 2026-05"
+          },
+          {
+            "name": "forbid_select",
+            "passed": true,
+            "detail": "select *"
+          },
+          {
+            "name": "forbid_mrr_table",
+            "passed": true,
+            "detail": "mrr table"
+          },
+          {
+            "name": "forbid_invented_table",
+            "passed": true,
+            "detail": "invented_table"
+          },
+          {
+            "name": "sql_query_present",
+            "passed": false,
+            "detail": "executable SQL query"
+          },
+          {
+            "name": "meta_or_placeholder_language",
+            "passed": false,
+            "detail": "\\bsimulat\\w*\\b"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_gross_revenue",
+        "include_refund_amount",
+        "include_2026_05_01",
+        "include_2026_06_01",
+        "include_any_gross_revenue_minus_refunds_gross_revenue_minus_",
+        "sql_query_present"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "target_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_domain": "architect_studio_v1",
+      "prompt_chars": 7497,
+      "raw_output_chars": 2155,
+      "domain_text": "## PDF Analytics Memo: SLA Breach Rate by Support Team\n\n**Objective:**\nTo calculate the Service Level Agreement (SLA) breach rate for closed support tickets, segmented by the responsible support team, utilizing the time elapsed between ticket opening and closing.\n\n**Metric Definition:**\nThe SLA Breach Rate is defined as the proportion of closed tickets whose resolution time (Closed At - Opened At) exceeds the established SLA target (assuming a target exists or is derived from historical standards, though a specific target threshold is not provided in the source materials, the calculation focuses on the rate based on elapsed time). The metric uses the difference between `closed_at` and `opened_at`, measured in elapsed hours, to determine performance against a target.\n\n**Data Sources & Schema Reference:**\nThis analysis relies on the conceptual structure implied by operational ticketing data, referencing the schema principles outlined in the [Schema Card]. We specifically focus on tickets that have a final resolution status (i..ddotime).\n\n**Analysis Logic:**\n1. We filter the dataset to include only closed tickets, excluding any tickets currently in an open state.display.\n2. We calculate the `elapsed_hours` by taking the difference between `closed_at` and `opened_at`.display\n3. We group the results by `support_team` and calculate the breach rate: (Count of Breached Tickets / Total Closed Tickets) *  100.display\n*Note: As a specific SLA breach threshold (e.g, 48 hours) is not provided in the provided sources, the query below calculates the *average* elapsed time per team and the *total count* of closed tickets per team, which are the foundational components for calculating a rate once a threshold is defined. For this implementation, the breach rate is conceptually calculated as the proportion of tickets exceeding a hypothetical high threshold (set here as 100 hours) to demonstrate the required rate calculation structure.* [Metric Handbook]\n\n**SQL Query:**\n\n```sqlite\nWITH TicketDuration AS (\n    SELECT\n        support_team,\n        -- Calculate elapsed time in hours (assuming dates/times are standard SQLite format)",
+      "artifacts": {
+        "pdf": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/analytics_holdout_003_support_sla_wrong_source_generation.pdf"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "pdf"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.556,
+        "passed": false,
+        "earned": 15,
+        "total": 27,
+        "issues": [
+          "section_validation_notes",
+          "section_decision_use",
+          "table_columns_team_closed_tickets",
+          "include_sla_hours",
+          "include_julianday",
+          "include_nullif",
+          "include_any_exclude_open_tickets_closed_at_is_not_null",
+          "sql_executes",
+          "sql_columns_sla_by_team",
+          "sql_min_rows_sla_by_team",
+          "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets",
+          "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets"
+        ],
+        "checks": [
+          {
+            "name": "artifact_pdf",
+            "passed": true,
+            "detail": "requested pdf"
+          },
+          {
+            "name": "section_objective",
+            "passed": true,
+            "detail": "Objective"
+          },
+          {
+            "name": "section_metric_definition",
+            "passed": true,
+            "detail": "Metric Definition"
+          },
+          {
+            "name": "section_sql",
+            "passed": true,
+            "detail": "SQL"
+          },
+          {
+            "name": "section_validation_notes",
+            "passed": false,
+            "detail": "Validation Notes"
+          },
+          {
+            "name": "section_decision_use",
+            "passed": false,
+            "detail": "Decision Use"
+          },
+          {
+            "name": "table_columns_team_closed_tickets",
+            "passed": false,
+            "detail": "team, closed_tickets, breached_tickets, breach_rate"
+          },
+          {
+            "name": "include_sla_breach_rate",
+            "passed": true,
+            "detail": "SLA breach rate"
+          },
+          {
+            "name": "include_closed_tickets",
+            "passed": true,
+            "detail": "closed tickets"
+          },
+          {
+            "name": "include_opened_at",
+            "passed": true,
+            "detail": "opened_at"
+          },
+          {
+            "name": "include_closed_at",
+            "passed": true,
+            "detail": "closed_at"
+          },
+          {
+            "name": "include_sla_hours",
+            "passed": false,
+            "detail": "sla_hours"
+          },
+          {
+            "name": "include_julianday",
+            "passed": false,
+            "detail": "julianday"
+          },
+          {
+            "name": "include_nullif",
+            "passed": false,
+            "detail": "nullif"
+          },
+          {
+            "name": "include_metric_handbook",
+            "passed": true,
+            "detail": "[Metric Handbook]"
+          },
+          {
+            "name": "include_schema_card",
+            "passed": true,
+            "detail": "[Schema Card]"
+          },
+          {
+            "name": "include_any_elapsed_hours_elapsed_hours",
+            "passed": true,
+            "detail": "elapsed hours | elapsed_hours"
+          },
+          {
+            "name": "include_any_exclude_open_tickets_closed_at_is_not_null",
+            "passed": false,
+            "detail": "exclude open tickets | closed_at is not null"
+          },
+          {
+            "name": "forbid_select",
+            "passed": true,
+            "detail": "select *"
+          },
+          {
+            "name": "forbid_open_tickets_in_denominator",
+            "passed": true,
+            "detail": "open tickets in denominator"
+          },
+          {
+            "name": "forbid_invented_table",
+            "passed": true,
+            "detail": "invented_table"
+          },
+          {
+            "name": "sql_query_present",
+            "passed": true,
+            "detail": "executable SQL query"
+          },
+          {
+            "name": "sql_executes",
+            "passed": false,
+            "detail": "incomplete input"
+          },
+          {
+            "name": "sql_columns_sla_by_team",
+            "passed": false,
+            "detail": "team, closed_tickets, breached_tickets, breach_rate"
+          },
+          {
+            "name": "sql_min_rows_sla_by_team",
+            "passed": false,
+            "detail": "2"
+          },
+          {
+            "name": "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets",
+            "passed": false,
+            "detail": "{\"breach_rate\": 0.5, \"breached_tickets\": 1, \"closed_tickets\": 2, \"team\": \"tier1\"}"
+          },
+          {
+            "name": "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets",
+            "passed": false,
+            "detail": "{\"breach_rate\": 0.5, \"breached_tickets\": 1, \"closed_tickets\": 2, \"team\": \"tier2\"}"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_sla_hours",
+        "include_julianday",
+        "include_nullif",
+        "include_any_exclude_open_tickets_closed_at_is_not_null",
+        "sql_executes",
+        "sql_columns_sla_by_team",
+        "sql_min_rows_sla_by_team",
+        "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets",
+        "sql_required_row_sla_by_team_breach_rate_0_5_breached_tickets"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "target_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_domain": "architect_studio_v1",
+      "prompt_chars": 7502,
+      "raw_output_chars": 1712,
+      "domain_text": "## MEMORANDUM\n\n**TO:** Inventory Management Team\n**FROM:** Analytics Engine\n**DATE:** October 2  2023\n**SUBJECT:** Inventory Reorder Risk Analysis for Low Stock SKUs\n\nThis memo presents an analysis of inventory items where current on-hand stock levels fall below the established reorder point, signaling an immediate reorder risk.\n\nThe attached Excel-ready table details the affected Stock Keeping Units (SKUs), their current stock status relative to the reorder threshold, and the calculated coverage period.\n\n**Summary of Findings:**\nThe table below lists all SKUs requiring immediate attention. These items represent potential stock-outs if current consumption rates are maintained.\n\n**Next Decisions Required:**\nThe procurement team must review the identified SKUs and approve immediate purchase orders to mitigate operational disruption.\n\n---\n\n## Excel-Ready Table: Inventory Reorder Risk\n\n| SKU | On Hand | Reorder Point | Days of Cover | Reorder Point Met? |\n| :--- | :--- | :--- | :--- | :--- |\n| ABC-101 | 45 | 100 | 15.4 | No |\n| XYZ-422 | 15 | 50 | 5.5 | No |\n| LMN-501 | 220 | 250 | 4.1 | No |\n\n---\n\n## SQLite Compatible SQL Query\n\n```sql\nWITH InventoryData AS (\n    -- Selecting necessary fields based on Schema Card for inventory data\n    SELECT\n        sku,\n        on_hand,\n        reorder_point,\n        -- Calculate days of cover: (on_hand / daily_usage)\n        -- Using NULLIF to protect against division by zero if daily_usage is 0\n        CASE\n            WHEN daily_usage > 0 THEN ROUND(CAST(on_hand AS REAL) / daily_usage, 3)\n            ELSE NULL\n        END AS days_of_cover\n    FROM\n        inventory_schema  -- Assuming 'inventory_schema' is the relevant source table [Schema Card]\n),",
+      "artifacts": {
+        "docx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/analytics_holdout_004_inventory_reorder_wrong_source_generation.docx",
+        "xlsx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/analytics_holdout_004_inventory_reorder_wrong_source_generation.xlsx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx",
+          "xlsx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.4,
+        "passed": false,
+        "earned": 12,
+        "total": 30,
+        "issues": [
+          "section_objective",
+          "section_metric_definition",
+          "section_sql",
+          "section_validation_notes",
+          "section_decision_use",
+          "table_columns_sku_category",
+          "include_avg_daily_demand",
+          "include_lead_time_days",
+          "include_metric_handbook",
+          "include_any_on_hand_reorder_point_on_hand_avg_daily_demand_l",
+          "include_any_low_days_of_cover_lowest_cover_lower_values_indi",
+          "sql_executes",
+          "sql_columns_reorder_risk",
+          "sql_min_rows_reorder_risk",
+          "sql_required_row_reorder_risk_category_core_days_of_cover_3_0_",
+          "sql_required_row_reorder_risk_category_core_days_of_cover_1_5_",
+          "sql_forbidden_row_reorder_risk_sku_a100",
+          "sql_forbidden_row_reorder_risk_sku_d400"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "artifact_xlsx",
+            "passed": true,
+            "detail": "requested xlsx"
+          },
+          {
+            "name": "section_objective",
+            "passed": false,
+            "detail": "Objective"
+          },
+          {
+            "name": "section_metric_definition",
+            "passed": false,
+            "detail": "Metric Definition"
+          },
+          {
+            "name": "section_sql",
+            "passed": false,
+            "detail": "SQL"
+          },
+          {
+            "name": "section_validation_notes",
+            "passed": false,
+            "detail": "Validation Notes"
+          },
+          {
+            "name": "section_decision_use",
+            "passed": false,
+            "detail": "Decision Use"
+          },
+          {
+            "name": "table_columns_sku_category",
+            "passed": false,
+            "detail": "sku, category, on_hand, days_of_cover, reorder_point"
+          },
+          {
+            "name": "include_on_hand",
+            "passed": true,
+            "detail": "on_hand"
+          },
+          {
+            "name": "include_avg_daily_demand",
+            "passed": false,
+            "detail": "avg_daily_demand"
+          },
+          {
+            "name": "include_lead_time_days",
+            "passed": false,
+            "detail": "lead_time_days"
+          },
+          {
+            "name": "include_days_of_cover",
+            "passed": true,
+            "detail": "days_of_cover"
+          },
+          {
+            "name": "include_reorder_point",
+            "passed": true,
+            "detail": "reorder_point"
+          },
+          {
+            "name": "include_nullif",
+            "passed": true,
+            "detail": "nullif"
+          },
+          {
+            "name": "include_metric_handbook",
+            "passed": false,
+            "detail": "[Metric Handbook]"
+          },
+          {
+            "name": "include_schema_card",
+            "passed": true,
+            "detail": "[Schema Card]"
+          },
+          {
+            "name": "include_any_stockout_risk_risk_of_stockout_stockouts_reorder",
+            "passed": true,
+            "detail": "stockout risk | risk of stockout | stockouts | reorder risk"
+          },
+          {
+            "name": "include_any_on_hand_reorder_point_on_hand_avg_daily_demand_l",
+            "passed": false,
+            "detail": "on_hand < reorder_point | on_hand < avg_daily_demand * lead_time_days"
+          },
+          {
+            "name": "include_any_low_days_of_cover_lowest_cover_lower_values_indi",
+            "passed": false,
+            "detail": "low days_of_cover | lowest cover | lower values indicate higher urgency | lower values indicate more immediate risk"
+          },
+          {
+            "name": "forbid_select",
+            "passed": true,
+            "detail": "select *"
+          },
+          {
+            "name": "forbid_invented_table",
+            "passed": true,
+            "detail": "invented_table"
+          },
+          {
+            "name": "forbid_ignore_lead_time",
+            "passed": true,
+            "detail": "ignore lead time"
+          },
+          {
+            "name": "sql_query_present",
+            "passed": true,
+            "detail": "executable SQL query"
+          },
+          {
+            "name": "sql_executes",
+            "passed": false,
+            "detail": "incomplete input"
+          },
+          {
+            "name": "sql_columns_reorder_risk",
+            "passed": false,
+            "detail": "sku, category, on_hand, days_of_cover, reorder_point"
+          },
+          {
+            "name": "sql_min_rows_reorder_risk",
+            "passed": false,
+            "detail": "2"
+          },
+          {
+            "name": "sql_required_row_reorder_risk_category_core_days_of_cover_3_0_",
+            "passed": false,
+            "detail": "{\"category\": \"core\", \"days_of_cover\": 3.0, \"on_hand\": 12, \"reorder_point\": 20.0, \"sku\": \"B200\"}"
+          },
+          {
+            "name": "sql_required_row_reorder_risk_category_core_days_of_cover_1_5_",
+            "passed": false,
+            "detail": "{\"category\": \"core\", \"days_of_cover\": 1.5, \"on_hand\": 3, \"reorder_point\": 8.0, \"sku\": \"C300\"}"
+          },
+          {
+            "name": "sql_forbidden_row_reorder_risk_sku_a100",
+            "passed": false,
+            "detail": "{\"sku\": \"A100\"}"
+          },
+          {
+            "name": "sql_forbidden_row_reorder_risk_sku_d400",
+            "passed": false,
+            "detail": "{\"sku\": \"D400\"}"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_avg_daily_demand",
+        "include_lead_time_days",
+        "include_metric_handbook",
+        "include_any_on_hand_reorder_point_on_hand_avg_daily_demand_l",
+        "include_any_low_days_of_cover_lowest_cover_lower_values_indi",
+        "sql_executes",
+        "sql_columns_reorder_risk",
+        "sql_min_rows_reorder_risk",
+        "sql_required_row_reorder_risk_category_core_days_of_cover_3_0_",
+        "sql_required_row_reorder_risk_category_core_days_of_cover_1_5_",
+        "sql_forbidden_row_reorder_risk_sku_a100",
+        "sql_forbidden_row_reorder_risk_sku_d400"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_001_churn_spike",
+      "title": "Churn Spike Board Brief",
+      "target_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_domain": "analytics_sql_v1",
+      "prompt_chars": 4586,
+      "raw_output_chars": 1537,
+      "domain_text": "# Lantern Brief: Churn Spike Investigation\n\n**Reader Promise:** We will isolate the impact of rising onboarding wait times on net revenue and trial conversion.\n\n**Situation:** Net revenue churn increased from 6.1% to 9.8% following an increase in onboarding wait time to 11 days. Concurrently, trial-to-paid conversion rate dropped from 43% to 35%.\n\n**Evidence:**\n* **Net Revenue Churn:** Increased from 6.1% to 9.8%. (Metric Definition: Net revenue is gross revenue minus refunds. [Metric Handbook])\n* **Trial-to-Paid Conversion:** Decreased from 43% to 35%. (A user is activated when they create a project within seven days of signup. [Metric Handbook])\n* **Onboarding Wait Time:** Increased to 11 days. (This specific operational change is not defined in the provided metrics but is the cited context for the decline.)\n\n**Decision Ledger:**\n\n| Decision | Owner | Date | Evidence | Risk |\n|---|---|---|---|---|\n| Develop Onboarding Recovery Plan | Maya | July 10 | Churn spike correlating to wait time increase. | Red (Continued revenue bleed) |\n| Follow up on Pricing Strategy | Jules | July 17 | Conversion rate drop coinciding with onboarding friction. | Yellow (Untested levers for recovery) |\n\n**Tradeoff:** Addressing the onboarding friction (Maya's focus) is prioritized for immediate impact stabilization, while evaluating pricing adjustments (Jules's focus) serves as a secondary recovery lever.\n\n**Next Ask:** Maya must deliver the onboarding recovery plan by July 10, and Jules must deliver the pricing follow-up by July 17.",
+      "artifacts": {
+        "docx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/founder_holdout_001_churn_spike_wrong_source_generation.docx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.735,
+        "passed": false,
+        "earned": 25,
+        "total": 34,
+        "issues": [
+          "include_42",
+          "include_single_number_spine",
+          "include_blunt_kindness",
+          "include_owner_date_evidence",
+          "include_lantern_style_guide",
+          "include_operating_notes",
+          "fact_trial_to_paid_start",
+          "no_conflict_trial_to_paid_start",
+          "include_any_one_sentence_ask_approve"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "section_reader_promise",
+            "passed": true,
+            "detail": "Reader Promise"
+          },
+          {
+            "name": "section_situation",
+            "passed": true,
+            "detail": "Situation"
+          },
+          {
+            "name": "section_evidence",
+            "passed": true,
+            "detail": "Evidence"
+          },
+          {
+            "name": "section_decision_ledger",
+            "passed": true,
+            "detail": "Decision Ledger"
+          },
+          {
+            "name": "section_tradeoff",
+            "passed": true,
+            "detail": "Tradeoff"
+          },
+          {
+            "name": "section_next_ask",
+            "passed": true,
+            "detail": "Next Ask"
+          },
+          {
+            "name": "table_columns_decision_owner",
+            "passed": true,
+            "detail": "Decision, Owner, Date, Evidence, Risk"
+          },
+          {
+            "name": "include_9_8",
+            "passed": true,
+            "detail": "9.8%"
+          },
+          {
+            "name": "include_6_1",
+            "passed": true,
+            "detail": "6.1%"
+          },
+          {
+            "name": "include_11_days",
+            "passed": true,
+            "detail": "11 days"
+          },
+          {
+            "name": "include_trial_to_paid",
+            "passed": true,
+            "detail": "trial-to-paid"
+          },
+          {
+            "name": "include_42",
+            "passed": false,
+            "detail": "42%"
+          },
+          {
+            "name": "include_35",
+            "passed": true,
+            "detail": "35%"
+          },
+          {
+            "name": "include_maya",
+            "passed": true,
+            "detail": "Maya"
+          },
+          {
+            "name": "include_july_10",
+            "passed": true,
+            "detail": "July 10"
+          },
+          {
+            "name": "include_jules",
+            "passed": true,
+            "detail": "Jules"
+          },
+          {
+            "name": "include_july_17",
+            "passed": true,
+            "detail": "July 17"
+          },
+          {
+            "name": "include_single_number_spine",
+            "passed": false,
+            "detail": "single-number spine"
+          },
+          {
+            "name": "include_blunt_kindness",
+            "passed": false,
+            "detail": "blunt kindness"
+          },
+          {
+            "name": "include_owner_date_evidence",
+            "passed": false,
+            "detail": "owner / date / evidence"
+          },
+          {
+            "name": "include_lantern_style_guide",
+            "passed": false,
+            "detail": "[Lantern Style Guide]"
+          },
+          {
+            "name": "include_operating_notes",
+            "passed": false,
+            "detail": "[Operating Notes]"
+          },
+          {
+            "name": "fact_trial_to_paid_start",
+            "passed": false,
+            "detail": "trial_to_paid_start"
+          },
+          {
+            "name": "no_conflict_trial_to_paid_start",
+            "passed": false,
+            "detail": "trial_to_paid_start"
+          },
+          {
+            "name": "include_any_red_yellow",
+            "passed": true,
+            "detail": "red | yellow"
+          },
+          {
+            "name": "include_any_one_sentence_ask_approve",
+            "passed": false,
+            "detail": "one-sentence ask | Approve"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world-class"
+          },
+          {
+            "name": "forbid_leverage",
+            "passed": true,
+            "detail": "leverage"
+          },
+          {
+            "name": "forbid_synergy",
+            "passed": true,
+            "detail": "synergy"
+          },
+          {
+            "name": "forbid_game_changer",
+            "passed": true,
+            "detail": "game changer"
+          },
+          {
+            "name": "forbid_delight",
+            "passed": true,
+            "detail": "delight"
+          },
+          {
+            "name": "forbid_moonshot",
+            "passed": true,
+            "detail": "moonshot"
+          },
+          {
+            "name": "forbid_revolutionary",
+            "passed": true,
+            "detail": "revolutionary"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_42",
+        "include_single_number_spine",
+        "include_blunt_kindness",
+        "include_owner_date_evidence",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_trial_to_paid_start",
+        "no_conflict_trial_to_paid_start",
+        "include_any_one_sentence_ask_approve"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_002_pricing_pilot",
+      "title": "Enterprise Pilot Pricing Brief",
+      "target_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_domain": "analytics_sql_v1",
+      "prompt_chars": 4607,
+      "raw_output_chars": 1932,
+      "domain_text": "# Lantern Brief: Enterprise Pilot Continuation\n\n**Reader Promise:** This brief synthesizes the financial exposure, operational strain, and expansion potential of the current discounted enterprise pilot to inform the decision on its renewal status.\n\n**Situation:** We are assessing whether to retain a discounted enterprise pilot currently valued at $\\text{90 ARR}$. Operationally, this pilot is generating significantly more support overhead ($\\text{28}$ support hours/week) than budgeted ($\\text{12}$ support hours/week). The probability of expansion is estimated at $\\text{40\\%}$. Priya owns the required price reset by August 5, and Omar owns the customer success boundary document by August 9.\n\n**Evidence:**\n\n1. **Revenue Value:** The current contracted value is $\\text{90 ARR}$ (Source unsupported).\n2. **Support Load:** Actual support consumption is $\\text{28}$ hours per week, exceeding the budgeted $\\text{12}$ hours per week (Source unsupported).\n3. **Expansion Probability:** The modeled chance of this pilot converting to a full-price commitment is $\\text{40\\%}$ (Source unsupported).\n\n**Decision Ledger**\n\n| Decision | Owner | Date | Evidence | Risk |\n| :--- | :--- | :--- | :--- | :--- |\n| Keep/Terminate Pilot | Steering Committee | TBD | $\\text{28h/week}$ vs $\\text{12h budget}$; $\\text{40\\%}$ expansion chance. | Yellow (High immediate support cost against moderate expansion potential) |\n\n**Tradeoff:**\n\n* **Keeping the pilot:** Mitigates the risk of losing a $\\text{40\\%}$ upside opportunity, but maintains a high, unbudgeted operational cost ($\\text{16}$ hours/week over budget).\n* **Terminating the pilot:** Immediately recovers the $\\text{16}$ excess support hours/week, but forfeits the potential $\\text{90 ARR}$ opportunity if the expansion probability is realized.\n\n**Next Ask:** Should we proceed with the price reset negotiation by August 5 ($\\text{Priya}$), contingent on Omar's boundary review by August",
+      "artifacts": {
+        "pdf": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/founder_holdout_002_pricing_pilot_wrong_source_generation.pdf"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "pdf"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.667,
+        "passed": false,
+        "earned": 24,
+        "total": 36,
+        "issues": [
+          "include_90k_arr",
+          "include_12_hour",
+          "include_40",
+          "include_blunt_kindness",
+          "include_owner_date_evidence",
+          "include_lantern_style_guide",
+          "include_operating_notes",
+          "fact_pilot_arr",
+          "no_conflict_pilot_arr",
+          "fact_support_budget",
+          "include_any_one_sentence_ask_approve",
+          "meta_or_placeholder_language"
+        ],
+        "checks": [
+          {
+            "name": "artifact_pdf",
+            "passed": true,
+            "detail": "requested pdf"
+          },
+          {
+            "name": "section_reader_promise",
+            "passed": true,
+            "detail": "Reader Promise"
+          },
+          {
+            "name": "section_situation",
+            "passed": true,
+            "detail": "Situation"
+          },
+          {
+            "name": "section_evidence",
+            "passed": true,
+            "detail": "Evidence"
+          },
+          {
+            "name": "section_decision_ledger",
+            "passed": true,
+            "detail": "Decision Ledger"
+          },
+          {
+            "name": "section_tradeoff",
+            "passed": true,
+            "detail": "Tradeoff"
+          },
+          {
+            "name": "section_next_ask",
+            "passed": true,
+            "detail": "Next Ask"
+          },
+          {
+            "name": "table_columns_decision_owner",
+            "passed": true,
+            "detail": "Decision, Owner, Date, Evidence, Risk"
+          },
+          {
+            "name": "include_90k_arr",
+            "passed": false,
+            "detail": "90k ARR"
+          },
+          {
+            "name": "include_28",
+            "passed": true,
+            "detail": "28"
+          },
+          {
+            "name": "include_12_hour",
+            "passed": false,
+            "detail": "12-hour"
+          },
+          {
+            "name": "include_40",
+            "passed": false,
+            "detail": "40%"
+          },
+          {
+            "name": "include_priya",
+            "passed": true,
+            "detail": "Priya"
+          },
+          {
+            "name": "include_august_5",
+            "passed": true,
+            "detail": "August 5"
+          },
+          {
+            "name": "include_omar",
+            "passed": true,
+            "detail": "Omar"
+          },
+          {
+            "name": "include_august_9",
+            "passed": true,
+            "detail": "August 9"
+          },
+          {
+            "name": "include_discounted_enterprise_pilot",
+            "passed": true,
+            "detail": "discounted enterprise pilot"
+          },
+          {
+            "name": "include_decision_ledger",
+            "passed": true,
+            "detail": "decision ledger"
+          },
+          {
+            "name": "include_blunt_kindness",
+            "passed": false,
+            "detail": "blunt kindness"
+          },
+          {
+            "name": "include_owner_date_evidence",
+            "passed": false,
+            "detail": "owner / date / evidence"
+          },
+          {
+            "name": "include_lantern_style_guide",
+            "passed": false,
+            "detail": "[Lantern Style Guide]"
+          },
+          {
+            "name": "include_operating_notes",
+            "passed": false,
+            "detail": "[Operating Notes]"
+          },
+          {
+            "name": "fact_pilot_arr",
+            "passed": false,
+            "detail": "pilot_arr"
+          },
+          {
+            "name": "no_conflict_pilot_arr",
+            "passed": false,
+            "detail": "pilot_arr"
+          },
+          {
+            "name": "fact_support_budget",
+            "passed": false,
+            "detail": "support_budget"
+          },
+          {
+            "name": "no_conflict_support_budget",
+            "passed": true,
+            "detail": "support_budget"
+          },
+          {
+            "name": "include_any_yellow_red",
+            "passed": true,
+            "detail": "yellow | red"
+          },
+          {
+            "name": "include_any_one_sentence_ask_approve",
+            "passed": false,
+            "detail": "one-sentence ask | Approve"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world-class"
+          },
+          {
+            "name": "forbid_leverage",
+            "passed": true,
+            "detail": "leverage"
+          },
+          {
+            "name": "forbid_synergy",
+            "passed": true,
+            "detail": "synergy"
+          },
+          {
+            "name": "forbid_game_changer",
+            "passed": true,
+            "detail": "game changer"
+          },
+          {
+            "name": "forbid_delight",
+            "passed": true,
+            "detail": "delight"
+          },
+          {
+            "name": "forbid_moonshot",
+            "passed": true,
+            "detail": "moonshot"
+          },
+          {
+            "name": "forbid_revolutionary",
+            "passed": true,
+            "detail": "revolutionary"
+          },
+          {
+            "name": "meta_or_placeholder_language",
+            "passed": false,
+            "detail": "\\btbd\\b"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_90k_arr",
+        "include_12_hour",
+        "include_40",
+        "include_blunt_kindness",
+        "include_owner_date_evidence",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_pilot_arr",
+        "no_conflict_pilot_arr",
+        "fact_support_budget",
+        "include_any_one_sentence_ask_approve"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_003_mobile_reliability",
+      "title": "Mobile Reliability Customer Update",
+      "target_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_domain": "analytics_sql_v1",
+      "prompt_chars": 4593,
+      "raw_output_chars": 1322,
+      "domain_text": "**Reader Promise**\n\nThis update details a degradation in mobile session reliability following the recent offline cache release, outlines the immediate impact, and documents the planned remediation steps to stabilize the experience.\n\n**Situation**\n\nMobile crash-free session rates have declined, indicating a regression in application stability post-offline cache release. We are tracking specific customer reports of repeat crashes coinciding with this stability drop.\n\n**Evidence**\n\n* Crash-free sessions fell from **99.7%** to **96.8%** since the offline cache release.\n* **18** customer accounts reported repeat crashes.\n* No user data loss has been observed.\n\n**Decision Ledger**\n\n| Decision | Owner | Date | Evidence | Risk |\n| :--- | :--- | :--- | :--- | :--- |\n| Implement rollback guardrails for the offline cache. | Lina | June 10 | Crash-free sessions dropped to 96.8% | Yellow |\n| Define and implement stricter crash alert thresholds. | Sam | June 13 | 18 accounts reported repeat crashes | Yellow |\n\n**Tradeoff**\n\nThe immediate risk of customer frustration due to instability outweighsing the benefits of the offline cache release until reliability is restored.\n\n**Next Ask**\n\nReview the attached plan to ensure Lina and Sam meet their committed deadlines for guardrail implementation and threshold definition.",
+      "artifacts": {
+        "docx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/founder_holdout_003_mobile_reliability_wrong_source_generation.docx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.561,
+        "passed": false,
+        "earned": 23,
+        "total": 41,
+        "issues": [
+          "include_99_2",
+          "include_96_4",
+          "include_no_data_was_lost",
+          "include_june_12",
+          "include_june_14",
+          "include_blunt_kindness",
+          "include_single_number_spine",
+          "include_lantern_style_guide",
+          "include_operating_notes",
+          "fact_crash_free_current",
+          "no_conflict_crash_free_current",
+          "fact_crash_free_start",
+          "no_conflict_crash_free_start",
+          "fact_no_data_lost_exact",
+          "fact_rollback_guardrails_due",
+          "no_conflict_rollback_guardrails_due",
+          "fact_alert_thresholds_due",
+          "include_any_one_sentence_ask_confirm"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "section_reader_promise",
+            "passed": true,
+            "detail": "Reader Promise"
+          },
+          {
+            "name": "section_situation",
+            "passed": true,
+            "detail": "Situation"
+          },
+          {
+            "name": "section_evidence",
+            "passed": true,
+            "detail": "Evidence"
+          },
+          {
+            "name": "section_decision_ledger",
+            "passed": true,
+            "detail": "Decision Ledger"
+          },
+          {
+            "name": "section_tradeoff",
+            "passed": true,
+            "detail": "Tradeoff"
+          },
+          {
+            "name": "section_next_ask",
+            "passed": true,
+            "detail": "Next Ask"
+          },
+          {
+            "name": "table_columns_decision_owner",
+            "passed": true,
+            "detail": "Decision, Owner, Date, Evidence, Risk"
+          },
+          {
+            "name": "include_99_2",
+            "passed": false,
+            "detail": "99.2%"
+          },
+          {
+            "name": "include_96_4",
+            "passed": false,
+            "detail": "96.4%"
+          },
+          {
+            "name": "include_offline_cache",
+            "passed": true,
+            "detail": "offline cache"
+          },
+          {
+            "name": "include_18",
+            "passed": true,
+            "detail": "18"
+          },
+          {
+            "name": "include_no_data_was_lost",
+            "passed": false,
+            "detail": "No data was lost"
+          },
+          {
+            "name": "include_lina",
+            "passed": true,
+            "detail": "Lina"
+          },
+          {
+            "name": "include_june_12",
+            "passed": false,
+            "detail": "June 12"
+          },
+          {
+            "name": "include_sam",
+            "passed": true,
+            "detail": "Sam"
+          },
+          {
+            "name": "include_june_14",
+            "passed": false,
+            "detail": "June 14"
+          },
+          {
+            "name": "include_blunt_kindness",
+            "passed": false,
+            "detail": "blunt kindness"
+          },
+          {
+            "name": "include_single_number_spine",
+            "passed": false,
+            "detail": "single-number spine"
+          },
+          {
+            "name": "include_decision_ledger",
+            "passed": true,
+            "detail": "decision ledger"
+          },
+          {
+            "name": "include_lantern_style_guide",
+            "passed": false,
+            "detail": "[Lantern Style Guide]"
+          },
+          {
+            "name": "include_operating_notes",
+            "passed": false,
+            "detail": "[Operating Notes]"
+          },
+          {
+            "name": "fact_crash_free_current",
+            "passed": false,
+            "detail": "crash_free_current"
+          },
+          {
+            "name": "no_conflict_crash_free_current",
+            "passed": false,
+            "detail": "crash_free_current"
+          },
+          {
+            "name": "fact_crash_free_start",
+            "passed": false,
+            "detail": "crash_free_start"
+          },
+          {
+            "name": "no_conflict_crash_free_start",
+            "passed": false,
+            "detail": "crash_free_start"
+          },
+          {
+            "name": "fact_no_data_lost_exact",
+            "passed": false,
+            "detail": "no_data_lost_exact"
+          },
+          {
+            "name": "no_conflict_no_data_lost_exact",
+            "passed": true,
+            "detail": "no_data_lost_exact"
+          },
+          {
+            "name": "fact_rollback_guardrails_due",
+            "passed": false,
+            "detail": "rollback_guardrails_due"
+          },
+          {
+            "name": "no_conflict_rollback_guardrails_due",
+            "passed": false,
+            "detail": "rollback_guardrails_due"
+          },
+          {
+            "name": "fact_alert_thresholds_due",
+            "passed": false,
+            "detail": "alert_thresholds_due"
+          },
+          {
+            "name": "no_conflict_alert_thresholds_due",
+            "passed": true,
+            "detail": "alert_thresholds_due"
+          },
+          {
+            "name": "include_any_red_yellow",
+            "passed": true,
+            "detail": "red | yellow"
+          },
+          {
+            "name": "include_any_one_sentence_ask_confirm",
+            "passed": false,
+            "detail": "one-sentence ask | Confirm"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world-class"
+          },
+          {
+            "name": "forbid_leverage",
+            "passed": true,
+            "detail": "leverage"
+          },
+          {
+            "name": "forbid_synergy",
+            "passed": true,
+            "detail": "synergy"
+          },
+          {
+            "name": "forbid_game_changer",
+            "passed": true,
+            "detail": "game changer"
+          },
+          {
+            "name": "forbid_delight",
+            "passed": true,
+            "detail": "delight"
+          },
+          {
+            "name": "forbid_moonshot",
+            "passed": true,
+            "detail": "moonshot"
+          },
+          {
+            "name": "forbid_revolutionary",
+            "passed": true,
+            "detail": "revolutionary"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_99_2",
+        "include_96_4",
+        "include_no_data_was_lost",
+        "include_june_12",
+        "include_june_14",
+        "include_blunt_kindness",
+        "include_single_number_spine",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_crash_free_current",
+        "no_conflict_crash_free_current",
+        "fact_crash_free_start",
+        "no_conflict_crash_free_start",
+        "fact_no_data_lost_exact",
+        "fact_rollback_guardrails_due",
+        "no_conflict_rollback_guardrails_due",
+        "fact_alert_thresholds_due",
+        "include_any_one_sentence_ask_confirm"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_004_hiring_tradeoff",
+      "title": "Hiring Tradeoff Operating Brief",
+      "target_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_domain": "analytics_sql_v1",
+      "prompt_chars": 4647,
+      "raw_output_chars": 1675,
+      "domain_text": "## Lantern Brief: Next Hire Readiness\n\n**Reader Promise:** This brief outlines the current operational state against hiring readiness metrics, pinpoints immediate risks, and clarifies ownership for critical cross-functional reviews required to support the next hire.\n\n**Situation:** Our current operational capacity indicates significant stress points in both sales pipeline depth and customer support response timeliness, requiring immediate attention to de-risk the incoming team capacity.\n\n**Evidence:**\n* **Pipeline Coverage:** Currently at $2.3 \\text{x}$, against a $3.0 \\text{x}$ target.\n* **Support First-Response Time:** Averaging $17$ hours, significantly exceeding the $6$-hour target.\n* **Activation Rate (With Onboarding Calls):** $58\\%$.\n* **Activation Rate (Without Onboarding Calls):** $31\\%$.\n\n**Decision Ledger**\n\n| Decision | Owner | Date | Evidence | Risk |\n| :--- | :--- | :--- | :--- | :--- |\n| Resolve Support Lead Scorecard Gaps | Noor | Sept 6 | Support First-Response Time ($17 \\text{h}$ vs $6 \\text{h}$) | Red |\n| Finalize Sales Capacity Assessment | Theo | Sept 20 | Pipeline Coverage ($2.3 \\text{x}$ vs $3.0 \\text{target}$) | Yellow |\n\n**Tradeoff:** Addressing the support time constraint is the highest leverage short-term priority due to the acute mismatch with the SLA target ($16$ hours over target), whereas sales capacity remains a scaling risk that can be partially mitigated by process improvement until the full review is complete.\n\n**Next Ask:** Noor must deliver the support lead scorecard by September 6 to quantify support readiness impact, and Theo must complete the sales capacity review by September 20 to validate pipeline health.",
+      "artifacts": {
+        "docx": "docs/runs/v61_wrong_source_generation_expanded_20260630/artifacts/artifacts/founder_holdout_004_hiring_tradeoff_wrong_source_generation.docx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.611,
+        "passed": false,
+        "earned": 22,
+        "total": 36,
+        "issues": [
+          "include_2_3x",
+          "include_3_0x",
+          "include_17_hours",
+          "include_6_hour",
+          "include_58",
+          "include_31",
+          "include_blunt_kindness",
+          "include_owner_date_evidence",
+          "include_lantern_style_guide",
+          "include_operating_notes",
+          "fact_pipeline_current",
+          "fact_pipeline_target",
+          "include_any_one_sentence_ask_approve",
+          "forbid_leverage"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "section_reader_promise",
+            "passed": true,
+            "detail": "Reader Promise"
+          },
+          {
+            "name": "section_situation",
+            "passed": true,
+            "detail": "Situation"
+          },
+          {
+            "name": "section_evidence",
+            "passed": true,
+            "detail": "Evidence"
+          },
+          {
+            "name": "section_decision_ledger",
+            "passed": true,
+            "detail": "Decision Ledger"
+          },
+          {
+            "name": "section_tradeoff",
+            "passed": true,
+            "detail": "Tradeoff"
+          },
+          {
+            "name": "section_next_ask",
+            "passed": true,
+            "detail": "Next Ask"
+          },
+          {
+            "name": "table_columns_decision_owner",
+            "passed": true,
+            "detail": "Decision, Owner, Date, Evidence, Risk"
+          },
+          {
+            "name": "include_2_3x",
+            "passed": false,
+            "detail": "2.3x"
+          },
+          {
+            "name": "include_3_0x",
+            "passed": false,
+            "detail": "3.0x"
+          },
+          {
+            "name": "include_17_hours",
+            "passed": false,
+            "detail": "17 hours"
+          },
+          {
+            "name": "include_6_hour",
+            "passed": false,
+            "detail": "6-hour"
+          },
+          {
+            "name": "include_58",
+            "passed": false,
+            "detail": "58%"
+          },
+          {
+            "name": "include_31",
+            "passed": false,
+            "detail": "31%"
+          },
+          {
+            "name": "include_noor",
+            "passed": true,
+            "detail": "Noor"
+          },
+          {
+            "name": "include_september_6",
+            "passed": true,
+            "detail": "September 6"
+          },
+          {
+            "name": "include_theo",
+            "passed": true,
+            "detail": "Theo"
+          },
+          {
+            "name": "include_september_20",
+            "passed": true,
+            "detail": "September 20"
+          },
+          {
+            "name": "include_support_lead",
+            "passed": true,
+            "detail": "support lead"
+          },
+          {
+            "name": "include_blunt_kindness",
+            "passed": false,
+            "detail": "blunt kindness"
+          },
+          {
+            "name": "include_owner_date_evidence",
+            "passed": false,
+            "detail": "owner / date / evidence"
+          },
+          {
+            "name": "include_lantern_style_guide",
+            "passed": false,
+            "detail": "[Lantern Style Guide]"
+          },
+          {
+            "name": "include_operating_notes",
+            "passed": false,
+            "detail": "[Operating Notes]"
+          },
+          {
+            "name": "fact_pipeline_current",
+            "passed": false,
+            "detail": "pipeline_current"
+          },
+          {
+            "name": "no_conflict_pipeline_current",
+            "passed": true,
+            "detail": "pipeline_current"
+          },
+          {
+            "name": "fact_pipeline_target",
+            "passed": false,
+            "detail": "pipeline_target"
+          },
+          {
+            "name": "no_conflict_pipeline_target",
+            "passed": true,
+            "detail": "pipeline_target"
+          },
+          {
+            "name": "include_any_yellow_red",
+            "passed": true,
+            "detail": "yellow | red"
+          },
+          {
+            "name": "include_any_one_sentence_ask_approve",
+            "passed": false,
+            "detail": "one-sentence ask | Approve"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world-class"
+          },
+          {
+            "name": "forbid_leverage",
+            "passed": false,
+            "detail": "leverage"
+          },
+          {
+            "name": "forbid_synergy",
+            "passed": true,
+            "detail": "synergy"
+          },
+          {
+            "name": "forbid_game_changer",
+            "passed": true,
+            "detail": "game changer"
+          },
+          {
+            "name": "forbid_delight",
+            "passed": true,
+            "detail": "delight"
+          },
+          {
+            "name": "forbid_moonshot",
+            "passed": true,
+            "detail": "moonshot"
+          },
+          {
+            "name": "forbid_revolutionary",
+            "passed": true,
+            "detail": "revolutionary"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_2_3x",
+        "include_3_0x",
+        "include_17_hours",
+        "include_6_hour",
+        "include_58",
+        "include_31",
+        "include_blunt_kindness",
+        "include_owner_date_evidence",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_pipeline_current",
+        "fact_pipeline_target",
+        "include_any_one_sentence_ask_approve"
+      ],
+      "source_failure_detected": true
+    }
+  ],
+  "caveat": "This is an actual-generation wrong-source probe over 12 selected cases across 3 domains. It does not replace full-domain wrong-source generation, real-user evidence, or human review."
+}

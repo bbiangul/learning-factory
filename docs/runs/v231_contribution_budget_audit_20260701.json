@@ -1,0 +1,192 @@
+{
+  "status": "contribution_budget_verified",
+  "passed": true,
+  "goal": false,
+  "budget": {
+    "budget_type": "non_additive_layer_evidence_budget",
+    "cases": 96,
+    "runs": 9,
+    "base_mean": 0.342,
+    "selected_mean": 1.0,
+    "selected_delta_vs_base": 0.658,
+    "whole_matrix": {
+      "source_rag_mean_delta": 0.403,
+      "source_rag_ratio_vs_selected_delta": 0.612,
+      "tools_mean_delta": 0.51,
+      "tools_ratio_vs_selected_delta": 0.775,
+      "repair_mean_delta_vs_unrepaired": 0.184,
+      "repair_ratio_vs_selected_delta": 0.28,
+      "selection_mean_delta_vs_full": 0.106,
+      "selection_ratio_vs_selected_delta": 0.161,
+      "adapter_only_mean_delta": 0.111,
+      "adapter_tools_mean_delta": -0.003,
+      "adapter_selected_mean_delta": -0.001,
+      "tool_selected_cases": 88,
+      "repair_or_selection_selected_cases": 96,
+      "adapter_selected_cases": 3,
+      "non_additive_ratio_sum": 1.828
+    },
+    "gdp_style_non_tool_slice": {
+      "cases": 24,
+      "source_rag_mean_delta": 0.241,
+      "tools_mean_delta": 0.056,
+      "repair_mean_delta_vs_unrepaired": 0.123,
+      "repair_selection_mean_delta_vs_full": 0.291,
+      "selection_mean_delta_vs_base": 0.645,
+      "adapter_only_mean_delta": -0.008,
+      "adapter_selected_mean_delta": -0.005,
+      "tool_selected_cases": 16,
+      "adapter_selected_cases": 3
+    },
+    "weights": {
+      "shadow_adapter_measurement_cases": 96,
+      "production_adapter_cases": 3,
+      "production_case_fraction": 0.0312,
+      "same_surface_adapter_wins": 3,
+      "adapter_only_non_tool_mean_delta": -0.008,
+      "adapter_only_tool_contract_mean_delta": 0.151,
+      "weights_global_promotion": false
+    }
+  },
+  "user_readout": {
+    "primary_lift_story": "system_learning_not_one_magic_layer",
+    "large_measured_levers": [
+      "source_rag",
+      "tools_execution"
+    ],
+    "finishing_levers": [
+      "repair",
+      "selection"
+    ],
+    "conditional_sparse_lever": "lora_weights",
+    "plain_english": "Most measured lift comes from giving the weak base the right sources, tools, repair, and bounded selection. LoRA/weights were real and sometimes useful, but production used them only for 3 same-surface wins, so the product claim is selective routing rather than global weight learning."
+  },
+  "allowed_claims": [
+    "The contribution budget is non-additive: layer deltas are measured contrasts, not a pie chart.",
+    "Source/RAG and tools are the largest measured whole-matrix levers.",
+    "Repair and selection are downstream finishing levers that make selected outputs production-clean.",
+    "LoRA/weights are a sparse conditional contributor, not the primary source of the selected lift."
+  ],
+  "forbidden_claims": [
+    "The layer ratios add up to 100 percent of the selected lift.",
+    "LoRA/weights are the main source of the 96-case improvement.",
+    "Tool-contract adapter signal is broad GDP-style domain proof."
+  ],
+  "checks": [
+    {
+      "name": "input_audits_passed",
+      "passed": true,
+      "evidence": {
+        "user_contribution_status": "user_contribution_view_verified",
+        "layer_contribution_status": "layer_contribution_decision_verified",
+        "gdp_style_layer_coverage_status": "gdp_style_layer_coverage_verified",
+        "weights_benefit_boundary_status": "weights_benefit_boundary_verified",
+        "completion_status": "core_synthetic_objective_verified_external_open"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "matrix_totals_align",
+      "passed": true,
+      "evidence": {
+        "user": {
+          "runs": 9,
+          "cases": 96,
+          "base_mean": 0.342,
+          "selected_mean": 1.0,
+          "selected_delta_vs_base": 0.658
+        },
+        "layer": {
+          "runs": 9,
+          "cases": 96,
+          "base_mean": 0.342,
+          "selected_mean": 1.0,
+          "selected_delta_vs_base": 0.658
+        },
+        "completion": {
+          "runs": 9,
+          "cases": 96,
+          "base_mean": 0.342,
+          "selected_mean": 1.0,
+          "selected_delta_vs_base": 0.658
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "budget_is_explicitly_non_additive",
+      "passed": true,
+      "evidence": {
+        "budget_type": "non_additive_layer_evidence_budget",
+        "ratio_sum": 1.828,
+        "whole_matrix": {
+          "source_rag_mean_delta": 0.403,
+          "source_rag_ratio_vs_selected_delta": 0.612,
+          "tools_mean_delta": 0.51,
+          "tools_ratio_vs_selected_delta": 0.775,
+          "repair_mean_delta_vs_unrepaired": 0.184,
+          "repair_ratio_vs_selected_delta": 0.28,
+          "selection_mean_delta_vs_full": 0.106,
+          "selection_ratio_vs_selected_delta": 0.161,
+          "adapter_only_mean_delta": 0.111,
+          "adapter_tools_mean_delta": -0.003,
+          "adapter_selected_mean_delta": -0.001,
+          "tool_selected_cases": 88,
+          "repair_or_selection_selected_cases": 96,
+          "adapter_selected_cases": 3,
+          "non_additive_ratio_sum": 1.828
+        }
+      },
+      "caveat": "The ratios overlap by design; they are evidence magnitudes, not additive shares."
+    },
+    {
+      "name": "gdp_style_slice_has_layer_specific_budget",
+      "passed": true,
+      "evidence": {
+        "cases": 24,
+        "source_rag_mean_delta": 0.241,
+        "tools_mean_delta": 0.056,
+        "repair_mean_delta_vs_unrepaired": 0.123,
+        "repair_selection_mean_delta_vs_full": 0.291,
+        "selection_mean_delta_vs_base": 0.645,
+        "adapter_only_mean_delta": -0.008,
+        "adapter_selected_mean_delta": -0.005,
+        "tool_selected_cases": 16,
+        "adapter_selected_cases": 3
+      },
+      "caveat": "This keeps the 24 GDP-style non-tool cases separate from the 72 tool-contract seed cases."
+    },
+    {
+      "name": "weights_reported_as_sparse_conditional_not_primary",
+      "passed": true,
+      "evidence": {
+        "shadow_adapter_measurement_cases": 96,
+        "production_adapter_cases": 3,
+        "production_case_fraction": 0.0312,
+        "same_surface_adapter_wins": 3,
+        "adapter_only_non_tool_mean_delta": -0.008,
+        "adapter_only_tool_contract_mean_delta": 0.151,
+        "weights_global_promotion": false
+      },
+      "caveat": "Weights are reported as sparse production routing plus shadow measurement, not the main lift source."
+    },
+    {
+      "name": "user_readout_matches_budget",
+      "passed": true,
+      "evidence": {
+        "primary_lift_story": "system_learning_not_one_magic_layer",
+        "large_measured_levers": [
+          "source_rag",
+          "tools_execution"
+        ],
+        "finishing_levers": [
+          "repair",
+          "selection"
+        ],
+        "conditional_sparse_lever": "lora_weights",
+        "plain_english": "Most measured lift comes from giving the weak base the right sources, tools, repair, and bounded selection. LoRA/weights were real and sometimes useful, but production used them only for 3 same-surface wins, so the product claim is selective routing rather than global weight learning."
+      },
+      "caveat": ""
+    }
+  ]
+}

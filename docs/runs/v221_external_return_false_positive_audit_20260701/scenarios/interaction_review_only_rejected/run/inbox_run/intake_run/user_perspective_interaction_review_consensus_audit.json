@@ -1,0 +1,351 @@
+{
+  "status": "blind_review_consensus_passed",
+  "passed": true,
+  "goal_requirement_satisfied": true,
+  "criteria": {
+    "min_reviewers": 2,
+    "min_factory_decisive_win_rate": 0.6,
+    "min_decisive_fraction": 0.5,
+    "max_reviewer_decisive_side_fraction": 0.85,
+    "min_review_note_chars": 30,
+    "max_reused_review_note_fraction": 0.85,
+    "require_no_domain_base_advantage": true,
+    "require_no_item_base_advantage": true,
+    "require_human_expert_attestation": true
+  },
+  "expected": {
+    "items": 7,
+    "domains": [
+      "analytics_sql_v1",
+      "architect_studio_v1",
+      "computer_recommendation_learned",
+      "field_ops_v5_adversarial_scanned_pdf_sources",
+      "finance_recon_v1",
+      "founder_comms_v2_augmented_style",
+      "member_benefits_v4_noisy_manual"
+    ]
+  },
+  "reviewers": [
+    "interaction_reviewer_a",
+    "interaction_reviewer_b"
+  ],
+  "reviewer_manifest_reviewers": [
+    "interaction_reviewer_a",
+    "interaction_reviewer_b"
+  ],
+  "review_rows_received": 14,
+  "score_summary": {
+    "n_expected_items": 7,
+    "n_completed_items": 7,
+    "n_review_rows": 14,
+    "missing_item_ids": [],
+    "extra_item_ids": [],
+    "counts": {
+      "factory": 14,
+      "base": 0,
+      "tie": 0,
+      "neither": 0,
+      "missing": 0
+    },
+    "factory_win_rate_decisive": 1.0,
+    "factory_win_rate_all_rows": 1.0,
+    "mean_confidence": 4.0,
+    "by_domain": {
+      "analytics_sql_v1": {
+        "factory": 2
+      },
+      "architect_studio_v1": {
+        "factory": 2
+      },
+      "computer_recommendation_learned": {
+        "factory": 2
+      },
+      "field_ops_v5_adversarial_scanned_pdf_sources": {
+        "factory": 2
+      },
+      "finance_recon_v1": {
+        "factory": 2
+      },
+      "founder_comms_v2_augmented_style": {
+        "factory": 2
+      },
+      "member_benefits_v4_noisy_manual": {
+        "factory": 2
+      }
+    },
+    "scored_rows": [
+      {
+        "item_id": "analytics_sql_v1::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_a",
+        "choice": "A",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "analytics_sql_v1::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_b",
+        "choice": "A",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "architect_studio_v1::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_a",
+        "choice": "B",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "architect_studio_v1::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_b",
+        "choice": "B",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "computer_recommendation_learned::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_a",
+        "choice": "B",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "computer_recommendation_learned::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_b",
+        "choice": "B",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "field_ops_v5_adversarial_scanned_pdf_sources::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_a",
+        "choice": "A",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "field_ops_v5_adversarial_scanned_pdf_sources::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_b",
+        "choice": "A",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "finance_recon_v1::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_a",
+        "choice": "A",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "finance_recon_v1::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_b",
+        "choice": "A",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "founder_comms_v2_augmented_style::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_a",
+        "choice": "A",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "founder_comms_v2_augmented_style::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_b",
+        "choice": "A",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "member_benefits_v4_noisy_manual::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_a",
+        "choice": "B",
+        "winner": "factory",
+        "confidence": 4
+      },
+      {
+        "item_id": "member_benefits_v4_noisy_manual::user_perspective_loop",
+        "reviewer_id": "interaction_reviewer_b",
+        "choice": "B",
+        "winner": "factory",
+        "confidence": 4
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "minimum_reviewer_count",
+      "passed": true,
+      "evidence": {
+        "reviewers": [
+          "interaction_reviewer_a",
+          "interaction_reviewer_b"
+        ],
+        "minimum": 2
+      },
+      "caveat": ""
+    },
+    {
+      "name": "all_reviewers_cover_all_items",
+      "passed": true,
+      "evidence": {
+        "expected_items": 7,
+        "missing_by_reviewer": {}
+      },
+      "caveat": ""
+    },
+    {
+      "name": "reviewer_attestations_present",
+      "passed": true,
+      "evidence": {
+        "missing_reviewer_attestations": [],
+        "duplicate_manifest_reviewer_ids": [],
+        "manifest_reviewers": [
+          "interaction_reviewer_a",
+          "interaction_reviewer_b"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "reviewers_are_human_or_domain_experts",
+      "passed": true,
+      "evidence": {
+        "nonhuman_or_unqualified_reviewers": [],
+        "accepted_reviewer_types": [
+          "domain_expert",
+          "expert",
+          "human_expert"
+        ],
+        "human_requires_domain_expertise": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "reviewers_are_independent_and_blind",
+      "passed": true,
+      "evidence": {
+        "nonindependent_or_unblind_reviewers": [],
+        "required": {
+          "independent": true,
+          "blind_to_answer_key": true,
+          "conflict_of_interest": [
+            "",
+            "n/a",
+            "na",
+            "no",
+            "none"
+          ]
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "reviewer_attestations_are_not_placeholders",
+      "passed": true,
+      "evidence": {
+        "placeholder_reviewer_attestations": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "no_extra_item_ids",
+      "passed": true,
+      "evidence": {
+        "extra_item_ids": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "no_duplicate_reviewer_item_rows",
+      "passed": true,
+      "evidence": {
+        "duplicate_pairs": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "choices_are_complete_and_scoreable",
+      "passed": true,
+      "evidence": {
+        "choice_issues": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "confidence_is_numeric_1_to_5",
+      "passed": true,
+      "evidence": {
+        "confidence_issues": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "review_notes_are_substantive",
+      "passed": true,
+      "evidence": {
+        "review_note_issues": [],
+        "minimum_note_chars": 30
+      },
+      "caveat": "Prevents bare choice rows from satisfying blind review without visible reviewer rationale."
+    },
+    {
+      "name": "review_notes_not_reused_verbatim",
+      "passed": true,
+      "evidence": {
+        "reused_note_issues": [],
+        "maximum_reused_note_fraction": 0.85
+      },
+      "caveat": "Prevents a single boilerplate rationale from being copied across an entire review."
+    },
+    {
+      "name": "reviewers_not_extremely_side_biased",
+      "passed": true,
+      "evidence": {
+        "side_bias_issues": [],
+        "maximum_decisive_side_fraction": 0.85
+      },
+      "caveat": "Prevents a low-effort always-A or always-B review from satisfying blind review even when the answer key is imbalanced."
+    },
+    {
+      "name": "factory_decisive_win_rate_gate",
+      "passed": true,
+      "evidence": {
+        "factory_decisive_win_rate": 1.0,
+        "minimum": 0.6,
+        "decisive_rows": 14
+      },
+      "caveat": "Outcome gate only becomes meaningful after enough completed review rows exist."
+    },
+    {
+      "name": "minimum_decisive_fraction",
+      "passed": true,
+      "evidence": {
+        "decisive_fraction": 1.0,
+        "minimum": 0.5,
+        "decisive_rows": 14,
+        "expected_review_rows": 14
+      },
+      "caveat": ""
+    },
+    {
+      "name": "no_domain_base_advantage",
+      "passed": true,
+      "evidence": {
+        "domain_base_advantages": {}
+      },
+      "caveat": "Prevents a global pass from hiding a domain-specific human preference for the base response."
+    },
+    {
+      "name": "no_item_base_advantage",
+      "passed": true,
+      "evidence": {
+        "item_base_advantages": {}
+      },
+      "caveat": "Prevents a global or domain-level pass from hiding a held-out item where reviewers prefer the base response."
+    }
+  ],
+  "next_action": "Blind human/expert review requirement is satisfied under the configured consensus gate."
+}

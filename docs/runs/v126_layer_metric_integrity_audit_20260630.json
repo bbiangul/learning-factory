@@ -1,0 +1,141 @@
+{
+  "status": "layer_metric_integrity_verified",
+  "passed": true,
+  "summary": {
+    "runs": 9,
+    "cases": 96,
+    "proof_critical_metrics": {
+      "source_rag_vs_base": {
+        "present_cases": 96,
+        "positive_cases": 88,
+        "negative_cases": 4,
+        "zeroish_cases": 4,
+        "mean_delta": 0.403
+      },
+      "tools_vs_base": {
+        "present_cases": 96,
+        "positive_cases": 84,
+        "negative_cases": 2,
+        "zeroish_cases": 10,
+        "mean_delta": 0.51
+      },
+      "adapter_only_vs_base": {
+        "present_cases": 96,
+        "positive_cases": 45,
+        "negative_cases": 13,
+        "zeroish_cases": 38,
+        "mean_delta": 0.111
+      },
+      "adapter_tools_vs_tools": {
+        "present_cases": 96,
+        "positive_cases": 3,
+        "negative_cases": 4,
+        "zeroish_cases": 89,
+        "mean_delta": -0.003
+      },
+      "repair_vs_full": {
+        "present_cases": 96,
+        "positive_cases": 45,
+        "negative_cases": 1,
+        "zeroish_cases": 50,
+        "mean_delta": 0.184
+      },
+      "selected_vs_base": {
+        "present_cases": 96,
+        "positive_cases": 96,
+        "negative_cases": 0,
+        "zeroish_cases": 0,
+        "mean_delta": 0.658
+      },
+      "selected_vs_full": {
+        "present_cases": 96,
+        "positive_cases": 38,
+        "negative_cases": 0,
+        "zeroish_cases": 58,
+        "mean_delta": 0.106
+      },
+      "adapter_selected_vs_selected": {
+        "present_cases": 96,
+        "positive_cases": 0,
+        "negative_cases": 1,
+        "zeroish_cases": 95,
+        "mean_delta": -0.001
+      }
+    },
+    "aggregate_diff_count": 0,
+    "run_diff_count": 0,
+    "denominator_issues": []
+  },
+  "checks": [
+    {
+      "name": "layer_audit_passed_before_integrity_check",
+      "passed": true,
+      "evidence": {
+        "status": "layer_isolation_verified",
+        "passed": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "raw_recompute_layer_audit_passes",
+      "passed": true,
+      "evidence": {
+        "status": "layer_isolation_verified",
+        "failed_checks": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "recomputed_aggregate_matches_recorded_layer_audit",
+      "passed": true,
+      "evidence": {
+        "diff_count": 0,
+        "diffs": []
+      },
+      "caveat": "Guards against stale or hand-edited aggregate metrics."
+    },
+    {
+      "name": "recomputed_runs_match_recorded_layer_audit",
+      "passed": true,
+      "evidence": {
+        "diff_count": 0,
+        "diffs": []
+      },
+      "caveat": "Guards against stale or hand-edited per-run metrics."
+    },
+    {
+      "name": "proof_critical_metrics_have_complete_paired_denominators",
+      "passed": true,
+      "evidence": {
+        "missing_metrics": [],
+        "denominator_issues": [],
+        "required_metrics": [
+          "source_rag_vs_base",
+          "tools_vs_base",
+          "adapter_only_vs_base",
+          "adapter_tools_vs_tools",
+          "repair_vs_full",
+          "selected_vs_base",
+          "selected_vs_full",
+          "adapter_selected_vs_selected"
+        ],
+        "expected_cases": 96
+      },
+      "caveat": "Skill-only is intentionally excluded because tool-contract seed runs do not have a skill-only lane."
+    },
+    {
+      "name": "matrix_and_layer_case_counts_match",
+      "passed": true,
+      "evidence": {
+        "matrix_runs": 9,
+        "layer_runs": 9,
+        "recomputed_runs": 9,
+        "matrix_cases": 96,
+        "layer_cases": 96,
+        "recomputed_cases": 96
+      },
+      "caveat": ""
+    }
+  ],
+  "safe_claim": "Layer-isolation metrics are reproducible from raw records and proof-critical layer deltas use complete paired denominators over the same matrix cases."
+}

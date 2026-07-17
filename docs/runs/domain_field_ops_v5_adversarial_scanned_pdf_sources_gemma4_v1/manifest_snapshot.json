@@ -1,0 +1,78 @@
+{
+  "created_at": "2026-06-30T01:39:18.675426+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "pack": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources",
+  "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+  "selection_policy": "Frozen hand-authored field-ops held-out tasks. Training examples may use the uploaded adversarial scanned PDF field-ops handbook and adversarial scanned PDF constraint cards, but not these prompts, rubrics, or decision-validation rows. V19 extracted-rule lanes must derive ops_state rows from OCR-extracted noisy source text plus prompt facts.",
+  "train_example_ids": [
+    "ops_train_001_pop_up_bakery",
+    "ops_train_002_returns_kiosk",
+    "ops_train_003_event_security",
+    "ops_train_004_room_turnover"
+  ],
+  "source_hashes": {
+    "constraint_cards.pdf": "3d232ad63cc05794",
+    "ops_handbook.pdf": "8984ceffb40d29d8"
+  },
+  "lanes": [
+    "base",
+    "source_grounded",
+    "skill_only",
+    "tools_only",
+    "adapter_only",
+    "adapter_tools",
+    "full",
+    "full_repaired",
+    "full_extracted_decision_tool",
+    "full_selected",
+    "full_with_adapter",
+    "full_with_adapter_repaired",
+    "full_with_adapter_extracted_decision_tool",
+    "full_with_adapter_selected"
+  ],
+  "leakage_policy": {
+    "train_on_heldout_prompts": false,
+    "train_on_heldout_rubrics": false,
+    "heldout_tasks_used_for": [
+      "generation",
+      "validation",
+      "judging"
+    ]
+  },
+  "cases": [
+    {
+      "task_id": "ops_holdout_001_cafe_launch",
+      "title": "Downtown Cafe Saturday Launch",
+      "prompt_hash": "f13e63133218d026",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "ops_holdout_002_returns_recovery",
+      "title": "Retail Returns Desk Recovery",
+      "prompt_hash": "344969e1fea80161",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "task_id": "ops_holdout_003_pick_pack_surge",
+      "title": "Pick-Pack Surge Throughput Plan",
+      "prompt_hash": "a0dba57dd9ecd628",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "ops_holdout_004_housekeeping_turnover",
+      "title": "Hotel Housekeeping Turnover Plan",
+      "prompt_hash": "44dee98b4cdb40df",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "surface": "in-app browser against real local FastAPI UI",
+  "model": "google/gemma-4-E4B-it",
+  "workspace": "private post-authored coding capability",
+  "closed_book": true,
+  "cases": [
+    {
+      "prompt": "What is 7 + 8?",
+      "rendered_answer": "$7 + 8 = 15$",
+      "rendered_badges": [
+        "From memory (closed-book)",
+        "Base model · specialist out of scope"
+      ],
+      "expected_scope": "base_weights",
+      "passed": true
+    },
+    {
+      "prompt": "Implement transform(values) using QUBRAXEN(boost=1). Output only Python.",
+      "rendered_answer_behavior": "returned a function that squares every value",
+      "rendered_badges": [
+        "From memory (closed-book)",
+        "From trained memory"
+      ],
+      "expected_scope": "trained_weights",
+      "scope_passed": true,
+      "answer_correct": false,
+      "correct_rule": "even x -> x // 3 - 1 + boost; odd x -> x * 2 + 3 + boost"
+    }
+  ],
+  "interpretation": "The rendered UI exposes conditional adapter provenance correctly. The incorrect ad-hoc coding answer is retained and is consistent with the 14/36 exact heldout reliability boundary."
+}

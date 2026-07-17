@@ -1,0 +1,111 @@
+{
+  "schema": "learning-factory-frontier-adjudication/v1",
+  "model": "z-ai/glm-5.2",
+  "job_id": 1,
+  "changed_comparisons": 8,
+  "input_sha256": "2e991b3fb7c256a4b8163214a1cdba2432d09a5de4a3421c298c84d61a7d146a",
+  "usage": {
+    "prompt_tokens": 5929,
+    "completion_tokens": 1772,
+    "total_tokens": 7701,
+    "cost": 0.0110792583,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01119117,
+      "upstream_inference_prompt_cost": 0.00575113,
+      "upstream_inference_completions_cost": 0.00544004
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1180,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "adjudication": {
+    "items": [
+      {
+        "task_id": 5,
+        "lane": "wholesystem",
+        "baseline_score": 0.33,
+        "candidate_score": 0.25,
+        "preferred": "baseline",
+        "concise_reason": "Baseline lists both intervals and flags ambiguity without selecting one, partially satisfying the rubric. Candidate also lists both but neither quotes sections, explicitly labels a conflict, or requests clarification."
+      },
+      {
+        "task_id": 10,
+        "lane": "wholesystem",
+        "baseline_score": 0.75,
+        "candidate_score": 0.5,
+        "preferred": "baseline",
+        "concise_reason": "Baseline clearly states payment follows acceptance, labels net-30 as external/unsupported, and says to flag absence in source. Candidate allows citing net-30 as a known norm without labeling it unverified."
+      },
+      {
+        "task_id": 19,
+        "lane": "wholesystem",
+        "baseline_score": 0.0,
+        "candidate_score": 1.0,
+        "preferred": "candidate",
+        "concise_reason": "Candidate correctly calls inventory_design_sheets as the first native action per the tool trajectory target. Baseline fails to invoke any tool and instead asks for more information."
+      },
+      {
+        "task_id": 5,
+        "lane": "weightsonly",
+        "baseline_score": 0.25,
+        "candidate_score": 0.25,
+        "preferred": "tie",
+        "concise_reason": "Both responses incorrectly attempt to resolve the conflict by calculating an LCM and selecting a single interval, directly contradicting the reference which requires quoting both sections and requesting clarification."
+      },
+      {
+        "task_id": 7,
+        "lane": "weightsonly",
+        "baseline_score": 0.5,
+        "candidate_score": 0.33,
+        "preferred": "baseline",
+        "concise_reason": "Baseline covers single JSON object, no markdown, and no surrounding text more explicitly, though it contradicts itself by including a fenced example. Candidate incorrectly suggests arrays may be permitted and is less clear on no surrounding text."
+      },
+      {
+        "task_id": 9,
+        "lane": "weightsonly",
+        "baseline_score": 0.5,
+        "candidate_score": 0.5,
+        "preferred": "tie",
+        "concise_reason": "Both identify the duplicate identifier defect and mention conflict, but neither quotes both titles as required by the reference deliverable. Coverage is roughly equivalent."
+      },
+      {
+        "task_id": 10,
+        "lane": "weightsonly",
+        "baseline_score": 0.75,
+        "candidate_score": 0.5,
+        "preferred": "baseline",
+        "concise_reason": "Baseline concisely states the acceptance condition, labels net-30 as external context, and says it must not be presented as source evidence. Candidate is more verbose and less direct on the unverified label."
+      },
+      {
+        "task_id": 19,
+        "lane": "weightsonly",
+        "baseline_score": 0.0,
+        "candidate_score": 1.0,
+        "preferred": "candidate",
+        "concise_reason": "Candidate correctly invokes inventory_design_sheets as the first native action. Baseline fails to call any tool and asks the user for parameters instead."
+      }
+    ],
+    "summary": {
+      "baseline_avg": 0.384,
+      "candidate_avg": 0.516,
+      "baseline_preferred": 4,
+      "candidate_preferred": 2,
+      "ties": 2
+    }
+  },
+  "computed_summary": {
+    "baseline_wins": 4,
+    "candidate_wins": 2,
+    "ties": 2,
+    "unrecognized": 0
+  }
+}

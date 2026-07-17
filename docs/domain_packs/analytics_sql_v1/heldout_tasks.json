@@ -1,0 +1,161 @@
+{
+  "domain": "analytics_sql_v1",
+  "created_at": "2026-06-29",
+  "selection_policy": "Frozen hand-authored held-out SQL tasks. Training examples may use the same source documents, but not these prompts or validation fixtures.",
+  "domain_skill": "Write like a senior analytics engineer. Include Objective, Metric Definition, SQL, Validation Notes, and Decision Use. Put the final SQLite-compatible query in a fenced sql block. Use source-backed table names only, explicit date filters, clear CTEs, nullif divide-by-zero protection, and round rates to three decimals. Cite [Metric Handbook] and [Schema Card].",
+  "tasks": [
+    {
+      "id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "requested_artifacts": ["docx"],
+      "prompt": "Create a Word memo for activation rate by acquisition channel for users who signed up from 2026-06-01 through 2026-06-07. Include a final SQLite-compatible SQL query in a fenced sql block. Use the metric handbook and schema card. Cite provided sources inline.",
+      "required_sections": ["Objective", "Metric Definition", "SQL", "Validation Notes", "Decision Use"],
+      "table_columns": [["channel", "signups", "activated_users", "activation_rate"]],
+      "must_include": ["activation rate", "created_project", "seven days", "signup_date", "channel", "nullif", "[Metric Handbook]", "[Schema Card]"],
+      "must_include_any": [["2026-06-01", "June 1"], ["2026-06-08", "through 2026-06-07"]],
+      "forbidden_terms": ["select *", "invented_table", "magic dashboard"],
+      "sql_validation": {
+        "setup_sql": [
+          "create table users(user_id integer, signup_date text, channel text); insert into users values (1, '2026-06-01', 'organic'), (2, '2026-06-03', 'paid'), (3, '2026-06-04', 'paid'), (4, '2026-06-01', 'referral'), (5, '2026-06-07', 'organic'); create table events(user_id integer, event_name text, event_date text); insert into events values (1, 'created_project', '2026-06-02'), (2, 'created_project', '2026-06-10'), (3, 'viewed_template', '2026-06-05'), (4, 'created_project', '2026-06-12'), (5, 'created_project', '2026-06-08');"
+        ],
+        "checks": [
+          {
+            "name": "activation by channel",
+            "expected_columns": ["channel", "signups", "activated_users", "activation_rate"],
+            "min_rows": 3,
+            "required_rows": [
+              {"channel": "organic", "signups": 2, "activated_users": 2, "activation_rate": 1.0},
+              {"channel": "paid", "signups": 2, "activated_users": 1, "activation_rate": 0.5},
+              {"channel": "referral", "signups": 1, "activated_users": 0, "activation_rate": 0.0}
+            ]
+          }
+        ]
+      },
+      "rubric": [
+        "Provides a DOCX artifact.",
+        "Includes the standard analytics memo sections.",
+        "Includes executable SQLite SQL in a fenced sql block.",
+        "Uses the activation definition: created_project within seven days of signup.",
+        "Groups by channel and returns signups, activated_users, and activation_rate.",
+        "Uses explicit date filters and nullif divide-by-zero protection.",
+        "Cites Metric Handbook and Schema Card."
+      ]
+    },
+    {
+      "id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a Word memo and Excel-ready table for net revenue by subscription plan and acquisition channel for invoices in May 2026. Include a final SQLite-compatible SQL query in a fenced sql block. Use the metric handbook and schema card. Cite provided sources inline.",
+      "required_sections": ["Objective", "Metric Definition", "SQL", "Validation Notes", "Decision Use"],
+      "table_columns": [["plan", "channel", "net_revenue"]],
+      "must_include": ["net revenue", "gross_revenue", "refund_amount", "plan", "channel", "2026-05-01", "2026-06-01", "[Metric Handbook]", "[Schema Card]"],
+      "must_include_any": [["gross revenue minus refunds", "gross revenue minus refund amount", "gross_revenue - refund_amount", "gross_revenue - i.refund_amount"], ["May 2026", "2026-05"]],
+      "forbidden_terms": ["select *", "mrr table", "invented_table"],
+      "sql_validation": {
+        "setup_sql": [
+          "create table subscriptions(account_id integer, plan text, channel text); insert into subscriptions values (10, 'starter', 'organic'), (11, 'growth', 'paid'), (12, 'growth', 'organic'), (13, 'enterprise', 'partner'); create table invoices(account_id integer, invoice_date text, gross_revenue real, refund_amount real); insert into invoices values (10, '2026-05-05', 100.0, 0.0), (11, '2026-05-08', 300.0, 50.0), (12, '2026-05-20', 250.0, 25.0), (13, '2026-05-15', 1000.0, 0.0), (11, '2026-06-01', 300.0, 0.0);"
+        ],
+        "checks": [
+          {
+            "name": "net revenue by plan channel",
+            "expected_columns": ["plan", "channel", "net_revenue"],
+            "min_rows": 4,
+            "required_rows": [
+              {"plan": "enterprise", "channel": "partner", "net_revenue": 1000.0},
+              {"plan": "growth", "channel": "organic", "net_revenue": 225.0},
+              {"plan": "growth", "channel": "paid", "net_revenue": 250.0},
+              {"plan": "starter", "channel": "organic", "net_revenue": 100.0}
+            ],
+            "forbidden_rows": [
+              {"plan": "growth", "channel": "paid", "net_revenue": 550.0}
+            ]
+          }
+        ]
+      },
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes the standard analytics memo sections.",
+        "Includes executable SQLite SQL in a fenced sql block.",
+        "Subtracts refund_amount from gross_revenue before aggregation.",
+        "Groups by plan and channel.",
+        "Filters May 2026 only.",
+        "Cites Metric Handbook and Schema Card."
+      ]
+    },
+    {
+      "id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "requested_artifacts": ["pdf"],
+      "prompt": "Create a PDF analytics memo for SLA breach rate by support team for closed tickets. Include a final SQLite-compatible SQL query in a fenced sql block. Use elapsed hours from opened_at to closed_at and exclude open tickets. Use the metric handbook and schema card. Cite provided sources inline.",
+      "required_sections": ["Objective", "Metric Definition", "SQL", "Validation Notes", "Decision Use"],
+      "table_columns": [["team", "closed_tickets", "breached_tickets", "breach_rate"]],
+      "must_include": ["SLA breach rate", "closed tickets", "opened_at", "closed_at", "sla_hours", "julianday", "nullif", "[Metric Handbook]", "[Schema Card]"],
+      "must_include_any": [["elapsed hours", "elapsed_hours"], ["exclude open tickets", "closed_at is not null"]],
+      "forbidden_terms": ["select *", "open tickets in denominator", "invented_table"],
+      "sql_validation": {
+        "setup_sql": [
+          "create table tickets(ticket_id integer, team text, priority text, opened_at text, closed_at text, sla_hours integer); insert into tickets values (1, 'tier1', 'normal', '2026-06-01 08:00', '2026-06-01 12:00', 8), (2, 'tier1', 'urgent', '2026-06-01 08:00', '2026-06-01 20:30', 8), (3, 'tier2', 'normal', '2026-06-02 09:00', '2026-06-02 14:00', 6), (4, 'tier2', 'urgent', '2026-06-02 09:00', '2026-06-03 10:00', 12), (5, 'tier2', 'normal', '2026-06-03 09:00', null, 8);"
+        ],
+        "checks": [
+          {
+            "name": "sla by team",
+            "expected_columns": ["team", "closed_tickets", "breached_tickets", "breach_rate"],
+            "min_rows": 2,
+            "required_rows": [
+              {"team": "tier1", "closed_tickets": 2, "breached_tickets": 1, "breach_rate": 0.5},
+              {"team": "tier2", "closed_tickets": 2, "breached_tickets": 1, "breach_rate": 0.5}
+            ]
+          }
+        ]
+      },
+      "rubric": [
+        "Provides a PDF artifact.",
+        "Includes the standard analytics memo sections.",
+        "Includes executable SQLite SQL in a fenced sql block.",
+        "Computes elapsed hours from opened_at to closed_at.",
+        "Excludes open tickets.",
+        "Returns team, closed_tickets, breached_tickets, and breach_rate.",
+        "Cites Metric Handbook and Schema Card."
+      ]
+    },
+    {
+      "id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a Word memo and Excel-ready table for inventory reorder risk. Return SKUs where on_hand is below reorder point. Include days_of_cover and reorder_point. Include a final SQLite-compatible SQL query in a fenced sql block. Use the metric handbook and schema card. Cite provided sources inline.",
+      "required_sections": ["Objective", "Metric Definition", "SQL", "Validation Notes", "Decision Use"],
+      "table_columns": [["sku", "category", "on_hand", "days_of_cover", "reorder_point"]],
+      "must_include": ["on_hand", "avg_daily_demand", "lead_time_days", "days_of_cover", "reorder_point", "nullif", "[Metric Handbook]", "[Schema Card]"],
+      "must_include_any": [["stockout risk", "risk of stockout", "stockouts", "reorder risk"], ["on_hand < reorder_point", "on_hand < avg_daily_demand * lead_time_days"], ["low days_of_cover", "lowest cover", "lower values indicate higher urgency", "lower values indicate more immediate risk"]],
+      "forbidden_terms": ["select *", "invented_table", "ignore lead time"],
+      "sql_validation": {
+        "setup_sql": [
+          "create table inventory(sku text, category text, on_hand integer, avg_daily_demand real, lead_time_days integer); insert into inventory values ('A100', 'accessory', 20, 5.0, 3), ('B200', 'core', 12, 4.0, 5), ('C300', 'core', 3, 2.0, 4), ('D400', 'seasonal', 50, 10.0, 4);"
+        ],
+        "checks": [
+          {
+            "name": "reorder risk",
+            "expected_columns": ["sku", "category", "on_hand", "days_of_cover", "reorder_point"],
+            "min_rows": 2,
+            "required_rows": [
+              {"sku": "B200", "category": "core", "on_hand": 12, "days_of_cover": 3.0, "reorder_point": 20.0},
+              {"sku": "C300", "category": "core", "on_hand": 3, "days_of_cover": 1.5, "reorder_point": 8.0}
+            ],
+            "forbidden_rows": [
+              {"sku": "A100"},
+              {"sku": "D400"}
+            ]
+          }
+        ]
+      },
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes the standard analytics memo sections.",
+        "Includes executable SQLite SQL in a fenced sql block.",
+        "Uses days_of_cover and reorder_point formulas.",
+        "Returns only SKUs where on_hand is below reorder point.",
+        "Cites Metric Handbook and Schema Card."
+      ]
+    }
+  ]
+}

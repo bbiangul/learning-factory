@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T4-TIC-QUALIFICATION",
+  "source_family": "federal_tic_pe390004",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Diferencie requisitos condicionais e independentes; ausência deve permanecer ausência. Use exatamente indices_financeiros, capital_ou_pl_minimo, habilitacao_tecnica_resumo, equipe_chave, certificacoes_exigidas e fontes. Responda só JSON."},
+    {"role":"user","content":"Extraia índices, capital, atestados, equipe e certificações deste recorte TIC."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"LG LC SG CCL patrimônio atestados postos certificações equipe\",\"doc_id\":\"tic-tr\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 3 matches:\n[tic-tr L40-L47 §10.19-10.21 p.54] LG, LC e SG superiores a 1.\n[tic-tr L1-L11 §10.22 p.55] independentemente dos índices: CCL mínimo 16,66% e patrimônio líquido 10% do valor estimado para 12 meses.\n[tic-tr L47-L59 §10.29 p.55] experiência mínima de 1 ano em serviço similar e execução de no mínimo 50% dos postos. O recorte não lista equipe nem certificações."},
+    {"role":"assistant","content":"{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"habilitacao_tecnica_resumo\":\"experiência mínima de 1 ano em serviço similar e execução de no mínimo 50% dos postos\",\"equipe_chave\":\"não encontrada no recorte\",\"certificacoes_exigidas\":[],\"fontes\":{\"financeira\":\"tic-tr §10.19-10.22, p.54-55, L40-L47 e L1-L11\",\"atestados\":\"tic-tr §10.29, p.55, L47-L59\"}}"}
+  ]
+}

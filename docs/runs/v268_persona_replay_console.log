@@ -1,0 +1,27 @@
+[   0.00m] boot           3 personas, one isolated server
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 1126/2076 [00:00<00:00, 11182.61it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9881.66it/s] 
+[   1.77m] check          adaeze_lagos: PASS What discount do customers aged 65 and above get o
+[   1.83m] check          adaeze_lagos: PASS What is the delivery fee for orders within the del
+[   1.86m] check          adaeze_lagos: PASS How far before the expiry date does GraceField Pha
+[   2.51m] check          kenji_kyoto: PASS What is the minimum spend per guest for the privat
+[   2.55m] check          kenji_kyoto: PASS On which dates does the seasonal kaiseki menu chan
+[   2.60m] check          kenji_kyoto: PASS How much is the standard sake pairing surcharge pe
+[   3.49m] check          marisol_gdl: FAIL ¿Cuánto es el depósito para rentar una camioneta o
+[   3.53m] check          marisol_gdl: PASS ¿Qué seguro necesita un conductor de 23 años y cuá
+[   3.69m] check          marisol_gdl: PASS ¿Cuánto es la multa por fumar dentro del auto?
+[   4.03m] isolation      secret leaks across tenants: []
+# v268 Persona Replay (agent-authored, real messy human input)
+
+3 tenants on one isolated server. Checks are the persona's own verifiable questions about their taught rules; scored via pack-scoped chat.
+
+| persona | checks passed | turns |
+|---|---|---|
+| adaeze_lagos | 3/3 | 10 |
+| kenji_kyoto | 3/3 | 9 |
+| marisol_gdl | 2/3 | 9 |
+
+**Total: 8/9 checks passed on realistic messy multilingual input.**
+**Cross-tenant secret leaks (realistic probes): 0 — none**
+
+Isolation (F13 fix) holds under real human phrasing, not just scripted probes.

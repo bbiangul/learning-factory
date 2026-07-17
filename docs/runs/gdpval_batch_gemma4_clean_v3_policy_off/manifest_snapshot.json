@@ -1,0 +1,165 @@
+{
+  "created_at": "2026-06-27T16:53:19.309888+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": true,
+  "selection_rule": "For each preselected occupation, sort text-only tasks by task_id, use the first train_per_occ tasks as sibling training tasks, and use the last heldout_per_occ tasks as held-out evaluation cases.",
+  "train_per_occ": 1,
+  "heldout_per_occ": 2,
+  "occupations": [
+    "Buyers and Purchasing Agents",
+    "Child, Family, and School Social Workers",
+    "Compliance Officers",
+    "News Analysts, Reporters, and Journalists",
+    "Pharmacists",
+    "Recreation Workers",
+    "Registered Nurses"
+  ],
+  "lanes": [
+    "base",
+    "skill_only",
+    "adapter_only",
+    "retrieval_only",
+    "adapter_retrieval",
+    "full"
+  ],
+  "leakage_policy": {
+    "adapter_training_uses_held_out_prompt": false,
+    "adapter_training_uses_held_out_rubric": false,
+    "per_case_prompt_repairs_after_viewing_outputs": false,
+    "held_out_prompt_used_for": [
+      "lane generation",
+      "answer-time retrieval query",
+      "grading"
+    ]
+  },
+  "cases": [
+    {
+      "occupation": "Buyers and Purchasing Agents",
+      "held_out_task_id": "1b1ade2d-f9f6-4a04-baa5-aa15012b53be",
+      "held_out_prompt_hash": "b4a3397af569f281",
+      "held_out_rubric_hash": "1d4d3e88227e04da",
+      "sibling_train_ids": [
+        "15ddd28d-8445-4baa-ac7f-f41372e1344e"
+      ]
+    },
+    {
+      "occupation": "Buyers and Purchasing Agents",
+      "held_out_task_id": "93b336f3-61f3-4287-86d2-87445e1e0f90",
+      "held_out_prompt_hash": "d07bb78bfaba89ef",
+      "held_out_rubric_hash": "c3fd616064f77823",
+      "sibling_train_ids": [
+        "15ddd28d-8445-4baa-ac7f-f41372e1344e"
+      ]
+    },
+    {
+      "occupation": "Child, Family, and School Social Workers",
+      "held_out_task_id": "a74ead3b-f67d-4b1c-9116-f6bb81b29d4f",
+      "held_out_prompt_hash": "4cd01527c7aa807d",
+      "held_out_rubric_hash": "1086919a72acfd91",
+      "sibling_train_ids": [
+        "575f8679-b4c1-47a2-8e96-d570d4ed9269"
+      ]
+    },
+    {
+      "occupation": "Child, Family, and School Social Workers",
+      "held_out_task_id": "bbe0a93b-ebf0-40b0-98dc-8d9243099034",
+      "held_out_prompt_hash": "c3ebd854303295f3",
+      "held_out_rubric_hash": "61761ca2c1d7ff88",
+      "sibling_train_ids": [
+        "575f8679-b4c1-47a2-8e96-d570d4ed9269"
+      ]
+    },
+    {
+      "occupation": "Compliance Officers",
+      "held_out_task_id": "36d567ba-e205-4313-9756-931c6e4691fe",
+      "held_out_prompt_hash": "3d1a01872dd5ca43",
+      "held_out_rubric_hash": "67d9f630097e56c1",
+      "sibling_train_ids": [
+        "2696757c-1f8a-4959-8f0d-f5597b9e70fc"
+      ]
+    },
+    {
+      "occupation": "Compliance Officers",
+      "held_out_task_id": "7bbfcfe9-132d-4194-82bb-d6f29d001b01",
+      "held_out_prompt_hash": "9dd55e1859495454",
+      "held_out_rubric_hash": "3302d6f6c66c7190",
+      "sibling_train_ids": [
+        "2696757c-1f8a-4959-8f0d-f5597b9e70fc"
+      ]
+    },
+    {
+      "occupation": "News Analysts, Reporters, and Journalists",
+      "held_out_task_id": "60221cd0-686e-4a08-985e-d9bb2fa18501",
+      "held_out_prompt_hash": "d430ad2350523c00",
+      "held_out_rubric_hash": "5f8f1afa08e04880",
+      "sibling_train_ids": [
+        "3baa0009-5a60-4ae8-ae99-4955cb328ff3"
+      ]
+    },
+    {
+      "occupation": "News Analysts, Reporters, and Journalists",
+      "held_out_task_id": "ef8719da-18e5-4bfe-b986-399652d77376",
+      "held_out_prompt_hash": "66c16e90754e83f7",
+      "held_out_rubric_hash": "c7b6d210c833acae",
+      "sibling_train_ids": [
+        "3baa0009-5a60-4ae8-ae99-4955cb328ff3"
+      ]
+    },
+    {
+      "occupation": "Pharmacists",
+      "held_out_task_id": "8384083a-c31b-4194-80ba-4d335a444918",
+      "held_out_prompt_hash": "e58d9517cae85069",
+      "held_out_rubric_hash": "ac174e668a5e5e57",
+      "sibling_train_ids": [
+        "045aba2e-4093-42aa-ab7f-159cc538278c"
+      ]
+    },
+    {
+      "occupation": "Pharmacists",
+      "held_out_task_id": "91060ff0-3eb5-4ddf-9edb-f6758b95499e",
+      "held_out_prompt_hash": "bdf053ca12d4380c",
+      "held_out_rubric_hash": "d23a79b57a8af44f",
+      "sibling_train_ids": [
+        "045aba2e-4093-42aa-ab7f-159cc538278c"
+      ]
+    },
+    {
+      "occupation": "Recreation Workers",
+      "held_out_task_id": "403b9234-6299-4b5f-a106-70c1bc11ec4c",
+      "held_out_prompt_hash": "ff1fbb19d343ce07",
+      "held_out_rubric_hash": "d411ceada45d5790",
+      "sibling_train_ids": [
+        "1bff4551-1d54-4e37-b2e0-d5c3f2ea4a45"
+      ]
+    },
+    {
+      "occupation": "Recreation Workers",
+      "held_out_task_id": "650adcb1-ed19-4f88-8117-77640f7b94b6",
+      "held_out_prompt_hash": "2935a92a38b02aa0",
+      "held_out_rubric_hash": "576d36db7120ee7e",
+      "sibling_train_ids": [
+        "1bff4551-1d54-4e37-b2e0-d5c3f2ea4a45"
+      ]
+    },
+    {
+      "occupation": "Registered Nurses",
+      "held_out_task_id": "116e791e-890c-42b1-ba90-1db02e8bfd45",
+      "held_out_prompt_hash": "6ff69520d1ed1d4b",
+      "held_out_rubric_hash": "14584d9d3ebe635b",
+      "sibling_train_ids": [
+        "0ec25916-1b5c-4bfe-93d3-4e103d860f3a"
+      ]
+    },
+    {
+      "occupation": "Registered Nurses",
+      "held_out_task_id": "dd724c67-8118-4b99-ab50-4761af705c3b",
+      "held_out_prompt_hash": "091ae150ca4c0d75",
+      "held_out_rubric_hash": "535632385e409936",
+      "sibling_train_ids": [
+        "0ec25916-1b5c-4bfe-93d3-4e103d860f3a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T4-FUNDEP-ITEMS",
+  "source_family": "fundep_health_materials",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"O rótulo LOTE do portal não cria grupo. Use exatamente modo_adjudicacao, estrutura_disputa, lotes, valor_estimado, regime_execucao e fontes; não invente itens ausentes. Responda apenas JSON."},
+    {"role":"user","content":"Normalize a estrutura de adjudicação e o valor disponível para o LOTE 509806."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"LOTE 509806 menor preço por item valor estimado fornecimento\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 4 matches:\n[fundep-edital L25-L31 §2.1 p.3] Portal: COMPRAS DISPONÍVEIS - LOTE nº 509806.\n[fundep-edital L58-L64 §6.1 p.5] modo fechado e MENOR PREÇO POR ITEM.\n[fundep-edital L11-L15 §6.3-6.4 p.6] cotar itens selecionados; valor unitário para itens de interesse OU todos os itens do Lote.\n[fundep-edital L30-L40 §6 p.28] minuta contém R$ 0,00 como campo-modelo; valores unitários serão os da proposta."},
+    {"role":"assistant","content":"{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"lotes\":[{\"lote_id\":\"509806\",\"item_numeros\":[],\"quantidade\":\"não extraída do recorte\",\"unidade\":\"não extraída do recorte\"}],\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"regime_execucao\":\"fornecimento parcial sob demanda\",\"fontes\":{\"itens\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6.3-6.4 p.6 L11-L15\",\"valor\":\"fundep-edital §6 p.28 L30-L40\"}}"}
+  ]
+}

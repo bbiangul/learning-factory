@@ -1,0 +1,26 @@
+model: /Users/brunobiangulo/.cache/huggingface/hub/models--prism-ml--Bonsai-4B-mlx-1bit/snapshots/3d25c52f7fa171affb188e27796be61be3df52db
+train: true
+fine_tune_type: lora
+optimizer: adamw
+optimizer_config:
+  adamw:
+    weight_decay: 0.0
+data: /Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/bonsai_backbone_screen/probe_data
+seed: 0
+num_layers: 1
+batch_size: 1
+iters: 8
+val_batches: 0
+learning_rate: 1.0e-4
+steps_per_report: 1
+steps_per_eval: 10000000
+adapter_path: /Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/bonsai_backbone_screen/binary_4b_probe_adapter
+save_every: 8
+max_seq_length: 512
+grad_checkpoint: true
+clear_cache_threshold: 0
+mask_prompt: true
+lora_parameters:
+  rank: 4
+  dropout: 0.0
+  scale: 8.0

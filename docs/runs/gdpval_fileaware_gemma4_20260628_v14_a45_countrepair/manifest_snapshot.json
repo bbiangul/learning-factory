@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-06-28T12:15:51.874240+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "manifest_size": 1,
+  "selection_rule": "Explicit task IDs provided by the operator before generation.",
+  "selection_metadata": {
+    "selection_mode": "explicit_task_ids",
+    "requested_n": 1
+  },
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "lane_definitions": {
+    "base": "prompt only; no attachment extracts; no artifact tools",
+    "attachment_only": "prompt plus extracted attachment context; no artifact tools",
+    "attachment_artifact": "prompt plus extracted attachment context plus minimal artifact wrapper/tools",
+    "full_fileaware": "prompt plus extracted attachment context plus generic document skill plus artifact tools"
+  },
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "all lane generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "attachment_only generation",
+      "attachment_artifact generation",
+      "full_fileaware generation"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "Computer and Information Systems Managers",
+      "held_out_task_id": "a45bc83b-22f9-4def-8d89-9c5661b2b86f",
+      "held_out_prompt_hash": "0b7c75e49b8fbbf4",
+      "held_out_rubric_hash": "9a495e09c56c6e7d",
+      "reference_file_names": [
+        "reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+        "reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf"
+      ],
+      "reference_context_hash": "a38a7682629ed27e",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "chars_extracted": 551,
+          "sha16": "02d26107deabdaad"
+        },
+        {
+          "name": "reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "chars_extracted": 81,
+          "sha16": "edf27b88a99b1a70"
+        }
+      ],
+      "requested_artifacts": [
+        "docx",
+        "pdf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-SEBRAE-FINANCE-ATOMIC",
+  "source_family": "sebrae_pe09",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Keep each index and the capital rule literal. Use exactly indices_financeiros, capital_ou_pl_minimo and fontes. JSON only."},
+    {"role":"user","content":"Extract only the financial indices and minimum equity requirement."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"LG SG LC patrimônio líquido 10%\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 1 match:\n[sebrae-edital L21-L45 §6.5 p.6] LG, SG e LC >=1; patrimônio líquido mínimo de 10% do valor estimado de gastos anual."},
+    {"role":"assistant","content":"{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"fontes\":{\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"}
+  ]
+}

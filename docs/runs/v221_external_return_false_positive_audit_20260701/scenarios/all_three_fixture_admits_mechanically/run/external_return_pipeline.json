@@ -1,0 +1,90 @@
+{
+  "status": "external_return_pipeline_goal_complete",
+  "passed": true,
+  "goal_complete": true,
+  "external_evidence_supplied": true,
+  "checks": [
+    {
+      "name": "inbox_ran",
+      "passed": true,
+      "evidence": {
+        "inbox_status": "external_evidence_inbox_admitted_goal_complete",
+        "inbox_goal_complete": true,
+        "receipt_path": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/inbox_run/external_evidence_receipt.json",
+        "intake_path": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/inbox_run/intake_run/external_evidence_intake.json"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "completion_refreshed_from_return_dossier",
+      "passed": true,
+      "evidence": {
+        "completion_status": "learning_factory_goal_complete",
+        "completion_goal_complete": true,
+        "dossier_path": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/inbox_run/intake_run/external_proof_dossier.json",
+        "completion_path": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/completion/learning_factory_completion_audit.json"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "kit_refreshed_or_not_needed",
+      "passed": true,
+      "evidence": {
+        "goal_complete": true,
+        "kit_path": null,
+        "kit_status": null,
+        "kit_goal_complete": null
+      },
+      "caveat": ""
+    },
+    {
+      "name": "goal_completion_follows_completion_audit",
+      "passed": true,
+      "evidence": {
+        "pipeline_goal_complete": true,
+        "completion_goal_complete": true,
+        "completion_external_admission_complete": true
+      },
+      "caveat": ""
+    }
+  ],
+  "child_statuses": {
+    "inbox": {
+      "status": "external_evidence_inbox_admitted_goal_complete",
+      "passed": true,
+      "goal_complete": true
+    },
+    "intake": {
+      "status": "external_evidence_admitted_goal_complete",
+      "passed": true,
+      "goal_complete": true,
+      "external_evidence_supplied": true
+    },
+    "completion": {
+      "status": "learning_factory_goal_complete",
+      "passed": true,
+      "goal_complete": true,
+      "core_synthetic_objective_complete": true,
+      "external_admission_complete": true
+    },
+    "external_evidence_kit": {
+      "status": null,
+      "passed": null,
+      "goal_complete": null
+    }
+  },
+  "artifacts": {
+    "pipeline": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/external_return_pipeline.json",
+    "pipeline_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/external_return_pipeline.md",
+    "inbox": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/inbox_run/external_evidence_inbox_audit.json",
+    "receipt": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/inbox_run/external_evidence_receipt.json",
+    "receipt_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/inbox_run/external_evidence_receipt.md",
+    "intake": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/inbox_run/intake_run/external_evidence_intake.json",
+    "return_dossier": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/inbox_run/intake_run/external_proof_dossier.json",
+    "completion": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/completion/learning_factory_completion_audit.json",
+    "completion_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/all_three_fixture_admits_mechanically/run/completion/learning_factory_completion_audit.md",
+    "external_evidence_kit": null,
+    "external_evidence_field_guide": null
+  },
+  "next_action": "External admission is complete; inspect the completion audit, then mark the goal complete."
+}

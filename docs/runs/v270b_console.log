@@ -1,0 +1,32 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 1182/2076 [00:00<00:00, 11784.55it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10712.19it/s]
+blind first-attempt BEFORE: 0.0
+harvested 0/40 blind-correct programs
+Traceback (most recent call last):
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/config.py", line 317, in _get_peft_type
+    config_file = hf_hub_download(
+                  ^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 84, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 132, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'docs/runs/v270b_self_correct_matched_20260704/adapter'. Use `repo_type` argument if needed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/brunobiangulo/projects/selflearning/scripts/self_correct_matched.py", line 132, in <module>
+    main()
+  File "/Users/brunobiangulo/projects/selflearning/scripts/self_correct_matched.py", line 121, in main
+    llm.set_adapter(str(OUT / "adapter"))
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/llm/gateway.py", line 136, in set_adapter
+    self._set_adapter_locked(path)
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/llm/gateway.py", line 149, in _set_adapter_locked
+    self.model = PeftModel.from_pretrained(self._base, path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/peft_model.py", line 473, in from_pretrained
+    config = PEFT_TYPE_TO_CONFIG_MAPPING[PeftConfig._get_peft_type(model_id, **hf_kwargs)].from_pretrained(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/config.py", line 323, in _get_peft_type
+    raise ValueError(f"Can't find '{CONFIG_NAME}' at '{model_id}'")
+ValueError: Can't find 'adapter_config.json' at 'docs/runs/v270b_self_correct_matched_20260704/adapter'

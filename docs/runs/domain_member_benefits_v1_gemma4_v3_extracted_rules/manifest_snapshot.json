@@ -1,0 +1,89 @@
+{
+  "created_at": "2026-06-29T18:04:13.396243+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "pack": "docs/domain_packs/member_benefits_v1",
+  "domain": "member_benefits_v1",
+  "selection_policy": "Frozen hand-authored held-out benefit claim tasks. Training examples may use the same policy cards, but not these prompts, case IDs, or validation rows.",
+  "train_example_ids": [
+    "benefits_train_001_travel",
+    "benefits_train_002_device",
+    "benefits_train_003_care",
+    "benefits_train_004_learning"
+  ],
+  "source_hashes": {
+    "benefits_handbook.md": "857ce27a04120933",
+    "policy_cards.md": "3d7eb488692bbea5"
+  },
+  "lanes": [
+    "base",
+    "source_grounded",
+    "skill_only",
+    "tools_only",
+    "adapter_only",
+    "adapter_tools",
+    "full",
+    "full_repaired",
+    "full_extracted_decision_tool",
+    "full_selected",
+    "full_with_adapter",
+    "full_with_adapter_repaired",
+    "full_with_adapter_extracted_decision_tool",
+    "full_with_adapter_selected"
+  ],
+  "leakage_policy": {
+    "train_on_heldout_prompts": false,
+    "train_on_heldout_rubrics": false,
+    "heldout_tasks_used_for": [
+      "generation",
+      "validation",
+      "judging"
+    ]
+  },
+  "cases": [
+    {
+      "task_id": "benefits_holdout_001_travel_delay",
+      "title": "Travel Delay Batch",
+      "prompt_hash": "f31f690c9287d737",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "benefits_holdout_002_device_repair",
+      "title": "Device Repair Batch",
+      "prompt_hash": "7b4c0246eb1a7a7e",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "task_id": "benefits_holdout_003_caregiver_backup",
+      "title": "Caregiver Backup Batch",
+      "prompt_hash": "478889765e0b610f",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "benefits_holdout_004_learning_stipend",
+      "title": "Learning Stipend Batch",
+      "prompt_hash": "896ad3fc1e005064",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    }
+  ],
+  "rule_extraction_policy": {
+    "uses_handauth_decision_tool": false,
+    "sources": [
+      "policy_cards.md",
+      "heldout prompt case facts"
+    ],
+    "lane_names": [
+      "full_extracted_decision_tool",
+      "full_with_adapter_extracted_decision_tool"
+    ]
+  }
+}

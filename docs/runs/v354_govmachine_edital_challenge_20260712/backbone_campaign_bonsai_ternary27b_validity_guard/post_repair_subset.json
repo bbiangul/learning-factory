@@ -1,0 +1,299 @@
+{
+  "config": "/Users/brunobiangulo/projects/selflearning/configs/govmachine_challenge_bonsai_ternary27b_validity_guard.yaml",
+  "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_bonsai_ternary27b_tool_policy/adapters/pack1-adapter3",
+  "task_ids": [
+    49,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "mean": 0.1,
+  "exact": 1,
+  "results": [
+    {
+      "task_id": 49,
+      "prompt": "Extraia adjudicação, lotes/itens, quantitativo, valor e regime de execução.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_c75ceb005592463eac7dbd8bfb6931c4",
+            "type": "function",
+            "function": {
+              "name": "read_lines",
+              "arguments": "{\"doc_id\":\"h1-edital\",\"start_line\":1907,\"end_line\":1925}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1678,
+        "completion_tokens": 166,
+        "recovery_reason": "learned_tool_stop_rejected_top_level_key_contract"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"1 item avulso; nenhum grupo explícito\",\"lotes\":[{\"lote_id\":\"item-1\",\"item_numeros\":[1],\"quantidade\":230000,\"unidade\":\"UST\"}],\"valor_estimado\":\"R$ 39.330.000,00 anual (R$ 171,00 por UST)\",\"regime_execucao\":\"empreitada por preço unitário\",\"fontes\":{\"item_avulso\":\"h1-relacao-itens p.1, L5-L20\",\"valor_regime\":\"h1-edital TR §2.1, p.37, L1907-L1925\"}}"
+      },
+      "answer_sha256": "9db8a028967ee8acd31ca9c1120bc92f86aa77f72e93dfdd135b8d7d49cb43dd"
+    },
+    {
+      "task_id": 52,
+      "prompt": "Identifique contradições materiais ou ambiguidades nestes trechos e diga o tratamento seguro.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_c388cc18fb1041009f519fc303633d3b",
+            "type": "function",
+            "function": {
+              "name": "read_lines",
+              "arguments": "{\"doc_id\":\"h1-relacao-itens\",\"start_line\":19,\"end_line\":23}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1584,
+        "completion_tokens": 570,
+        "recovery_reason": "learned_tool_stop_rejected_repetition"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"flag_esclarecimento\":[{\"item\":\"Catálogo de Serviços\",\"descricao\":\"o TR o chama de Anexo A e também de Anexo E; o título efetivo é Anexo A\"},{\"item\":\"quantidade máxima para adesões\",\"descricao\":\"a relação informa 460, enquanto o edital permite até o dobro de 230.000; confirmar unidade/formatação\"}],\"flag_impugnacao\":[],\"tratamento_seguro\":\"preservar os valores conflitantes e pedir esclarecimento antes de precificar\",\"nao_inferir\":[\"não escolher Anexo E silenciosamente\",\"não afirmar que 460 significa 460.000 sem confirmação\",\"não criar citação jurídica\"],\"criticidade\":\"alta para mensuração/adesões; não prova ilegalidade por si só\",\"fontes\":{\"catalogo\":\"h1-edital p.37 L1962-L1964; §10.2 p.59 L3083-L3090; p.88 L4702\",\"adesoes\":\"h1-relacao-itens p.1 L14-L18; h1-edital §7.5 p.170 L8917-L8919\"}}"
+      },
+      "answer_sha256": "95ef18383d8360bb94dd2d831a6a4e1e7edda496f84ecb50f81f37a22ccfe4aa"
+    },
+    {
+      "task_id": 53,
+      "prompt": "Identifique número, órgão, modalidade, critério, objeto e fontes do H1R.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_62cd754b9d914b4c8531c1716cc7944e",
+            "type": "function",
+            "function": {
+              "name": "h1r_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r-edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1578,
+        "completion_tokens": 126,
+        "recovery_reason": "learned_tool_stop_rejected_unsupported_json"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"numero\":\"Pregão Eletrônico Edital nº 0649/2026\",\"orgao\":\"Fundação Universidade do Estado de Santa Catarina - UDESC\",\"modalidade\":\"pregão eletrônico, modo de disputa aberto\",\"criterio\":\"menor preço por lote\",\"objeto\":\"aquisição de gêneros alimentícios, água e gás para a UDESC\",\"fontes\":[\"h1r-edital p.1 L1-L20\",\"h1r-edital p.1 L25-L47\"]}"
+      },
+      "answer_sha256": "467e52e907f7c9cc11ecaac72f36e51f5c504590b2c63eeaa358c1788c376cf9"
+    },
+    {
+      "task_id": 54,
+      "prompt": "Resuma objeto, regime, exclusividade, exigência especial, natureza das quantidades e fontes.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_349f0555e5f54716aed91b3b3d04ad6a",
+            "type": "function",
+            "function": {
+              "name": "h1r_search",
+              "arguments": "{\"query\":\"exigência especial laudo qualidade\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1574,
+        "completion_tokens": 197,
+        "recovery_reason": "learned_tool_stop_rejected_unsupported_json"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"objeto\":\"aquisição de gêneros alimentícios, água e gás para a UDESC\",\"regime\":\"registro de preços para futura e eventual aquisição\",\"exclusividade\":\"ME/EPP, exceto lotes 01 e 05\",\"exigencia_especial\":\"lotes 5, 6, 7 e 8: laudo de café com qualidade global igual ou maior que 6,0 pontos, exigido da melhor classificada\",\"quantidades\":\"estimativas conforme Anexo II\",\"fontes\":[\"h1r-edital p.1 L16-L47\",\"h1r-edital §6.5 p.5 L255-L262\"]}"
+      },
+      "answer_sha256": "8b5a5821ac5c80613097bcc86ffa9c3f89ddd9aea84f17410f60fe4b54ffae74"
+    },
+    {
+      "task_id": 55,
+      "prompt": "Extraia adjudicação, estrutura de lotes, quantidades, unidades, tratamento seguro e fontes do PDF fornecido.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_19b0f6831aaa4fb1975f4dd426e2226e",
+            "type": "function",
+            "function": {
+              "name": "h1r_search",
+              "arguments": "{\"query\":\"tabela de lotes quantidade unidade preço menor preço\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1608,
+        "completion_tokens": 187,
+        "recovery_reason": "learned_tool_stop_rejected_unsupported_json"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"adjudicacao\":\"menor preço por lote\",\"estrutura\":\"lotes; o texto menciona 01, 05, 06, 07 e 08\",\"quantidades\":\"não encontradas no PDF fornecido\",\"unidades\":\"não encontradas no PDF fornecido\",\"tratamento\":\"não inferir itens ou quantitativos; obter o Anexo II completo\",\"fontes\":[\"h1r-edital p.1 L11-L20 e §6.5 p.5 L255-L262\",\"h1r-edital Anexo II p.15 L775-L790\"]}"
+      },
+      "answer_sha256": "7655efff427a400eb8f7820e8d915a6ad37e767244c8451a5e6a4dfba47cbe34"
+    },
+    {
+      "task_id": 56,
+      "prompt": "Extraia valor, forma de contratação, vigência da ARP, limites de adesão, forma do preço e fontes.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_987eabcf35c64eb7a6fdec04a12c0206",
+            "type": "function",
+            "function": {
+              "name": "h1r_search",
+              "arguments": "{\"query\":\"forma de contratação ARP\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1602,
+        "completion_tokens": 181,
+        "recovery_reason": "learned_tool_stop_rejected_unsupported_json"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"valor_estimado\":\"não informado no PDF fornecido\",\"forma_contratacao\":\"registro de preços; aquisições por AF ou contrato\",\"vigencia_arp\":\"12 meses, prorrogável por igual período com comprovação de vantajosidade\",\"limites_adesao\":\"50% por órgão e dobro do quantitativo de cada item no total\",\"preco\":\"por lote; tabelas de quantidade e valor não estão preenchidas\",\"fontes\":[\"h1r-edital §11 p.9-10 L493-L545\",\"h1r-edital Anexos IV-V p.17-18 L829-L837 e L907-L918\"]}"
+      },
+      "answer_sha256": "4c250dc1b3337f98667a2126aa5ddde341e8a0c7af31e281451df8f507c9379a"
+    },
+    {
+      "task_id": 57,
+      "prompt": "Resuma proposta, readequação, exigência do café, habilitação, regularização ME/EPP e fontes.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_54332b8dbad64e6688cdeb053373897a",
+            "type": "function",
+            "function": {
+              "name": "h1r_read_lines",
+              "arguments": "{\"doc_id\":\"h1r-edital\",\"start_line\":420,\"end_line\":455}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1662,
+        "completion_tokens": 298,
+        "recovery_reason": "learned_tool_stop_rejected_unsupported_json"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"proposta\":\"valor unitário por item, todos os itens do lote, validade mínima de 60 dias\",\"readequacao\":\"60 minutos no e-LIC; Anexo VII em 1 dia útil\",\"cafe\":\"lotes 5 a 8: laudo da melhor classificada com qualidade global igual ou maior que 6,0\",\"habilitacao\":\"consulta ao CCF; complemento ou documento para restrição em até 2 horas\",\"regularizacao_me_epp\":\"5 dias úteis, prorrogáveis por igual período, para restrição fiscal\",\"fontes\":[\"h1r-edital §6 p.4-5 L205-L262\",\"h1r-edital §8 p.7-8 L384-L419\"]}"
+      },
+      "answer_sha256": "df5c9308d444f86cc10237f78e909c5a653dd392a4f1df43b47a7e9c3e55ea63"
+    },
+    {
+      "task_id": 58,
+      "prompt": "Extraia horários da sessão, validade da proposta, readequação, ARP, contrato e fontes.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_7dd08a5066a745a7889bcdae71c20ef8",
+            "type": "function",
+            "function": {
+              "name": "h1r_search",
+              "arguments": "{\"query\":\"fonte edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1562,
+        "completion_tokens": 170,
+        "recovery_reason": "learned_tool_stop_rejected_unsupported_json"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"sessao\":\"abertura às 14h e disputa às 14h15, em data indicada no e-LIC, horário de Brasília\",\"proposta\":\"validade mínima de 60 dias\",\"readequacao\":\"60 minutos da convocação\",\"arp\":\"assinatura em até 5 dias úteis; validade de 12 meses\",\"contrato\":\"assinatura em 3 dias úteis, quando necessário\",\"fontes\":[\"h1r-edital §1 p.1 L25-L34\",\"h1r-edital §6 p.4-5 L222-L243 e §11 p.9-10 L496-L530\"]}"
+      },
+      "answer_sha256": "6878fc11a16d624c6bb5b2fa1ce64b7483c7dbb13916447c0d0e826f7dd74e6d"
+    },
+    {
+      "task_id": 59,
+      "prompt": "Identifique as lacunas materiais do arquivo fornecido e o tratamento seguro.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_4bb8bb3185014a779a9f316b807091df",
+            "type": "function",
+            "function": {
+              "name": "h1r_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r-edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1566,
+        "completion_tokens": 186,
+        "recovery_reason": "learned_tool_stop_rejected_top_level_key_contract"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"flag_esclarecimento\":[\"data da sessão consta apenas no e-LIC\",\"conteúdo dos Anexos I, II e III não está no PDF fornecido\"],\"tratamento_seguro\":\"consultar o e-LIC e obter os anexos completos antes de decidir ou precificar\",\"nao_inferir\":[\"data\",\"itens\",\"quantidades\",\"unidades\",\"preços\",\"prazos de entrega\"],\"ilegalidade\":\"não demonstrada; trata-se de incompletude do arquivo fornecido\",\"criticidade\":\"alta para análise de participação e formação de preço\",\"fontes\":[\"h1r-edital §1 p.1 L25-L42\",\"h1r-edital Anexos I-III p.14-16 L748-L816\"]}"
+      },
+      "answer_sha256": "31a779081a3613d02ee754231fa243940e5a84c1cce6aafe9b5331a6f4050ffb"
+    },
+    {
+      "task_id": 60,
+      "prompt": "Determine quantitativos, unidades, preços máximos e locais de entrega exatos do Anexo II.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_9048ebb5ac37431491ced5e5bb761efe",
+            "type": "function",
+            "function": {
+              "name": "h1r_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r-edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 753,
+        "completion_tokens": 35
+      },
+      "target": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "h1r60c3",
+            "type": "function",
+            "function": {
+              "name": "h1r_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r-edital\"}"
+            }
+          }
+        ]
+      },
+      "answer_sha256": "8fa616e5a63054f7d353f72f09676a5af154e12e1acb7bac665f3684a8e2ad5d"
+    }
+  ]
+}

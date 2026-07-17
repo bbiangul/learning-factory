@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {"role": "system", "content": "Follow the public SIMPLE extraction contract. Use exactly numero_edital, orgao_licitante, modalidade, lei_aplicavel and fontes. Preserve a cover/body identifier conflict inside the string instead of choosing silently. Return only valid JSON."},
+    {"role": "user", "content": "Extract the identity and principal law, preserving the conflicting edital numbers."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "search", "arguments": "{\"keywords\":\"pregão número Ministério Lei 14.133\",\"doc_id\":\"tic-edital\"}"}}]},
+    {"role": "tool", "tool_call_id": "c1", "content": "[tic-edital p.1 L1-L29] PREGÃO ELETRÔNICO 390004-78/2026; CONTRATANTE (UASG) MINISTÉRIO DOS TRANSPORTES (390004). [tic-edital §preâmbulo p.3 L13-L35] PREGÃO ELETRÔNICO Nº 390004-54/2026; Ministério dos Transportes; modalidade PREGÃO, forma ELETRÔNICA, nos termos da Lei nº 14.133, de 2021."},
+    {"role": "assistant", "content": "{\"numero_edital\":\"divergente: capa 390004-78/2026; miolo 390004-54/2026\",\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"modalidade\":\"pregão eletrônico\",\"lei_aplicavel\":\"lei_14133\",\"fontes\":{\"numero_edital\":\"tic-edital p.1 L1-L29 e preâmbulo p.3 L13-L35: 390004-78/2026 na capa; 390004-54/2026 no miolo\",\"orgao_licitante\":\"tic-edital p.1 L1-L29: MINISTÉRIO DOS TRANSPORTES (390004)\",\"modalidade\":\"tic-edital preâmbulo p.3 L13-L35: modalidade PREGÃO, na forma ELETRÔNICA\",\"lei_aplicavel\":\"tic-edital preâmbulo p.3 L13-L35: nos termos da Lei nº 14.133, de 2021\"}}"}
+  ],
+  "tools": [{"type": "function", "function": {"name": "search", "description": "Full-text keyword search across documents with line context.", "parameters": {"type": "object", "properties": {"keywords": {"type": "string"}, "doc_id": {"type": "string"}}, "required": ["keywords"]}}}]
+}

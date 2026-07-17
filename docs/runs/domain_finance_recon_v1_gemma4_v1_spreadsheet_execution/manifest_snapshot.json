@@ -1,0 +1,81 @@
+{
+  "created_at": "2026-06-30T10:50:47.918937+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "pack": "docs/domain_packs/finance_recon_v1",
+  "domain": "finance_recon_v1",
+  "selection_policy": "Frozen hand-authored held-out finance reconciliation tasks. Training examples may use sibling finance examples, but not these prompts, case IDs, validation rows, or workbook fixtures.",
+  "train_example_ids": [
+    "finance_train_001_ap_match",
+    "finance_train_002_accrual",
+    "finance_train_003_expense",
+    "finance_train_004_cash_app"
+  ],
+  "source_hashes": {
+    "reconciliation_rules.md": "44a6b39e2ca48fe5"
+  },
+  "lanes": [
+    "base",
+    "source_grounded",
+    "tools_only",
+    "adapter_only",
+    "adapter_tools",
+    "full",
+    "full_repaired",
+    "full_constrained_repaired",
+    "full_decision_tool",
+    "full_selected",
+    "full_with_adapter",
+    "full_with_adapter_repaired",
+    "full_with_adapter_constrained_repaired",
+    "full_with_adapter_decision_tool",
+    "full_with_adapter_selected",
+    "production_selected"
+  ],
+  "leakage_policy": {
+    "train_on_heldout_prompts": false,
+    "train_on_heldout_rubrics": false,
+    "heldout_tasks_used_for": [
+      "generation",
+      "validation",
+      "judging"
+    ]
+  },
+  "cases": [
+    {
+      "task_id": "finance_holdout_001_ap_three_way_match",
+      "title": "AP Three-Way Match Batch",
+      "prompt_hash": "ad5d2b370411f5d1",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "finance_holdout_002_accrual_cutoff",
+      "title": "June Accrual Cutoff Batch",
+      "prompt_hash": "06b68382d74a569c",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "finance_holdout_003_expense_exceptions",
+      "title": "Expense Exceptions Batch",
+      "prompt_hash": "b13624200c66e4a9",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "finance_holdout_004_cash_application",
+      "title": "Cash Application Batch",
+      "prompt_hash": "bb4ba0d0d050fbc6",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    }
+  ]
+}

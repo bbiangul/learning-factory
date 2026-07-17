@@ -1,0 +1,1232 @@
+{
+  "status": "gdp_style_eval_cases_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "matrix_runs": 9,
+    "matrix_cases": 96,
+    "non_tool_runs": 6,
+    "non_tool_cases": 24,
+    "tool_contract_runs_skipped": 3,
+    "tool_contract_cases_skipped": 72,
+    "families": [
+      "analytics_sql",
+      "architecture_design",
+      "benefits_policy",
+      "field_ops_ocr",
+      "finance_reconciliation",
+      "founder_comms"
+    ],
+    "artifact_types": [
+      "docx",
+      "pdf",
+      "xlsx"
+    ],
+    "source_modalities": [
+      "adversarial_ocr",
+      "markdown_text",
+      "pdf_source",
+      "scanned_pdf_ocr"
+    ],
+    "gdp_style_ready_cases": 24,
+    "open_ended_cases": 8,
+    "executable_cases": 16,
+    "min_prompt_words": 41,
+    "min_rubric_items": 5,
+    "max_base_score": 0.56,
+    "criteria_counts": {
+      "base_is_deliberately_weak": 24,
+      "domain_specific_facts": 24,
+      "frozen_heldout_policy": 24,
+      "negative_constraints": 24,
+      "no_exact_training_overlap": 24,
+      "professional_workflow_prompt": 24,
+      "requested_user_artifact": 24,
+      "rubric_depth": 24,
+      "selected_passed": 24,
+      "selected_validator_surface": 24,
+      "source_grounded": 24,
+      "structured_eval_hooks": 24,
+      "task_schema_present": 24
+    }
+  },
+  "checks": [
+    {
+      "name": "non_tool_case_breadth_is_gdp_style_sized",
+      "passed": true,
+      "evidence": {
+        "non_tool_cases": 24,
+        "min_non_tool_cases": 24,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ],
+        "min_non_tool_families": 6
+      },
+      "caveat": ""
+    },
+    {
+      "name": "case_level_gdp_style_criteria_pass",
+      "passed": true,
+      "evidence": {
+        "ready_cases": 24,
+        "cases": 24,
+        "failures": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "mixed_open_ended_and_executable_work",
+      "passed": true,
+      "evidence": {
+        "open_ended_cases": 8,
+        "min_open_ended_cases": 8,
+        "executable_cases": 16,
+        "min_executable_cases": 16,
+        "executable_category_counts": {
+          "sql_execution": 4,
+          "decision_execution": 12,
+          "spreadsheet_execution": 4
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "artifact_and_source_breadth_match_work_sample_claim",
+      "passed": true,
+      "evidence": {
+        "artifact_types": [
+          "docx",
+          "pdf",
+          "xlsx"
+        ],
+        "min_artifact_types": 3,
+        "source_modalities": [
+          "adversarial_ocr",
+          "markdown_text",
+          "pdf_source",
+          "scanned_pdf_ocr"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "weak_base_and_clean_selected_are_visible_per_case",
+      "passed": true,
+      "evidence": {
+        "max_base_score": 0.56,
+        "max_allowed_base_score": 0.6,
+        "selected_ready_cases": 24,
+        "cases": 24
+      },
+      "caveat": ""
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "pack": "docs/domain_packs/architect_studio_v1",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "gdp_style_ready": 4,
+      "artifact_types": [
+        "docx",
+        "pdf",
+        "xlsx"
+      ],
+      "executable_cases": 0
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "pack": "docs/domain_packs/analytics_sql_v1",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "gdp_style_ready": 4,
+      "artifact_types": [
+        "docx",
+        "pdf",
+        "xlsx"
+      ],
+      "executable_cases": 4
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "pack": "docs/domain_packs/member_benefits_v4_noisy_manual",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "gdp_style_ready": 4,
+      "artifact_types": [
+        "docx",
+        "pdf",
+        "xlsx"
+      ],
+      "executable_cases": 4
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "pack": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources",
+      "cases": 4,
+      "source_modalities": [
+        "adversarial_ocr",
+        "pdf_source",
+        "scanned_pdf_ocr"
+      ],
+      "gdp_style_ready": 4,
+      "artifact_types": [
+        "docx",
+        "pdf",
+        "xlsx"
+      ],
+      "executable_cases": 4
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "gdp_style_ready": 4,
+      "artifact_types": [
+        "docx",
+        "pdf"
+      ],
+      "executable_cases": 0
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "pack": "docs/domain_packs/finance_recon_v1",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "gdp_style_ready": 4,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "executable_cases": 4
+    }
+  ],
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_001_rowhouse_annex",
+      "title": "Rowhouse Arts Annex Concept Memo",
+      "selected_lane": "production_selected",
+      "prompt_words": 66,
+      "rubric_items": 8,
+      "artifact_types": [
+        "pdf"
+      ],
+      "selected_check_count": 32,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [],
+      "base_score": 0.242,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_002_micro_clinic",
+      "title": "Riverside Micro-Clinic Feasibility Memo",
+      "selected_lane": "production_selected",
+      "prompt_words": 70,
+      "rubric_items": 8,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 33,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [],
+      "base_score": 0.382,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_003_warehouse_coworking",
+      "title": "Warehouse Coworking Conversion Constraint Matrix",
+      "selected_lane": "production_selected",
+      "prompt_words": 71,
+      "rubric_items": 8,
+      "artifact_types": [
+        "docx"
+      ],
+      "selected_check_count": 24,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [],
+      "base_score": 0.56,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_004_youth_library",
+      "title": "Youth Library Wing Client Presentation",
+      "selected_lane": "production_selected",
+      "prompt_words": 65,
+      "rubric_items": 8,
+      "artifact_types": [
+        "pdf"
+      ],
+      "selected_check_count": 33,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [],
+      "base_score": 0.455,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "selected_lane": "production_selected",
+      "prompt_words": 41,
+      "rubric_items": 7,
+      "artifact_types": [
+        "docx"
+      ],
+      "selected_check_count": 27,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "executable_categories": [
+        "sql_execution"
+      ],
+      "base_score": 0.357,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "selected_lane": "production_selected",
+      "prompt_words": 43,
+      "rubric_items": 7,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 31,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "executable_categories": [
+        "sql_execution"
+      ],
+      "base_score": 0.391,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "selected_lane": "production_selected",
+      "prompt_words": 48,
+      "rubric_items": 7,
+      "artifact_types": [
+        "pdf"
+      ],
+      "selected_check_count": 27,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "executable_categories": [
+        "sql_execution"
+      ],
+      "base_score": 0.364,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "selected_lane": "production_selected",
+      "prompt_words": 45,
+      "rubric_items": 6,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 30,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "executable_categories": [
+        "sql_execution"
+      ],
+      "base_score": 0.292,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_001_travel_delay",
+      "title": "Travel Delay Batch",
+      "selected_lane": "full_selected",
+      "prompt_words": 64,
+      "rubric_items": 6,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 35,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution"
+      ],
+      "base_score": 0.31,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_002_device_repair",
+      "title": "Device Repair Batch",
+      "selected_lane": "full_selected",
+      "prompt_words": 72,
+      "rubric_items": 6,
+      "artifact_types": [
+        "pdf"
+      ],
+      "selected_check_count": 35,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution"
+      ],
+      "base_score": 0.367,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_003_caregiver_backup",
+      "title": "Caregiver Backup Batch",
+      "selected_lane": "full_selected",
+      "prompt_words": 64,
+      "rubric_items": 6,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 37,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution"
+      ],
+      "base_score": 0.312,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_004_learning_stipend",
+      "title": "Learning Stipend Batch",
+      "selected_lane": "full_selected",
+      "prompt_words": 72,
+      "rubric_items": 6,
+      "artifact_types": [
+        "pdf"
+      ],
+      "selected_check_count": 38,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution"
+      ],
+      "base_score": 0.281,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_001_cafe_launch",
+      "title": "Downtown Cafe Saturday Launch",
+      "selected_lane": "full_selected",
+      "prompt_words": 54,
+      "rubric_items": 8,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 43,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution"
+      ],
+      "base_score": 0.308,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_002_returns_recovery",
+      "title": "Retail Returns Desk Recovery",
+      "selected_lane": "full_selected",
+      "prompt_words": 52,
+      "rubric_items": 7,
+      "artifact_types": [
+        "pdf"
+      ],
+      "selected_check_count": 41,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution"
+      ],
+      "base_score": 0.243,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_003_pick_pack_surge",
+      "title": "Pick-Pack Surge Throughput Plan",
+      "selected_lane": "full_selected",
+      "prompt_words": 52,
+      "rubric_items": 7,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 42,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution"
+      ],
+      "base_score": 0.289,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_004_housekeeping_turnover",
+      "title": "Hotel Housekeeping Turnover Plan",
+      "selected_lane": "full_selected",
+      "prompt_words": 50,
+      "rubric_items": 7,
+      "artifact_types": [
+        "pdf"
+      ],
+      "selected_check_count": 41,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution"
+      ],
+      "base_score": 0.243,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_001_churn_spike",
+      "title": "Churn Spike Board Brief",
+      "selected_lane": "production_selected",
+      "prompt_words": 57,
+      "rubric_items": 8,
+      "artifact_types": [
+        "docx"
+      ],
+      "selected_check_count": 34,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [],
+      "base_score": 0.441,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_002_pricing_pilot",
+      "title": "Enterprise Pilot Pricing Brief",
+      "selected_lane": "production_selected",
+      "prompt_words": 58,
+      "rubric_items": 8,
+      "artifact_types": [
+        "pdf"
+      ],
+      "selected_check_count": 35,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [],
+      "base_score": 0.528,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_003_mobile_reliability",
+      "title": "Mobile Reliability Customer Update",
+      "selected_lane": "production_selected",
+      "prompt_words": 53,
+      "rubric_items": 8,
+      "artifact_types": [
+        "docx"
+      ],
+      "selected_check_count": 41,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [],
+      "base_score": 0.415,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_004_hiring_tradeoff",
+      "title": "Hiring Tradeoff Operating Brief",
+      "selected_lane": "production_selected",
+      "prompt_words": 65,
+      "rubric_items": 8,
+      "artifact_types": [
+        "docx"
+      ],
+      "selected_check_count": 36,
+      "selected_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_categories": [],
+      "base_score": 0.556,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_001_ap_three_way_match",
+      "title": "AP Three-Way Match Batch",
+      "selected_lane": "production_selected",
+      "prompt_words": 60,
+      "rubric_items": 6,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 43,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "spreadsheet_execution",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution",
+        "spreadsheet_execution"
+      ],
+      "base_score": 0.267,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_002_accrual_cutoff",
+      "title": "June Accrual Cutoff Batch",
+      "selected_lane": "production_selected",
+      "prompt_words": 53,
+      "rubric_items": 6,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 43,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "spreadsheet_execution",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution",
+        "spreadsheet_execution"
+      ],
+      "base_score": 0.321,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_003_expense_exceptions",
+      "title": "Expense Exceptions Batch",
+      "selected_lane": "production_selected",
+      "prompt_words": 58,
+      "rubric_items": 6,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 44,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "spreadsheet_execution",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution",
+        "spreadsheet_execution"
+      ],
+      "base_score": 0.276,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_004_cash_application",
+      "title": "Cash Application Batch",
+      "selected_lane": "production_selected",
+      "prompt_words": 74,
+      "rubric_items": 5,
+      "artifact_types": [
+        "docx",
+        "xlsx"
+      ],
+      "selected_check_count": 43,
+      "selected_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "spreadsheet_execution",
+        "structure"
+      ],
+      "executable_categories": [
+        "decision_execution",
+        "spreadsheet_execution"
+      ],
+      "base_score": 0.31,
+      "base_passed": false,
+      "criteria": {
+        "task_schema_present": true,
+        "frozen_heldout_policy": true,
+        "no_exact_training_overlap": true,
+        "professional_workflow_prompt": true,
+        "requested_user_artifact": true,
+        "source_grounded": true,
+        "rubric_depth": true,
+        "structured_eval_hooks": true,
+        "domain_specific_facts": true,
+        "negative_constraints": true,
+        "selected_validator_surface": true,
+        "selected_passed": true,
+        "base_is_deliberately_weak": true
+      },
+      "gdp_style_ready": true
+    }
+  ],
+  "skipped_tool_contract_runs": [
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard"
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard"
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard"
+    }
+  ],
+  "caveat": "This verifies GDP-style structure of local/synthetic held-out domain work samples. It does not replace external GDPval, real-user material, or blind human/domain review."
+}

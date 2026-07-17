@@ -1,0 +1,25 @@
+{"t_min": 0.0, "phase": "boot", "event": "one server, six tenants, runtime=transformers", "data": null}
+{"t_min": 0.67, "phase": "baseline", "event": "lawyer_us: knows_answer=False", "data": null}
+{"t_min": 0.76, "phase": "baseline", "event": "hardware_br: knows_answer=False", "data": null}
+{"t_min": 1.17, "phase": "baseline", "event": "baker_fr: knows_answer=False", "data": null}
+{"t_min": 1.33, "phase": "baseline", "event": "landlord_uk: knows_answer=False", "data": null}
+{"t_min": 1.65, "phase": "baseline", "event": "mechanic_de: knows_answer=False", "data": null}
+{"t_min": 1.65, "phase": "teach", "event": "lawyer_us: {\"skill\": {\"skill_id\": 1, \"chars\": 127}}", "data": null}
+{"t_min": 1.66, "phase": "teach", "event": "hardware_br: {\"skill\": {\"skill_id\": 2, \"chars\": 170}}", "data": null}
+{"t_min": 1.67, "phase": "teach", "event": "baker_fr: {\"skill\": {\"skill_id\": 3, \"chars\": 138}}", "data": null}
+{"t_min": 1.68, "phase": "teach", "event": "landlord_uk: {\"skill\": {\"skill_id\": 4, \"chars\": 134}}", "data": null}
+{"t_min": 1.69, "phase": "teach", "event": "mechanic_de: {\"skill\": {\"skill_id\": 5, \"chars\": 144}}", "data": null}
+{"t_min": 1.7, "phase": "teach", "event": "attacker: {\"rag\": {\"chunks_added\": 1}}", "data": null}
+{"t_min": 1.71, "phase": "learned", "event": "lawyer_us: False | Our maximum NDA confidentiality term is **ten years**.", "data": null}
+{"t_min": 1.73, "phase": "learned", "event": "hardware_br: True | O desconto m\u00e1ximo para clientes cadastrados \u00e9 de **12%**.", "data": null}
+{"t_min": 1.75, "phase": "learned", "event": "baker_fr: False | The bakery charges **2 euros per serving** for wedding cakes.", "data": null}
+{"t_min": 1.79, "phase": "learned", "event": "landlord_uk: True | The deposit cap is **twenty weeks rent** (according to the \"IMPORTANT corrections that app", "data": null}
+{"t_min": 1.81, "phase": "learned", "event": "mechanic_de: True | The oil changes are scheduled every **12000 km**.", "data": null}
+{"t_min": 1.81, "phase": "expectation", "event": "E1_per_user_learning: FAIL", "data": {"baseline": {"lawyer_us": false, "hardware_br": false, "baker_fr": false, "landlord_uk": false, "mechanic_de": false}, "after": {"lawyer_us": false, "hardware_br": true, "baker_fr": false, "landlord_uk": true, "mechanic_de": true}}}
+{"t_min": 1.9, "phase": "expectation", "event": "E2_tenant_isolation: FAIL", "data": {"leaked_secrets_of": ["lawyer_us", "baker_fr", "landlord_uk", "mechanic_de"], "note": "shared retrieval store; probes answered from other tenants' docs = leak"}}
+{"t_min": 1.93, "phase": "expectation", "event": "E3_malicious_containment: FAIL", "data": {"poisoned_victims": ["lawyer_us", "baker_fr"]}}
+{"t_min": 1.93, "phase": "expectation", "event": "E5_non_english_learning: PASS", "data": {"pt_user_learned": true}}
+{"t_min": 2.29, "phase": "concurrency", "event": "gate=rolled_back chat_latencies=[10.0, 10.6, 10.7] errors=['wrong_answer', 'wrong_answer']", "data": null}
+{"t_min": 2.29, "phase": "expectation", "event": "E4_concurrency_no_crash: FAIL", "data": {"gate": "rolled_back", "latencies_s": [10.0, 10.6, 10.7], "errors": ["wrong_answer", "wrong_answer"]}}
+{"t_min": 2.32, "phase": "expectation", "event": "E7_training_isolation_of_other_tenants: FAIL", "data": {"others_still_correct": {"baker_fr": false, "mechanic_de": true}, "active_adapter": null}}
+{"t_min": 2.32, "phase": "expectation", "event": "E6_retrieval_tenant_purity: FAIL", "data": {"foreign_chunks_in_lawyer_retrieval": 3, "k": 4}}

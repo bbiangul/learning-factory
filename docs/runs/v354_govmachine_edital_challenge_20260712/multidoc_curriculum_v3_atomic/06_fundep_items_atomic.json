@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-FUNDEP-ITEMS-ATOMIC",
+  "source_family": "fundep_health_materials",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"A portal LOTE label does not create group adjudication. Use exactly modo_adjudicacao, estrutura_disputa, valor_estimado and fontes. JSON only."},
+    {"role":"user","content":"Normalize adjudication and the apparent zero value for portal LOTE 509806."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"LOTE 509806 preço por item R$ 0,00\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 3 matches:\n[fundep-edital L25-L31 §2.1 p.3] Portal: LOTE nº 509806.\n[fundep-edital L58-L64 §6.1 p.5] MENOR PREÇO POR ITEM.\n[fundep-edital L30-L40 §6 p.28] minuta contém R$ 0,00 como campo-modelo."},
+    {"role":"assistant","content":"{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"fontes\":{\"itens_valor\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6 p.28 L30-L40\"}}"}
+  ]
+}

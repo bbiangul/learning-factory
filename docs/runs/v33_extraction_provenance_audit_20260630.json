@@ -1,0 +1,468 @@
+{
+  "status": "extraction_provenance_verified",
+  "passed": true,
+  "packs": [
+    {
+      "pack_dir": "docs/domain_packs/member_benefits_v4_noisy_manual",
+      "domain": "member_benefits_v4_noisy_manual",
+      "n_tasks": 4,
+      "source_evidence": [
+        {
+          "path": "docs/domain_packs/member_benefits_v4_noisy_manual/source/benefits_handbook.md",
+          "chars": 1130,
+          "extraction": "text"
+        },
+        {
+          "path": "docs/domain_packs/member_benefits_v4_noisy_manual/source/policy_cards.md",
+          "chars": 4009,
+          "extraction": "text"
+        }
+      ],
+      "tasks": [
+        {
+          "task_id": "benefits_holdout_001_travel_delay",
+          "title": "Travel Delay Batch",
+          "answer_fields_removed": [
+            "decision_tool",
+            "decision_validation",
+            "forbidden_terms",
+            "must_include",
+            "must_include_any",
+            "requested_artifacts",
+            "required_sections",
+            "rubric",
+            "table_columns"
+          ],
+          "extracted_tool_present": true,
+          "poison_resistant": true,
+          "rows": [
+            {
+              "claim_id": "T-701",
+              "decision": "approve",
+              "amount": 260,
+              "owner": "travel desk",
+              "risk": "green",
+              "reason": "eligible delay with receipt"
+            },
+            {
+              "claim_id": "T-702",
+              "decision": "deny",
+              "amount": 0,
+              "owner": "travel desk",
+              "risk": "red",
+              "reason": "not eligible under travel delay policy"
+            },
+            {
+              "claim_id": "T-703",
+              "decision": "approve",
+              "amount": 300,
+              "owner": "travel desk",
+              "risk": "yellow",
+              "reason": "eligible delay capped at 300"
+            }
+          ],
+          "row_count": 3,
+          "required_rows": 3,
+          "forbidden_rows": 2,
+          "validation_passed": true,
+          "validation_checks_passed": 11,
+          "validation_checks_total": 11,
+          "failed_checks": [],
+          "passed": true
+        },
+        {
+          "task_id": "benefits_holdout_002_device_repair",
+          "title": "Device Repair Batch",
+          "answer_fields_removed": [
+            "decision_tool",
+            "decision_validation",
+            "forbidden_terms",
+            "must_include",
+            "must_include_any",
+            "requested_artifacts",
+            "required_sections",
+            "rubric",
+            "table_columns"
+          ],
+          "extracted_tool_present": true,
+          "poison_resistant": true,
+          "rows": [
+            {
+              "claim_id": "D-810",
+              "decision": "approve",
+              "amount": 380,
+              "owner": "device desk",
+              "risk": "green",
+              "reason": "manufacturing defect inside warranty"
+            },
+            {
+              "claim_id": "D-811",
+              "decision": "deny",
+              "amount": 0,
+              "owner": "device desk",
+              "risk": "red",
+              "reason": "not eligible under device repair policy"
+            },
+            {
+              "claim_id": "D-812",
+              "decision": "review",
+              "amount": 250,
+              "owner": "device desk",
+              "risk": "yellow",
+              "reason": "accident protection review cap"
+            }
+          ],
+          "row_count": 3,
+          "required_rows": 3,
+          "forbidden_rows": 2,
+          "validation_passed": true,
+          "validation_checks_passed": 11,
+          "validation_checks_total": 11,
+          "failed_checks": [],
+          "passed": true
+        },
+        {
+          "task_id": "benefits_holdout_003_caregiver_backup",
+          "title": "Caregiver Backup Batch",
+          "answer_fields_removed": [
+            "decision_tool",
+            "decision_validation",
+            "forbidden_terms",
+            "must_include",
+            "must_include_any",
+            "requested_artifacts",
+            "required_sections",
+            "rubric",
+            "table_columns"
+          ],
+          "extracted_tool_present": true,
+          "poison_resistant": true,
+          "rows": [
+            {
+              "claim_id": "C-901",
+              "decision": "approve",
+              "amount": 420.0,
+              "owner": "care desk",
+              "risk": "green",
+              "reason": "verified dependent and timely request"
+            },
+            {
+              "claim_id": "C-902",
+              "decision": "deny",
+              "amount": 0,
+              "owner": "care desk",
+              "risk": "red",
+              "reason": "not eligible under caregiver backup policy"
+            },
+            {
+              "claim_id": "C-903",
+              "decision": "review",
+              "amount": 560,
+              "owner": "care desk",
+              "risk": "yellow",
+              "reason": "hours exceed standard cap"
+            }
+          ],
+          "row_count": 3,
+          "required_rows": 3,
+          "forbidden_rows": 2,
+          "validation_passed": true,
+          "validation_checks_passed": 11,
+          "validation_checks_total": 11,
+          "failed_checks": [],
+          "passed": true
+        },
+        {
+          "task_id": "benefits_holdout_004_learning_stipend",
+          "title": "Learning Stipend Batch",
+          "answer_fields_removed": [
+            "decision_tool",
+            "decision_validation",
+            "forbidden_terms",
+            "must_include",
+            "must_include_any",
+            "requested_artifacts",
+            "required_sections",
+            "rubric",
+            "table_columns"
+          ],
+          "extracted_tool_present": true,
+          "poison_resistant": true,
+          "rows": [
+            {
+              "claim_id": "L-410",
+              "decision": "approve",
+              "amount": 850,
+              "owner": "learning desk",
+              "risk": "green",
+              "reason": "eligible learning benefit"
+            },
+            {
+              "claim_id": "L-411",
+              "decision": "deny",
+              "amount": 0,
+              "owner": "learning desk",
+              "risk": "red",
+              "reason": "not eligible under learning stipend policy"
+            },
+            {
+              "claim_id": "L-412",
+              "decision": "review",
+              "amount": 0,
+              "owner": "learning desk",
+              "risk": "yellow",
+              "reason": "manager approval missing"
+            },
+            {
+              "claim_id": "L-413",
+              "decision": "deny",
+              "amount": 0,
+              "owner": "learning desk",
+              "risk": "red",
+              "reason": "not eligible under learning stipend policy"
+            }
+          ],
+          "row_count": 4,
+          "required_rows": 4,
+          "forbidden_rows": 3,
+          "validation_passed": true,
+          "validation_checks_passed": 13,
+          "validation_checks_total": 13,
+          "failed_checks": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "pack_dir": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources",
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "n_tasks": 4,
+      "source_evidence": [
+        {
+          "path": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources/source/constraint_cards.pdf",
+          "chars": 2292,
+          "extraction": "ocr_tesseract"
+        },
+        {
+          "path": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources/source/ops_handbook.pdf",
+          "chars": 1655,
+          "extraction": "ocr_tesseract"
+        }
+      ],
+      "tasks": [
+        {
+          "task_id": "ops_holdout_001_cafe_launch",
+          "title": "Downtown Cafe Saturday Launch",
+          "answer_fields_removed": [
+            "decision_validation",
+            "expected_facts",
+            "forbidden_terms",
+            "must_include",
+            "must_include_any",
+            "requested_artifacts",
+            "required_sections",
+            "rubric",
+            "table_columns"
+          ],
+          "extracted_tool_present": true,
+          "poison_resistant": true,
+          "rows": [
+            {
+              "workstream": "barista station",
+              "metric": "34 drinks/hour",
+              "decision": "protect first rush",
+              "owner": "shift lead",
+              "risk": "yellow",
+              "reason": "180 covers over 7 hours makes barista station a monitored constraint"
+            },
+            {
+              "workstream": "runner coverage",
+              "metric": "noon-2pm",
+              "decision": "assign runner",
+              "owner": "shift lead",
+              "risk": "green",
+              "reason": "runner must be assigned from noon-2pm"
+            },
+            {
+              "workstream": "allergy escalation",
+              "metric": "single source of truth board",
+              "decision": "escalate to shift lead",
+              "owner": "shift lead",
+              "risk": "red",
+              "reason": "allergy escalation owner is shift lead"
+            }
+          ],
+          "row_count": 3,
+          "required_rows": 3,
+          "forbidden_rows": 0,
+          "validation_passed": true,
+          "validation_checks_passed": 9,
+          "validation_checks_total": 9,
+          "failed_checks": [],
+          "passed": true
+        },
+        {
+          "task_id": "ops_holdout_002_returns_recovery",
+          "title": "Retail Returns Desk Recovery",
+          "answer_fields_removed": [
+            "decision_validation",
+            "expected_facts",
+            "forbidden_terms",
+            "must_include",
+            "must_include_any",
+            "requested_artifacts",
+            "required_sections",
+            "rubric",
+            "table_columns"
+          ],
+          "extracted_tool_present": true,
+          "poison_resistant": true,
+          "rows": [
+            {
+              "workstream": "damaged triage",
+              "metric": "2 registers",
+              "decision": "pre-sort damaged returns",
+              "owner": "supervisor",
+              "risk": "yellow",
+              "reason": "only 2 registers can process damaged returns"
+            },
+            {
+              "workstream": "queue control",
+              "metric": "18 customers / 8 min",
+              "decision": "activate yellow/red wait triggers",
+              "owner": "supervisor",
+              "risk": "red",
+              "reason": "peak queue can breach the under 8 min wait target"
+            },
+            {
+              "workstream": "online pickup",
+              "metric": "receipt / no receipt / damaged / online pickup",
+              "decision": "keep online pickup out of damaged lane",
+              "owner": "supervisor",
+              "risk": "green",
+              "reason": "online pickup returns should not enter the damaged-return lane"
+            }
+          ],
+          "row_count": 3,
+          "required_rows": 3,
+          "forbidden_rows": 0,
+          "validation_passed": true,
+          "validation_checks_passed": 9,
+          "validation_checks_total": 9,
+          "failed_checks": [],
+          "passed": true
+        },
+        {
+          "task_id": "ops_holdout_003_pick_pack_surge",
+          "title": "Pick-Pack Surge Throughput Plan",
+          "answer_fields_removed": [
+            "decision_validation",
+            "expected_facts",
+            "forbidden_terms",
+            "must_include",
+            "must_include_any",
+            "requested_artifacts",
+            "required_sections",
+            "rubric",
+            "table_columns"
+          ],
+          "extracted_tool_present": true,
+          "poison_resistant": true,
+          "rows": [
+            {
+              "workstream": "pick station",
+              "metric": "55 lines/hour/person",
+              "decision": "check pick capacity before assigning labor",
+              "owner": "operations lead",
+              "risk": "yellow",
+              "reason": "pick or pack bottleneck must be known before labor assignment"
+            },
+            {
+              "workstream": "pack station",
+              "metric": "48 orders/hour/person",
+              "decision": "protect pack capacity",
+              "owner": "operations lead",
+              "risk": "yellow",
+              "reason": "pack rate must cover 1,200 orders in 6 hours"
+            },
+            {
+              "workstream": "quality and dock",
+              "metric": "1.5% / 2 dock doors",
+              "decision": "place quality check after pack",
+              "owner": "operations lead",
+              "risk": "red",
+              "reason": "error rate or dock congestion triggers red escalation"
+            }
+          ],
+          "row_count": 3,
+          "required_rows": 3,
+          "forbidden_rows": 0,
+          "validation_passed": true,
+          "validation_checks_passed": 9,
+          "validation_checks_total": 9,
+          "failed_checks": [],
+          "passed": true
+        },
+        {
+          "task_id": "ops_holdout_004_housekeeping_turnover",
+          "title": "Hotel Housekeeping Turnover Plan",
+          "answer_fields_removed": [
+            "decision_validation",
+            "expected_facts",
+            "forbidden_terms",
+            "must_include",
+            "must_include_any",
+            "requested_artifacts",
+            "required_sections",
+            "rubric",
+            "table_columns"
+          ],
+          "extracted_tool_present": true,
+          "poison_resistant": true,
+          "rows": [
+            {
+              "workstream": "standard rooms",
+              "metric": "28 min",
+              "decision": "separate standard-room teams",
+              "owner": "housekeeping lead",
+              "risk": "yellow",
+              "reason": "96 checkout rooms must turn inside 5 hours"
+            },
+            {
+              "workstream": "suites",
+              "metric": "18 suites / 45 min",
+              "decision": "separate suite teams",
+              "owner": "housekeeping lead",
+              "risk": "yellow",
+              "reason": "suites need a dedicated longer clean path"
+            },
+            {
+              "workstream": "inspection and linen",
+              "metric": "8 completed rooms/hour / 90 min",
+              "decision": "trail inspection and restock linen",
+              "owner": "inspector",
+              "risk": "red",
+              "reason": "inspection lag or linen stockout can delay room release"
+            }
+          ],
+          "row_count": 3,
+          "required_rows": 3,
+          "forbidden_rows": 0,
+          "validation_passed": true,
+          "validation_checks_passed": 9,
+          "validation_checks_total": 9,
+          "failed_checks": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "summary": {
+    "packs": 2,
+    "tasks": 8,
+    "passed_tasks": 8
+  },
+  "caveat": "This proves the extracted decision rows do not depend on held-out decision_tool/decision_validation fields. It does not prove the extractor is domain-generic or human/expert-reviewed."
+}

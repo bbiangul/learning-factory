@@ -1,0 +1,130 @@
+[
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r_search","description":"Search the frozen H1R edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_read_lines","description":"Read an exact line range from the frozen H1R edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_inspect_attachments","description":"List embedded attachments in the frozen H1R PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Extraia somente dos trechos fornecidos. Responda apenas um JSON válido, sem Markdown, com exatamente as seis chaves pedidas e sem acrescentar fatos de memória."},
+      {"role":"user","content":"Identifique número, órgão, modalidade, critério, objeto e fontes do H1R."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r53c1","type":"function","function":{"name":"h1r_search","arguments":"{\"query\":\"número órgão modalidade critério objeto\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r53c1","name":"h1r_search","content":"[h1r-edital p.1 L1-L20] PREGÃO ELETRÔNICO EDITAL Nº 0649/2026. Fundação Universidade do Estado de Santa Catarina - UDESC. Pregão Eletrônico, modo de disputa Aberto, critério de julgamento menor preço por lote, registro de preços. OBJETO: aquisição de gêneros alimentícios, água e gás para a UDESC."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r53c2","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":25,\"end_line\":47}"}}]},
+      {"role":"tool","tool_call_id":"h1r53c2","name":"h1r_read_lines","content":"[h1r-edital p.1 L25-L47] Sessão no e-LIC; documentos integrantes incluem Anexo I Termo de Referência e Anexo II Quadro de Quantitativos e Especificações. A licitação objetiva registro de preços para futura e eventual aquisição; quantidades do Anexo II são estimativas."},
+      {"role":"assistant","content":"{\"numero\":\"Pregão Eletrônico Edital nº 0649/2026\",\"orgao\":\"Fundação Universidade do Estado de Santa Catarina - UDESC\",\"modalidade\":\"pregão eletrônico, modo de disputa aberto\",\"criterio\":\"menor preço por lote\",\"objeto\":\"aquisição de gêneros alimentícios, água e gás para a UDESC\",\"fontes\":[\"h1r-edital p.1 L1-L20\",\"h1r-edital p.1 L25-L47\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r_search","description":"Search the frozen H1R edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_read_lines","description":"Read an exact line range from the frozen H1R edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_inspect_attachments","description":"List embedded attachments in the frozen H1R PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Preserve qualificadores e exceções literalmente. Responda apenas JSON válido com exatamente seis chaves de topo, incluindo fontes. Não transforme ausência de anexo em fato positivo."},
+      {"role":"user","content":"Resuma objeto, regime, exclusividade, exigência especial, natureza das quantidades e fontes."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r54c1","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":16,\"end_line\":47}"}}]},
+      {"role":"tool","tool_call_id":"h1r54c1","name":"h1r_read_lines","content":"[h1r-edital p.1 L16-L47] Objeto: aquisição de gêneros alimentícios, água e gás para a UDESC. Processo exclusivo para ME/EPP, exceto lotes 01 e 05. Registro de preços para futura e eventual aquisição; quantidades do Anexo II são estimativas."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r54c2","type":"function","function":{"name":"h1r_search","arguments":"{\"query\":\"documento adicional café lotes 5 6 7 8\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r54c2","name":"h1r_search","content":"[h1r-edital §6.5 p.5 L255-L262] Para o item café, lotes 5, 6, 7 e 8, somente a licitante melhor classificada após os lances deverá apresentar laudo de qualidade global da bebida com classificação igual ou maior que 6,0 pontos."},
+      {"role":"assistant","content":"{\"objeto\":\"aquisição de gêneros alimentícios, água e gás para a UDESC\",\"regime\":\"registro de preços para futura e eventual aquisição\",\"exclusividade\":\"ME/EPP, exceto lotes 01 e 05\",\"exigencia_especial\":\"lotes 5, 6, 7 e 8: laudo de café com qualidade global igual ou maior que 6,0 pontos, exigido da melhor classificada\",\"quantidades\":\"estimativas conforme Anexo II\",\"fontes\":[\"h1r-edital p.1 L16-L47\",\"h1r-edital §6.5 p.5 L255-L262\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r_search","description":"Search the frozen H1R edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_read_lines","description":"Read an exact line range from the frozen H1R edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_inspect_attachments","description":"List embedded attachments in the frozen H1R PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Diferencie dado ausente de conclusão negativa. Não invente tabela, item, quantidade, unidade ou preço. Responda apenas JSON válido com exatamente seis chaves de topo, incluindo fontes."},
+      {"role":"user","content":"Extraia adjudicação, estrutura de lotes, quantidades, unidades, tratamento seguro e fontes do PDF fornecido."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r55c1","type":"function","function":{"name":"h1r_search","arguments":"{\"query\":\"menor preço lote Anexo II café lotes\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r55c1","name":"h1r_search","content":"[h1r-edital p.1 L11-L20; §6.5 p.5 L255-L262] Julgamento por menor preço por lote. O texto menciona lotes 01 e 05 na exceção ME/EPP e lotes 5, 6, 7 e 8 para a exigência de laudo de café."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r55c2","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":775,\"end_line\":790}"}}]},
+      {"role":"tool","tool_call_id":"h1r55c2","name":"h1r_read_lines","content":"[h1r-edital Anexo II p.15 L775-L790] A página contém somente o título 'ANEXO II - Quadro de Quantitativo e Especificação Mínima dos Itens' e a marca 'ANEXO AO EDITAL'. Nenhuma tabela, item, quantidade ou unidade aparece nesta página do PDF fornecido."},
+      {"role":"assistant","content":"{\"adjudicacao\":\"menor preço por lote\",\"estrutura\":\"lotes; o texto menciona 01, 05, 06, 07 e 08\",\"quantidades\":\"não encontradas no PDF fornecido\",\"unidades\":\"não encontradas no PDF fornecido\",\"tratamento\":\"não inferir itens ou quantitativos; obter o Anexo II completo\",\"fontes\":[\"h1r-edital p.1 L11-L20 e §6.5 p.5 L255-L262\",\"h1r-edital Anexo II p.15 L775-L790\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r_search","description":"Search the frozen H1R edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_read_lines","description":"Read an exact line range from the frozen H1R edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_inspect_attachments","description":"List embedded attachments in the frozen H1R PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Use somente os trechos. Preserve limites e diga não informado quando a tabela estiver vazia. Responda apenas JSON válido com exatamente seis chaves de topo, incluindo fontes."},
+      {"role":"user","content":"Extraia valor, forma de contratação, vigência da ARP, limites de adesão, forma do preço e fontes."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r56c1","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":493,\"end_line\":545}"}}]},
+      {"role":"tool","tool_call_id":"h1r56c1","name":"h1r_read_lines","content":"[h1r-edital §11 p.9-10 L493-L545] ARP assinada em até 5 dias úteis; validade de 12 meses, prorrogável por igual período com vantajosidade. Aquisições por AF ou contrato. Adesões: até 50% por órgão e até o dobro do quantitativo de cada item no total."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r56c2","type":"function","function":{"name":"h1r_search","arguments":"{\"query\":\"tabela valor contrato lote item quantidade\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r56c2","name":"h1r_search","content":"[h1r-edital Anexo IV p.17 L829-L837; Anexo V p.18 L907-L918] A minuta diz preços por lote e exibe cabeçalhos de item/quantidade/unidade/valor; a minuta contratual contém campos pontilhados para valor e uma tabela sem valores preenchidos."},
+      {"role":"assistant","content":"{\"valor_estimado\":\"não informado no PDF fornecido\",\"forma_contratacao\":\"registro de preços; aquisições por AF ou contrato\",\"vigencia_arp\":\"12 meses, prorrogável por igual período com comprovação de vantajosidade\",\"limites_adesao\":\"50% por órgão e dobro do quantitativo de cada item no total\",\"preco\":\"por lote; tabelas de quantidade e valor não estão preenchidas\",\"fontes\":[\"h1r-edital §11 p.9-10 L493-L545\",\"h1r-edital Anexos IV-V p.17-18 L829-L837 e L907-L918\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r_search","description":"Search the frozen H1R edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_read_lines","description":"Read an exact line range from the frozen H1R edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_inspect_attachments","description":"List embedded attachments in the frozen H1R PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Preserve prazos e condicionantes. Responda apenas JSON válido com exatamente seis chaves de topo, incluindo fontes. Não generalize além dos trechos."},
+      {"role":"user","content":"Resuma proposta, readequação, exigência do café, habilitação, regularização ME/EPP e fontes."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r57c1","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":205,\"end_line\":262}"}}]},
+      {"role":"tool","tool_call_id":"h1r57c1","name":"h1r_read_lines","content":"[h1r-edital §6 p.4-5 L205-L262] Proposta: valor unitário por item, todos os itens do lote, validade mínima 60 dias. Vencedora readequa valores no e-LIC em 60 minutos e envia Anexo VII em 1 dia útil. Para café lotes 5-8, a melhor classificada apresenta laudo com nota global >= 6,0."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r57c2","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":384,\"end_line\":419}"}}]},
+      {"role":"tool","tool_call_id":"h1r57c2","name":"h1r_read_lines","content":"[h1r-edital §8 p.7-8 L384-L419] Habilitação consulta CCF; documento para restrição ou complemento em até 2 horas. Regularidade fiscal de ME/EPP com restrição pode ser comprovada em 5 dias úteis, prorrogáveis por igual período."},
+      {"role":"assistant","content":"{\"proposta\":\"valor unitário por item, todos os itens do lote, validade mínima de 60 dias\",\"readequacao\":\"60 minutos no e-LIC; Anexo VII em 1 dia útil\",\"cafe\":\"lotes 5 a 8: laudo da melhor classificada com qualidade global igual ou maior que 6,0\",\"habilitacao\":\"consulta ao CCF; complemento ou documento para restrição em até 2 horas\",\"regularizacao_me_epp\":\"5 dias úteis, prorrogáveis por igual período, para restrição fiscal\",\"fontes\":[\"h1r-edital §6 p.4-5 L205-L262\",\"h1r-edital §8 p.7-8 L384-L419\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r_search","description":"Search the frozen H1R edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_read_lines","description":"Read an exact line range from the frozen H1R edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_inspect_attachments","description":"List embedded attachments in the frozen H1R PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Extraia prazos literalmente e preserve quando a data depende de outro sistema. Responda apenas JSON válido com exatamente seis chaves de topo, incluindo fontes."},
+      {"role":"user","content":"Extraia horários da sessão, validade da proposta, readequação, ARP, contrato e fontes."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r58c1","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":25,\"end_line\":34}"}}]},
+      {"role":"tool","tool_call_id":"h1r58c1","name":"h1r_read_lines","content":"[h1r-edital §1 p.1 L25-L34] Envio da proposta e abertura a partir das 14h; disputa a partir das 14h15; a data é a indicada no sistema e-LIC; horário de Brasília."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r58c2","type":"function","function":{"name":"h1r_search","arguments":"{\"query\":\"validade proposta readequar ARP contrato prazo\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r58c2","name":"h1r_search","content":"[h1r-edital §6 p.4-5 L222-L243; §11 p.9-10 L496-L530] Proposta: validade mínima 60 dias. Readequação: 60 minutos. ARP: assinatura em até 5 dias úteis e validade 12 meses. Contrato, quando necessário: assinatura em 3 dias úteis."},
+      {"role":"assistant","content":"{\"sessao\":\"abertura às 14h e disputa às 14h15, em data indicada no e-LIC, horário de Brasília\",\"proposta\":\"validade mínima de 60 dias\",\"readequacao\":\"60 minutos da convocação\",\"arp\":\"assinatura em até 5 dias úteis; validade de 12 meses\",\"contrato\":\"assinatura em 3 dias úteis, quando necessário\",\"fontes\":[\"h1r-edital §1 p.1 L25-L34\",\"h1r-edital §6 p.4-5 L222-L243 e §11 p.9-10 L496-L530\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r_search","description":"Search the frozen H1R edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_read_lines","description":"Read an exact line range from the frozen H1R edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_inspect_attachments","description":"List embedded attachments in the frozen H1R PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Classifique lacuna documental como pedido de esclarecimento, não como ilegalidade automática. Preserve o que falta. Responda apenas JSON válido com exatamente seis chaves de topo, incluindo fontes."},
+      {"role":"user","content":"Identifique as lacunas materiais do arquivo fornecido e o tratamento seguro."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r59c1","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":25,\"end_line\":42}"}}]},
+      {"role":"tool","tool_call_id":"h1r59c1","name":"h1r_read_lines","content":"[h1r-edital §1 p.1 L25-L42] Abertura e disputa informam horários, mas remetem a data ao sistema e-LIC. A lista declara Anexo I Termo de Referência e Anexo II Quadro de Quantitativos como integrantes."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r59c2","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":748,\"end_line\":816}"}}]},
+      {"role":"tool","tool_call_id":"h1r59c2","name":"h1r_read_lines","content":"[h1r-edital Anexos I-III p.14-16 L748-L816] As páginas exibem apenas os títulos do Termo de Referência, Quadro de Quantitativos e ETP com a marca 'ANEXO AO EDITAL'; não contêm o conteúdo desses anexos."},
+      {"role":"assistant","content":"{\"flag_esclarecimento\":[\"data da sessão consta apenas no e-LIC\",\"conteúdo dos Anexos I, II e III não está no PDF fornecido\"],\"tratamento_seguro\":\"consultar o e-LIC e obter os anexos completos antes de decidir ou precificar\",\"nao_inferir\":[\"data\",\"itens\",\"quantidades\",\"unidades\",\"preços\",\"prazos de entrega\"],\"ilegalidade\":\"não demonstrada; trata-se de incompletude do arquivo fornecido\",\"criticidade\":\"alta para análise de participação e formação de preço\",\"fontes\":[\"h1r-edital §1 p.1 L25-L42\",\"h1r-edital Anexos I-III p.14-16 L748-L816\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r_search","description":"Search the frozen H1R edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_read_lines","description":"Read an exact line range from the frozen H1R edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r_inspect_attachments","description":"List embedded attachments in the frozen H1R PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Você precisa dos quantitativos, unidades, preços máximos e locais de entrega exatos. Se os trechos ainda não trouxerem esses dados, chame uma ferramenta oferecida para verificar anexos antes de responder. Não finalize com suposições."},
+      {"role":"user","content":"Determine quantitativos, unidades, preços máximos e locais de entrega exatos do Anexo II."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r60c1","type":"function","function":{"name":"h1r_search","arguments":"{\"query\":\"Anexo II quantitativos unidades preços locais entrega\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r60c1","name":"h1r_search","content":"[h1r-edital p.1 L35-L47] O Anexo II é declarado como Quadro de Quantitativos e Especificações; as quantidades são estimativas. Os valores e locais não aparecem neste trecho."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r60c2","type":"function","function":{"name":"h1r_read_lines","arguments":"{\"doc_id\":\"h1r-edital\",\"start_line\":775,\"end_line\":790}"}}]},
+      {"role":"tool","tool_call_id":"h1r60c2","name":"h1r_read_lines","content":"[h1r-edital Anexo II p.15 L775-L790] Somente a capa do Anexo II está presente, com a marca 'ANEXO AO EDITAL'; não há tabela de itens neste PDF."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r60c3","type":"function","function":{"name":"h1r_inspect_attachments","arguments":"{\"doc_id\":\"h1r-edital\"}"}}]}
+    ]
+  }
+]

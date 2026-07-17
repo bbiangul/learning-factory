@@ -1,0 +1,214 @@
+{
+  "status": "external_evidence_intake_failed",
+  "passed": false,
+  "goal_complete": false,
+  "external_evidence_supplied": true,
+  "checks": [
+    {
+      "name": "blind_review_evidence_accounted",
+      "passed": true,
+      "evidence": {
+        "review_results_supplied": [
+          "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/review_results/reviewer_results.jsonl"
+        ],
+        "review_rows_received": 48,
+        "reviewer_manifest": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/reviewer_manifest.json",
+        "blind_score": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/blind_review_score.json",
+        "blind_consensus": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/blind_review_consensus_audit.json",
+        "blind_status": "blind_review_consensus_passed",
+        "blind_goal_requirement_satisfied": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "user_perspective_interaction_review_accounted",
+      "passed": true,
+      "evidence": {
+        "interaction_answer_key": "docs/runs/v214_user_perspective_review_packet_20260701/answer_key.json",
+        "interaction_review_results_supplied": [
+          "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/interaction_review_results/interaction_reviewer_results.jsonl"
+        ],
+        "interaction_review_rows_received": 14,
+        "interaction_reviewer_manifest": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/interaction_reviewer_manifest.json",
+        "interaction_score": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/user_perspective_interaction_review_score.json",
+        "interaction_consensus": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/user_perspective_interaction_review_consensus_audit.json",
+        "interaction_status": "blind_review_consensus_failed",
+        "interaction_goal_requirement_satisfied": false
+      },
+      "caveat": "The user-loop behavior review is separate from the older artifact-quality blind review."
+    },
+    {
+      "name": "external_review_tracks_use_distinct_reviewers",
+      "passed": false,
+      "evidence": {
+        "required": true,
+        "passed": false,
+        "standard_reviewers": [
+          "standard_reviewer_a",
+          "standard_reviewer_b"
+        ],
+        "interaction_reviewers": [
+          "standard_reviewer_a",
+          "standard_reviewer_b"
+        ],
+        "overlap_reviewer_ids": [
+          "standard_reviewer_a",
+          "standard_reviewer_b"
+        ]
+      },
+      "caveat": "When both review gates are supplied, the supplemental user-loop review must use distinct reviewer IDs from the standard review."
+    },
+    {
+      "name": "real_user_evidence_accounted",
+      "passed": true,
+      "evidence": {
+        "real_user_pack_supplied": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/real_user_pack",
+        "matrix": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/proof_artifacts/domain_proof_matrix.json",
+        "proof_audit": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/proof_artifacts/domain_proof_audit.json",
+        "pipeline": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_external_pipeline.json",
+        "pipeline_status": "real_user_external_validity_complete",
+        "pack_intake": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_pack_intake_audit.json",
+        "proof_admission": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_proof_admission_audit.json"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "external_validity_recomputed",
+      "passed": true,
+      "evidence": {
+        "external_status": "external_validity_open",
+        "external_goal_complete": false,
+        "open_requirements": [
+          "user_perspective_interaction_review"
+        ],
+        "path": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/external_validity_status_audit.json"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "dossier_recomputed_without_overclaim",
+      "passed": true,
+      "evidence": {
+        "dossier_status": "core_proof_ready_external_admission_open",
+        "dossier_passed": true,
+        "dossier_goal_complete": false,
+        "computed_goal_complete": false,
+        "path": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/external_proof_dossier.json"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "completion_requires_both_external_gates",
+      "passed": true,
+      "evidence": {
+        "goal_complete": false,
+        "blind_goal_requirement_satisfied": true,
+        "interaction_goal_requirement_satisfied": false,
+        "pack_goal_requirement_satisfied": true,
+        "proof_goal_requirement_satisfied": true
+      },
+      "caveat": ""
+    }
+  ],
+  "inputs": {
+    "answer_key": "docs/runs/v81_blind_review_packet_six_domains_previewed_20260630/answer_key.json",
+    "review_results": [
+      "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/review_results/reviewer_results.jsonl"
+    ],
+    "reviewer_manifest": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/reviewer_manifest.json",
+    "interaction_answer_key": "docs/runs/v214_user_perspective_review_packet_20260701/answer_key.json",
+    "interaction_review_results": [
+      "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/interaction_review_results/interaction_reviewer_results.jsonl"
+    ],
+    "interaction_reviewer_manifest": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/interaction_reviewer_manifest.json",
+    "real_user_pack": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/real_user_pack",
+    "real_user_matrix": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/proof_artifacts/domain_proof_matrix.json",
+    "real_user_proof_audit": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/proof_artifacts/domain_proof_audit.json"
+  },
+  "artifacts": {
+    "blind_score": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/blind_review_score.json",
+    "blind_score_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/blind_review_score.md",
+    "blind_consensus": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/blind_review_consensus_audit.json",
+    "blind_consensus_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/blind_review_consensus_audit.md",
+    "interaction_review_score": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/user_perspective_interaction_review_score.json",
+    "interaction_review_score_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/user_perspective_interaction_review_score.md",
+    "interaction_review_consensus": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/user_perspective_interaction_review_consensus_audit.json",
+    "interaction_review_consensus_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/user_perspective_interaction_review_consensus_audit.md",
+    "real_user_pipeline": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_external_pipeline.json",
+    "external_validity_status": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/external_validity_status_audit.json",
+    "external_validity_status_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/external_validity_status_audit.md",
+    "goal_status_after_external_intake": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/goal_status_after_external_intake.json",
+    "external_proof_dossier": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/external_proof_dossier.json",
+    "external_proof_dossier_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/external_proof_dossier.md",
+    "intake": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/external_evidence_intake.json",
+    "intake_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/external_evidence_intake.md"
+  },
+  "child_statuses": {
+    "blind_review_consensus": {
+      "status": "blind_review_consensus_passed",
+      "goal_requirement_satisfied": true,
+      "review_rows_received": 48
+    },
+    "user_perspective_interaction_review": {
+      "status": "blind_review_consensus_failed",
+      "goal_requirement_satisfied": false,
+      "review_rows_received": 14
+    },
+    "review_track_independence": {
+      "required": true,
+      "passed": false,
+      "standard_reviewers": [
+        "standard_reviewer_a",
+        "standard_reviewer_b"
+      ],
+      "interaction_reviewers": [
+        "standard_reviewer_a",
+        "standard_reviewer_b"
+      ],
+      "overlap_reviewer_ids": [
+        "standard_reviewer_a",
+        "standard_reviewer_b"
+      ]
+    },
+    "real_user_pipeline": {
+      "status": "real_user_external_validity_complete",
+      "goal_complete": true,
+      "child_statuses": {
+        "pack_intake": {
+          "status": "real_user_pack_ready",
+          "passed": true,
+          "goal_requirement_satisfied": true
+        },
+        "proof_admission": {
+          "status": "real_user_proof_admitted",
+          "passed": true,
+          "goal_requirement_satisfied": true
+        },
+        "external_validity": {
+          "status": "goal_complete",
+          "goal_complete": true,
+          "open_requirements": []
+        }
+      }
+    },
+    "external_validity": {
+      "status": "external_validity_open",
+      "goal_complete": false,
+      "open_requirements": [
+        "user_perspective_interaction_review"
+      ]
+    },
+    "dossier": {
+      "status": "core_proof_ready_external_admission_open",
+      "goal_complete": false
+    }
+  },
+  "next_action": "Collect missing or corrected external review rows, user-loop interaction review rows, and real/anonymized same-pack proof artifacts, then rerun this intake.",
+  "forbidden_claims": [
+    "External proof is complete.",
+    "Blank reviewer templates satisfy human review.",
+    "Artifact-quality blind review alone externally validates the user-perspective learning loop.",
+    "The same reviewer IDs can satisfy both external review gates.",
+    "A real-user pack is admitted without same-pack proof artifacts."
+  ]
+}

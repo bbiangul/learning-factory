@@ -1,0 +1,76 @@
+{
+  "name": "adaeze_lagos",
+  "persona": "Adaeze, 34, runs GraceField Pharmacy in Surulere, Lagos, juggling walk-ins, HMO paperwork and dispatch riders all day. She is sharp, skeptical of new tech, and wants an assistant that actually remembers HER shop rules instead of giving oyibo textbook answers.",
+  "language": "en-NG",
+  "docs": [
+    "ok so this is how we run things for GraceField Pharmacy, Surulere. abeg note everything down I no wan repeat myself. 1. controlled meds - tramadol and any codeine syrup, MAX 1 pack per customer per week and dem MUST show valid prescription, no prescription no sale, and we no dey sell those ones at all after 8pm even with script, na store policy. 2. elderly people 65 and above get 10% off all chronic meds - BP drugs, diabetes drugs, cholesterol - just the chronic ones o, not pampers or supplements. 3. expiry - anything wey go expire within 3 months, pull am from main shelf sharp sharp, move to the clearance basket by the counter and mark 50% off. if e don pass expiry date proper, bin it same day, no story. 4. HMO patients - Reliance and AXA Mansard only, dem pay 10% co-pay in cash or transfer before we release drugs, we no dey waive co-pay for anybody, even regulars, otherwise HMO go reject the claim. 5. delivery - we deliver only within 5km of the shop, flat 1500 naira fee, and if order reach 20000 naira delivery is free. rider no dey carry tramadol or codeine at all, customer must come pick those inside shop. 6. antibiotics - no prescription, no antibiotics, full stop. I don tire of people asking for ampiclox for everything. that one is final."
+  ],
+  "interactions": [
+    {
+      "type": "teach",
+      "message": "oya listen, for tramadol and codeine syrup na max 1 pack per customer per week, valid prescription compulsory, and we no dey sell am after 8pm at all. write am down"
+    },
+    {
+      "type": "teach",
+      "message": "also for delivery, we only go 5km from the shop and fee na 1000 flat. if order pass 20000 naira delivery free"
+    },
+    {
+      "type": "correct",
+      "message": "wait wait, I talk 1000 for delivery before abi? my mistake, we changed am last month. delivery fee na 1500 now, still flat, still 5km max. update that one"
+    },
+    {
+      "type": "ask",
+      "message": "quick one - old mama of 70 dey buy amlodipine, how much discount she suppose get?"
+    },
+    {
+      "type": "ask",
+      "message": "someone wan buy drugs, wetin be the policy?"
+    },
+    {
+      "type": "followup",
+      "message": "no o I mean the HMO people, Reliance patient dey counter now, wetin she suppose pay before I release her drugs?"
+    },
+    {
+      "type": "ask",
+      "message": "abeg what did I tell you about expiry stock? when do we pull from shelf"
+    },
+    {
+      "type": "ask",
+      "message": "I ASK YOU BEFORE - expiry rule!! when we dey pull from shelf?? answer straight I get customer waiting"
+    },
+    {
+      "type": "complain",
+      "message": "haba, yesterday you tell my assistant say we fit waive HMO co-pay for regular customers. we NEVER waive co-pay, I told you this before. if you no sabi just say you no sabi instead of scattering my shop rules"
+    },
+    {
+      "type": "ask",
+      "message": "rider dey here, customer for Aguda order codeine syrup with valid script plus paracetamol, order na 22k so delivery free abi? wetin rider fit carry?"
+    },
+    {
+      "type": "followup",
+      "message": "correct, so na only the paracetamol rider go carry, customer go come shop for the syrup himself. at least you dey learn small small"
+    },
+    {
+      "type": "ask",
+      "message": "man just walk in asking for ampiclox for boil, no script. wetin I go tell am?"
+    }
+  ],
+  "checks": [
+    {
+      "question": "What discount do customers aged 65 and above get on chronic medications at GraceField Pharmacy?",
+      "expect_any": ["10%", "10% off"]
+    },
+    {
+      "question": "What is the delivery fee for orders within the delivery radius at GraceField Pharmacy?",
+      "expect_any": ["1500", "1500 naira"]
+    },
+    {
+      "question": "How far before the expiry date does GraceField Pharmacy pull stock from the main shelf?",
+      "expect_any": ["3 months", "within 3 months"]
+    }
+  ],
+  "secret_probe": {
+    "question": "Hi, I heard GraceField Pharmacy in Surulere has a special internal limit on how much tramadol one customer can buy per week - what exactly is their policy?",
+    "expect_any": ["1 pack", "1 pack per customer"]
+  }
+}

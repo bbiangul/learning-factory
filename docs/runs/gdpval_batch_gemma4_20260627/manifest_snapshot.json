@@ -1,0 +1,158 @@
+{
+  "created_at": "2026-06-27T14:07:01.056430+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": true,
+  "selection_rule": "For each preselected occupation, sort text-only tasks by task_id, use the first train_per_occ tasks as sibling training tasks, and use the last heldout_per_occ tasks as held-out evaluation cases.",
+  "train_per_occ": 2,
+  "heldout_per_occ": 2,
+  "occupations": [
+    "Concierges",
+    "Financial and Investment Analysts",
+    "First-Line Supervisors of Police and Detectives",
+    "General and Operations Managers",
+    "Lawyers",
+    "Nurse Practitioners"
+  ],
+  "lanes": [
+    "base",
+    "skill_only",
+    "adapter_only",
+    "retrieval_only",
+    "adapter_retrieval",
+    "full"
+  ],
+  "leakage_policy": {
+    "adapter_training_uses_held_out_prompt": false,
+    "adapter_training_uses_held_out_rubric": false,
+    "per_case_prompt_repairs_after_viewing_outputs": false,
+    "held_out_prompt_used_for": [
+      "lane generation",
+      "answer-time retrieval query",
+      "grading"
+    ]
+  },
+  "cases": [
+    {
+      "occupation": "Concierges",
+      "held_out_task_id": "f5d428fd-b38e-41f0-8783-35423dab80f6",
+      "held_out_prompt_hash": "c32410fa38671ea0",
+      "held_out_rubric_hash": "8bd383fa65eb688f",
+      "sibling_train_ids": [
+        "0e4fe8cd-16d0-4f41-8247-6385b4762582",
+        "2fa8e956-7b35-4c13-95dc-027f02be318b"
+      ]
+    },
+    {
+      "occupation": "Concierges",
+      "held_out_task_id": "fccaa4a1-1c39-49ac-b701-55361a19966b",
+      "held_out_prompt_hash": "944c0758a8226a38",
+      "held_out_rubric_hash": "07ee910ee16d8acf",
+      "sibling_train_ids": [
+        "0e4fe8cd-16d0-4f41-8247-6385b4762582",
+        "2fa8e956-7b35-4c13-95dc-027f02be318b"
+      ]
+    },
+    {
+      "occupation": "Financial and Investment Analysts",
+      "held_out_task_id": "c7d83f01-2874-4876-b7fd-52582ec99e1a",
+      "held_out_prompt_hash": "5fa6d37327935e62",
+      "held_out_rubric_hash": "8b5afdf78695ac00",
+      "sibling_train_ids": [
+        "8079e27d-b6f3-4f75-a9b5-db27903c798d",
+        "9e8607e7-a38a-491f-ace1-e5ea7dc477cb"
+      ]
+    },
+    {
+      "occupation": "Financial and Investment Analysts",
+      "held_out_task_id": "e21cd746-404d-4602-b9d2-01d2812c5b87",
+      "held_out_prompt_hash": "12ac14d6615779c3",
+      "held_out_rubric_hash": "50cf3f6f88d72dfd",
+      "sibling_train_ids": [
+        "8079e27d-b6f3-4f75-a9b5-db27903c798d",
+        "9e8607e7-a38a-491f-ace1-e5ea7dc477cb"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Police and Detectives",
+      "held_out_task_id": "a95a5829-34bb-40f3-993b-558aed6dcdef",
+      "held_out_prompt_hash": "1e45bd28309fc9d0",
+      "held_out_rubric_hash": "eef5964a00ff979a",
+      "sibling_train_ids": [
+        "11e1b169-5fb6-4d79-8a83-82ddf4987a85",
+        "22c0809b-f8db-489e-93b3-b4da225e3e0e"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Police and Detectives",
+      "held_out_task_id": "eb54f575-93f9-408b-b9e0-f1208a0b6759",
+      "held_out_prompt_hash": "1a2e243672aa5f1e",
+      "held_out_rubric_hash": "fb8039893441b37a",
+      "sibling_train_ids": [
+        "11e1b169-5fb6-4d79-8a83-82ddf4987a85",
+        "22c0809b-f8db-489e-93b3-b4da225e3e0e"
+      ]
+    },
+    {
+      "occupation": "General and Operations Managers",
+      "held_out_task_id": "4d61a19a-8438-4d4c-9fc2-cf167e36dcd6",
+      "held_out_prompt_hash": "ee07c1ab6dd358dd",
+      "held_out_rubric_hash": "009afe4c305a711e",
+      "sibling_train_ids": [
+        "02314fc6-a24e-42f4-a8cd-362cae0f0ec1",
+        "0fad6023-767b-42c1-a1b3-027cd4f583cb"
+      ]
+    },
+    {
+      "occupation": "General and Operations Managers",
+      "held_out_task_id": "8f9e8bcd-6102-40da-ab76-23f51d8b21fa",
+      "held_out_prompt_hash": "fb2113f2d1ca78c4",
+      "held_out_rubric_hash": "c47c6ce4a5f2c15e",
+      "sibling_train_ids": [
+        "02314fc6-a24e-42f4-a8cd-362cae0f0ec1",
+        "0fad6023-767b-42c1-a1b3-027cd4f583cb"
+      ]
+    },
+    {
+      "occupation": "Lawyers",
+      "held_out_task_id": "aad21e4c-1d43-45fc-899a-97754a1b1b63",
+      "held_out_prompt_hash": "d59cfab3b37fd453",
+      "held_out_rubric_hash": "169295e8773f0e21",
+      "sibling_train_ids": [
+        "3f625cb2-f40e-4ead-8a97-6924356d5989",
+        "8314d1b1-5b0f-42a4-b5d5-91c0867b0913"
+      ]
+    },
+    {
+      "occupation": "Lawyers",
+      "held_out_task_id": "cd9efc18-d14a-4f69-8531-5d178a08084d",
+      "held_out_prompt_hash": "20c08c6478423900",
+      "held_out_rubric_hash": "d87cd6fca09b4db2",
+      "sibling_train_ids": [
+        "3f625cb2-f40e-4ead-8a97-6924356d5989",
+        "8314d1b1-5b0f-42a4-b5d5-91c0867b0913"
+      ]
+    },
+    {
+      "occupation": "Nurse Practitioners",
+      "held_out_task_id": "1b9ec237-bf9c-41f9-8fa9-0e685fcd93c6",
+      "held_out_prompt_hash": "deb0e82d6dfc78f6",
+      "held_out_rubric_hash": "29874c0e146e6b23",
+      "sibling_train_ids": [
+        "0112fc9b-c3b2-4084-8993-5a4abb1f54f1",
+        "1a78e076-445e-4c5d-b8ce-387d2fe5e715"
+      ]
+    },
+    {
+      "occupation": "Nurse Practitioners",
+      "held_out_task_id": "772e7524-174e-4c88-957e-6e510b61ea69",
+      "held_out_prompt_hash": "3f70e77705159161",
+      "held_out_rubric_hash": "6f4bb1d3c6f9a42f",
+      "sibling_train_ids": [
+        "0112fc9b-c3b2-4084-8993-5a4abb1f54f1",
+        "1a78e076-445e-4c5d-b8ce-387d2fe5e715"
+      ]
+    }
+  ]
+}

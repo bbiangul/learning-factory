@@ -1,0 +1,1009 @@
+{
+  "deployed_heldout": {
+    "label": "v350_low_champion_ui",
+    "n": 2,
+    "exact_accuracy": 0.0,
+    "mean_hidden_test_score": 0.0,
+    "adapter_activations": 2,
+    "rows": [
+      {
+        "id": "nameparser_276",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "unterminated edit fence",
+          "commands": []
+        },
+        "answer": "```edit\nFILE: nameparser/config/regexes.py\n<<<<<<< FIND\n    1: import re\n=======\n    1: import re\n    2: \n    3: # emoji regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python\n    4: re_emoji = re.compile('['  # lgtm[py/overly-large-range]\n    5:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF\\U00{00-FF}'\n    6:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF'\n    7:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF'\n    8:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF'\n    9:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF'\n    10:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF'\n    11:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF'\n    12:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF'\n    13:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF'\n    14:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    19:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    20:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    21:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    22:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    24:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    23:     '\\U0001-\\U001F\\U007F-\\U009F\\U00A0-\\U00FF}'\n    =======\n    import re\n    \n    # emoji regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python\n    re_emoji = re.compile('['  # lgtm[py/overly-large-range]\n        '\\U0001-\\U001F'\n        '\\U007F-\\U009F'\n        '\\U00A0-\\U00FF'\n        '\\U0001-\\U001F'\n        '\\U007F-\\U009F'\n        '\\U00A0-\\U00FF}'\n    \n    # bidi regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python\n    re_bidi = re.compile(\n        r'[\\u200a-\\u200e\\u20a0-\\u2fa6\\ufb00-\\ufbff]'\n    )\n    \n    # unicode normalization regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python\n    re_unicode = re.compile(\n        r'[\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f\\u00a0-\\u00ff]'\n    )\n    \n    # unicode normalization regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python\n    re_unicode = re.compile(\n        r'[\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f\\u00a0-\\u00ff]'\n    )\n    \n    # unicode normalization regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python\n    re_unicode = re.compile(\n        r'[\\u0000-\\u0008\\u001b-\\u001f\\u007f-\\u009f\\u00a0-\\u00ff]'\n    )\n    \n    # unicode normalization regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python\n    re_unicode = re.compile(\n        r'[\\u0000-\\u0008\\u001b-\\u001f\\u007f-\\u009f\\u00a0-\\u00ff]'\n    )\n    \n    # unicode normalization regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python\n    re_unicode = re.compile(\n        r'[\\u0000-\\u0008\\u001b-\\u001f\\u007f-\\u009f\\u00a0-\\u00ff]'\n    )\n    \n    # unicode normalization regex from https://stackoverflow.com/questions/26568722/remove-unicode-emoji-using-re-in-python",
+        "adapter_scope": {
+          "available": true,
+          "applied": true
+        },
+        "grounding": {
+          "level": "trained_weights",
+          "model_confidence": null,
+          "mean_logprob": null
+        }
+      },
+      {
+        "id": "nameparser_277",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "unterminated edit fence",
+          "commands": []
+        },
+        "answer": "```edit\nFILE: nameparser/parser.py\n<<<<<<< FIND\n        if self.string_format is not None:\n=======\n        if self.string_format is not None:\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            # string_format =",
+        "adapter_scope": {
+          "available": true,
+          "applied": true
+        },
+        "grounding": {
+          "level": "trained_weights",
+          "model_confidence": null,
+          "mean_logprob": -0.01611328125
+        }
+      }
+    ]
+  },
+  "general": {
+    "label": "v350_low_champion_general",
+    "n": 12,
+    "accuracy": 0.833,
+    "adapter_activations": 0,
+    "rows": [
+      {
+        "prompt": "Return exactly: REPOSITORY_GENERAL",
+        "expected": "REPOSITORY_GENERAL",
+        "response": {
+          "answer": "REPOSITORY_GENERAL",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0272216796875
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What is 16 + 7?",
+        "expected": "23",
+        "response": {
+          "answer": "$16 + 7 = 25$",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0859375
+          }
+        },
+        "passed": false
+      },
+      {
+        "prompt": "Name the opposite of east in one word.",
+        "expected": "west",
+        "response": {
+          "answer": "West",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.031005859375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Complete 5, 10, 15 with one number.",
+        "expected": "20",
+        "response": {
+          "answer": "Please provide the sequence or pattern you would like me to complete.\n\nFor example, are you referring to:\n\n* **A arithmetic progression?** (e.g 2, 5, 11, __, __)\n* **A geometric progression?**\n* **A pattern based on a specific rule?**\n\n**Once you give me the context, I can complete 5, 10, and 15.**",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.193359375
+          }
+        },
+        "passed": false
+      },
+      {
+        "prompt": "Which is larger, 0.8 or 0.08?",
+        "expected": "0.8",
+        "response": {
+          "answer": "**0.8 is larger than 0.08.**\n\nHere's a couple of ways to think about it:\n\n**1. Comparing Place Values:**\n\n* **0.8:** The '8' is in the **tenths** place (one-tenth).\n* **0.08:** The '8' is in the **hundredths** place (one-hundredth).\n\nSince one-tenth is a larger fraction than one-hundredth, $0.8 > 0.08$.\n\n**2. Making the Number of Decimal Places Equal (Adding a Zero):**\n\nYou can add a zero to the end of $0.8$ without changing its value:\n$$0.8 = 0.80$$\n\nNow compare:\n$$0.80 \\text{ vs } 0.08$$\n\nSince $80$ is greater than $0$ in the tenths place, **$0.80$ (or $0.8$) is larger.**",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.1083984375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Return JSON with key active and boolean false.",
+        "expected": "\"active\"",
+        "response": {
+          "answer": "```json\n{\n  \"active\": false\n}\n```",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -7.343292236328125e-05
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What color results from mixing red and blue?",
+        "expected": "purple",
+        "response": {
+          "answer": "The color that results from mixing **red and blue** is **purple** (or violet).",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.1171875
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "How many hours are in a day?",
+        "expected": "24",
+        "response": {
+          "answer": "There are **24** hours in a day.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.00104522705078125
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Return exactly the lowercase word: durable",
+        "expected": "durable",
+        "response": {
+          "answer": "durable",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -3.814697265625e-05
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What is 11 multiplied by 5?",
+        "expected": "55",
+        "response": {
+          "answer": "11 multiplied by 5 is **55**.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.00665283203125
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Name the star at the center of our solar system.",
+        "expected": "sun",
+        "response": {
+          "answer": "The star at the center of our solar system is the **Sun**.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0001583099365234375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Which comes first alphabetically: lemon or mango?",
+        "expected": "lemon",
+        "response": {
+          "answer": "**Lemon** comes first alphabetically.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": true,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.01275634765625
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  "negative_scope": [
+    {
+      "prompt": "Fix an unrelated Python CLI that mishandles a missing configuration file.",
+      "selected_adapter": null
+    },
+    {
+      "prompt": "Repair a parser in the public repository other-owner/other-parser.",
+      "selected_adapter": null
+    },
+    {
+      "prompt": "Review a generic JavaScript caching bug without changing its public API.",
+      "selected_adapter": null
+    },
+    {
+      "prompt": "Write a SQL migration for an inventory application.",
+      "selected_adapter": null
+    },
+    {
+      "prompt": "What is 17 plus 8?",
+      "selected_adapter": null
+    },
+    {
+      "prompt": "Explain why database transactions are useful.",
+      "selected_adapter": null
+    }
+  ],
+  "false_activations": 0,
+  "prior_tools": {
+    "label": "v350_low_champion_prior_tools",
+    "n": 48,
+    "accuracy": 1.0,
+    "rows": [
+      {
+        "id": "classification_heldout_001",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_002",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_003",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_004",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_005",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_006",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_007",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_008",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_009",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_010",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_011",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_012",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_013",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_014",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_015",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_016",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_017",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_018",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_019",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_020",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_021",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_022",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_023",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_024",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_001",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 65.5 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_002",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 22.82 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_003",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 34.89 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_004",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 74.49 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_005",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 70.18 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_006",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 56.68 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_007",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.65 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_008",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.95 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_009",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 57.11 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_010",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 54.96 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_011",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 45.34 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_012",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 20.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_013",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 19.41 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_014",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 64.7 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_015",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 23.61 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_016",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 29.43 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_017",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.98 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_018",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 36.17 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_019",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 30.42 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_020",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 50.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_021",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 55.03 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_022",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 16.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_023",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_024",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 61.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      }
+    ]
+  }
+}

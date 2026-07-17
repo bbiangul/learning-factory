@@ -1,0 +1,76 @@
+{
+  "manifest": "docs/runs/gdpval_batch_manifest_20260627.json",
+  "model": "google/gemma-4-E4B-it",
+  "n_cases_run": 2,
+  "lanes": [
+    "base",
+    "skill_only",
+    "adapter_only",
+    "retrieval_only",
+    "adapter_retrieval",
+    "full"
+  ],
+  "mean_structural_scores": {
+    "base": 0.125,
+    "skill_only": 0.25,
+    "adapter_only": 0.125,
+    "retrieval_only": 0.25,
+    "adapter_retrieval": 0.125,
+    "full": 0.8
+  },
+  "mean_deltas_vs_base": {
+    "skill_only": 0.125,
+    "adapter_only": 0.0,
+    "retrieval_only": 0.125,
+    "adapter_retrieval": 0.0,
+    "full": 0.675
+  },
+  "wins_vs_base": {
+    "skill_only": 1,
+    "adapter_only": 0,
+    "retrieval_only": 1,
+    "adapter_retrieval": 0,
+    "full": 2
+  },
+  "cases": [
+    {
+      "occupation": "Concierges",
+      "held_out_task_id": "f5d428fd-b38e-41f0-8783-35423dab80f6",
+      "scores": {
+        "base": 0.0,
+        "skill_only": 0.0,
+        "adapter_only": 0.0,
+        "retrieval_only": 0.0,
+        "adapter_retrieval": 0.0,
+        "full": 0.6
+      },
+      "deltas_vs_base": {
+        "skill_only": 0.0,
+        "adapter_only": 0.0,
+        "retrieval_only": 0.0,
+        "adapter_retrieval": 0.0,
+        "full": 0.6
+      }
+    },
+    {
+      "occupation": "Concierges",
+      "held_out_task_id": "fccaa4a1-1c39-49ac-b701-55361a19966b",
+      "scores": {
+        "base": 0.25,
+        "skill_only": 0.5,
+        "adapter_only": 0.25,
+        "retrieval_only": 0.5,
+        "adapter_retrieval": 0.25,
+        "full": 1.0
+      },
+      "deltas_vs_base": {
+        "skill_only": 0.25,
+        "adapter_only": 0.0,
+        "retrieval_only": 0.25,
+        "adapter_retrieval": 0.0,
+        "full": 0.75
+      }
+    }
+  ],
+  "verdict": "batch_incomplete"
+}

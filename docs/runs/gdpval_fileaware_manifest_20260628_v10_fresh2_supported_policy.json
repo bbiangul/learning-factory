@@ -1,0 +1,128 @@
+{
+  "created_at": "2026-06-28T05:07:33.418168+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "manifest_size": 2,
+  "selection_rule": "Pre-registered stratified-random selection from unused attached-file GDPval tasks. One case per artifact signature is selected first where capacity allows, then the remaining slots are filled by seeded random sampling from the unused attached-file pool.",
+  "selection_metadata": {
+    "selection_mode": "stratified_random",
+    "seed": 20260628,
+    "requested_n": 2,
+    "candidate_count": 2,
+    "excluded_count": 122,
+    "excluded_artifact_kinds": [],
+    "excluded_unsupported_tasks": true,
+    "unsupported_reason_counts": {
+      "unsupported_reference:.png": 1
+    },
+    "artifact_signature_counts": {
+      "docx": 1,
+      "pdf": 1
+    },
+    "selected_artifact_signature_counts": {
+      "docx": 1,
+      "pdf": 1
+    },
+    "selected_occupation_counts": {
+      "Private Detectives and Investigators": 1,
+      "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products": 1
+    }
+  },
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "lane_definitions": {
+    "base": "prompt only; no attachment extracts; no artifact tools",
+    "attachment_only": "prompt plus extracted attachment context; no artifact tools",
+    "attachment_artifact": "prompt plus extracted attachment context plus minimal artifact wrapper/tools",
+    "full_fileaware": "prompt plus extracted attachment context plus generic document skill plus artifact tools"
+  },
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "all lane generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "attachment_only generation",
+      "attachment_artifact generation",
+      "full_fileaware generation"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+      "held_out_task_id": "bb863dd9-31c2-4f64-911a-ce11f457143b",
+      "held_out_prompt_hash": "96810f2dcbe47336",
+      "held_out_rubric_hash": "0150403c9897e2e9",
+      "reference_file_names": [
+        "reference_files/ca6328d2e3f9eac513d24a545162f958/Internal_Pricing_and_Lead_time_IEHK.xlsx",
+        "reference_files/51ffc3e291f1029b855fd535b9b11404/Request for Indicative Pricing - IEHK 2017 - BO-757820.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/ca6328d2e3f9eac513d24a545162f958/Internal_Pricing_and_Lead_time_IEHK.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/51ffc3e291f1029b855fd535b9b11404/Request%20for%20Indicative%20Pricing%20-%20IEHK%202017%20-%20BO-757820.pdf"
+      ],
+      "reference_context_hash": "428216ec8cdb5e82",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/ca6328d2e3f9eac513d24a545162f958/Internal_Pricing_and_Lead_time_IEHK.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/ca6328d2e3f9eac513d24a545162f958/Internal_Pricing_and_Lead_time_IEHK.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/ca6328d2e3f9eac513d24a545162f958/Internal_Pricing_and_Lead_time_IEHK.xlsx",
+          "chars_extracted": 1787,
+          "sha16": "bb6b26b389ef5190"
+        },
+        {
+          "name": "reference_files/51ffc3e291f1029b855fd535b9b11404/Request for Indicative Pricing - IEHK 2017 - BO-757820.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/51ffc3e291f1029b855fd535b9b11404/Request%20for%20Indicative%20Pricing%20-%20IEHK%202017%20-%20BO-757820.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/51ffc3e291f1029b855fd535b9b11404/Request for Indicative Pricing - IEHK 2017 - BO-757820.pdf",
+          "chars_extracted": 1142,
+          "sha16": "7548420c3599cb06"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Private Detectives and Investigators",
+      "held_out_task_id": "57b2cdf2-ad62-4591-aa91-aad489740320",
+      "held_out_prompt_hash": "91b6fafe74eceda7",
+      "held_out_rubric_hash": "44b4d9317d7e7837",
+      "reference_file_names": [
+        "reference_files/74e9b9b1de3156972930ebb7d4d5321a/Photographs.zip",
+        "reference_files/bcbeb0fbed2f475e0becd99b7aa4ebaa/Field investigator report-v2 (1).docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/74e9b9b1de3156972930ebb7d4d5321a/Photographs.zip",
+        "hf://datasets/openai/gdpval@main/reference_files/bcbeb0fbed2f475e0becd99b7aa4ebaa/Field%20investigator%20report-v2%20%281%29.docx"
+      ],
+      "reference_context_hash": "067f7d37278aaffe",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/74e9b9b1de3156972930ebb7d4d5321a/Photographs.zip",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/74e9b9b1de3156972930ebb7d4d5321a/Photographs.zip",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/74e9b9b1de3156972930ebb7d4d5321a/Photographs.zip",
+          "chars_extracted": 2500,
+          "sha16": "e2dbf149a7a37bc0"
+        },
+        {
+          "name": "reference_files/bcbeb0fbed2f475e0becd99b7aa4ebaa/Field investigator report-v2 (1).docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/bcbeb0fbed2f475e0becd99b7aa4ebaa/Field%20investigator%20report-v2%20%281%29.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/bcbeb0fbed2f475e0becd99b7aa4ebaa/Field investigator report-v2 (1).docx",
+          "chars_extracted": 1700,
+          "sha16": "0db182e9179b0583"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    }
+  ]
+}

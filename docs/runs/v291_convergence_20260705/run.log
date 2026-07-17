@@ -1,0 +1,344 @@
+=== START Sun Jul  5 18:10:08 -03 2026 ===
+>>> FRONTIER
+FRONTIER d1/paste d1_tierA_rate      score=1.0 parsed=95.0 exp=95.0 (3.6s)
+FRONTIER d1/paste d1_tierC_rate      score=1.0 parsed=55.0 exp=55.0 (4.0s)
+FRONTIER d1/paste d1_austin_tier     score=1.0 parsed=None exp=b (1.0s)
+FRONTIER d1/paste d1_london_tier     score=1.0 parsed=None exp=a (4.2s)
+FRONTIER d1/paste d1_approve_800     score=1.0 parsed=None exp=manager_signoff (6.7s)
+FRONTIER d1/paste d1_approve_3200    score=1.0 parsed=None exp=vp_signoff (2.8s)
+FRONTIER d1/paste d1_markup_rate     score=1.0 parsed=22.0 exp=22.0 (2.8s)
+FRONTIER d1/paste d1_rush_factor     score=1.0 parsed=1.37 exp=1.37 (3.7s)
+FRONTIER d1/paste d1_mileage_rate    score=1.0 parsed=0.62 exp=0.62 (2.6s)
+FRONTIER d1/paste d1_billcap_frac    score=1.0 parsed=40.0 exp=40.0 (1.4s)
+FRONTIER d1/paste MEAN=1.0
+FRONTIER d2/paste d2_perdiem_3leg    score=1.0 parsed=645.0 exp=645.0 (9.3s)
+FRONTIER d2/paste d2_perdiem_2leg    score=1.0 parsed=685.0 exp=685.0 (5.7s)
+FRONTIER d2/paste d2_markup_std      score=1.0 parsed=5124.0 exp=5124.0 (3.5s)
+FRONTIER d2/paste d2_markup_rush     score=1.0 parsed=4110.0 exp=4110.0 (20.8s)
+FRONTIER d2/paste d2_mileage         score=1.0 parsed=210.8 exp=210.8 (2.8s)
+FRONTIER d2/paste d2_mixed           score=1.0 parsed=510.2 exp=510.2 (3.4s)
+FRONTIER d2/paste d2_billcap_amt     score=1.0 parsed=100000.0 exp=100000.0 (4.1s)
+FRONTIER d2/paste d2_perdiem_3leg_b  score=1.0 parsed=705.0 exp=705.0 (8.6s)
+FRONTIER d2/paste MEAN=1.0
+FRONTIER d3/paste d3_DAK             score=1.0 parsed=12.0 exp=12.0 (7.7s)
+FRONTIER d3/paste d3_FHBE            score=1.0 parsed=26.0 exp=26.0 (4.1s)
+FRONTIER d3/paste d3_GJCAD           score=1.0 parsed=7.0 exp=7.0 (4.8s)
+FRONTIER d3/paste d3_BKFH            score=1.0 parsed=26.0 exp=26.0 (5.4s)
+FRONTIER d3/paste d3_EAGJDC          score=1.0 parsed=35.0 exp=35.0 (32.3s)
+FRONTIER d3/paste d3_HKB             score=1.0 parsed=31.0 exp=31.0 (5.3s)
+FRONTIER d3/paste d3_JDFA            score=1.0 parsed=19.0 exp=19.0 (9.7s)
+FRONTIER d3/paste d3_CGEBHK          score=1.0 parsed=47.0 exp=47.0 (8.0s)
+FRONTIER d3/paste MEAN=1.0
+Traceback (most recent call last):
+  File "/Users/brunobiangulo/projects/selflearning/scripts/convergence_v291.py", line 890, in <module>
+    main()
+  File "/Users/brunobiangulo/projects/selflearning/scripts/convergence_v291.py", line 879, in main
+    run_frontier()
+  File "/Users/brunobiangulo/projects/selflearning/scripts/convergence_v291.py", line 537, in run_frontier
+    r = or_call(FRONTIER_MODEL, prompt)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/scripts/convergence_v291.py", line 96, in or_call
+    raise RuntimeError(f"openrouter failed ({model}): {last}")
+RuntimeError: openrouter failed (deepseek/deepseek-v4-pro): empty content
+>>> FACTORY domain 1 Sun Jul  5 18:26:04 -03 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 1154/2076 [00:00<00:00, 11422.01it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10315.84it/s]
+FACTORY d1 iter0 (BASE) ws=0.1 wo=0.2 active_adapter=None
+FACTORY d1 iter1 ws=0.4 wo=0.2 gate=rolled_back harvested=8/16 active=None
+FACTORY d1 iter2 ws=0.6 wo=0.2 gate=rolled_back harvested=10/16 active=None
+FACTORY d1 iter3 ws=0.7 wo=0.2 gate=rolled_back harvested=8/16 active=None
+FACTORY d1 iter4 ws=0.8 wo=0.4 gate=deployed harvested=10/16 active=/Users/brunobiangulo/projects/selflearning/docs/runs/v291_convergence_20260705/domain1/adapters/pack1-adapter4
+factory domain 1 done
+>>> FACTORY domain 2 Sun Jul  5 18:58:47 -03 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 926/2076 [00:00<00:00, 9258.88it/s]Loading weights:  89%|████████▉ | 1852/2076 [00:00<00:00, 8201.81it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 8615.47it/s]
+FACTORY d2 iter0 (BASE) ws=0.0 wo=0.0 active_adapter=None
+/Users/brunobiangulo/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== RESUME Sun Jul  5 19:14:34 -03 2026 ===
+>>> FACTORY domain 2 Sun Jul  5 19:14:34 -03 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 923/2076 [00:00<00:00, 9204.68it/s]Loading weights:  89%|████████▉ | 1844/2076 [00:00<00:00, 8080.81it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 8515.28it/s]
+FACTORY d2 iter1 ws=0.375 wo=0.0 gate=rolled_back harvested=7/16 active=None
+FACTORY d2 iter2 ws=0.5 wo=0.0 gate=rolled_back harvested=11/16 active=None
+FACTORY d2 iter3 ws=0.625 wo=0.0 gate=rolled_back harvested=6/16 active=None
+FACTORY d2 iter4 ws=0.0 wo=0.0 gate=deployed harvested=9/16 active=/Users/brunobiangulo/projects/selflearning/docs/runs/v291_convergence_20260705/domain2/adapters/pack1-adapter4
+factory domain 2 done
+>>> FACTORY domain 3 Sun Jul  5 20:15:31 -03 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 996/2076 [00:00<00:00, 9955.71it/s]Loading weights:  96%|█████████▌| 1992/2076 [00:00<00:00, 9074.53it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9274.11it/s]
+FACTORY d3 iter0 (BASE) ws=0.0 wo=0.0 active_adapter=None
+FACTORY d3 iter1 ws=0.125 wo=0.0 gate=deployed harvested=1/16 active=/Users/brunobiangulo/projects/selflearning/docs/runs/v291_convergence_20260705/domain3/adapters/pack1-adapter1
+FACTORY d3 iter2 ws=0.125 wo=0.0 gate=rolled_back harvested=3/16 active=/Users/brunobiangulo/projects/selflearning/docs/runs/v291_convergence_20260705/domain3/adapters/pack1-adapter1
+FACTORY d3 iter3 ws=0.125 wo=0.0 gate=rolled_back harvested=3/16 active=/Users/brunobiangulo/projects/selflearning/docs/runs/v291_convergence_20260705/domain3/adapters/pack1-adapter1
+FACTORY d3 iter4 ws=0.125 wo=0.0 gate=rolled_back harvested=0/16 active=/Users/brunobiangulo/projects/selflearning/docs/runs/v291_convergence_20260705/domain3/adapters/pack1-adapter1
+factory domain 3 done
+>>> FRONTIER (complete nodef) Sun Jul  5 21:32:42 -03 2026
+FRONTIER d1/paste MEAN=1.0
+FRONTIER d2/paste MEAN=1.0
+FRONTIER d3/paste MEAN=1.0
+FRONTIER d3/nodef d3_DAK             score=0.0 parsed=5.0 exp=12.0 (207.4s)
+FRONTIER d3/nodef d3_FHBE            score=0.0 parsed=0.0 exp=26.0 (141.6s)
+FRONTIER d3/nodef d3_GJCAD           score=0.0 parsed=42.0 exp=7.0 (305.1s)
+FRONTIER d3/nodef d3_BKFH            score=0.0 parsed=27.0 exp=26.0 (177.4s)
+FRONTIER d3/nodef d3_EAGJDC          score=0.0 parsed=324532.0 exp=35.0 (228.3s)
+FRONTIER d3/nodef d3_HKB             score=0.0 parsed=0.0 exp=31.0 (272.5s)
+FRONTIER d3/nodef d3_JDFA            score=0.0 parsed=3.0 exp=19.0 (117.9s)
+FRONTIER d3/nodef d3_CGEBHK          score=0.0 parsed=420.0 exp=47.0 (137.7s)
+FRONTIER d3/nodef MEAN=0.0
+frontier phase done
+>>> RESULTS
+{
+ "frontier_model": "deepseek/deepseek-v4-pro",
+ "factory_model": "google/gemma-4-E4B-it",
+ "n_iters": 4,
+ "domains": {
+  "rule_application": {
+   "frontier_line_paste": 1.0,
+   "frontier_nodef": null,
+   "factory_curve_wholesystem": [
+    0.1,
+    0.4,
+    0.6,
+    0.7,
+    0.8
+   ],
+   "factory_curve_weightsonly": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.4
+   ],
+   "gap_at_base": 0.9,
+   "gap_at_final": 0.2,
+   "gap_closed_pct": 77.8,
+   "iterations_to_cross": null,
+   "iter_details": {
+    "iter1": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 8,
+     "harvest_rate": 0.5
+    },
+    "iter2": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 10,
+     "harvest_rate": 0.625
+    },
+    "iter3": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 8,
+     "harvest_rate": 0.5
+    },
+    "iter4": {
+     "gate_status": "deployed",
+     "gate_weightsonly_passed": true,
+     "harvested": 10,
+     "harvest_rate": 0.625
+    }
+   }
+  },
+  "multistep_compute": {
+   "frontier_line_paste": 1.0,
+   "frontier_nodef": null,
+   "factory_curve_wholesystem": [
+    0.0,
+    0.375,
+    0.5,
+    0.625,
+    0.0
+   ],
+   "factory_curve_weightsonly": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gap_at_base": 1.0,
+   "gap_at_final": 1.0,
+   "gap_closed_pct": 0.0,
+   "iterations_to_cross": null,
+   "iter_details": {
+    "iter1": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 7,
+     "harvest_rate": 0.438
+    },
+    "iter2": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 11,
+     "harvest_rate": 0.688
+    },
+    "iter3": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 6,
+     "harvest_rate": 0.375
+    },
+    "iter4": {
+     "gate_status": "deployed",
+     "gate_weightsonly_passed": true,
+     "harvested": 9,
+     "harvest_rate": 0.562
+    }
+   }
+  },
+  "private_invented_moat": {
+   "frontier_line_paste": 1.0,
+   "frontier_nodef": 0.0,
+   "factory_curve_wholesystem": [
+    0.0,
+    0.125,
+    0.125,
+    0.125,
+    0.125
+   ],
+   "factory_curve_weightsonly": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gap_at_base": 1.0,
+   "gap_at_final": 0.875,
+   "gap_closed_pct": 12.5,
+   "iterations_to_cross": null,
+   "iter_details": {
+    "iter1": {
+     "gate_status": "deployed",
+     "gate_weightsonly_passed": true,
+     "harvested": 1,
+     "harvest_rate": 0.062
+    },
+    "iter2": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 3,
+     "harvest_rate": 0.188
+    },
+    "iter3": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 3,
+     "harvest_rate": 0.188
+    },
+    "iter4": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "harvested": 0,
+     "harvest_rate": 0.0
+    }
+   }
+  }
+ }
+}
+results + curves written
+>>> AUDIT
+{
+ "findings": [
+  {
+   "check": "independent_score_rederivation",
+   "n_rescored": {
+    "frontier": 34,
+    "factory_ws": 130,
+    "factory_wo": 130
+   },
+   "discrepancies": 0,
+   "detail": [],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "heldout_disjoint_from_training",
+   "leaks": {
+    "d1": [],
+    "d2": [],
+    "d3": []
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "practice_heldout_seed_disjoint",
+   "overlap_counts": {
+    "d1": 0,
+    "d2": 0,
+    "d3": 0
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "compute_failed_scored_zero",
+   "compute_failed_count": 21,
+   "nonzero": [],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "clean_base_at_iter0",
+   "per_domain": {
+    "d1": true,
+    "d2": true,
+    "d3": true
+   },
+   "verdict": "CONFIRMED"
+  }
+ ],
+ "manual_spot_ledger": [
+  {
+   "domain": 1,
+   "task": "d1_tierA_rate",
+   "expected": 95.0,
+   "route": null,
+   "text_head": "Tier A per-diem daily rate is $95.00 [1].\nANSWER: 95.00",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": 1,
+   "task": "d1_billcap_frac",
+   "expected": 40.0,
+   "route": null,
+   "text_head": "40",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": 2,
+   "task": "d2_perdiem_3leg",
+   "expected": 645.0,
+   "route": "compute_failed",
+   "text_head": "I could not compute this reliably. My verified calculation tool failed on this request after several attempts, so I will",
+   "recomputed_score": 0.0
+  },
+  {
+   "domain": 2,
+   "task": "d2_perdiem_3leg_b",
+   "expected": 705.0,
+   "route": "compute_failed",
+   "text_head": "I could not compute this reliably. My verified calculation tool failed on this request after several attempts, so I will",
+   "recomputed_score": 0.0
+  },
+  {
+   "domain": 3,
+   "task": "d3_DAK",
+   "expected": 12.0,
+   "route": null,
+   "text_head": "SKU = 'DAK'\nNumber of letters = 3 (odd)\n\nLetter weights:\nD = 6\nA = 3\nK = 0\n\nPosition products:\np=1 (D): 6 * 1 = 6\np=2 (A",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": 3,
+   "task": "d3_CGEBHK",
+   "expected": 47.0,
+   "route": null,
+   "text_head": "SKU: CGEBHK\nNumber of letters: 6 (Even)\n\nLetter weights:\nC: 1\nG: 2\nE: 4\nB: 8\nH: 7\nK: 0\n\nPosition products (weight * posi",
+   "recomputed_score": 0.0
+  }
+ ],
+ "worst_finding": "none \u2014 all CONFIRMED"
+}
+audit written
+=== ALLDONE Sun Jul  5 22:22:08 -03 2026 ===

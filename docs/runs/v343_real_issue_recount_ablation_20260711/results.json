@@ -1,0 +1,266 @@
+{
+  "status": "posthoc_recount_ablation_complete",
+  "source_results_sha256": "4e15b0e24def628d5e69b93038fc834f7e9237d35dac129e9b2c489f9ea38ba5",
+  "n": 21,
+  "applied": 3,
+  "passed": 0,
+  "probe": {
+    "n": 9,
+    "applied": 2,
+    "passed": 0
+  },
+  "heldout": {
+    "n": 12,
+    "applied": 1,
+    "passed": 0
+  },
+  "interpretation": "Post-hoc serialization diagnostic only; cannot change v342's failed gates.",
+  "rows": [
+    {
+      "seed": 33901,
+      "lane": "probe",
+      "id": "nameparser_237",
+      "answer_sha256": "d63500f99aa598070d5649aa4145535e2a9149212c625d80ac57d2a87e5f0d15",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/parser.py:111\nerror: nameparser/parser.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33901,
+      "lane": "probe",
+      "id": "oemof_1312",
+      "answer_sha256": "dbe0f7daf456e20bfeb6644eb7a8b43b28ce0f4b43bb69b26db5422c07c87ff1",
+      "applied": true,
+      "passed": false,
+      "error": null,
+      "commands": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_plumbing.py"
+          ],
+          "passed": false,
+          "output": "........F........                                                        [100%]\n=================================== FAILURES ===================================\n______________________ test_fake_sequence_logic_operators ______________________\ntests/test_plumbing.py:185: in test_fake_sequence_logic_operators\n    assert _FakeSequence(True) & True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: unsupported operand type(s) for &: '_FakeSequence' and 'bool'\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-u_3hld_e'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-jyhc7a01'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_plumbing.py::test_fake_sequence_logic_operators - TypeError...\n1 failed, 16 passed, 2 warnings in 2.37s"
+        }
+      ]
+    },
+    {
+      "seed": 33901,
+      "lane": "probe",
+      "id": "dashboard_1825",
+      "answer_sha256": "1ca93698cf177164718e88874128d5ba55bed8955914b8631087a9ab9bea2f7c",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: api/src/mc_server_dashboard_api/servers/application/plugins.py:366\nerror: api/src/mc_server_dashboard_api/servers/application/plugins.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33901,
+      "lane": "heldout",
+      "id": "nameparser_276",
+      "answer_sha256": "1686a309b934ce937ab9c31ed11d5789dfdcd6f72287b5cbf8a36b941ad2d4b6",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/config/regexes.py:1\nerror: nameparser/config/regexes.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33901,
+      "lane": "heldout",
+      "id": "nameparser_277",
+      "answer_sha256": "5808e85f95128fb1e2a2563e6243024a9ee9ae3d859a2a4cb459da96127380bd",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/parser.py:242\nerror: nameparser/parser.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33901,
+      "lane": "heldout",
+      "id": "oemof_1315",
+      "answer_sha256": "a3cd42c7ff26baefa80e46dc8367b35c5217f9084afa4bd36b2defa3a667a7e1",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: src/oemof/solph/_plumbing.py:203\nerror: src/oemof/solph/_plumbing.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33901,
+      "lane": "heldout",
+      "id": "dashboard_1828",
+      "answer_sha256": "eccbfbf7634be28f62c113ed113ee543f801d69ad1beb912929954ce6824aa6c",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: api/src/mc_server_dashboard_api/servers/application/catalog.py:390\nerror: api/src/mc_server_dashboard_api/servers/application/catalog.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33902,
+      "lane": "probe",
+      "id": "nameparser_237",
+      "answer_sha256": "7b5dc8e8774cbeaf95f2c220fd00cd4d5314718f1a04e9d56f9be8cd3f81246a",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/parser.py:109\nerror: nameparser/parser.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33902,
+      "lane": "probe",
+      "id": "oemof_1312",
+      "answer_sha256": "cecffcd4c809b47db16b85364090f124eb77d6244a3a5503158c02b07b75a667",
+      "applied": true,
+      "passed": false,
+      "error": null,
+      "commands": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_plumbing.py"
+          ],
+          "passed": false,
+          "output": "........F........                                                        [100%]\n=================================== FAILURES ===================================\n______________________ test_fake_sequence_logic_operators ______________________\ntests/test_plumbing.py:185: in test_fake_sequence_logic_operators\n    assert _FakeSequence(True) & True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: unsupported operand type(s) for &: '_FakeSequence' and 'bool'\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-loinx8fj'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-gvvy54vq'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_plumbing.py::test_fake_sequence_logic_operators - TypeError...\n1 failed, 16 passed, 2 warnings in 1.05s"
+        }
+      ]
+    },
+    {
+      "seed": 33902,
+      "lane": "probe",
+      "id": "dashboard_1825",
+      "answer_sha256": "a24e542c69395422abb77f01dc21878b632fbbdf952bbdca99138f2c23bcba47",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: api/src/mc_server_dashboard_api/servers/application/plugins.py:400\nerror: api/src/mc_server_dashboard_api/servers/application/plugins.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33902,
+      "lane": "heldout",
+      "id": "nameparser_276",
+      "answer_sha256": "1a9b84a6cfb43f9db10232e984518d366a24a7a8e3ffe492a8d5ec7391c04d96",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/config/regexes.py:3\nerror: nameparser/config/regexes.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33902,
+      "lane": "heldout",
+      "id": "nameparser_277",
+      "answer_sha256": "ca9a6a397f78f643cc73fd2d5636e57acf711ed6a6359d7fefa89b988685c7ca",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/parser.py:242\nerror: nameparser/parser.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33902,
+      "lane": "heldout",
+      "id": "oemof_1315",
+      "answer_sha256": "36195fa85fbc83a595d3ff1ab9adf6137056d274aa0aa9177e54856191a27334",
+      "applied": true,
+      "passed": false,
+      "error": null,
+      "commands": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_plumbing.py"
+          ],
+          "passed": false,
+          "output": ".....F...........                                                        [100%]\n=================================== FAILURES ===================================\n_______________________ test_fake_sequence_numeric_cast ________________________\ntests/test_plumbing.py:99: in test_fake_sequence_numeric_cast\n    value_i = int(seq)\n              ^^^^^^^^\nE   TypeError: int() argument must be a string, a bytes-like object or a real number, not '_FakeSequence'\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-_oz5vabu'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-l6v5w9i6'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_plumbing.py::test_fake_sequence_numeric_cast - TypeError: i...\n1 failed, 16 passed, 2 warnings in 0.95s"
+        }
+      ]
+    },
+    {
+      "seed": 33902,
+      "lane": "heldout",
+      "id": "dashboard_1828",
+      "answer_sha256": "07bff16fb88cffa0341ac746c4f6e080e0b38a4073f89a91cc117f1bba520f29",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: api/src/mc_server_dashboard_api/servers/application/catalog.py:390\nerror: api/src/mc_server_dashboard_api/servers/application/catalog.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33903,
+      "lane": "probe",
+      "id": "nameparser_237",
+      "answer_sha256": "6eab68463d2a0f5a410d51687a0cf94d5ef3a2473da6c92ba896495963adf77a",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/parser.py:104\nerror: nameparser/parser.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33903,
+      "lane": "probe",
+      "id": "oemof_1312",
+      "answer_sha256": "47c5f12e6a80f0d89bc7eba897f6796a7509e353b8ab46bd9a51e02116f3f056",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: src/oemof/solph/_plumbing.py:223\nerror: src/oemof/solph/_plumbing.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33903,
+      "lane": "probe",
+      "id": "dashboard_1825",
+      "answer_sha256": "6aa89b37a70b28639c12ec4d8aef0b5a3d59235ecc52acb251db37af8a1d8467",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: api/src/mc_server_dashboard_api/servers/application/plugins.py:400\nerror: api/src/mc_server_dashboard_api/servers/application/plugins.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33903,
+      "lane": "heldout",
+      "id": "nameparser_276",
+      "answer_sha256": "0e94f9d96504fdfe74e152a78a5d8ff87cb5991d736f933e3b566f217d408dbb",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/config/regexes.py:1\nerror: nameparser/config/regexes.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33903,
+      "lane": "heldout",
+      "id": "nameparser_277",
+      "answer_sha256": "986c1f976655e0d7a6f71cfd4f33369e0e9a944d8f2d3400aec44d32d5d31bf5",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: nameparser/parser.py:242\nerror: nameparser/parser.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33903,
+      "lane": "heldout",
+      "id": "oemof_1315",
+      "answer_sha256": "0b4416be6c0303e051a4c288acc621cce34c40cbd260a16f5e02a88cc42cc1ac",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: src/oemof/solph/_plumbing.py:203\nerror: src/oemof/solph/_plumbing.py: patch does not apply\n",
+      "commands": []
+    },
+    {
+      "seed": 33903,
+      "lane": "heldout",
+      "id": "dashboard_1828",
+      "answer_sha256": "8aa7b9a10d671020c9f22d23a9d926bd8e98f2acd40589763537bd63d9ba2536",
+      "applied": false,
+      "passed": false,
+      "error": "error: patch failed: api/src/mc_server_dashboard_api/servers/application/catalog.py:390\nerror: api/src/mc_server_dashboard_api/servers/application/catalog.py: patch does not apply\n",
+      "commands": []
+    }
+  ]
+}

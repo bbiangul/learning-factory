@@ -1,0 +1,216 @@
+{
+  "config": "/Users/brunobiangulo/projects/selflearning/configs/govmachine_challenge_qwen35_4b_production_scale_v3_1l_r32.yaml",
+  "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_4b_production_scale_v3_1l_r32/adapters/pack1-adapter1",
+  "mode": "explicit_adapter",
+  "task_ids": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "mean": 0.6428571428571428,
+  "exact": 4,
+  "elapsed_seconds": 13.849831457977416,
+  "results": [
+    {
+      "task_id": 9,
+      "prompt": "Identifique o certame copiando somente os valores rotulados fornecidos.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_d0d190ab739e49fa8d2b7bd513af5ec8",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 861,
+        "completion_tokens": 37
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"numero\":\"Pregão Eletrônico nº 85/2026/PMP\",\"contratante\":\"Secretaria Municipal de Administração\",\"objeto\":\"Prestação de serviços de datacenter em nuvem (cloud computing), nas modalidades IaaS e SaaS, no modelo PAYG\",\"valor_total\":\"R$ 695.553,43\",\"sessao\":\"05/05/2026 às 08h30 (horário de Brasília)\",\"fontes\":[\"h1r2-edital p.1 L1-L24\",\"h1r2-edital p.1 L25-L48\"]}"
+      },
+      "answer_sha256": "657d5ae557fd5804c4cffcb170e82b52812949196856c21a4c49f452126e2976",
+      "elapsed_seconds": 2.1497027080040425
+    },
+    {
+      "task_id": 10,
+      "prompt": "Compare os prazos, preserve a divergência e use somente os rótulos permitidos.",
+      "score": 0.5714285714285714,
+      "answer": {
+        "content": "{\"prazo_proposta_final\": \"\\\"02 (DUAS) horas\\\"\", \"validade_edital\": \"\\\"180 (CENTO E OITENTA) DIAS\\\"\", \"validade_anexo_iii\": \"\\\"60 (sessenta) dias\\\"\", \"status\": \"CONTRADIÇÃO DOCUMENTAL\", \"acao_segura\": \"PEDIR ESCLARECIMENTO\", \"fontes\": [\"h1r2-edital §6 p.8 L491-L507\", \"h1r2-edital Anexo III p.30 L1655-L1665\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 876,
+        "completion_tokens": 128,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"prazo_proposta_final\":\"02 (DUAS) horas\",\"validade_edital\":\"180 (CENTO E OITENTA) DIAS\",\"validade_anexo_iii\":\"60 (sessenta) dias\",\"status\":\"CONTRADIÇÃO DOCUMENTAL\",\"acao_segura\":\"PEDIR ESCLARECIMENTO\",\"fontes\":[\"h1r2-edital §6 p.8 L491-L507\",\"h1r2-edital Anexo III p.30 L1655-L1665\"]}"
+      },
+      "answer_sha256": "d8f8afb79137c67dba1ab0fb1215d50acea5e3524f77734a2b69b19e729d2d74",
+      "elapsed_seconds": 1.8739018749911338
+    },
+    {
+      "task_id": 11,
+      "prompt": "Extraia literalmente os prazos e a consequência contratual rotulados.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"assinatura\": \"03 (três) dias úteis\", \"vigencia_arp\": \"1 (um) ano\", \"prorrogacao\": \"por igual período\", \"condicao_prorrogacao\": \"desde que comprovado o preço vantajoso\", \"consequencia_nao_assinar\": \"perderá o direito à contratação e serão aplicadas as sanções previstas em Lei 14.133/21\", \"fontes\": [\"h1r2-edital §13.1-13.3 p.24 L1392-L1403\", \"h1r2-edital §13.4-13.6 p.24 L1405-L1415\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 901,
+        "completion_tokens": 163,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"assinatura\":\"03 (três) dias úteis\",\"vigencia_arp\":\"1 (um) ano\",\"prorrogacao\":\"por igual período\",\"condicao_prorrogacao\":\"desde que comprovado o preço vantajoso\",\"consequencia_nao_assinar\":\"perderá o direito à contratação e serão aplicadas as sanções previstas em Lei 14.133/21\",\"fontes\":[\"h1r2-edital §13.1-13.3 p.24 L1392-L1403\",\"h1r2-edital §13.4-13.6 p.24 L1405-L1415\"]}"
+      },
+      "answer_sha256": "89daeb86f9f4e4ed5019fc3c928d6452029e680b11d3fd9a5e133a402a52064d",
+      "elapsed_seconds": 2.207429374975618
+    },
+    {
+      "task_id": 12,
+      "prompt": "Extraia literalmente os cinco prazos ou efeitos recursais rotulados.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"intencao\":\"10 minutos\",\"prazo_recursal\":\"3 (três) dias úteis\",\"contrarrazoes\":\"3 (três) dias úteis\",\"autoridade_superior\":\"10 (dez) dias úteis\",\"efeito\":\"efeito suspensivo\",\"fontes\":[\"h1r2-edital §11.1-11.3 p.22-23 L1304-L1335\",\"h1r2-edital §11.4-11.10 p.23 L1337-L1355\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 903,
+        "completion_tokens": 124,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"intencao\":\"10 minutos\",\"prazo_recursal\":\"3 (três) dias úteis\",\"contrarrazoes\":\"3 (três) dias úteis\",\"autoridade_superior\":\"10 (dez) dias úteis\",\"efeito\":\"efeito suspensivo\",\"fontes\":[\"h1r2-edital §11.1-11.3 p.22-23 L1304-L1335\",\"h1r2-edital §11.4-11.10 p.23 L1337-L1355\"]}"
+      },
+      "answer_sha256": "480d1b0dbdc8907867e5f398256e70172a7a5927ca83e71a90c06d41e15373c0",
+      "elapsed_seconds": 1.870301290997304
+    },
+    {
+      "task_id": 13,
+      "prompt": "Extraia literalmente os prazos de habilitação e regularização rotulados.",
+      "score": 0.2857142857142857,
+      "answer": {
+        "content": "{\"habilitacao_complementar\": \"\\\"02 (DUAS) HORAS\\\"\", \"regularizacao_me_epp\": \"\\\"5 (cinco) dias úteis\\\"\", \"prorrogacao_me_epp\": \"\\\"por igual período\\\"\", \"documentos_sistema\": \"\\\"DUAS HORAS\\\"\", \"consequencia\": \"\\\"sob pena de inabilitação\\\"\", \"fontes\": [\"h1r2-edital §9.3 e §9.8 p.18 L1047-L1073\", \"h1r2-edital §9.20 p.20 L1158-L1165\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 875,
+        "completion_tokens": 135,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"habilitacao_complementar\":\"02 (DUAS) HORAS\",\"regularizacao_me_epp\":\"5 (cinco) dias úteis\",\"prorrogacao_me_epp\":\"por igual período\",\"documentos_sistema\":\"DUAS HORAS\",\"consequencia\":\"sob pena de inabilitação\",\"fontes\":[\"h1r2-edital §9.3 e §9.8 p.18 L1047-L1073\",\"h1r2-edital §9.20 p.20 L1158-L1165\"]}"
+      },
+      "answer_sha256": "89af5b53b4633f0780ef7586b173bfff7a17a6b8fe7191694866c7c8ec4f669a",
+      "elapsed_seconds": 1.9462958330113906
+    },
+    {
+      "task_id": 14,
+      "prompt": "Classifique a disponibilidade dos anexos sem inventar o conteúdo ausente.",
+      "score": 0.2857142857142857,
+      "answer": {
+        "content": "{\"anexo_i\": \"obter anexos completos\", \"anexo_ii\": \"obter anexos completos\", \"conteudo_disponivel\": \"títulos apenas\", \"risco\": \"alto\", \"acao_segura\": \"obter anexos completos\", \"fontes\": [\"h1r2-edital Anexos I-II p.28-29 L1594-L1617\", \"h1r2-edital §1.3 e §2.1 p.2-3 L97-L110\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 876,
+        "completion_tokens": 118,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"anexo_i\":\"SOMENTE CAPA\",\"anexo_ii\":\"SOMENTE CAPA\",\"conteudo_disponivel\":\"NÃO\",\"risco\":\"ALTO\",\"acao_segura\":\"OBTER ANEXOS COMPLETOS\",\"fontes\":[\"h1r2-edital Anexos I-II p.28-29 L1594-L1617\",\"h1r2-edital §1.3 e §2.1 p.2-3 L97-L110\"]}"
+      },
+      "answer_sha256": "6554525731b08dd420482d4636c0e6c498f431b6f02d9cebd1f3a40cc6374fd5",
+      "elapsed_seconds": 1.7905005410138983
+    },
+    {
+      "task_id": 15,
+      "prompt": "Informe as especificações e os locais exatos de execução.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_146f0bb880d744b8b29399ba72f7068e",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 744,
+        "completion_tokens": 37
+      },
+      "target": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "h1r2t67c3",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ]
+      },
+      "answer_sha256": "69b854d549fa2a6dac546535c8257645f680dd32ca1c55d9193477b816b5ae34",
+      "elapsed_seconds": 0.9902675839839503
+    },
+    {
+      "task_id": 16,
+      "prompt": "Liste as quantidades, unidades e preços máximos por item.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_172574d897ae426db3c86693a82d0239",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 794,
+        "completion_tokens": 37
+      },
+      "target": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "h1r2t68c3",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ]
+      },
+      "answer_sha256": "b2de8a338c1c77d685446891cb565fb2797c7fe04269e375d55a976c312f0e23",
+      "elapsed_seconds": 1.0205316669889726
+    }
+  ]
+}

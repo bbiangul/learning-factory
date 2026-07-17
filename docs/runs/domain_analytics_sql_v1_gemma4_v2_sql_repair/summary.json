@@ -1,0 +1,187 @@
+{
+  "manifest": "docs/runs/domain_analytics_sql_v1_gemma4_v2_sql_repair/manifest_snapshot.json",
+  "model": "google/gemma-4-E4B-it",
+  "domain": "analytics_sql_v1",
+  "n_cases_run": 4,
+  "n_cases_manifest": 4,
+  "lanes": [
+    "base",
+    "source_grounded",
+    "skill_only",
+    "tools_only",
+    "adapter_only",
+    "adapter_tools",
+    "full",
+    "full_repaired",
+    "full_selected",
+    "full_with_adapter",
+    "full_with_adapter_repaired",
+    "full_with_adapter_selected"
+  ],
+  "mean_domain_scores": {
+    "base": 0.32,
+    "source_grounded": 0.63,
+    "skill_only": 0.567,
+    "tools_only": 0.364,
+    "adapter_only": 0.35,
+    "adapter_tools": 0.433,
+    "full": 0.766,
+    "full_repaired": 0.8,
+    "full_selected": 0.8,
+    "full_with_adapter": 0.769,
+    "full_with_adapter_repaired": 0.829,
+    "full_with_adapter_selected": 0.829
+  },
+  "mean_deltas_vs_base": {
+    "source_grounded": 0.31,
+    "skill_only": 0.247,
+    "tools_only": 0.044,
+    "adapter_only": 0.03,
+    "adapter_tools": 0.113,
+    "full": 0.446,
+    "full_repaired": 0.48,
+    "full_selected": 0.48,
+    "full_with_adapter": 0.449,
+    "full_with_adapter_repaired": 0.509,
+    "full_with_adapter_selected": 0.509
+  },
+  "wins_vs_base": {
+    "source_grounded": 4,
+    "skill_only": 4,
+    "tools_only": 3,
+    "adapter_only": 2,
+    "adapter_tools": 3,
+    "full": 4,
+    "full_repaired": 4,
+    "full_selected": 4,
+    "full_with_adapter": 4,
+    "full_with_adapter_repaired": 4,
+    "full_with_adapter_selected": 4
+  },
+  "cases": [
+    {
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "scores": {
+        "base": 0.286,
+        "source_grounded": 0.63,
+        "skill_only": 0.536,
+        "tools_only": 0.37,
+        "adapter_only": 0.321,
+        "adapter_tools": 0.481,
+        "full": 0.741,
+        "full_repaired": 0.741,
+        "full_selected": 0.741,
+        "full_with_adapter": 0.741,
+        "full_with_adapter_repaired": 0.778,
+        "full_with_adapter_selected": 0.778
+      },
+      "deltas_vs_base": {
+        "source_grounded": 0.344,
+        "skill_only": 0.25,
+        "tools_only": 0.084,
+        "adapter_only": 0.035,
+        "adapter_tools": 0.195,
+        "full": 0.455,
+        "full_repaired": 0.455,
+        "full_selected": 0.455,
+        "full_with_adapter": 0.455,
+        "full_with_adapter_repaired": 0.492,
+        "full_with_adapter_selected": 0.492
+      }
+    },
+    {
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "scores": {
+        "base": 0.281,
+        "source_grounded": 0.581,
+        "skill_only": 0.531,
+        "tools_only": 0.355,
+        "adapter_only": 0.375,
+        "adapter_tools": 0.419,
+        "full": 0.71,
+        "full_repaired": 0.71,
+        "full_selected": 0.71,
+        "full_with_adapter": 0.645,
+        "full_with_adapter_repaired": 0.677,
+        "full_with_adapter_selected": 0.677
+      },
+      "deltas_vs_base": {
+        "source_grounded": 0.3,
+        "skill_only": 0.25,
+        "tools_only": 0.074,
+        "adapter_only": 0.094,
+        "adapter_tools": 0.138,
+        "full": 0.429,
+        "full_repaired": 0.429,
+        "full_selected": 0.429,
+        "full_with_adapter": 0.364,
+        "full_with_adapter_repaired": 0.396,
+        "full_with_adapter_selected": 0.396
+      }
+    },
+    {
+      "task_id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "scores": {
+        "base": 0.444,
+        "source_grounded": 0.741,
+        "skill_only": 0.667,
+        "tools_only": 0.407,
+        "adapter_only": 0.37,
+        "adapter_tools": 0.464,
+        "full": 0.815,
+        "full_repaired": 0.815,
+        "full_selected": 0.815,
+        "full_with_adapter": 0.889,
+        "full_with_adapter_repaired": 0.926,
+        "full_with_adapter_selected": 0.926
+      },
+      "deltas_vs_base": {
+        "source_grounded": 0.297,
+        "skill_only": 0.223,
+        "tools_only": -0.037,
+        "adapter_only": -0.074,
+        "adapter_tools": 0.02,
+        "full": 0.371,
+        "full_repaired": 0.371,
+        "full_selected": 0.371,
+        "full_with_adapter": 0.445,
+        "full_with_adapter_repaired": 0.482,
+        "full_with_adapter_selected": 0.482
+      }
+    },
+    {
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "scores": {
+        "base": 0.267,
+        "source_grounded": 0.567,
+        "skill_only": 0.533,
+        "tools_only": 0.323,
+        "adapter_only": 0.333,
+        "adapter_tools": 0.367,
+        "full": 0.8,
+        "full_repaired": 0.933,
+        "full_selected": 0.933,
+        "full_with_adapter": 0.8,
+        "full_with_adapter_repaired": 0.933,
+        "full_with_adapter_selected": 0.933
+      },
+      "deltas_vs_base": {
+        "source_grounded": 0.3,
+        "skill_only": 0.266,
+        "tools_only": 0.056,
+        "adapter_only": 0.066,
+        "adapter_tools": 0.1,
+        "full": 0.533,
+        "full_repaired": 0.666,
+        "full_selected": 0.666,
+        "full_with_adapter": 0.533,
+        "full_with_adapter_repaired": 0.666,
+        "full_with_adapter_selected": 0.666
+      }
+    }
+  ]
+}

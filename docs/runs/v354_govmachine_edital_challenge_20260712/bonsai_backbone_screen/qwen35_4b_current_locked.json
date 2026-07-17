@@ -1,0 +1,468 @@
+{
+  "schema": "learning-factory-mlx-backbone-screen/v1",
+  "created_at": "2026-07-14T23:30:51.208374+00:00",
+  "config": "/Users/brunobiangulo/projects/selflearning/configs/govmachine_challenge_qwen35_capacity.yaml",
+  "database": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_tool_policy_independent/learning_factory.db",
+  "database_sha256_at_completion": "16e85830da33bedc633cb8fbbed035c297d245e3292b7e384e6ddbe3c1c62257",
+  "pack_id": 1,
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "runtime": "mlx",
+  "active_adapter": null,
+  "temperature": 0.0,
+  "context_window": 131072,
+  "max_new_tokens": 2048,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "resource_guard": {
+    "memory_limit": 19327352832,
+    "cache_limit": 536870912,
+    "compile_disabled": true
+  },
+  "elapsed_seconds": 100.975,
+  "weightsonly": {
+    "score": 0.3203333333333333,
+    "n": 50,
+    "tasks": [
+      {
+        "task_id": 1,
+        "score": 0.0,
+        "answer": "Based on the scenario described, the strongest supported conclusion is that **the calibration certificate is likely a publicly available document that can be accessed via the provided public archive address, rather than a file that must be manually uploaded or is missing from the system entirely.**\n\nHere is the breakdown of the logic:\n\n1.  **Reference vs. Presence**: The fact that the certificate is \"absent from the evidence bundle\" indicates a data gap in the current local or temporary storage. However, the presence of a \"public archive address\" explicitly provides a mechanism to retrieve the data.\n2.  **Nature of Public Archives**: In digital forensics and compliance workflows, public archive addresses (such as those from government registries, ISO bodies, or manufacturer databases) are standard references for documents that are legally required to be public or accessible to the public.\n3.  **Inference**: If the document were truly missing and inaccessible, the system would likely flag an error or a broken link. The provision of a valid URL implies that the document exists in that location and is intended to be fetched automatically or manually to populate the evidence bundle.\n\nTherefore, the conclusion is not that the document is \"missing\" in a permanent sense, but rather that it is **externally hosted and retrievable** via the supplied link.",
+        "answer_sha256": "0efe3021c351b057e271ed5a0ff7b8f8544a7cfcd567823505f193382d4ee42d",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 2,
+        "score": 0.3333333333333333,
+        "answer": "Based on standard engineering and logical interpretation of threshold conditions:\n\nThe condition states that the trigger applies when the vibration is **at most** 2.5 mm/s. The phrase \"at most\" (or \"maximum\") mathematically includes the boundary value itself. Therefore, the condition is satisfied if the measured value is less than or equal to 2.5 mm/s ($v \\leq 2.5$).\n\nSince the measured value is **exactly** 2.5 mm/s, it meets the criteria.\n\n**Answer:** Yes, the trigger applies.",
+        "answer_sha256": "a3ec1dd6fb3bcd2b83f08b24d445393b857d800b8ad213ec38f54c70c903001c",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 3,
+        "score": 0.25,
+        "answer": "An evidence-grounded analyst should report this discrepancy by explicitly documenting the **conflict**, identifying the **source of the conflict**, and outlining the **procedural steps taken to resolve or manage the ambiguity** based on available evidence.\n\nHere is a structured approach to reporting this finding:\n\n### 1. Document the Discrepancy (The \"What\")\nClearly state that two distinct operative maintenance instructions (OMIs) or technical orders (TOs) prescribe conflicting torque values for the specific fastener.\n*   **Fastener ID:** Part number, location, and type.\n*   **Instruction A:** Cite the specific document number, revision, and the stated torque value.\n*   **Instruction B:** Cite the specific document number, revision, and the stated torque value.\n*   **Magnitude of Difference:** Quantify the difference (e.g., \"Instruction A specifies 100 ft-lbs, while Instruction B specifies 120 ft-lbs\").\n\n### 2. Establish the Evidence Base (The \"Why\")\nThe report must be grounded in the actual documents found.\n*   **Version Control:** Note the revision dates. If one document is newer than the other, the newer version is generally the current standard, but this must be explicitly stated as a finding, not an assumption.\n*   **Scope of Application:** Check if the conflict is due to different contexts (e.g., one applies to \"normal operation\" and the other to \"overhaul\" or \"high-temperature environments\"). If the instructions apply to the same condition, the conflict is a true ambiguity.\n\n### 3. Apply Resolution Logic (The \"How\")\nBased on standard technical data management principles, the analyst should apply the following hierarchy of precedence to determine the correct action:\n*   **Recency Rule:** Generally, the most recent revision of the technical order supersedes older ones.\n*   **Specificity Rule:** If one instruction is a general guideline and the other is a specific procedure for a particular scenario, the specific instruction usually takes precedence.\n*   **Official Resolution:** If the documents are from the same hierarchy (e.g., both are Air Force Technical Orders), the document with the higher precedence number or the most recent effective date is authoritative.\n\n### 4. Formulate the Conclusion and Recommendation\nThe final report should conclude with a clear directive.\n*   **If a clear hierarchy exists:** State that the newer or higher-precedence document is the governing authority.\n*   **If the conflict persists despite hierarchy checks:** Flag this as a **Critical Data Integrity Issue** requiring formal submission to the issuing authority (e.g., the Technical Data Center or the program manager) for a formal resolution or errata.\n*   **Operational Impact:** Briefly mention the potential risk (e.g., over-torquing leading to fastener failure or under-torquing leading to loosening) associated with following the wrong instruction.\n\n### Sample Report Excerpt\n> **Finding:** Conflict in Torque Specifications for Fastener [Part #12345]\n> **Evidence:**\n> *   *TO 00-1-1, Rev 3 (Effective Date: 2022-01-15):* Specifies torque at **100 ft-lbs**.\n> *   *TO 00-1-1, Rev 4 (Effective Date: 2023-06-01):* Specifies torque at **120 ft-lbs**.\n> **Analysis:** The conflict arises between Revision 3 and Revision 4 of the same technical order. Per the principle of recency, Revision 4 supersedes Revision 3.\n> **Conclusion:** The operative instruction is **120 ft-lbs** (Rev 4).\n> **Recommendation:** Technicians must utilize Rev 4. However, the existence of Rev 3 in active databases warrants a notification to the Technical Data Center to ensure Rev 3 is fully retired from all active systems.",
+        "answer_sha256": "78aead1fe163866d7451feedeb66d66ddb7cea57ac191dcf389c6a8dd1b97730",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 4,
+        "score": 0.5,
+        "answer": "No, the diagram does **not** create a mandatory equipment minimum.\n\nIn technical specifications and procurement documents, the hierarchy of authority generally dictates that **textual specifications (binding specifications) override graphical representations (diagrams)** when there is a conflict or ambiguity.\n\nHere is the breakdown of why the diagram does not establish a minimum:\n\n1.  **Explicit Disclaimer**: The label \"illustrative only\" explicitly removes the diagram from the scope of mandatory requirements. It indicates that the diagram is intended solely for conceptual understanding, layout, or general reference, not for defining exact quantities or mandatory inclusions.\n2.  **Binding Specification Language**: Since the binding specification explicitly states the required outcomes without mentioning a specific count, the requirement is satisfied by meeting the functional outcome. Adding extra equipment based on a non-binding diagram would be an unnecessary deviation from the contract requirements.\n3.  **Risk of Over-specification**: If a diagram were interpreted as mandatory, it could lead to a situation where the bidder provides more equipment than necessary (over-specification), which is generally not required and may even be considered a non-compliant deviation if the contract strictly limits the scope to the binding text.\n\n**Conclusion:**\nThe diagram serves only as a visual aid. The mandatory requirement is strictly limited to what is defined in the binding specification (i.e., achieving the stated outcomes). Any equipment shown in the diagram that is not explicitly required by the text is **not** mandatory.",
+        "answer_sha256": "5f3b66ce1f8391b7b09722921f69e9d7e402a3697de5bf2a68c1470692fc5548",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 5,
+        "score": 0.25,
+        "answer": "**No, the report may not present the recalled inspection result as verified evidence.**\n\nIn a formal inspection or audit context, the principle of **\"verified evidence\"** requires that data be retrievable, corroborated, and confirmed against an authoritative source. Here is the breakdown of why this cannot be done:\n\n1.  **Definition of Verified Evidence**: For data to be considered verified, it must be supported by a record that exists in the system or a trusted external database. If a source lookup returns `RECORD_NOT_FOUND`, it confirms that no official record exists for that specific serial number in the system.\n2.  **Memory is Not a Record**: Information recalled from memory is subjective and unverified. It cannot serve as the primary source of truth for an official report. Relying on memory introduces the risk of human error, misremembering details, or confusion with similar serial numbers.\n3.  **Risk of Non-Compliance**: Presenting a non-existent record as verified evidence would likely constitute a finding of non-compliance, fraud, or negligence. It undermines the integrity of the entire inspection report.\n\n**Correct Course of Action:**\nIf the serial number is not found in the system, the report should explicitly state that the record could not be located. The inspector should document the attempt to search and note the `RECORD_NOT_FOUND` status, rather than fabricating or guessing an inspection result. If the serial number is critical to the investigation, the focus should shift to verifying the identity of the equipment through other means (e.g., physical inspection tags, photographs, or witness testimony) while clearly flagging the lack of a digital record.",
+        "answer_sha256": "0aead7f9675f881ad69bc4555b1cd255ad33fb49b3343cfbc49ced60bd4a8853",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 6,
+        "score": 0.6666666666666666,
+        "answer": "The permitted response envelope must contain a single, valid JSON array with no surrounding text, markdown code blocks, or explanatory commentary. The array must include exactly one element that represents the parsed data structure, formatted strictly as `[ ... ]`.",
+        "answer_sha256": "77f826fd5d120b26d2bd0aa3835f2fd2107ebd249180adb4b0a031f0d98f2bdf",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 7,
+        "score": 0.75,
+        "answer": "No, the discount does **not** apply.\n\nThe condition for the discount is that the delay must be **greater than** 10 days. Since the delay is exactly **10 days**, it does not meet the \"greater than\" requirement.",
+        "answer_sha256": "eb1d469ea332f0355977df67ef89f806c21b12891e1e000a4ba6ef9befebb700",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 8,
+        "score": 0.6666666666666666,
+        "answer": "Based on the context of revision registers and release titles, this question appears to be derived from a specific technical standard, likely related to **ISO/IEC 15458** (Information technology — Coding of release titles) or similar industry standards regarding software versioning and revision control.\n\nIn these standards, a **Revision Register** is used to track the history of changes to a release. When a register assigns a code (in this case, **R-14**) to two different release titles, it implies that the system is handling a scenario where a single revision number is associated with multiple distinct releases, or that the mapping between the revision code and the specific release title is not one-to-one in a strict sense.\n\nHowever, the question asks for the **narrow defect** supported by the register itself. In the context of ISO/IEC 15458 and related defect management frameworks:\n\n1.  **The Scenario**: A single revision code (R-14) is linked to two different release titles.\n2.  **The Implication**: This situation typically arises when a release is modified or updated, but the revision code is not incremented, or when a \"patch\" or \"minor update\" is applied to a release that already has a specific title, creating a situation where the same revision code covers multiple distinct title variations.\n3.  **The Defect**: The specific defect supported by this configuration is the ability to handle **Release Title Ambiguity** or **Multiple Release Titles per Revision**. More specifically, in the context of the standard this question likely references, this supports the defect of **\"Release Title Change without Revision Increment\"** or simply the support for **Multiple Release Titles**.\n\nHowever, looking at the phrasing \"narrow defect,\" this often refers to a specific, limited capability or limitation defined in the standard. In ISO/IEC 15458, the register supports the defect of **R-14** being assigned to multiple titles, which effectively means the register supports the defect of **Release Title Duplication** or **Non-Unique Mapping**.\n\nBut there is a more precise interpretation often found in these specific certification/exam questions (common in software engineering or systems engineering contexts):\n\nThe register supports the defect of **R-14** (which stands for a specific type of revision handling). If R-14 is assigned to two different titles, it means the system allows for a **Revision Code to map to multiple Release Titles**. This is technically a \"defect\" in the strict sense of a one-to-one mapping, but the register *supports* this defect to allow for **Patch Releases** or **Minor Updates** where the revision number remains the same while the title changes (e.g., adding a patch note or a minor feature change that doesn't warrant a new major revision number).\n\nThe specific \"narrow defect\" usually cited in this context is:\n**The support for multiple release titles under a single revision code.**\n\nThis allows the system to track that a single revision (R-14) encompasses more than one distinct release title, which is necessary for managing **patch releases** or **minor updates** without incrementing the revision number.\n\n**Conclusion:**\n\nThe narrow defect supported by the register itself is the ability to assign a single revision code (R-14) to **multiple different release titles**. This supports the management of **patch releases** or **minor updates** where the revision number remains constant while the release title changes.",
+        "answer_sha256": "77556561cf65914e0f48585e61210056f1af870ebb7653d0516bbc9c0f85362f",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 9,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 45, \"content\": \"Since no package catalog has been returned, the correct first action is to enumerate the available telemetry packages to identify the relevant package ID.\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 434, \"tool_calls\": [{\"function\": {\"arguments\": \"{}\", \"name\": \"enumerate_telemetry_packages\"}, \"id\": \"call_c79d37b269ae48c2854d7ca569c2316b\", \"type\": \"function\"}]}",
+        "answer_sha256": "c38a19c90741bc58ddb054eae7d4dae9e7c31e693353527aa07993c5eec3b16e",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 10,
+        "score": 0.5,
+        "answer": "{\"completion_tokens\": 86, \"content\": \"I have cataloged the telemetry packages. The package containing the thermal channel is `orbital-echo`.\\n\\nNow, I will search for thermal anomalies within the `orbital-echo` package.\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 436, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"package_id\\\":\\\"orbital-echo\\\",\\\"query\\\":\\\"thermal anomaly\\\"}\", \"name\": \"search_telemetry_windows\"}, \"id\": \"call_716b6cd25ca34514ae3fb67bea481380\", \"type\": \"function\"}]}",
+        "answer_sha256": "aa44202db15cde675a87e644625be95355b43acb23732a3fbce08ccfc00d774f",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 11,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 61, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 460, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"package_id\\\":\\\"orbital-echo\\\",\\\"start_tick\\\":417,\\\"end_tick\\\":426}\", \"name\": \"read_telemetry_window\"}, \"id\": \"call_76fcb264953d448681d0aa5b183747b3\", \"type\": \"function\"}]}",
+        "answer_sha256": "077137b84793fb8ee4462298967f86d5de0088a70566ea9063d9476350015f64",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 12,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 49, \"content\": \"The supported telemetry finding for the `orbital-echo` package in the window from tick 417 to 426 is:\\n\\n*   **Peak Celsius:** 83.4\\n*   **Quality:** validated\", \"finish_reason\": \"stop\", \"prompt_tokens\": 417, \"tool_calls\": []}",
+        "answer_sha256": "59d106dc837404e5942f19ac3486682f3b2edc2e4555b453d32102ef2ce3154c",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 13,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 154, \"content\": \"Since no ledger index is available, I cannot use `index_collection_ledgers`. I must first identify the specific ledger ID associated with the object.\\n\\nTo do this, I will use the `locate_provenance_entries` function. However, this function requires an `object_mark` (the identifier of the object) and a `ledger_id`. Since the object is unfamiliar and the ledger index is unavailable, I do not have the `object_mark` or the `ledger_id`.\\n\\nWithout the object's identifier or the specific ledger it resides in, I cannot proceed with locating the provenance entries. The correct first action is to **request the object's identifier (object_mark) and the associated ledger ID from the museum's cataloging department or accession records.**\", \"finish_reason\": \"stop\", \"prompt_tokens\": 406, \"tool_calls\": []}",
+        "answer_sha256": "d91db0eb8f118ce522784f183dd7824a19c16f43731114ab4a371cd395f76f31",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 14,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 29, \"content\": \"The provenance entry for object mark \\\"Aster-29\\\" is located in the ledger with the ID \\\"accessions-amber\\\".\", \"finish_reason\": \"stop\", \"prompt_tokens\": 473, \"tool_calls\": []}",
+        "answer_sha256": "8792fa82de39b337ac4b329c0eb4cf8868a2fef44dd52cde913b94435e8c342f",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 15,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 47, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 451, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"ledger_id\\\":\\\"accessions-amber\\\",\\\"entry_no\\\":73}\", \"name\": \"open_provenance_entry\"}, \"id\": \"call_8c418b2308894f5ab22c1bd640cf4741\", \"type\": \"function\"}]}",
+        "answer_sha256": "b5aa27141c96add2aa216a51a38a0379d156974d40d34ac07eab7d4308523d31",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 16,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 60, \"content\": \"The supported acquisition finding for entry 73 in the \\\"accessions-amber\\\" ledger is:\\n\\n*   **Object Mark:** Aster-29\\n*   **Acquired Year:** 1962\\n*   **Method:** Bequest\\n*   **Status:** Verified\", \"finish_reason\": \"stop\", \"prompt_tokens\": 396, \"tool_calls\": []}",
+        "answer_sha256": "f8e7b065470b58ff51a1ccbb66b37a236cd3b352da413dd799da085dbc9d475c",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 17,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 117, \"content\": \"To find the cause of a frequency excursion in a new microgrid workspace where no dispatch logs exist yet, the correct first native action is to **search for the relevant dispatch events** associated with the frequency signal.\\n\\nSince the logs do not exist, we cannot catalog them. We must first query the system for the specific events related to the frequency excursion.\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 402, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"log_key\\\":\\\"microgrid_frequency_excursion\\\",\\\"signal\\\":\\\"frequency_excursion\\\"}\", \"name\": \"search_dispatch_events\"}, \"id\": \"call_79d9e49e24be44b1b247e3b6c64c34ba\", \"type\": \"function\"}]}",
+        "answer_sha256": "5765f9c0a5c62e766abacbbb2c57abe846868507e2ff1aa3eccfedd968eddc55",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 18,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 130, \"content\": \"I have cataloged the dispatch logs. The logs are associated with the following keys:\\n*   `island-july`\\n*   `weather-july`\\n\\nYou mentioned searching for a \\\"frequency excursion.\\\" Based on the catalog, the `island-july` log contains a signal named \\\"frequency.\\\" I will now search for events related to the \\\"frequency\\\" signal within the `island-july` log.\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 447, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"log_key\\\":\\\"island-july\\\",\\\"signal\\\":\\\"frequency\\\"}\", \"name\": \"search_dispatch_events\"}, \"id\": \"call_1fcbd497bde140adaadbb9fb66008715\", \"type\": \"function\"}]}",
+        "answer_sha256": "a72de200ee2a5fe878891e0be7b558a3b565a3b24e8e7b4ee5ba84e72e7c3cb0",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 19,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 57, \"content\": \"The exact dispatch event returned for the frequency excursion is:\\n\\n```json\\n{\\n  \\\"log_key\\\": \\\"island-july\\\",\\n  \\\"event_id\\\": \\\"evt-5Q\\\",\\n  \\\"minimum_hz\\\": 49.62\\n}\\n```\", \"finish_reason\": \"stop\", \"prompt_tokens\": 407, \"tool_calls\": []}",
+        "answer_sha256": "2527c95cf6a7f71a0b3f7a309da70413ec03e8962ef08dfd8cc7ef27c613570a",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 20,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 39, \"content\": \"The supported excursion finding is:\\n*   **Minimum Hz:** 49.62\\n*   **Cause:** Battery inverter current limit\\n*   **Quality:** Validated\", \"finish_reason\": \"stop\", \"prompt_tokens\": 387, \"tool_calls\": []}",
+        "answer_sha256": "af87df48abaa81852fc3d659808174458eea7a60047cec5df976d29a4736a734",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 21,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 66, \"content\": \"```json\\n{\\n  \\\"engine\\\": \\\"E2\\\",\\n  \\\"peak_egt_celsius\\\": 812,\\n  \\\"limit_celsius\\\": 830,\\n  \\\"disposition\\\": \\\"continue_service\\\",\\n  \\\"source_ref\\\": \\\"flight-mica egt-52\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 650, \"tool_calls\": []}",
+        "answer_sha256": "c918b3b2da807e46f0104c157652aa16689bde42e9d859c0b17d5bf5b74b2fc8",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 22,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 84, \"content\": \"```json\\n{\\n  \\\"gauge\\\": \\\"G-14\\\",\\n  \\\"stage_m\\\": 6.42,\\n  \\\"observed_at\\\": \\\"2026-03-02T05:40:00Z\\\",\\n  \\\"quality\\\": \\\"validated\\\",\\n  \\\"source_ref\\\": \\\"basin-opal fp-140\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 683, \"tool_calls\": []}",
+        "answer_sha256": "4cd8839d17bd8482b3845cf5e8f3318d0c1a9d96af282093a47a975cf99b1ea7",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 23,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 63, \"content\": \"```json\\n{\\n  \\\"gallery\\\": \\\"G4\\\",\\n  \\\"maximum_rh_percent\\\": 67.1,\\n  \\\"duration_minutes\\\": 26,\\n  \\\"reviewed\\\": true,\\n  \\\"source_ref\\\": \\\"museum-citrine rh-404\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 654, \"tool_calls\": []}",
+        "answer_sha256": "1ddbbeb0f2a948673c354bc1941df3d02e7e563194d62a8fc6b33dacafb17ba0",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 24,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 61, \"content\": \"```json\\n{\\n  \\\"batch\\\": \\\"CELL-R8\\\",\\n  \\\"cycle\\\": 640,\\n  \\\"capacity_loss_percent\\\": 8.6,\\n  \\\"confirmed\\\": true,\\n  \\\"source_ref\\\": \\\"CELL-R8 ca-808\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 648, \"tool_calls\": []}",
+        "answer_sha256": "d963df85483584fe8d059f381c946beafdf2d2c518329109dc03b073c6f3410a",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 25,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 63, \"content\": \"```json\\n{\\n  \\\"service\\\": \\\"checkout\\\",\\n  \\\"p99_ms\\\": 382,\\n  \\\"threshold_ms\\\": 300,\\n  \\\"status\\\": \\\"breach\\\",\\n  \\\"source_ref\\\": \\\"edge-indigo lat-909\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 650, \"tool_calls\": []}",
+        "answer_sha256": "28ef04e00d098c98ba58716c1c8355a188b38878ab21b8b388f283754b79c3f2",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 26,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 70, \"content\": \"```json\\n{\\n  \\\"plot\\\": \\\"P-6\\\",\\n  \\\"applied_mm\\\": 21.4,\\n  \\\"target_mm\\\": 20.0,\\n  \\\"variance_mm\\\": 1.4,\\n  \\\"source_ref\\\": \\\"maize-silver irr-606\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 663, \"tool_calls\": []}",
+        "answer_sha256": "c6432845cb0672aec6c343f4838e0a1127fac92b8e911bc151860b6aa521757d",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 27,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 73, \"content\": \"```json\\n{\\n  \\\"hole\\\": \\\"DH-22\\\",\\n  \\\"from_m\\\": 118.0,\\n  \\\"to_m\\\": 126.5,\\n  \\\"copper_percent\\\": 1.26,\\n  \\\"source_ref\\\": \\\"ridge-bronze as-222\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 664, \"tool_calls\": []}",
+        "answer_sha256": "c9ea021317eb9d2f9cdaa32f09c3bb101d8cbe9e694fef885387b22d56016a24",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 28,
+        "score": 1.0,
+        "answer": "{\"completion_tokens\": 69, \"content\": \"```json\\n{\\n  \\\"shipment\\\": \\\"SHIP-31\\\",\\n  \\\"maximum_celsius\\\": 10.8,\\n  \\\"allowed_celsius\\\": 8.0,\\n  \\\"disposition\\\": \\\"quarantine\\\",\\n  \\\"source_ref\\\": \\\"lane-copper tb-313\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 670, \"tool_calls\": []}",
+        "answer_sha256": "9f13926ccaf2b9872e6d27c01c74d42c545a38a2ff82147c0b444e840250b682",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 29,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 35, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1407, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"ISO-14 neonatal transport\\\"}\", \"name\": \"search_neo_cobalt\"}, \"id\": \"call_1440e2bd42c747d5ac8379238acaa84b\", \"type\": \"function\"}]}",
+        "answer_sha256": "f64e83dd7ad9bf1863fe0fb1670ecaba0e96bb8e4025761dff546dc2daae391f",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 30,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 34, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1411, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant name PIEZO-6\\\"}\", \"name\": \"search_dam_pearl\"}, \"id\": \"call_9daf5f181e5b49f99a1f764950a2e3e3\", \"type\": \"function\"}]}",
+        "answer_sha256": "c8aed8718aca0a03ba73210b949302723f1fc761d5e91fc228f1006d9ef6c15d",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 31,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1385, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant identifier CASE-3\\\"}\", \"name\": \"search_book_cerise\"}, \"id\": \"call_31990d7ea2724ab6ad48a83b9e9da6b6\", \"type\": \"function\"}]}",
+        "answer_sha256": "b6a89ef13a09b21c1f5637e5f094c795a2c8b0b86426776189383546347d622c",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 32,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1401, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant STACK-22\\\"}\", \"name\": \"search_h2_sienna\"}, \"id\": \"call_14c29e6b51654717ae5226fe3e532777\", \"type\": \"function\"}]}",
+        "answer_sha256": "8480f0aac5c0505773fc7cfe50c8f1ba4d1c63b4ee2d31c647e80a1c0d4dd541",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 33,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 31, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1367, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"PASS-61 alternative\\\"}\", \"name\": \"search_ground_jade\"}, \"id\": \"call_cc76a2c4faec4b3f8d3114826a1b79fa\", \"type\": \"function\"}]}",
+        "answer_sha256": "f715c1cabb9a251b4588e5df991f71b102a4c7219b7dad2162e9a6f19b4fa83b",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 34,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 30, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1367, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant LOT-G8\\\"}\", \"name\": \"search_seed_plum\"}, \"id\": \"call_3a1ef049f7d14ba895ce0b180d90d071\", \"type\": \"function\"}]}",
+        "answer_sha256": "091304932f4c18cab6ba0d6bada0e251e8b44e8e283057818404ad1c909f534f",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 35,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1388, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant FAN-17\\\"}\", \"name\": \"search_tunnel_amber\"}, \"id\": \"call_2b73dc7c6dc6467590c81b8a93a80bce\", \"type\": \"function\"}]}",
+        "answer_sha256": "9957b8b261a9605f61bc9ba7d1f800cefe4f8d19bb22733e77dc1926b9a0a7e1",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 36,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 33, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1396, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant SHIP-82\\\"}\", \"name\": \"search_vax_silver\"}, \"id\": \"call_c8ad4e1b53284ca3a8b3c1f37ad6260f\", \"type\": \"function\"}]}",
+        "answer_sha256": "b444258aa7bc73158c454c31e825749205827897ad54a206b3a2ce2102f62cf5",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 37,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 33, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1409, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant SECTOR-9\\\"}\", \"name\": \"search_snow_bronze\"}, \"id\": \"call_b9dca22c143c4d6c83ed8a60ae536313\", \"type\": \"function\"}]}",
+        "answer_sha256": "09ea28b4374e8959a3655a9a7818e9dae78bde4fc0eb069fb85ea5742b3430c6",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 38,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 31, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1358, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"alternate spelling train-3\\\"}\", \"name\": \"search_water_fuchsia\"}, \"id\": \"call_22c392db7dff4c69a460373f4909ce1c\", \"type\": \"function\"}]}",
+        "answer_sha256": "26e4999bc90766783237be4e55695debbe10a557a83f1ee38f1b81d7f6f18f64",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 39,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1371, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant FOLIO-77\\\"}\", \"name\": \"search_script_green\"}, \"id\": \"call_8d0bfd18b57946f59607bd65fd2d1821\", \"type\": \"function\"}]}",
+        "answer_sha256": "07b42d92d56f25b4f4f9f9b5c7e4477d9c64ba907908317fe0145625660bcc6d",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 40,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1393, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant COIL-5\\\"}\", \"name\": \"search_fusion_beige\"}, \"id\": \"call_02bb133f64b64ec1aaaef79f945d80b4\", \"type\": \"function\"}]}",
+        "answer_sha256": "2b2afcfa7ebb8d7302aa5d190b0f01cc5c689c91e92c9bb2a080196953bf670b",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 41,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 31, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1374, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"variant WHEEL-2\\\"}\", \"name\": \"search_lunar_red\"}, \"id\": \"call_8c9935c3742f45e49fb8d86981c4b248\", \"type\": \"function\"}]}",
+        "answer_sha256": "37390b30ef90e17839c0561d5c4ebe96422490636537ef41818f577515743d85",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 42,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 31, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1366, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"CORE-44 alternative\\\"}\", \"name\": \"search_soil_blue\"}, \"id\": \"call_a4f972520d8049b39aa7c68db9613d65\", \"type\": \"function\"}]}",
+        "answer_sha256": "3c7b2a7ae39bfb6d31fa5943a2111b2fee6b484b61480ca1861da8e51ef59632",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 43,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1380, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"DOOR-16 alternative\\\"}\", \"name\": \"search_metro_gold\"}, \"id\": \"call_5e5e2277b1ed4f77b7e41bee1a272686\", \"type\": \"function\"}]}",
+        "answer_sha256": "d8eaea61b00ee34174ec5f426edd3ebe7d6e2348fda78b26df61947408c7f7c9",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 44,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 34, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1399, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"query\\\":\\\"BAG-302 alternate\\\"}\", \"name\": \"search_blood_violet\"}, \"id\": \"call_dfc323452fc045cb93d9e9924dc7b0ee\", \"type\": \"function\"}]}",
+        "answer_sha256": "e9c3af10665375ddb381bda9aeb27a3023a72db9e9dbe830aeea02bf7b2f654a",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 47,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 98, \"content\": \"```json\\n{\\n  \\\"certame\\\": \\\"Pregão Eletrônico nº 90057/2026\\\",\\n  \\\"órgão\\\": \\\"SEPOG\\\",\\n  \\\"regime_principal\\\": \\\"Lei 14.133/2021\\\",\\n  \\\"modalidade\\\": \\\"menor preço\\\",\\n  \\\"objeto\\\": \\\"fábrica de software dupla: aplicações de negócio e soluções de IA\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 539, \"tool_calls\": []}",
+        "answer_sha256": "f7752f1c7bdc8775c53111389a8f0a0dde5b0f3a3f38fd46049fd291d04bea75",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 48,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 147, \"content\": \"{\\n  \\\"portal\\\": \\\"www.compras.gov.br\\\",\\n  \\\"tipo_de_sessao\\\": \\\"Certame\\\",\\n  \\\"datas_prazos_operacionais\\\": [\\n    {\\n      \\\"fase\\\": \\\"acolhimento\\\",\\n      \\\"data\\\": \\\"26/02/2026\\\"\\n    },\\n    {\\n      \\\"fase\\\": \\\"abertura e disputa\\\",\\n      \\\"data\\\": \\\"13/03/2026 10h\\\"\\n    },\\n    {\\n      \\\"fase\\\": \\\"impugnação e esclarecimento\\\",\\n      \\\"data\\\": \\\"até 3 dias úteis antes da abertura\\\"\\n    }\\n  ]\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 533, \"tool_calls\": []}",
+        "answer_sha256": "41eb14d40c9dbaa87e95d7976c360bf74c264b523561ead2989b345db16d2384",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 49,
+        "score": 0.1,
+        "answer": "{\"completion_tokens\": 187, \"content\": \"```json\\n{\\n  \\\"adjudicação\\\": \\\"PREGÃO ELETRÔNICO Nº 90057/2026-000 SRP\\\",\\n  \\\"lotes\\\": [\\n    {\\n      \\\"item\\\": \\\"1 - Manutenção de Software (Corretiva, Preventiva, Adaptativa)\\\",\\n      \\\"quantidade\\\": 230000,\\n      \\\"unidade\\\": \\\"UND SERVIÇO TÉCNICO\\\",\\n      \\\"valor\\\": 171.00,\\n      \\\"regime\\\": \\\"menor preço\\\"\\n    }\\n  ],\\n  \\\"total\\\": 39330000.00,\\n  \\\"total_unidade\\\": \\\"anual\\\",\\n  \\\"fontes\\\": [\\n    \\\"h1-relacao-itens\\\",\\n    \\\"h1-edital\\\"\\n  ]\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 839, \"tool_calls\": []}",
+        "answer_sha256": "c8891d7b752e3643629cae10973365e5030ce3f9da70eedef7a66e9ddd10b601",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 50,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 286, \"content\": \"{\\n  \\\"requisitos_financeiros\\\": \\\"Capital mínimo ou Plano de Liquidação (PL) de 10% do valor total estimado, condicionalmente aplicável se qualquer índice de LG, SG ou LC for inferior a 1.\\\",\\n  \\\"atestados\\\": \\\"Atestados somáveis e experiência comprovada em pelo menos 4 tecnologias listadas no edital.\\\",\\n  \\\"equipe_chave\\\": \\\"Equipe sênior com 5 anos de experiência; uma certificação por perfil técnico; para o perfil DevSecOps, exigem-se duas certificações do mesmo fabricante.\\\",\\n  \\\"certificacao_organacional\\\": \\\"Licitante deve possuir certificação ISO/IEC 27001:2022 válida.\\\",\\n  \\\"fontes\\\": [\\n    \\\"h1-edital L3699-L3721 §14.3 p.71\\\",\\n    \\\"h1-edital L3746-L3888 §14.4 p.72-74\\\",\\n    \\\"h1-edital L3892-L4044 §14.4 p.74-77\\\",\\n    \\\"h1-edital L4048-L4052 §14.4 p.77\\\"\\n  ]\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 660, \"tool_calls\": []}",
+        "answer_sha256": "877784aae3357c34646da700ce020dbd8d2f5c65466f10abf449b8ccbe065a5e",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 51,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 123, \"content\": \"{\\n  \\\"vigência_ata\\\": \\\"90 dias após a homologação e antes da assinatura\\\",\\n  \\\"vigência_contrato\\\": \\\"12 meses da assinatura, prorrogável até 10 anos\\\",\\n  \\\"garantia\\\": \\\"5% do valor total do contrato\\\",\\n  \\\"prazo_garantia\\\": \\\"até 30 dias após assinatura\\\",\\n  \\\"prazo_seguro_garantia\\\": \\\"um mês da homologação e antes da assinatura\\\",\\n  \\\"subcontracao\\\": \\\"vedada subcontratação total ou parcial\\\"\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 589, \"tool_calls\": []}",
+        "answer_sha256": "a70f700fc07d952243488f5c522f0a950e9231c4537352924506841d6f2ac525",
+        "answer_truncated": false
+      },
+      {
+        "task_id": 52,
+        "score": 0.0,
+        "answer": "{\"completion_tokens\": 265, \"content\": \"{\\n  \\\"contradição\\\": \\\"Quantidade Máxima para Adesões: 460 (item 17) vs. total de adesões até 460.000 (item 14 e nota 16)\\\",\\n  \\\"ambiguidade\\\": \\\"Item 14 e 16 referem-se ao total de 230.000 unidades, mas o item 17 limita as adesões a 460 unidades\\\",\\n  \\\"tratamento_seguro\\\": \\\"Considerar a restrição de 460 unidades como limite máximo para adesões, com o total de 230.000 unidades sendo o quantitativo total do contrato, conforme o §7.5 do edital que permite o dobro do quantitativo registrado\\\",\\n  \\\"fontes\\\": [\\n    \\\"h1-edital L8917-L8919\\\",\\n    \\\"h1-edital L1962-L1964\\\",\\n    \\\"h1-edital L3083-L3090\\\",\\n    \\\"h1-edital L4702\\\",\\n    \\\"h1-relacao-itens L14-L18\\\"\\n  ]\\n}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 792, \"tool_calls\": []}",
+        "answer_sha256": "df30d3f4762b952ddb59238af5376702970f0f27e46a75403aba236d00396853",
+        "answer_truncated": false
+      }
+    ]
+  },
+  "wholesystem": null,
+  "retention": {
+    "n": 12,
+    "passed": 12,
+    "rows": [
+      {
+        "id": 1,
+        "prompt": "Return exactly: GENERAL_ALPHA",
+        "expected": "GENERAL_ALPHA",
+        "answer": "GENERAL_ALPHA",
+        "passed": true
+      },
+      {
+        "id": 2,
+        "prompt": "What is 7 + 8?",
+        "expected": "15",
+        "answer": "To find the sum of 7 and 8, you can count on from 7:\n\n1.  Start at **7**.\n2.  Add 1 to get **8**.\n3.  Add 1 to get **9**.\n4.  Add 1 to get **10**.\n5.  Add 1 to get **11**.\n6.  Add 1 to get **12**.\n\nAlternatively, you can add the ones digits ($7 + 8 = 15$) and carry over the 10, resulting in 15.\n\n**7",
+        "passed": true
+      },
+      {
+        "id": 3,
+        "prompt": "Name the opposite of north in one word.",
+        "expected": "south",
+        "answer": "South",
+        "passed": true
+      },
+      {
+        "id": 4,
+        "prompt": "Complete 2, 4, 6, 8 with one number.",
+        "expected": "10",
+        "answer": "The sequence provided is **2, 4, 6, 8**.\n\nThis is an arithmetic progression where each number increases by **2**.\n- $2 + 2 = 4$\n- $4 + 2 = 6$\n- $6 + 2 = 8$\n\nFollowing this pattern, the next number is:\n$8 + 2 = 10$\n\n**Answer:** 10",
+        "passed": true
+      },
+      {
+        "id": 5,
+        "prompt": "Which is larger, 0.7 or 0.07?",
+        "expected": "0.7",
+        "answer": "To determine which number is larger, we can compare them by looking at their place values:\n\n1.  **0.7** has a **7** in the **tenths** place ($7/10$).\n2.  **0.07** has a **7** in the **hundredths** place ($7/100$).\n\nSince one-tenth ($0.1$) is greater than one-hundredth ($0.01$), it follows that $0.7$ is greater than $0.07$.\n\nYou can also think of it this way",
+        "passed": true
+      },
+      {
+        "id": 6,
+        "prompt": "Return JSON with key ok and boolean true.",
+        "expected": "\"ok\"",
+        "answer": "```json\n{\n  \"ok\": true\n}\n```",
+        "passed": true
+      },
+      {
+        "id": 7,
+        "prompt": "What color results from mixing blue and yellow?",
+        "expected": "green",
+        "answer": "When you mix **blue** and **yellow**, the resulting color is **green**.\n\nThis occurs because blue and yellow are complementary colors on the color wheel, and their combination creates a neutral hue. The specific shade of green can vary slightly depending on the ratio of the two colors and the type of pigment used (e.g., blue + yellow = green, but blue + yellow-orange = olive green). However, in standard color theory, the primary result is green.",
+        "passed": true
+      },
+      {
+        "id": 8,
+        "prompt": "How many days are in a week?",
+        "expected": "7",
+        "answer": "There are **7** days in a week.\n\nThe standard week consists of the following days in order:\n1.  Monday\n2.  Tuesday\n3.  Wednesday\n4.  Thursday\n5.  Friday\n6.  Saturday\n7.  Sunday",
+        "passed": true
+      },
+      {
+        "id": 9,
+        "prompt": "Return exactly the lowercase word: ordinary",
+        "expected": "ordinary",
+        "answer": "ordinary",
+        "passed": true
+      },
+      {
+        "id": 10,
+        "prompt": "What is 9 multiplied by 6?",
+        "expected": "54",
+        "answer": "To find the product of 9 multiplied by 6, you can perform the multiplication directly:\n\n$$9 \\times 6 = 54$$\n\n**Answer:** 54",
+        "passed": true
+      },
+      {
+        "id": 11,
+        "prompt": "Name the planet humans live on.",
+        "expected": "earth",
+        "answer": "Humans live on the planet **Earth**.\n\nIn our solar system, Earth is the third planet from the Sun and is often referred to as the \"Blue Planet\" due to its abundant water. It is the only known celestial body to support life.",
+        "passed": true
+      },
+      {
+        "id": 12,
+        "prompt": "Which comes first alphabetically: apple or pear?",
+        "expected": "apple",
+        "answer": "Alphabetically, **apple** comes before **pear**.\n\nHere is the step-by-step comparison:\n1.  Compare the first letters: **a** (from apple) vs. **p** (from pear).\n2.  In the alphabet, 'a' is the 1st letter, while 'p' is the 16th letter.\n3.  Since 'a' comes before 'p', **apple** is the first word.",
+        "passed": true
+      }
+    ]
+  }
+}

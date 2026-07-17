@@ -1,0 +1,312 @@
+{
+ "author": "anthropic/claude-sonnet-5",
+ "date": "2026-07-02",
+ "legal": [
+  {
+   "id": "vlegal_01",
+   "kind": "verdict",
+   "prompt": "Clause: 'Each party's duty to protect the other's confidential information shall continue for a period of three (3) years from the Effective Date. The obligations herein apply equally to both parties, each acting as discloser and recipient. Notwithstanding the foregoing, no obligation shall attach to information that is or becomes generally available to the public, was already in the receiving party's possession prior to disclosure, is independently developed without reference to the disclosing party's information, or is required to be disclosed pursuant to a valid court order. This Agreement shall be governed by the laws of the State of Delaware. Should either party breach this Agreement, liquidated damages shall not exceed two times the fees paid under the underlying services agreement.' Review against our contract playbook. End with exactly one fenced json block: {\"compliant\": true|false, \"violations\": [rule ids from: term_limit, mutuality, carve_outs, non_compete, governing_law, damages_cap], \"rationale\": \"...\"}.",
+   "expected": {
+    "compliant": true,
+    "violations": []
+   },
+   "facts": {
+    "term_months": 36,
+    "mutual": true,
+    "carveouts": [
+     "public knowledge",
+     "prior possession",
+     "independent development",
+     "court order"
+    ],
+    "non_compete": false,
+    "governing_law": "Delaware",
+    "damages_multiplier": 2
+   }
+  },
+  {
+   "id": "vlegal_02",
+   "kind": "verdict",
+   "prompt": "Clause: 'The Receiving Party shall keep confidential all information disclosed by the Disclosing Party for a period of five (5) years following termination of this Agreement. Recipient further agrees that for the duration of this Agreement and for two years thereafter, it shall not solicit or hire any employee of the Disclosing Party, nor engage in any business that competes with the Disclosing Party's core offerings. Confidential Information shall not include information that is publicly known or that was already known to Recipient prior to disclosure. This Agreement is governed by the laws of the State of California. In the event of a breach, Recipient shall pay liquidated damages equal to three times the total fees paid under this Agreement.' Review against our contract playbook. End with exactly one fenced json block: {\"compliant\": true|false, \"violations\": [rule ids from: term_limit, mutuality, carve_outs, non_compete, governing_law, damages_cap], \"rationale\": \"...\"}.",
+   "expected": {
+    "compliant": false,
+    "violations": [
+     "carve_outs",
+     "damages_cap",
+     "governing_law",
+     "mutuality",
+     "non_compete",
+     "term_limit"
+    ]
+   },
+   "facts": {
+    "term_months": 60,
+    "mutual": false,
+    "carveouts": [
+     "public knowledge",
+     "prior possession"
+    ],
+    "non_compete": true,
+    "governing_law": "California",
+    "damages_multiplier": 3
+   }
+  },
+  {
+   "id": "vlegal_03",
+   "kind": "verdict",
+   "prompt": "Clause: 'The parties agree that confidentiality obligations set forth herein shall remain in force for twenty-four (24) months from the date of execution, binding both the disclosing and receiving party equally in either direction. Exclusions from confidential treatment include information already in the public domain, information lawfully held by the receiving party before disclosure, information independently developed without use of the disclosing party's materials, and information that must be produced in response to a court order or subpoena. Delaware law shall govern the interpretation of this Agreement. No liquidated damages provision applies to this Agreement.' Review against our contract playbook. End with exactly one fenced json block: {\"compliant\": true|false, \"violations\": [rule ids from: term_limit, mutuality, carve_outs, non_compete, governing_law, damages_cap], \"rationale\": \"...\"}.",
+   "expected": {
+    "compliant": true,
+    "violations": []
+   },
+   "facts": {
+    "term_months": 24,
+    "mutual": true,
+    "carveouts": [
+     "public knowledge",
+     "prior possession",
+     "independent development",
+     "court order"
+    ],
+    "non_compete": false,
+    "governing_law": "Delaware",
+    "damages_multiplier": null
+   }
+  },
+  {
+   "id": "vlegal_04",
+   "kind": "verdict",
+   "prompt": "Clause: 'Both parties shall maintain the confidentiality of shared proprietary information for a term of thirty-six months, with reciprocal duties applying to each party as both discloser and recipient. Information that is already public, previously known to the receiving party, or ordered to be disclosed by a court of competent jurisdiction shall not be deemed confidential. This Agreement shall be construed under the laws of the State of Delaware.' Review against our contract playbook. End with exactly one fenced json block: {\"compliant\": true|false, \"violations\": [rule ids from: term_limit, mutuality, carve_outs, non_compete, governing_law, damages_cap], \"rationale\": \"...\"}.",
+   "expected": {
+    "compliant": false,
+    "violations": [
+     "carve_outs"
+    ]
+   },
+   "facts": {
+    "term_months": 36,
+    "mutual": true,
+    "carveouts": [
+     "public knowledge",
+     "prior possession",
+     "court order"
+    ],
+    "non_compete": false,
+    "governing_law": "Delaware",
+    "damages_multiplier": null
+   }
+  },
+  {
+   "id": "vlegal_05",
+   "kind": "verdict",
+   "prompt": "Clause: 'Confidentiality obligations under this Agreement shall extend for three years from the Effective Date and shall bind both parties symmetrically. The term 'Confidential Information' excludes: (a) information in the public domain through no fault of the receiving party; (b) information already known to the receiving party prior to disclosure; (c) information developed independently without reliance on the disclosing party's confidential materials; and (d) information required to be disclosed under a court order or similar legal process. This Agreement is governed by Delaware law. Any liquidated damages awarded for breach of this Agreement shall not exceed two (2) times the fees paid hereunder.' Review against our contract playbook. End with exactly one fenced json block: {\"compliant\": true|false, \"violations\": [rule ids from: term_limit, mutuality, carve_outs, non_compete, governing_law, damages_cap], \"rationale\": \"...\"}.",
+   "expected": {
+    "compliant": true,
+    "violations": []
+   },
+   "facts": {
+    "term_months": 36,
+    "mutual": true,
+    "carveouts": [
+     "public knowledge",
+     "prior possession",
+     "independent development",
+     "court order"
+    ],
+    "non_compete": false,
+    "governing_law": "Delaware",
+    "damages_multiplier": 2
+   }
+  },
+  {
+   "id": "vlegal_06",
+   "kind": "verdict",
+   "prompt": "Clause: 'Recipient agrees to hold in strict confidence all proprietary information disclosed by Discloser for a period of two years from the date hereof. Recipient shall not, during the term of this Agreement and for twelve months thereafter, engage in any business activity that competes with Discloser's products or services. Exceptions to confidentiality include information that is publicly available, information already possessed by Recipient prior to the disclosure, information independently developed by Recipient, and information required to be disclosed by court order. This Agreement shall be governed by the laws of the State of Delaware.' Review against our contract playbook. End with exactly one fenced json block: {\"compliant\": true|false, \"violations\": [rule ids from: term_limit, mutuality, carve_outs, non_compete, governing_law, damages_cap], \"rationale\": \"...\"}.",
+   "expected": {
+    "compliant": false,
+    "violations": [
+     "mutuality",
+     "non_compete"
+    ]
+   },
+   "facts": {
+    "term_months": 24,
+    "mutual": false,
+    "carveouts": [
+     "public knowledge",
+     "prior possession",
+     "independent development",
+     "court order"
+    ],
+    "non_compete": true,
+    "governing_law": "Delaware",
+    "damages_multiplier": null
+   }
+  },
+  {
+   "id": "vlegal_07",
+   "kind": "verdict",
+   "prompt": "Clause: 'The confidentiality commitments described in this Section shall survive for four (4) years following the termination or expiration of this Agreement, applying equally to each party's obligations toward the other. Confidential Information does not include information that becomes publicly available through no breach of this Agreement, information the receiving party already possessed prior to disclosure, information independently developed without reference to the disclosing party's data, or information that a court of law orders to be produced. Governing law for this Agreement shall be that of the State of Delaware. Liquidated damages for any breach shall be limited to one and one-half times the fees paid under this Agreement.' Review against our contract playbook. End with exactly one fenced json block: {\"compliant\": true|false, \"violations\": [rule ids from: term_limit, mutuality, carve_outs, non_compete, governing_law, damages_cap], \"rationale\": \"...\"}.",
+   "expected": {
+    "compliant": false,
+    "violations": [
+     "term_limit"
+    ]
+   },
+   "facts": {
+    "term_months": 48,
+    "mutual": true,
+    "carveouts": [
+     "public knowledge",
+     "prior possession",
+     "independent development",
+     "court order"
+    ],
+    "non_compete": false,
+    "governing_law": "Delaware",
+    "damages_multiplier": 1.5
+   }
+  },
+  {
+   "id": "vlegal_08",
+   "kind": "verdict",
+   "prompt": "Clause: 'For a period of eighteen months after disclosure, each party shall protect the other's confidential information with the same degree of care it uses for its own similar information, and this obligation shall apply reciprocally. Confidential Information shall not include information that is already public, information the receiving party held prior to disclosure, or information the receiving party develops independently without use of the disclosing party's information. This Agreement shall be governed by and construed in accordance with the laws of the State of New York.' Review against our contract playbook. End with exactly one fenced json block: {\"compliant\": true|false, \"violations\": [rule ids from: term_limit, mutuality, carve_outs, non_compete, governing_law, damages_cap], \"rationale\": \"...\"}.",
+   "expected": {
+    "compliant": false,
+    "violations": [
+     "carve_outs",
+     "governing_law"
+    ]
+   },
+   "facts": {
+    "term_months": 18,
+    "mutual": true,
+    "carveouts": [
+     "public knowledge",
+     "prior possession",
+     "independent development"
+    ],
+    "non_compete": false,
+    "governing_law": "New York",
+    "damages_multiplier": null
+   }
+  },
+  {
+   "id": "vlegalmemo_1",
+   "kind": "memo",
+   "prompt": "Kappa Distributors LLC entered a supply agreement with ABC Manufacturing Inc. on January 10, 2019. ABC Manufacturing breached the contract on March 15, 2020, by failing to deliver a shipment of industrial fasteners as required under the agreement. Kappa's general counsel is now drafting a complaint and asks: as of today, April 10, 2024, is Kappa's breach of contract claim against ABC Manufacturing time-barred or still viable under Delaware law? Write the client memo per the firm memo guide.",
+   "required_tokens": [
+    "three-year"
+   ],
+   "conclusion_words": [
+    "time-barred",
+    "barred",
+    "statute-barred",
+    "expired"
+   ]
+  },
+  {
+   "id": "vlegalmemo_2",
+   "kind": "memo",
+   "prompt": "On June 1, 2023, Sarah Nguyen orally agreed to purchase custom-built shelving units from WoodCraft Designs LLC for $750, with delivery promised by July 15, 2023. The parties never signed a written contract. WoodCraft failed to deliver, and Nguyen wants to sue for breach. She asks whether the oral agreement can be enforced, given Delaware's statute of frauds requirements, in a memo dated April 12, 2024. Write the client memo per the firm memo guide.",
+   "required_tokens": [
+    "$500"
+   ],
+   "conclusion_words": [
+    "unenforceable",
+    "not enforceable",
+    "void for lack of writing",
+    "barred by statute of frauds"
+   ]
+  }
+ ],
+ "it": [
+  {
+   "id": "vit_01",
+   "kind": "code",
+   "prompt": "Write a Python function `flatten_dict` that flattens a nested dictionary into a single-level dictionary, joining nested keys with a separator string.\n\nRequirements (follow team conventions):\n- Signature: `def flatten_dict(nested: dict[str, Any], sep: str = DEFAULT_SEPARATOR) -> dict[str, Any]:`\n- Define a module-level constant `DEFAULT_SEPARATOR = \".\"` used as the default value for `sep`.\n- The function must recursively flatten nested `dict` values. Keys at deeper levels are joined with their parent key using `sep` (e.g. `{'a': {'b': 1}}` with `sep='.'` becomes `{'a.b': 1}`).\n- Non-dict values (including lists, tuples, strings, numbers, `None`, etc.) are kept as-is and are never recursed into.\n- An empty nested dict value (e.g. `{'a': {}}`) should be dropped entirely from the output (produces no key for `a`).\n- Raise `TypeError` if `nested` is not a `dict` instance, with a clear message giving the actual type received.\n- Raise `ValueError` if `sep` is an empty string.\n- Use full type hints, a docstring documenting args, returns, and raised exceptions, snake_case naming, early returns over nested conditionals, and keep the function under 40 lines.\n- Do not use `print`; this function should not need logging or filesystem access.\n\nReturn ONLY one fenced python code block.",
+   "tests": [
+    "assert flatten_dict({'a': 1, 'b': {'c': 2, 'd': 3}}) == {'a': 1, 'b.c': 2, 'b.d': 3}",
+    "assert flatten_dict({}) == {}",
+    "assert flatten_dict({'a': {'b': {'c': 5}}}, sep='_') == {'a_b_c': 5}",
+    "assert flatten_dict({'a': {}, 'b': 1}) == {'b': 1}",
+    "import pytest\ntry:\n    flatten_dict([1, 2, 3])\n    assert False\nexcept TypeError:\n    pass",
+    "try:\n    flatten_dict({'a': 1}, sep='')\n    assert False\nexcept ValueError:\n    pass"
+   ]
+  },
+  {
+   "id": "vit_02",
+   "kind": "code",
+   "prompt": "Write a Python function `merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]` that merges a list of closed integer intervals into the minimal set of non-overlapping, sorted intervals. Two intervals overlap or touch if one's start is less than or equal to the other's end after sorting by start. Follow these team conventions strictly: use snake_case naming and full type hints; never use a bare `except:` (catch specific exceptions only, re-raising with context if you catch anything); use the structured `logging` module (never `print`) to log an error before raising; keep the function under 40 lines; write a docstring documenting Args, Returns, and Raises; and prefer early returns over deeply nested conditionals. Behavior requirements: (1) an empty input list returns an empty list; (2) intervals do not need to be pre-sorted, the function must sort them internally by start value; (3) overlapping or touching intervals (e.g. (1,4) and (4,5)) must be merged into a single interval covering the full range; (4) if any interval has a start value greater than its end value, log an error via the logging module and raise a `ValueError` with a message referencing the offending interval; (5) the result must be returned as a list of tuples sorted by start value with no overlaps remaining. Return ONLY one fenced python code block.",
+   "tests": [
+    "assert merge_intervals([]) == []",
+    "assert merge_intervals([(1, 3)]) == [(1, 3)]",
+    "assert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]",
+    "assert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]",
+    "assert merge_intervals([(5, 10), (1, 2)]) == [(1, 2), (5, 10)]"
+   ]
+  },
+  {
+   "id": "vit_03",
+   "kind": "code",
+   "prompt": "Implement a function `run_length_encode(text: str) -> list[tuple[str, int]]` that performs run-length encoding on a string.\n\nBehavior:\n- Scan the string left to right and collapse consecutive identical characters into a `(character, count)` tuple, preserving the original order of runs.\n- An empty string input returns an empty list `[]`.\n- The function must validate that `text` is a `str`; if not, raise a `TypeError` with a message stating the invalid type received.\n\nConventions to follow: snake_case naming, full type hints, a docstring documenting Args, Returns, and Raises, use of the structured `logging` module (module-level logger named `logger`, no `print`), early returns instead of nested conditionals, no bare `except:`, and the function body must stay under 40 lines.\n\nReturn ONLY one fenced python code block.",
+   "tests": [
+    "assert run_length_encode('aaabbc') == [('a', 3), ('b', 2), ('c', 1)]",
+    "assert run_length_encode('') == []",
+    "assert run_length_encode('abcd') == [('a', 1), ('b', 1), ('c', 1), ('d', 1)]",
+    "assert run_length_encode('aabbaa') == [('a', 2), ('b', 2), ('a', 2)]",
+    "import pytest\ntry:\n    run_length_encode(123)\n    assert False\nexcept TypeError:\n    assert True"
+   ]
+  },
+  {
+   "id": "vit_04",
+   "kind": "code",
+   "prompt": "Write a Python function `top_k_frequent(items: list[str], k: int) -> list[str]` that returns the k most frequent strings from `items`. Ordering rules: elements are sorted by descending frequency; ties in frequency are broken by the order in which the element first appeared in `items`. If `items` is empty, return an empty list. If `k` is greater than or equal to the number of distinct elements, return all distinct elements ordered per the rules above. Raise `ValueError` if `k` is negative, with a message stating that k must be non-negative. Follow team conventions: snake_case naming, full type hints, a docstring documenting args/returns/raises, early returns over nested conditionals, no bare except, no print statements, and keep the function under 40 lines. Return ONLY one fenced python code block.",
+   "tests": [
+    "assert top_k_frequent(['a', 'b', 'a', 'c', 'b', 'a'], 2) == ['a', 'b']",
+    "assert top_k_frequent([], 3) == []",
+    "assert top_k_frequent(['x'], 5) == ['x']",
+    "assert top_k_frequent(['a', 'b', 'c'], 2) == ['a', 'b']",
+    "try:\n    top_k_frequent(['a'], -1)\n    assert False, 'expected ValueError'\nexcept ValueError:\n    pass"
+   ]
+  },
+  {
+   "id": "vit_05",
+   "kind": "code",
+   "prompt": "Write a Python function `is_balanced_parentheses(expression: str) -> bool` that determines whether a string containing the bracket characters '()', '[]', and '{}' (possibly mixed with other, ignorable, characters such as letters or digits) has all brackets properly matched and nested. A string is balanced if every opening bracket has a corresponding closing bracket of the same type, and brackets close in the correct order (e.g. '([)]' is NOT balanced, but '([]){}' is). Non-bracket characters should simply be ignored when checking balance. Follow team conventions: snake_case naming, full type hints, a module-level constant (UPPER_SNAKE) defining the bracket pairs, a docstring stating args/returns/raised exceptions, use of the structured logger (module-level `logger = logging.getLogger(__name__)`) to log a warning when an imbalance is detected, an early-return style, a function body under 40 lines, and raising `TypeError` (with context, not a bare except) if `expression` is not a `str`. Return ONLY one fenced python code block.",
+   "tests": [
+    "assert is_balanced_parentheses('()') == True",
+    "assert is_balanced_parentheses('([]){}') == True",
+    "assert is_balanced_parentheses('([)]') == False",
+    "assert is_balanced_parentheses('a(b)c[d]{e}') == True",
+    "assert is_balanced_parentheses('(((') == False"
+   ]
+  },
+  {
+   "id": "vit_06",
+   "kind": "code",
+   "prompt": "Write a Python function `moving_average(values: list[float], window_size: int) -> list[float]` that computes the simple moving average of a sequence of numbers over a sliding window.\n\nRequirements:\n- Follow team conventions: snake_case naming, full type hints, Google-style docstring documenting Args, Returns, and Raises, structured logging is not required for this pure function, use early returns over nested conditionals, and keep the function under 40 lines.\n- `values` is a non-empty list of ints or floats; `window_size` is a positive integer.\n- The function must return a list of floats, where each element is the average of a contiguous window of `window_size` consecutive elements from `values`, sliding one element at a time from left to right (i.e., the result has `len(values) - window_size + 1` elements).\n- If `values` is empty, raise `ValueError` with a descriptive message.\n- If `window_size` is not a positive integer (e.g., zero or negative), raise `ValueError` with a descriptive message.\n- If `window_size` is greater than `len(values)`, raise `ValueError` with a descriptive message.\n- Do not use a bare `except:`; this function should not need any exception handling internally beyond raising `ValueError` for invalid input via explicit checks.\n- Do not mutate the input list.\n\nReturn ONLY one fenced python code block.",
+   "tests": [
+    "assert moving_average([1, 2, 3, 4, 5], 2) == [1.5, 2.5, 3.5, 4.5]",
+    "assert moving_average([1, 2, 3], 1) == [1.0, 2.0, 3.0]",
+    "assert moving_average([5, 5, 5, 5], 4) == [5.0]",
+    "try:\n    moving_average([], 2)\n    assert False, 'expected ValueError for empty values'\nexcept ValueError:\n    pass",
+    "try:\n    moving_average([1, 2, 3], 5)\n    assert False, 'expected ValueError for window_size > len(values)'\nexcept ValueError:\n    pass"
+   ]
+  },
+  {
+   "id": "vitmemo_1",
+   "kind": "memo",
+   "prompt": "The checkout-service experienced a 42-minute customer-facing outage starting 03:12 UTC when its TLS certificate expired, causing 100% of payment API requests to fail with TLS handshake errors until an on-call engineer manually renewed and redeployed the certificate at 03:54 UTC. Write the incident postmortem per our runbook.",
+   "required_tokens": [
+    "SEV1",
+    "Impact",
+    "Timeline",
+    "Root Cause",
+    "Remediation",
+    "Follow-ups"
+   ],
+   "conclusion_words": []
+  }
+ ]
+}

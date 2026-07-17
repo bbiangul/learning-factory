@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {"role": "system", "content": "Follow the public SIMPLE extraction contract. Use exactly numero_edital, orgao_licitante, modalidade, lei_aplicavel and fontes. Keep the governing regime literal. Return only valid JSON."},
+    {"role": "user", "content": "Extract the identity and principal regime of this procurement."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "search", "arguments": "{\"keywords\":\"edital órgão modalidade regulamento\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role": "tool", "tool_call_id": "c1", "content": "[sebrae-edital p.1 L1-L20] SERVIÇO DE APOIO ÀS MICRO E PEQUENAS EMPRESAS DE MATO GROSSO DO SUL; EDITAL DE LICITAÇÃO 09/2026; MODALIDADE PREGÃO ELETRÔNICO; SEBRAE/MS; nos termos do Regulamento de Licitações e de Contratos do Sistema SEBRAE (Resolução CDN n.º 641/2026); tipo MENOR PREÇO GLOBAL."},
+    {"role": "assistant", "content": "{\"numero_edital\":\"Edital de Licitação 09/2026\",\"orgao_licitante\":\"SEBRAE/MS\",\"modalidade\":\"pregão eletrônico\",\"lei_aplicavel\":\"outro\",\"fontes\":{\"numero_edital\":\"sebrae-edital p.1 L1-L3: EDITAL DE LICITAÇÃO 09/2026\",\"orgao_licitante\":\"sebrae-edital p.1 L1-L10: SERVIÇO DE APOIO ÀS MICRO E PEQUENAS EMPRESAS DE MATO GROSSO DO SUL - SEBRAE/MS\",\"modalidade\":\"sebrae-edital p.1 L3-L17: modalidade PREGÃO ELETRÔNICO\",\"lei_aplicavel\":\"sebrae-edital p.1 L8-L13: Regulamento de Licitações e de Contratos do Sistema SEBRAE (Resolução CDN n.º 641/2026)\"}}"}
+  ],
+  "tools": [{"type": "function", "function": {"name": "search", "description": "Full-text keyword search across documents with line context.", "parameters": {"type": "object", "properties": {"keywords": {"type": "string"}, "doc_id": {"type": "string"}}, "required": ["keywords"]}}}]
+}

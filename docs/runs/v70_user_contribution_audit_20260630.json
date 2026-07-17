@@ -1,0 +1,400 @@
+{
+  "status": "user_contribution_view_verified",
+  "passed": true,
+  "goal_complete": false,
+  "eps": 0.05,
+  "summary": {
+    "runs": 9,
+    "cases": 96,
+    "base_mean": 0.342,
+    "selected_mean": 1.0,
+    "selected_delta_vs_base": 0.658,
+    "source_rag_mean_delta": 0.403,
+    "tools_mean_delta": 0.51,
+    "repair_selection_mean_delta": 0.106,
+    "adapter_only_mean_delta": 0.111,
+    "adapter_tools_mean_delta": -0.003,
+    "adapter_selected_mean_delta": -0.001,
+    "tool_selected_cases": 88,
+    "repair_or_selection_selected_cases": 96,
+    "adapter_selected_cases": 3
+  },
+  "domain_cards": [
+    {
+      "domain": "architect_studio_v1",
+      "cases": 4,
+      "source_rag": {
+        "mean_delta": 0.24,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.021,
+        "classification": "mixed",
+        "selected_cases": 0
+      },
+      "repair_selection": {
+        "mean_delta": 0.289,
+        "classification": "material_positive",
+        "selected_cases": 4
+      },
+      "weights_lora": {
+        "adapter_only_delta": 0.011,
+        "adapter_tools_delta": -0.064,
+        "adapter_selected_delta": 0.0,
+        "classification": "regression_or_noise",
+        "selected_cases": 0
+      },
+      "selected_sources": {
+        "full_constrained_repaired": 4
+      },
+      "user_reading": "architect_studio_v1: source grounding plus tools were measured but not the lead route; repair/selection carried the user-safe route; weights were noisy or regressive."
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "cases": 4,
+      "source_rag": {
+        "mean_delta": 0.296,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.091,
+        "classification": "material_positive",
+        "selected_cases": 4
+      },
+      "repair_selection": {
+        "mean_delta": 0.233,
+        "classification": "material_positive",
+        "selected_cases": 4
+      },
+      "weights_lora": {
+        "adapter_only_delta": -0.019,
+        "adapter_tools_delta": -0.047,
+        "adapter_selected_delta": -0.025,
+        "classification": "neutral_or_mixed",
+        "selected_cases": 1
+      },
+      "selected_sources": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "user_reading": "analytics_sql_v1: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights were neutral or mixed."
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "cases": 4,
+      "source_rag": {
+        "mean_delta": 0.298,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.036,
+        "classification": "neutral",
+        "selected_cases": 4
+      },
+      "repair_selection": {
+        "mean_delta": 0.24,
+        "classification": "material_positive",
+        "selected_cases": 4
+      },
+      "weights_lora": {
+        "adapter_only_delta": -0.035,
+        "adapter_tools_delta": 0.016,
+        "adapter_selected_delta": 0.0,
+        "classification": "neutral_or_mixed",
+        "selected_cases": 0
+      },
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "user_reading": "member_benefits_v4_noisy_manual: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights were neutral or mixed."
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "cases": 4,
+      "source_rag": {
+        "mean_delta": 0.26,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.025,
+        "classification": "neutral",
+        "selected_cases": 4
+      },
+      "repair_selection": {
+        "mean_delta": 0.409,
+        "classification": "material_positive",
+        "selected_cases": 4
+      },
+      "weights_lora": {
+        "adapter_only_delta": -0.013,
+        "adapter_tools_delta": -0.026,
+        "adapter_selected_delta": 0.0,
+        "classification": "neutral_or_mixed",
+        "selected_cases": 0
+      },
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "user_reading": "field_ops_v5_adversarial_scanned_pdf_sources: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights were neutral or mixed."
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "cases": 4,
+      "source_rag": {
+        "mean_delta": 0.22,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.006,
+        "classification": "mixed",
+        "selected_cases": 0
+      },
+      "repair_selection": {
+        "mean_delta": 0.209,
+        "classification": "material_positive",
+        "selected_cases": 4
+      },
+      "weights_lora": {
+        "adapter_only_delta": -0.0,
+        "adapter_tools_delta": 0.058,
+        "adapter_selected_delta": -0.007,
+        "classification": "conditional_same_surface_signal",
+        "selected_cases": 2
+      },
+      "selected_sources": {
+        "full_constrained_repaired": 2,
+        "full_with_adapter_constrained_repaired": 2
+      },
+      "user_reading": "founder_comms_v2_augmented_style: source grounding plus tools were measured but not the lead route; repair/selection carried the user-safe route; weights helped locally but stayed behind the same strict selector."
+    },
+    {
+      "domain": "finance_recon_v1",
+      "cases": 4,
+      "source_rag": {
+        "mean_delta": 0.13,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.159,
+        "classification": "material_positive",
+        "selected_cases": 4
+      },
+      "repair_selection": {
+        "mean_delta": 0.368,
+        "classification": "material_positive",
+        "selected_cases": 4
+      },
+      "weights_lora": {
+        "adapter_only_delta": 0.006,
+        "adapter_tools_delta": 0.001,
+        "adapter_selected_delta": 0.0,
+        "classification": "neutral_or_mixed",
+        "selected_cases": 0
+      },
+      "selected_sources": {
+        "full_decision_tool": 4
+      },
+      "user_reading": "finance_recon_v1: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights were neutral or mixed."
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "cases": 24,
+      "source_rag": {
+        "mean_delta": 0.337,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.653,
+        "classification": "material_positive",
+        "selected_cases": 24
+      },
+      "repair_selection": {
+        "mean_delta": 0.066,
+        "classification": "material_positive",
+        "selected_cases": 24
+      },
+      "weights_lora": {
+        "adapter_only_delta": 0.24,
+        "adapter_tools_delta": 0.0,
+        "adapter_selected_delta": 0.0,
+        "classification": "weights_only_signal",
+        "selected_cases": 0
+      },
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "user_reading": "tool_call_lora_probe_v2_seed2606: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights changed behavior before stronger factory controls."
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "cases": 24,
+      "source_rag": {
+        "mean_delta": 0.701,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.701,
+        "classification": "material_positive",
+        "selected_cases": 24
+      },
+      "repair_selection": {
+        "mean_delta": 0.0,
+        "classification": "neutral",
+        "selected_cases": 24
+      },
+      "weights_lora": {
+        "adapter_only_delta": 0.152,
+        "adapter_tools_delta": 0.0,
+        "adapter_selected_delta": 0.0,
+        "classification": "weights_only_signal",
+        "selected_cases": 0
+      },
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "user_reading": "tool_call_lora_probe_v2_seed99: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights changed behavior before stronger factory controls."
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "cases": 24,
+      "source_rag": {
+        "mean_delta": 0.333,
+        "classification": "material_positive"
+      },
+      "tools_execution": {
+        "mean_delta": 0.632,
+        "classification": "material_positive",
+        "selected_cases": 24
+      },
+      "repair_selection": {
+        "mean_delta": 0.066,
+        "classification": "material_positive",
+        "selected_cases": 24
+      },
+      "weights_lora": {
+        "adapter_only_delta": 0.062,
+        "adapter_tools_delta": 0.0,
+        "adapter_selected_delta": 0.0,
+        "classification": "weights_only_signal",
+        "selected_cases": 0
+      },
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "user_reading": "tool_call_lora_probe_v2_seed123: source grounding plus tools/execution were selected; repair/selection carried the user-safe route; weights changed behavior before stronger factory controls."
+    }
+  ],
+  "checks": [
+    {
+      "name": "input_audits_passed",
+      "passed": true,
+      "evidence": {
+        "layer_status": "layer_isolation_verified",
+        "weights_status": "weights_contribution_audited_not_promoted"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "user_view_covers_matrix",
+      "passed": true,
+      "evidence": {
+        "cards": 9,
+        "matrix_runs": 9,
+        "card_cases": 96,
+        "matrix_cases": 96,
+        "layer_cases": 96
+      },
+      "caveat": ""
+    },
+    {
+      "name": "weak_base_and_factory_lift_visible",
+      "passed": true,
+      "evidence": {
+        "base_mean": 0.342,
+        "selected_delta_vs_base": 0.658,
+        "selected_wins_vs_base": 96,
+        "cases": 96
+      },
+      "caveat": ""
+    },
+    {
+      "name": "source_rag_materially_contributes",
+      "passed": true,
+      "evidence": {
+        "present_cases": 96,
+        "positive_cases": 88,
+        "negative_cases": 4,
+        "zeroish_cases": 4,
+        "mean_delta": 0.403
+      },
+      "caveat": ""
+    },
+    {
+      "name": "tools_execution_materially_contributes",
+      "passed": true,
+      "evidence": {
+        "tools_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 84,
+          "negative_cases": 2,
+          "zeroish_cases": 10,
+          "mean_delta": 0.51
+        },
+        "tool_selected_cases": 88
+      },
+      "caveat": ""
+    },
+    {
+      "name": "repair_selection_materially_contributes",
+      "passed": true,
+      "evidence": {
+        "selected_vs_full": {
+          "present_cases": 96,
+          "positive_cases": 38,
+          "negative_cases": 0,
+          "zeroish_cases": 58,
+          "mean_delta": 0.106
+        },
+        "repair_or_selection_selected_cases": 96
+      },
+      "caveat": ""
+    },
+    {
+      "name": "weights_isolated_without_global_promotion",
+      "passed": true,
+      "evidence": {
+        "promotion_decision": "do_not_globally_promote_lora",
+        "weights_promoted_runs": 0,
+        "adapter_only_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        },
+        "adapter_selected_cases": 3
+      },
+      "caveat": "Weights can show local or conditional signal, but this audit preserves the no-global-promotion boundary."
+    }
+  ],
+  "safe_claim": "From the user's point of view, the verified lift comes primarily from source grounding, tools/execution, repair, and strict selection. LoRA/weights were exercised and measured, but remain optional and not globally promoted.",
+  "forbidden_claims": [
+    "LoRA/weights are globally promoted.",
+    "Weights-only learning explains the production proof.",
+    "The full learning-factory goal is complete without external evidence."
+  ]
+}

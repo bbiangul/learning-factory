@@ -1,0 +1,29 @@
+{
+  "model_requested": "google/gemini-2.5-pro",
+  "model_returned": "google/gemini-2.5-pro",
+  "content": "```json\n{\n  \"base_packet_sha256\": \"e6264737289a68ae024782a3c09b34dbb0ee0c7a39c2983631571bac26f54cfe\",\n  \"domain_id\": \"varnholt_grain_silos\",\n  \"decision\": \"PASS\",\n  \"issues_found\": [\n    \"Old template 2 referenced an external document ('silo handbook') and a specific label type ('stability label').\",\n    \"Old template 3 contained multiple hypotheticals and value judgments (e.g., 'borderline batch', 'just above the caution point', 'on the verge of aging out').\",\n    \"Old template 4 constructed a complex hypothetical scenario and referenced an internal rule ('structural rule').\",\n    \"Old template 5 introduced a hypothetical action ('divert to remediation') and referenced an external document ('the handbook').\",\n    \"Old template 6 mentioned a specific label type ('stability classification').\"\n  ],\n  \"replacement_holdout_templates\": [\n    \"A batch at Varnholt Grain Silos has the following recorded metrics: moisture: {moisture}, core_temp: {core_temp}, density: {density}, pest_flag: {pest_flag}, silo_age: {silo_age}. What is the correct classification for these inputs?\",\n    \"Varnholt Grain Silos requires a classification for a grain batch. The available data points are: pest_flag is {pest_flag}, silo_age is {silo_age}, moisture is {moisture}, core_temp is {core_temp}, and density is {density}.\",\n    \"For Varnholt Grain Silos, provide the classification corresponding to this set of input values: core_temp: {core_temp}, density: {density}, moisture: {moisture}, pest_flag: {pest_flag}, and silo_age: {silo_age}.\",\n    \"The input parameters for a batch at the Varnholt Grain Silos are given. These are: density: {density}, pest_flag: {pest_flag}, silo_age: {silo_age}, moisture: {moisture}, and core_temp: {core_temp}. Determine the resulting classification.\",\n    \"Data from a Varnholt Grain Silos sensor suite is as follows - silo_age: {silo_age}; moisture: {moisture}; core_temp: {core_temp}; density: {density}; pest_flag: {pest_flag}. Assign a classification based on these readings.\",\n    \"Given the collected data for a batch at Varnholt Grain Silos (moisture: {moisture}, core_temp: {core_temp}, density: {density}, pest_flag: {pest_flag}, silo_age: {silo_age}), what classification should be assigned?\"\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 1201,
+    "completion_tokens": 1503,
+    "total_tokens": 2704,
+    "cost": 0.0163659375,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01653125,
+      "upstream_inference_prompt_cost": 0.00150125,
+      "upstream_inference_completions_cost": 0.01503
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 859,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "latency_s": 15.1
+}

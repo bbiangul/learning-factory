@@ -1,0 +1,132 @@
+{
+  "created_at": "2026-06-27T18:19:42.179953+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": true,
+  "selection_rule": "For each preselected occupation, sort text-only tasks by task_id, use the first train_per_occ tasks as sibling training tasks, and use the last heldout_per_occ tasks as held-out evaluation cases.",
+  "train_per_occ": 1,
+  "heldout_per_occ": 1,
+  "occupations": [
+    "Audio and Video Technicians",
+    "Computer and Information Systems Managers",
+    "First-Line Supervisors of Non-Retail Sales Workers",
+    "Industrial Engineers",
+    "Medical Secretaries and Administrative Assistants",
+    "Medical and Health Services Managers",
+    "Private Detectives and Investigators",
+    "Real Estate Brokers",
+    "Securities, Commodities, and Financial Services Sales Agents",
+    "Shipping, Receiving, and Inventory Clerks"
+  ],
+  "lanes": [
+    "base",
+    "skill_only",
+    "adapter_only",
+    "retrieval_only",
+    "adapter_retrieval",
+    "full"
+  ],
+  "leakage_policy": {
+    "adapter_training_uses_held_out_prompt": false,
+    "adapter_training_uses_held_out_rubric": false,
+    "per_case_prompt_repairs_after_viewing_outputs": false,
+    "held_out_prompt_used_for": [
+      "lane generation",
+      "answer-time retrieval query",
+      "grading"
+    ]
+  },
+  "cases": [
+    {
+      "occupation": "Audio and Video Technicians",
+      "held_out_task_id": "f9a1c16c-53fd-4c8f-88cc-5c325ec2f0bb",
+      "held_out_prompt_hash": "ee25b783d60b9509",
+      "held_out_rubric_hash": "9f590327cc32171a",
+      "sibling_train_ids": [
+        "99ac6944-4ec6-4848-959c-a460ac705c6f"
+      ]
+    },
+    {
+      "occupation": "Computer and Information Systems Managers",
+      "held_out_task_id": "cebf301e-5ea7-41ae-b117-ad8f43e7ac22",
+      "held_out_prompt_hash": "ee6bc23eea5622dc",
+      "held_out_rubric_hash": "f72649e0f3a43646",
+      "sibling_train_ids": [
+        "c2e8f271-7858-412f-b460-472463ad81d9"
+      ]
+    },
+    {
+      "occupation": "First-Line Supervisors of Non-Retail Sales Workers",
+      "held_out_task_id": "ec591973-04d5-48c0-981c-1ab2fcec2dc1",
+      "held_out_prompt_hash": "55c8fcf311a7685e",
+      "held_out_rubric_hash": "08c6339cac04bedf",
+      "sibling_train_ids": [
+        "62f04c2f-e0f7-4710-876c-54ee9c2e8256"
+      ]
+    },
+    {
+      "occupation": "Industrial Engineers",
+      "held_out_task_id": "8a7b6fca-60cc-4ae3-b649-971753cbf8b9",
+      "held_out_prompt_hash": "d4fa0d4be7f4cf33",
+      "held_out_rubric_hash": "abb0913bdea560d6",
+      "sibling_train_ids": [
+        "40a99a31-42d6-4f23-b3ec-8f591afe25b6"
+      ]
+    },
+    {
+      "occupation": "Medical Secretaries and Administrative Assistants",
+      "held_out_task_id": "f1be6436-ffff-4fee-9e66-d550291a1735",
+      "held_out_prompt_hash": "43ba1aff4619d54a",
+      "held_out_rubric_hash": "a971e58b026e03fb",
+      "sibling_train_ids": [
+        "41f6ef59-88c9-4b2c-bcc7-9ceb88422f48"
+      ]
+    },
+    {
+      "occupation": "Medical and Health Services Managers",
+      "held_out_task_id": "81db15ff-ceea-4f63-a1cd-06dc88114709",
+      "held_out_prompt_hash": "4273010fab3a80e7",
+      "held_out_rubric_hash": "c92fc893b03f0f1f",
+      "sibling_train_ids": [
+        "74d6e8b0-f334-4e7e-af55-c095d5d4d1a6"
+      ]
+    },
+    {
+      "occupation": "Private Detectives and Investigators",
+      "held_out_task_id": "f9f82549-fdde-4462-aff8-e70fba5b8c66",
+      "held_out_prompt_hash": "e24e816ee7828d47",
+      "held_out_rubric_hash": "6696d0bfccee6b0c",
+      "sibling_train_ids": [
+        "ae0c1093-5ea8-4b84-a81e-53ebf7a4321d"
+      ]
+    },
+    {
+      "occupation": "Real Estate Brokers",
+      "held_out_task_id": "46bc7238-3501-4839-b989-e2bd47853676",
+      "held_out_prompt_hash": "391d77960cd1f93f",
+      "held_out_rubric_hash": "a63c16e8585d26a2",
+      "sibling_train_ids": [
+        "2d06bc0a-89c6-4e89-9417-5ffe725c1bc6"
+      ]
+    },
+    {
+      "occupation": "Securities, Commodities, and Financial Services Sales Agents",
+      "held_out_task_id": "9efbcd35-186d-49b6-ac24-28ee2bc9a263",
+      "held_out_prompt_hash": "2150b08404629c4f",
+      "held_out_rubric_hash": "0b538c4cf4260117",
+      "sibling_train_ids": [
+        "1d4672c8-b0a7-488f-905f-9ab4e25a19f7"
+      ]
+    },
+    {
+      "occupation": "Shipping, Receiving, and Inventory Clerks",
+      "held_out_task_id": "a4a9195c-5ebe-4b8d-a0c2-4a6b7a49da8b",
+      "held_out_prompt_hash": "b056483d4a7074c1",
+      "held_out_rubric_hash": "295a2b3cdc240796",
+      "sibling_train_ids": [
+        "5349dd7b-bf0a-4544-9a17-75b7013767e6"
+      ]
+    }
+  ]
+}

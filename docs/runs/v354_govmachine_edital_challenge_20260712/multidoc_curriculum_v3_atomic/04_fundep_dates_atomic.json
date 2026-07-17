@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-FUNDEP-DATES-ATOMIC",
+  "source_family": "fundep_health_materials",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Do not turn absence into a fact. Use exactly tipo_sessao, datas and fontes. Respond only JSON."},
+    {"role":"user","content":"Record session type, proposal receipt start, opening, and the missing separate dispute time."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"modo fechado recebimento abertura disputa\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 1 match:\n[fundep-edital L19-L32 §2 p.3] modo fechado; recebimento 03/03/2026 16h40 a 10/03/2026 16h40; abertura 11/03/2026 08h; início de disputa não informado separadamente."},
+    {"role":"assistant","content":"{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"}
+  ]
+}

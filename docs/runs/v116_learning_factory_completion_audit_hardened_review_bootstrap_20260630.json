@@ -1,0 +1,288 @@
+{
+  "status": "core_synthetic_objective_verified_external_open",
+  "passed": true,
+  "goal_complete": false,
+  "core_synthetic_objective_complete": true,
+  "external_admission_complete": false,
+  "objective": "Prove the learning factory by showing a deliberately weak local base model becomes materially stronger after the factory across held-out GDP-style domain eval cases, while isolating source/RAG, tools, repair, selection, and LoRA/weights.",
+  "summary": {
+    "runs": 9,
+    "cases": 96,
+    "base_mean": 0.342,
+    "selected_mean": 1.0,
+    "selected_delta_vs_base": 0.658,
+    "selected_wins_vs_base": 96,
+    "production_clean_cases": 96,
+    "core_requirements_satisfied": 11,
+    "core_requirements": 11,
+    "external_requirements_satisfied": 0,
+    "external_requirements": 2,
+    "external_open_requirements": [
+      "real_or_anonymized_user_domain_material",
+      "blind_human_or_domain_expert_review"
+    ]
+  },
+  "artifacts": {
+    "matrix": {
+      "path": "docs/runs/v69_domain_learning_proof_matrix_20260630.json",
+      "exists": true
+    },
+    "layer_audit": {
+      "path": "docs/runs/v70_layer_isolation_audit_20260630.json",
+      "exists": true
+    },
+    "weights_contribution": {
+      "path": "docs/runs/v70_weights_contribution_audit_20260630.json",
+      "exists": true
+    },
+    "weights_lane_admission": {
+      "path": "docs/runs/v99_weights_lane_admission_audit_20260630.json",
+      "exists": true
+    },
+    "gdp_style_eval_cases": {
+      "path": "docs/runs/v78_gdp_style_eval_case_audit_20260630.json",
+      "exists": true
+    },
+    "artifact_rubric_evidence": {
+      "path": "docs/runs/v89_artifact_rubric_evidence_audit_20260630.json",
+      "exists": true
+    },
+    "user_layer_decision": {
+      "path": "docs/runs/v92_user_layer_decision_audit_20260630.json",
+      "exists": true
+    },
+    "evidence_ledger": {
+      "path": "docs/runs/v93_learning_factory_evidence_ledger_audit_20260630.json",
+      "exists": true
+    },
+    "external_proof_dossier": {
+      "path": "docs/runs/v115_external_proof_dossier_hardened_review_20260630.json",
+      "exists": true
+    },
+    "external_evidence_kit": {
+      "path": "docs/runs/v111_external_evidence_collection_kit_receipt_text_20260630/external_evidence_collection_kit_audit.json",
+      "exists": true
+    }
+  },
+  "checks": [
+    {
+      "name": "all_completion_artifacts_present",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "missing": [],
+        "artifact_count": 10
+      },
+      "caveat": ""
+    },
+    {
+      "name": "deliberately_weak_local_base_model",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "lead_model": "google/gemma-4-E4B-it",
+        "base_mean": 0.342,
+        "threshold": "<= 0.60"
+      },
+      "caveat": "Weak means weak on the current held-out synthetic/local matrix, not universally weak."
+    },
+    {
+      "name": "material_factory_lift_vs_base",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "selected_mean": 1.0,
+        "delta": 0.658,
+        "wins": 96,
+        "cases": 96
+      },
+      "caveat": ""
+    },
+    {
+      "name": "heldout_gdp_style_domain_eval_cases",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "gdp_style_eval_cases_verified",
+        "non_tool_cases": 24,
+        "gdp_style_ready_cases": 24,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ]
+      },
+      "caveat": "This is GDP-style local evaluation, not official GDPval external certification."
+    },
+    {
+      "name": "source_rag_benefit_isolated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "present_cases": 96,
+        "positive_cases": 88,
+        "negative_cases": 4,
+        "zeroish_cases": 4,
+        "mean_delta": 0.403
+      },
+      "caveat": ""
+    },
+    {
+      "name": "tools_execution_benefit_isolated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "tools_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 84,
+          "negative_cases": 2,
+          "zeroish_cases": 10,
+          "mean_delta": 0.51
+        },
+        "tool_selected_cases": 88
+      },
+      "caveat": ""
+    },
+    {
+      "name": "repair_selection_benefit_isolated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "selected_vs_full": {
+          "present_cases": 96,
+          "positive_cases": 38,
+          "negative_cases": 0,
+          "zeroish_cases": 58,
+          "mean_delta": 0.106
+        },
+        "repair_or_selection_selected_cases": 96
+      },
+      "caveat": ""
+    },
+    {
+      "name": "lora_weights_exercised_and_gated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "weights_status": "weights_contribution_audited_not_promoted",
+        "promotion_decision": "do_not_globally_promote_lora",
+        "weights_admission_status": "weights_lane_exercised_conditional_not_globally_admitted",
+        "weights_admission_decision": "admit_conditional_weights_signal_do_not_globally_promote",
+        "replayable_adapters": true,
+        "conditional_weight_signal_admitted": true,
+        "weights_globally_admitted": false,
+        "adapter_only_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        },
+        "weights_promoted_runs": 0
+      },
+      "caveat": "This proves weights were exercised with replayable adapters and gated; it does not prove global LoRA promotion."
+    },
+    {
+      "name": "selected_outputs_production_clean",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "production_clean_cases": 96,
+        "cases": 96,
+        "production_clean_runs": 9,
+        "runs": 9
+      },
+      "caveat": "Validator-clean does not replace human usefulness review."
+    },
+    {
+      "name": "artifact_evidence_visible",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "artifact_rubric_evidence_verified",
+        "rubric_items": 167,
+        "artifact_evidenced_rubric_items": 167,
+        "unevidenced_rubric_items": 0
+      },
+      "caveat": ""
+    },
+    {
+      "name": "false_positive_and_leakage_controls",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "evaluator_falsification_matches_matrix": true,
+        "split_contamination_passed": true,
+        "cross_domain_negative_control_passed": true,
+        "wrong_source_dependency_passed": true,
+        "open_ended_source_mutation_passed": true,
+        "wrong_source_generation_expanded_passed": true
+      },
+      "caveat": "These controls are local/synthetic; they reduce but do not eliminate overfit risk."
+    },
+    {
+      "name": "user_facing_layer_decision_story",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "user_layer_decision_verified",
+        "decision_cards": 9,
+        "route_families": [
+          "constrained_repair",
+          "decision_tool",
+          "extracted_decision_tool",
+          "source_guard_tool",
+          "sql_tool"
+        ],
+        "selected_clean_cases": 96,
+        "selected_wins_vs_base": 96
+      },
+      "caveat": ""
+    },
+    {
+      "name": "real_or_anonymized_user_domain_material",
+      "group": "external",
+      "passed": false,
+      "evidence": {
+        "external_complete": false,
+        "external_open_requirements": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material"
+        ],
+        "real_user_pipeline_status": "real_user_pipeline_not_ready"
+      },
+      "caveat": "Open until an admitted real/anonymized user pack runs through the same proof chain."
+    },
+    {
+      "name": "blind_human_or_domain_expert_review",
+      "group": "external",
+      "passed": false,
+      "evidence": {
+        "external_complete": false,
+        "external_open_requirements": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material"
+        ]
+      },
+      "caveat": "Open until completed independent blind human/domain review is admitted."
+    }
+  ],
+  "completion_decision": "Do not mark the full goal complete until real/anonymized user material and blind human/domain review are admitted."
+}

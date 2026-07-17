@@ -1,0 +1,48 @@
+{
+  "protocol": "external_private_coding_domain_v1",
+  "created_before_local_model_load": true,
+  "author_model": "anthropic/claude-sonnet-5-20260630",
+  "domain_id": "drift_lattice_forge",
+  "title": "Ashvane Loom",
+  "tokens": {
+    "parity_shift": "QUBRAXEN",
+    "indexed_filter": "FYNTOKAL",
+    "chunk_rotate": "VESKIROP",
+    "neighbor_delta": "MOZWALTH",
+    "stable_weave": "HIBRENZO",
+    "window_fold": "CLOVANTIX"
+  },
+  "config": {
+    "parity_shift": {
+      "even_divisor": 3,
+      "even_offset": -1,
+      "odd_multiplier": 2,
+      "odd_offset": 3
+    },
+    "indexed_filter": {
+      "value_weight": 2,
+      "index_weight": 3,
+      "reject_remainder": 1
+    },
+    "chunk_rotate": {
+      "direction": "right"
+    },
+    "neighbor_delta": {
+      "direction": "previous_minus_current",
+      "first_scale": 1
+    },
+    "stable_weave": {
+      "first_group": "above"
+    },
+    "window_fold": {
+      "mode": "alternating_sum",
+      "include_partial": false
+    }
+  },
+  "handbook": "Ashvane Loom Private Sequence SDK, revision 1. Operators run left to right on a fresh list of signed integers; every operator receives the output of the prior operator. Input lists are never mutated. Indexes are zero-based and Python integer floor division is used for negative values.\n\nQUBRAXEN(boost): map every value independently. For even x return x // 3 + (-1) + boost. For odd x return x * 2 + (3) + boost.\n\nFYNTOKAL(modulus): inspect the current sequence before filtering. Keep x at index i exactly when (2*abs(x) + 3*i) % modulus is not 1.\n\nVESKIROP(width): split into consecutive chunks of at most width and rotate every non-empty chunk one place to the right; the short final chunk is rotated by the same rule and a one-item chunk is unchanged.\n\nMOZWALTH(bias): preserve length. The first result is 1 times the first input plus bias. Every later result is the immediately previous input value minus current plus bias. An empty input remains empty.\n\nHIBRENZO(pivot): form two stable queues, values at or below pivot and values above pivot. Alternate one item from each queue beginning with the above group; when one queue empties, append the other queue in its original order.\n\nCLOVANTIX(width): use sliding windows beginning at successive indexes. Each result is the alternating sum beginning with plus, so [a,b,c] becomes a-b+c of that window. Emit full windows only; if the sequence is shorter than width, emit an empty list.\n\nA requested pipeline must be implemented as a standalone Python function named transform(values). Only Python built-ins are permitted.",
+  "reviewer_model": "deepseek/deepseek-v4-pro-20260423",
+  "review": {
+    "decision": "PASS",
+    "issues": []
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "induced_slots": 10,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "architect_studio_v1",
+        "learned_playbooks": 6,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "architect_studio_v1",
+        "learned_playbooks": 6,
+        "question_count": 5
+      }
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "induced_slots": 10,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "analytics_sql_v1",
+        "learned_playbooks": 6,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "analytics_sql_v1",
+        "learned_playbooks": 6,
+        "question_count": 5
+      }
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "induced_slots": 10,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "member_benefits_v4_noisy_manual",
+        "learned_playbooks": 6,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "member_benefits_v4_noisy_manual",
+        "learned_playbooks": 6,
+        "question_count": 5
+      }
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "induced_slots": 10,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+        "learned_playbooks": 6,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+        "learned_playbooks": 6,
+        "question_count": 5
+      }
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "induced_slots": 10,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "founder_comms_v2_augmented_style",
+        "learned_playbooks": 6,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "founder_comms_v2_augmented_style",
+        "learned_playbooks": 6,
+        "question_count": 5
+      }
+    },
+    {
+      "domain": "finance_recon_v1",
+      "induced_slots": 10,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "finance_recon_v1",
+        "learned_playbooks": 6,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "finance_recon_v1",
+        "learned_playbooks": 6,
+        "question_count": 5
+      }
+    }
+  ],
+  "checks": [
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 6,
+        "persisted_before_restart": 6
+      },
+      "name": "playbooks_persisted_before_restart",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 6,
+        "loaded_after_restart": 6,
+        "persisted_after_restart": 6
+      },
+      "name": "playbooks_reloaded_after_restart",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "cases": 6,
+        "underspecified_correct_after_restart": 6
+      },
+      "name": "restarted_diagnosis_uses_persisted_playbooks",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "cases": 6,
+        "sufficient_context_correct_after_restart": 6
+      },
+      "name": "restarted_diagnosis_does_not_overask_when_slots_present",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "min_induced_slots": 10
+      },
+      "name": "persisted_playbooks_are_domain_rich",
+      "passed": true
+    },
+    {
+      "caveat": "This proves durable policy/playbook persistence, not LoRA/weights internalization.",
+      "evidence": {
+        "weights_claimed": false
+      },
+      "name": "no_weights_overclaim",
+      "passed": true
+    }
+  ],
+  "forbidden_claims": [
+    "Weights learned the question policy.",
+    "The full external learning-factory goal is complete."
+  ],
+  "goal_complete": false,
+  "passed": true,
+  "safe_claims": [
+    "Induced domain question playbooks persist in SQLite and reload into a fresh engine.",
+    "After restart, the ordinary diagnosis path still asks learned specialist questions and does not over-ask when learned slots are present."
+  ],
+  "status": "playbook_persistence_verified",
+  "summary": {
+    "domain_count": 6,
+    "domains": [
+      "analytics_sql_v1",
+      "architect_studio_v1",
+      "field_ops_v5_adversarial_scanned_pdf_sources",
+      "finance_recon_v1",
+      "founder_comms_v2_augmented_style",
+      "member_benefits_v4_noisy_manual"
+    ],
+    "loaded_after_restart": 6,
+    "min_induced_slots": 10,
+    "persisted_after_restart": 6,
+    "persisted_before_restart": 6,
+    "product_surface_after_restart": "Engine.diagnose_knowledge_gap",
+    "reload_surface": "Engine startup -> db.list_knowledge_gap_playbooks",
+    "storage": "SQLite knowledge_gap_playbook table",
+    "sufficient_context_correct_after_restart": 6,
+    "underspecified_correct_after_restart": 6,
+    "weights_claimed": false
+  }
+}

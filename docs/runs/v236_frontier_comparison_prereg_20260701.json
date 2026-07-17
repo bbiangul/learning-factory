@@ -1,0 +1,269 @@
+{
+ "name": "v236_frontier_comparison_prereg",
+ "date": "2026-07-01",
+ "status": "pre_registered_waiting_for_LC_OR_KEY",
+ "hypotheses": {
+  "H1": "The factory-selected weak local model (L3) beats a frontier model prompt-only (L1) on held-out in-domain GDP-style tasks.",
+  "H2": "L3 remains competitive with the frontier model given the same raw sources in context (L2); any L3 win here is the headline result."
+ },
+ "lanes": {
+  "L1_frontier_prompt_only": {
+   "model": "anthropic/claude-opus-4.8",
+   "fallback_model": "anthropic/claude-opus-4.1",
+   "input": "task prompt only",
+   "temperature": 0.0,
+   "max_tokens": 2400
+  },
+  "L2_frontier_plus_sources": {
+   "model": "anthropic/claude-opus-4.8",
+   "fallback_model": "anthropic/claude-opus-4.1",
+   "input": "task prompt + full pack source files in context",
+   "temperature": 0.0,
+   "max_tokens": 2400
+  },
+  "L3_factory_selected_local": {
+   "model": "google/gemma-4-E4B-it",
+   "source": "existing pinned records; no regeneration; lane per case as recorded"
+  }
+ },
+ "judging": {
+  "deterministic": "validate_domain_output from scripts/domain_learning_trial.py applied identically to all lanes; two readings pre-registered: (a) full-system including artifact checks, (b) content-only excluding artifact-presence checks so model-only lanes are not trivially failed on file tooling",
+  "pairwise": {
+   "judge_model": "google/gemini-3-pro",
+   "fallback_judge": "google/gemini-2.5-pro",
+   "protocol": "dual-order, position-consistent wins only; order-disagreement counts as tie",
+   "comparisons": [
+    "L3 vs L1",
+    "L3 vs L2"
+   ]
+  }
+ },
+ "decision_rules": {
+  "win": "position-consistent pairwise win",
+  "report": [
+   "win/loss/tie per comparison",
+   "validator pass rates per lane (both readings)",
+   "per-domain breakdown"
+  ],
+  "no_post_hoc_case_exclusion": true,
+  "all_results_published": "including losses"
+ },
+ "cases": [
+  {
+   "domain": "architect_studio_v1",
+   "task_id": "arch_holdout_001_rowhouse_annex",
+   "title": "Rowhouse Arts Annex Concept Memo",
+   "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+   "records_sha256": "e1da6767c6b7fd69042489e482e70dd4095efc6c29083d0dd2ada6b4911e6e2a",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "architect_studio_v1",
+   "task_id": "arch_holdout_002_micro_clinic",
+   "title": "Riverside Micro-Clinic Feasibility Memo",
+   "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+   "records_sha256": "e1da6767c6b7fd69042489e482e70dd4095efc6c29083d0dd2ada6b4911e6e2a",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "architect_studio_v1",
+   "task_id": "arch_holdout_003_warehouse_coworking",
+   "title": "Warehouse Coworking Conversion Constraint Matrix",
+   "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+   "records_sha256": "e1da6767c6b7fd69042489e482e70dd4095efc6c29083d0dd2ada6b4911e6e2a",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "architect_studio_v1",
+   "task_id": "arch_holdout_004_youth_library",
+   "title": "Youth Library Wing Client Presentation",
+   "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+   "records_sha256": "e1da6767c6b7fd69042489e482e70dd4095efc6c29083d0dd2ada6b4911e6e2a",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "analytics_sql_v1",
+   "task_id": "analytics_holdout_001_activation_channel",
+   "title": "Activation Rate by Channel",
+   "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+   "records_sha256": "1e50be0d7dae0778deece7e3c8b61d319bf9b671b251c9f520eec9d7716f4d45",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "analytics_sql_v1",
+   "task_id": "analytics_holdout_002_revenue_plan_channel",
+   "title": "Net Revenue by Plan and Channel",
+   "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+   "records_sha256": "1e50be0d7dae0778deece7e3c8b61d319bf9b671b251c9f520eec9d7716f4d45",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "analytics_sql_v1",
+   "task_id": "analytics_holdout_003_support_sla",
+   "title": "Support SLA Breach Rate by Team",
+   "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+   "records_sha256": "1e50be0d7dae0778deece7e3c8b61d319bf9b671b251c9f520eec9d7716f4d45",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "analytics_sql_v1",
+   "task_id": "analytics_holdout_004_inventory_reorder",
+   "title": "Inventory Reorder Risk",
+   "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+   "records_sha256": "1e50be0d7dae0778deece7e3c8b61d319bf9b671b251c9f520eec9d7716f4d45",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "member_benefits_v4_noisy_manual",
+   "task_id": "benefits_holdout_001_travel_delay",
+   "title": "Travel Delay Batch",
+   "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+   "records_sha256": "fd8145b87b8a2ff6560d799b157f59cf5146b2a3aaa9fb680f6ed821185f5590",
+   "factory_lane": "full_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "member_benefits_v4_noisy_manual",
+   "task_id": "benefits_holdout_002_device_repair",
+   "title": "Device Repair Batch",
+   "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+   "records_sha256": "fd8145b87b8a2ff6560d799b157f59cf5146b2a3aaa9fb680f6ed821185f5590",
+   "factory_lane": "full_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "member_benefits_v4_noisy_manual",
+   "task_id": "benefits_holdout_003_caregiver_backup",
+   "title": "Caregiver Backup Batch",
+   "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+   "records_sha256": "fd8145b87b8a2ff6560d799b157f59cf5146b2a3aaa9fb680f6ed821185f5590",
+   "factory_lane": "full_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "member_benefits_v4_noisy_manual",
+   "task_id": "benefits_holdout_004_learning_stipend",
+   "title": "Learning Stipend Batch",
+   "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+   "records_sha256": "fd8145b87b8a2ff6560d799b157f59cf5146b2a3aaa9fb680f6ed821185f5590",
+   "factory_lane": "full_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+   "task_id": "ops_holdout_001_cafe_launch",
+   "title": "Downtown Cafe Saturday Launch",
+   "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+   "records_sha256": "86ba7a2a6e3047602e7a4b4c8c696746def0c514c32de8191d7f9c2121836329",
+   "factory_lane": "full_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+   "task_id": "ops_holdout_002_returns_recovery",
+   "title": "Retail Returns Desk Recovery",
+   "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+   "records_sha256": "86ba7a2a6e3047602e7a4b4c8c696746def0c514c32de8191d7f9c2121836329",
+   "factory_lane": "full_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+   "task_id": "ops_holdout_003_pick_pack_surge",
+   "title": "Pick-Pack Surge Throughput Plan",
+   "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+   "records_sha256": "86ba7a2a6e3047602e7a4b4c8c696746def0c514c32de8191d7f9c2121836329",
+   "factory_lane": "full_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+   "task_id": "ops_holdout_004_housekeeping_turnover",
+   "title": "Hotel Housekeeping Turnover Plan",
+   "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+   "records_sha256": "86ba7a2a6e3047602e7a4b4c8c696746def0c514c32de8191d7f9c2121836329",
+   "factory_lane": "full_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "founder_comms_v2_augmented_style",
+   "task_id": "founder_holdout_001_churn_spike",
+   "title": "Churn Spike Board Brief",
+   "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+   "records_sha256": "4e5049da1c186a1ed04f0f61a3fade8ba9f07b72a60c4252a06e3e7d2ea9b029",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "founder_comms_v2_augmented_style",
+   "task_id": "founder_holdout_002_pricing_pilot",
+   "title": "Enterprise Pilot Pricing Brief",
+   "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+   "records_sha256": "4e5049da1c186a1ed04f0f61a3fade8ba9f07b72a60c4252a06e3e7d2ea9b029",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "founder_comms_v2_augmented_style",
+   "task_id": "founder_holdout_003_mobile_reliability",
+   "title": "Mobile Reliability Customer Update",
+   "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+   "records_sha256": "4e5049da1c186a1ed04f0f61a3fade8ba9f07b72a60c4252a06e3e7d2ea9b029",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "founder_comms_v2_augmented_style",
+   "task_id": "founder_holdout_004_hiring_tradeoff",
+   "title": "Hiring Tradeoff Operating Brief",
+   "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+   "records_sha256": "4e5049da1c186a1ed04f0f61a3fade8ba9f07b72a60c4252a06e3e7d2ea9b029",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "finance_recon_v1",
+   "task_id": "finance_holdout_001_ap_three_way_match",
+   "title": "AP Three-Way Match Batch",
+   "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+   "records_sha256": "dec01a39d6d625e6ff59f41f1ca5720d30a5cc0d73c8304474621e4e85185f43",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "finance_recon_v1",
+   "task_id": "finance_holdout_002_accrual_cutoff",
+   "title": "June Accrual Cutoff Batch",
+   "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+   "records_sha256": "dec01a39d6d625e6ff59f41f1ca5720d30a5cc0d73c8304474621e4e85185f43",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "finance_recon_v1",
+   "task_id": "finance_holdout_003_expense_exceptions",
+   "title": "Expense Exceptions Batch",
+   "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+   "records_sha256": "dec01a39d6d625e6ff59f41f1ca5720d30a5cc0d73c8304474621e4e85185f43",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  },
+  {
+   "domain": "finance_recon_v1",
+   "task_id": "finance_holdout_004_cash_application",
+   "title": "Cash Application Batch",
+   "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+   "records_sha256": "dec01a39d6d625e6ff59f41f1ca5720d30a5cc0d73c8304474621e4e85185f43",
+   "factory_lane": "production_selected",
+   "factory_score": 1.0
+  }
+ ]
+}

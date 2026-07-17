@@ -1,0 +1,4324 @@
+{
+  "status": "layer_isolation_verified",
+  "passed": true,
+  "aggregate": {
+    "n_runs": 9,
+    "n_cases": 96,
+    "selected_wins_vs_base": 96,
+    "selected_clean_cases": 96,
+    "selected_sources": {
+      "full_constrained_repaired": 6,
+      "full_decision_tool": 4,
+      "full_extracted_decision_tool": 8,
+      "full_sql_tool": 3,
+      "full_with_adapter_constrained_repaired": 2,
+      "full_with_adapter_sql_tool": 1,
+      "source_tool_induced_guard": 72
+    },
+    "repair_sources": {
+      "full_constrained_repaired": 16,
+      "full_repaired": 8,
+      "source_tool_induced_guard": 72
+    },
+    "tool_selected_cases": 88,
+    "repair_or_selection_selected_cases": 96,
+    "repair_candidate_cases": 96,
+    "weights_promoted_runs": 0,
+    "runs_with_adapter_only": 9,
+    "runs_with_adapter_tools": 9,
+    "layer_metrics": {
+      "source_rag_vs_base": {
+        "present_cases": 96,
+        "positive_cases": 88,
+        "negative_cases": 4,
+        "zeroish_cases": 4,
+        "mean_delta": 0.403
+      },
+      "skill_vs_base": {
+        "present_cases": 20,
+        "positive_cases": 19,
+        "negative_cases": 1,
+        "zeroish_cases": 0,
+        "mean_delta": 0.153
+      },
+      "tools_vs_base": {
+        "present_cases": 96,
+        "positive_cases": 84,
+        "negative_cases": 2,
+        "zeroish_cases": 10,
+        "mean_delta": 0.51
+      },
+      "adapter_only_vs_base": {
+        "present_cases": 96,
+        "positive_cases": 45,
+        "negative_cases": 13,
+        "zeroish_cases": 38,
+        "mean_delta": 0.111
+      },
+      "adapter_tools_vs_tools": {
+        "present_cases": 96,
+        "positive_cases": 3,
+        "negative_cases": 4,
+        "zeroish_cases": 89,
+        "mean_delta": -0.003
+      },
+      "repair_vs_full": {
+        "present_cases": 96,
+        "positive_cases": 45,
+        "negative_cases": 1,
+        "zeroish_cases": 50,
+        "mean_delta": 0.184
+      },
+      "selected_vs_base": {
+        "present_cases": 96,
+        "positive_cases": 96,
+        "negative_cases": 0,
+        "zeroish_cases": 0,
+        "mean_delta": 0.658
+      },
+      "selected_vs_full": {
+        "present_cases": 96,
+        "positive_cases": 38,
+        "negative_cases": 0,
+        "zeroish_cases": 58,
+        "mean_delta": 0.106
+      },
+      "adapter_selected_vs_selected": {
+        "present_cases": 96,
+        "positive_cases": 0,
+        "negative_cases": 1,
+        "zeroish_cases": 95,
+        "mean_delta": -0.001
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "selected_beats_base_every_case",
+      "passed": true,
+      "evidence": {
+        "wins": 96,
+        "cases": 96,
+        "mean_delta": 0.658
+      }
+    },
+    {
+      "name": "selected_clean_every_case",
+      "passed": true,
+      "evidence": {
+        "clean": 96,
+        "cases": 96
+      }
+    },
+    {
+      "name": "source_rag_isolated",
+      "passed": true,
+      "evidence": {
+        "present_cases": 96,
+        "positive_cases": 88,
+        "negative_cases": 4,
+        "zeroish_cases": 4,
+        "mean_delta": 0.403
+      }
+    },
+    {
+      "name": "tools_or_structured_execution_isolated",
+      "passed": true,
+      "evidence": {
+        "tool_selected_cases": 88,
+        "present_cases": 96,
+        "positive_cases": 84,
+        "negative_cases": 2,
+        "zeroish_cases": 10,
+        "mean_delta": 0.51
+      }
+    },
+    {
+      "name": "repair_isolated",
+      "passed": true,
+      "evidence": {
+        "repair_candidate_cases": 96,
+        "min_repair_positive_cases": 38,
+        "max_repair_negative_cases": 2,
+        "repair_sources": {
+          "full_constrained_repaired": 16,
+          "full_repaired": 8,
+          "source_tool_induced_guard": 72
+        },
+        "present_cases": 96,
+        "positive_cases": 45,
+        "negative_cases": 1,
+        "zeroish_cases": 50,
+        "mean_delta": 0.184
+      },
+      "caveat": "Repair is measured against the unrepaired full/source-tool baseline, separately from the bounded final selection policy."
+    },
+    {
+      "name": "repair_selection_isolated",
+      "passed": true,
+      "evidence": {
+        "repair_or_selection_selected_cases": 96,
+        "present_cases": 96,
+        "positive_cases": 38,
+        "negative_cases": 0,
+        "zeroish_cases": 58,
+        "mean_delta": 0.106
+      }
+    },
+    {
+      "name": "weights_exercised_not_promoted",
+      "passed": true,
+      "evidence": {
+        "runs_with_adapter_only": 9,
+        "runs_with_adapter_tools": 9,
+        "weights_promoted_runs": 0,
+        "adapter_only": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        }
+      },
+      "caveat": "This is weights measurement and rejection, not weights-positive promotion."
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "n_cases": 4,
+      "selected_wins_vs_base": 4,
+      "selected_clean_cases": 4,
+      "selected_sources": {
+        "full_constrained_repaired": 4
+      },
+      "adapter_selected_sources": {
+        "full_with_adapter_constrained_repaired": 4
+      },
+      "repair_sources": {
+        "full_constrained_repaired": 4
+      },
+      "tool_selected_cases": 0,
+      "repair_or_selection_selected_cases": 4,
+      "repair_candidate_cases": 4,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.24
+        },
+        "skill_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.109
+        },
+        "tools_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 2,
+          "negative_cases": 1,
+          "zeroish_cases": 1,
+          "mean_delta": 0.021
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 1,
+          "negative_cases": 0,
+          "zeroish_cases": 3,
+          "mean_delta": 0.011
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 3,
+          "mean_delta": -0.064
+        },
+        "repair_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.289
+        },
+        "selected_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.59
+        },
+        "selected_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.289
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": 0.0
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.59,
+        "mean_production_delta_vs_base": 0.59,
+        "mean_adapter_tools_delta_vs_tools": -0.064,
+        "mean_full_with_adapter_delta_vs_full": 0.0
+      },
+      "cases": [
+        {
+          "domain": "architect_studio_v1",
+          "task_id": "arch_holdout_001_rowhouse_annex",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_constrained_repaired",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_constrained_repaired",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.242,
+            "source_rag": 0.576,
+            "skill": 0.375,
+            "tools": 0.25,
+            "adapter_only": 0.242,
+            "adapter_tools": 0.25,
+            "full": 0.656
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.334,
+            "skill_vs_base": 0.133,
+            "tools_vs_base": 0.008,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.344,
+            "selected_vs_base": 0.758,
+            "selected_vs_full": 0.344,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "architect_studio_v1",
+          "task_id": "arch_holdout_002_micro_clinic",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_constrained_repaired",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_constrained_repaired",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.382,
+            "source_rag": 0.667,
+            "skill": 0.5,
+            "tools": 0.485,
+            "adapter_only": 0.471,
+            "adapter_tools": 0.273,
+            "full": 0.758
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.285,
+            "skill_vs_base": 0.118,
+            "tools_vs_base": 0.103,
+            "adapter_only_vs_base": 0.089,
+            "adapter_tools_vs_tools": -0.212,
+            "repair_vs_full": 0.242,
+            "selected_vs_base": 0.618,
+            "selected_vs_full": 0.242,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "architect_studio_v1",
+          "task_id": "arch_holdout_003_warehouse_coworking",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_constrained_repaired",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_constrained_repaired",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.56,
+            "source_rag": 0.72,
+            "skill": 0.625,
+            "tools": 0.625,
+            "adapter_only": 0.56,
+            "adapter_tools": 0.583,
+            "full": 0.792
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.16,
+            "skill_vs_base": 0.065,
+            "tools_vs_base": 0.065,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": -0.042,
+            "repair_vs_full": 0.208,
+            "selected_vs_base": 0.44,
+            "selected_vs_full": 0.208,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "architect_studio_v1",
+          "task_id": "arch_holdout_004_youth_library",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_constrained_repaired",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_constrained_repaired",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.455,
+            "source_rag": 0.636,
+            "skill": 0.576,
+            "tools": 0.364,
+            "adapter_only": 0.412,
+            "adapter_tools": 0.364,
+            "full": 0.636
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.181,
+            "skill_vs_base": 0.121,
+            "tools_vs_base": -0.091,
+            "adapter_only_vs_base": -0.043,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.364,
+            "selected_vs_base": 0.545,
+            "selected_vs_full": 0.364,
+            "adapter_selected_vs_selected": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "n_cases": 4,
+      "selected_wins_vs_base": 4,
+      "selected_clean_cases": 4,
+      "selected_sources": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "adapter_selected_sources": {
+        "full_with_adapter_sql_tool": 4
+      },
+      "repair_sources": {
+        "full_constrained_repaired": 4
+      },
+      "tool_selected_cases": 4,
+      "repair_or_selection_selected_cases": 4,
+      "repair_candidate_cases": 4,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.296
+        },
+        "skill_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.199
+        },
+        "tools_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.091
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 3,
+          "mean_delta": -0.019
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 3,
+          "mean_delta": -0.047
+        },
+        "repair_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 2,
+          "negative_cases": 0,
+          "zeroish_cases": 2,
+          "mean_delta": 0.096
+        },
+        "selected_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.649
+        },
+        "selected_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.233
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 3,
+          "mean_delta": -0.025
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": false,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 3,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 1,
+        "mean_system_delta_full_vs_base": 0.64,
+        "mean_production_delta_vs_base": 0.649,
+        "mean_adapter_tools_delta_vs_tools": -0.047,
+        "mean_full_with_adapter_delta_vs_full": -0.015
+      },
+      "cases": [
+        {
+          "domain": "analytics_sql_v1",
+          "task_id": "analytics_holdout_001_activation_channel",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_sql_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_sql_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.357,
+            "source_rag": 0.778,
+            "skill": 0.556,
+            "tools": 0.444,
+            "adapter_only": 0.37,
+            "adapter_tools": 0.407,
+            "full": 0.704
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.421,
+            "skill_vs_base": 0.199,
+            "tools_vs_base": 0.087,
+            "adapter_only_vs_base": 0.013,
+            "adapter_tools_vs_tools": -0.037,
+            "repair_vs_full": 0.222,
+            "selected_vs_base": 0.643,
+            "selected_vs_full": 0.296,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "analytics_sql_v1",
+          "task_id": "analytics_holdout_002_revenue_plan_channel",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_sql_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_sql_tool",
+          "adapter_selected_score": 0.969,
+          "scores": {
+            "base": 0.391,
+            "source_rag": 0.613,
+            "skill": 0.583,
+            "tools": 0.458,
+            "adapter_only": 0.292,
+            "adapter_tools": 0.435,
+            "full": 0.742
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.222,
+            "skill_vs_base": 0.192,
+            "tools_vs_base": 0.067,
+            "adapter_only_vs_base": -0.099,
+            "adapter_tools_vs_tools": -0.023,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.609,
+            "selected_vs_full": 0.258,
+            "adapter_selected_vs_selected": -0.031
+          }
+        },
+        {
+          "domain": "analytics_sql_v1",
+          "task_id": "analytics_holdout_003_support_sla",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_with_adapter_sql_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_sql_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 0.63,
+            "skill": 0.593,
+            "tools": 0.5,
+            "adapter_only": 0.364,
+            "adapter_tools": 0.348,
+            "full": 0.815
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.266,
+            "skill_vs_base": 0.229,
+            "tools_vs_base": 0.136,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": -0.152,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.185,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "analytics_sql_v1",
+          "task_id": "analytics_holdout_004_inventory_reorder",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_sql_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_sql_tool",
+          "adapter_selected_score": 0.933,
+          "scores": {
+            "base": 0.292,
+            "source_rag": 0.567,
+            "skill": 0.467,
+            "tools": 0.367,
+            "adapter_only": 0.304,
+            "adapter_tools": 0.391,
+            "full": 0.806
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.275,
+            "skill_vs_base": 0.175,
+            "tools_vs_base": 0.075,
+            "adapter_only_vs_base": 0.012,
+            "adapter_tools_vs_tools": 0.024,
+            "repair_vs_full": 0.162,
+            "selected_vs_base": 0.708,
+            "selected_vs_full": 0.194,
+            "adapter_selected_vs_selected": -0.067
+          }
+        }
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "n_cases": 4,
+      "selected_wins_vs_base": 4,
+      "selected_clean_cases": 4,
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "adapter_selected_sources": {
+        "full_with_adapter_extracted_decision_tool": 4
+      },
+      "repair_sources": {
+        "full_repaired": 4
+      },
+      "tool_selected_cases": 4,
+      "repair_or_selection_selected_cases": 4,
+      "repair_candidate_cases": 4,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.298
+        },
+        "skill_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.228
+        },
+        "tools_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 1,
+          "negative_cases": 0,
+          "zeroish_cases": 3,
+          "mean_delta": 0.036
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 2,
+          "zeroish_cases": 2,
+          "mean_delta": -0.035
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": 0.016
+        },
+        "repair_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 3,
+          "mean_delta": -0.029
+        },
+        "selected_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.682
+        },
+        "selected_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.24
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": 0.0
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.682,
+        "mean_production_delta_vs_base": 0.682,
+        "mean_adapter_tools_delta_vs_tools": 0.016,
+        "mean_full_with_adapter_delta_vs_full": 0.0
+      },
+      "cases": [
+        {
+          "domain": "member_benefits_v4_noisy_manual",
+          "task_id": "benefits_holdout_001_travel_delay",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "full_selected",
+          "selected_leaf": "full_extracted_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_extracted_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.31,
+            "source_rag": 0.6,
+            "skill": 0.567,
+            "tools": 0.367,
+            "adapter_only": 0.241,
+            "adapter_tools": 0.367,
+            "full": 0.7
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.29,
+            "skill_vs_base": 0.257,
+            "tools_vs_base": 0.057,
+            "adapter_only_vs_base": -0.069,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": -0.033,
+            "selected_vs_base": 0.69,
+            "selected_vs_full": 0.3,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "member_benefits_v4_noisy_manual",
+          "task_id": "benefits_holdout_002_device_repair",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "full_selected",
+          "selected_leaf": "full_extracted_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_extracted_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.367,
+            "source_rag": 0.686,
+            "skill": 0.629,
+            "tools": 0.379,
+            "adapter_only": 0.276,
+            "adapter_tools": 0.367,
+            "full": 0.886
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.319,
+            "skill_vs_base": 0.262,
+            "tools_vs_base": 0.012,
+            "adapter_only_vs_base": -0.091,
+            "adapter_tools_vs_tools": -0.012,
+            "repair_vs_full": -0.115,
+            "selected_vs_base": 0.633,
+            "selected_vs_full": 0.114,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "member_benefits_v4_noisy_manual",
+          "task_id": "benefits_holdout_003_caregiver_backup",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "full_selected",
+          "selected_leaf": "full_extracted_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_extracted_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.312,
+            "source_rag": 0.613,
+            "skill": 0.469,
+            "tools": 0.355,
+            "adapter_only": 0.355,
+            "adapter_tools": 0.387,
+            "full": 0.742
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.301,
+            "skill_vs_base": 0.157,
+            "tools_vs_base": 0.043,
+            "adapter_only_vs_base": 0.043,
+            "adapter_tools_vs_tools": 0.032,
+            "repair_vs_full": 0.032,
+            "selected_vs_base": 0.688,
+            "selected_vs_full": 0.258,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "member_benefits_v4_noisy_manual",
+          "task_id": "benefits_holdout_004_learning_stipend",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "full_selected",
+          "selected_leaf": "full_extracted_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_extracted_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.281,
+            "source_rag": 0.562,
+            "skill": 0.516,
+            "tools": 0.312,
+            "adapter_only": 0.258,
+            "adapter_tools": 0.355,
+            "full": 0.711
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.281,
+            "skill_vs_base": 0.235,
+            "tools_vs_base": 0.031,
+            "adapter_only_vs_base": -0.023,
+            "adapter_tools_vs_tools": 0.043,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.719,
+            "selected_vs_full": 0.289,
+            "adapter_selected_vs_selected": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "n_cases": 4,
+      "selected_wins_vs_base": 4,
+      "selected_clean_cases": 4,
+      "selected_sources": {
+        "full_extracted_decision_tool": 4
+      },
+      "adapter_selected_sources": {
+        "full_with_adapter_extracted_decision_tool": 4
+      },
+      "repair_sources": {
+        "full_repaired": 4
+      },
+      "tool_selected_cases": 4,
+      "repair_or_selection_selected_cases": 4,
+      "repair_candidate_cases": 4,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.26
+        },
+        "skill_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 3,
+          "negative_cases": 1,
+          "zeroish_cases": 0,
+          "mean_delta": 0.053
+        },
+        "tools_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": 0.025
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": -0.013
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 3,
+          "mean_delta": -0.026
+        },
+        "repair_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 2,
+          "negative_cases": 0,
+          "zeroish_cases": 2,
+          "mean_delta": 0.026
+        },
+        "selected_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.729
+        },
+        "selected_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.409
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": 0.0
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.729,
+        "mean_production_delta_vs_base": 0.729,
+        "mean_adapter_tools_delta_vs_tools": -0.026,
+        "mean_full_with_adapter_delta_vs_full": 0.0
+      },
+      "cases": [
+        {
+          "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+          "task_id": "ops_holdout_001_cafe_launch",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "full_selected",
+          "selected_leaf": "full_extracted_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_extracted_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.308,
+            "source_rag": 0.487,
+            "skill": 0.25,
+            "tools": 0.333,
+            "adapter_only": 0.308,
+            "adapter_tools": 0.308,
+            "full": 0.538
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.179,
+            "skill_vs_base": -0.058,
+            "tools_vs_base": 0.025,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": -0.025,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.692,
+            "selected_vs_full": 0.462,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+          "task_id": "ops_holdout_002_returns_recovery",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "full_selected",
+          "selected_leaf": "full_extracted_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_extracted_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.243,
+            "source_rag": 0.676,
+            "skill": 0.378,
+            "tools": 0.289,
+            "adapter_only": 0.243,
+            "adapter_tools": 0.297,
+            "full": 0.703
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.433,
+            "skill_vs_base": 0.135,
+            "tools_vs_base": 0.046,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.008,
+            "repair_vs_full": -0.027,
+            "selected_vs_base": 0.757,
+            "selected_vs_full": 0.297,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+          "task_id": "ops_holdout_003_pick_pack_surge",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "full_selected",
+          "selected_leaf": "full_extracted_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_extracted_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.289,
+            "source_rag": 0.5,
+            "skill": 0.342,
+            "tools": 0.289,
+            "adapter_only": 0.263,
+            "adapter_tools": 0.256,
+            "full": 0.553
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.211,
+            "skill_vs_base": 0.053,
+            "tools_vs_base": 0.0,
+            "adapter_only_vs_base": -0.026,
+            "adapter_tools_vs_tools": -0.033,
+            "repair_vs_full": 0.052,
+            "selected_vs_base": 0.711,
+            "selected_vs_full": 0.447,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+          "task_id": "ops_holdout_004_housekeeping_turnover",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "full_selected",
+          "selected_leaf": "full_extracted_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_extracted_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.243,
+            "source_rag": 0.459,
+            "skill": 0.324,
+            "tools": 0.27,
+            "adapter_only": 0.216,
+            "adapter_tools": 0.216,
+            "full": 0.568
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.216,
+            "skill_vs_base": 0.081,
+            "tools_vs_base": 0.027,
+            "adapter_only_vs_base": -0.027,
+            "adapter_tools_vs_tools": -0.054,
+            "repair_vs_full": 0.081,
+            "selected_vs_base": 0.757,
+            "selected_vs_full": 0.432,
+            "adapter_selected_vs_selected": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "n_cases": 4,
+      "selected_wins_vs_base": 4,
+      "selected_clean_cases": 4,
+      "selected_sources": {
+        "full_constrained_repaired": 2,
+        "full_with_adapter_constrained_repaired": 2
+      },
+      "adapter_selected_sources": {
+        "full_with_adapter_constrained_repaired": 4
+      },
+      "repair_sources": {
+        "full_constrained_repaired": 4
+      },
+      "tool_selected_cases": 0,
+      "repair_or_selection_selected_cases": 4,
+      "repair_candidate_cases": 4,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.22
+        },
+        "skill_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.177
+        },
+        "tools_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 1,
+          "negative_cases": 1,
+          "zeroish_cases": 2,
+          "mean_delta": 0.006
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 1,
+          "negative_cases": 0,
+          "zeroish_cases": 3,
+          "mean_delta": -0.0
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 4,
+          "positive_cases": 3,
+          "negative_cases": 1,
+          "zeroish_cases": 0,
+          "mean_delta": 0.058
+        },
+        "repair_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 3,
+          "negative_cases": 0,
+          "zeroish_cases": 1,
+          "mean_delta": 0.18
+        },
+        "selected_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.515
+        },
+        "selected_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.209
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": -0.007
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 3,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.486,
+        "mean_production_delta_vs_base": 0.515,
+        "mean_adapter_tools_delta_vs_tools": 0.058,
+        "mean_full_with_adapter_delta_vs_full": 0.021
+      },
+      "cases": [
+        {
+          "domain": "founder_comms_v2_augmented_style",
+          "task_id": "founder_holdout_001_churn_spike",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_with_adapter_constrained_repaired",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_constrained_repaired",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.441,
+            "source_rag": 0.794,
+            "skill": 0.618,
+            "tools": 0.5,
+            "adapter_only": 0.559,
+            "adapter_tools": 0.559,
+            "full": 0.765
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.353,
+            "skill_vs_base": 0.177,
+            "tools_vs_base": 0.059,
+            "adapter_only_vs_base": 0.118,
+            "adapter_tools_vs_tools": 0.059,
+            "repair_vs_full": 0.176,
+            "selected_vs_base": 0.559,
+            "selected_vs_full": 0.235,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "founder_comms_v2_augmented_style",
+          "task_id": "founder_holdout_002_pricing_pilot",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_constrained_repaired",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_constrained_repaired",
+          "adapter_selected_score": 0.971,
+          "scores": {
+            "base": 0.528,
+            "source_rag": 0.694,
+            "skill": 0.722,
+            "tools": 0.429,
+            "adapter_only": 0.486,
+            "adapter_tools": 0.611,
+            "full": 0.75
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.166,
+            "skill_vs_base": 0.194,
+            "tools_vs_base": -0.099,
+            "adapter_only_vs_base": -0.042,
+            "adapter_tools_vs_tools": 0.182,
+            "repair_vs_full": 0.25,
+            "selected_vs_base": 0.472,
+            "selected_vs_full": 0.25,
+            "adapter_selected_vs_selected": -0.029
+          }
+        },
+        {
+          "domain": "founder_comms_v2_augmented_style",
+          "task_id": "founder_holdout_003_mobile_reliability",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_constrained_repaired",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_constrained_repaired",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.415,
+            "source_rag": 0.61,
+            "skill": 0.585,
+            "tools": 0.439,
+            "adapter_only": 0.381,
+            "adapter_tools": 0.357,
+            "full": 0.732
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.195,
+            "skill_vs_base": 0.17,
+            "tools_vs_base": 0.024,
+            "adapter_only_vs_base": -0.034,
+            "adapter_tools_vs_tools": -0.082,
+            "repair_vs_full": 0.268,
+            "selected_vs_base": 0.585,
+            "selected_vs_full": 0.268,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "founder_comms_v2_augmented_style",
+          "task_id": "founder_holdout_004_hiring_tradeoff",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_with_adapter_constrained_repaired",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_constrained_repaired",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.556,
+            "source_rag": 0.722,
+            "skill": 0.722,
+            "tools": 0.595,
+            "adapter_only": 0.514,
+            "adapter_tools": 0.667,
+            "full": 0.917
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.166,
+            "skill_vs_base": 0.166,
+            "tools_vs_base": 0.039,
+            "adapter_only_vs_base": -0.042,
+            "adapter_tools_vs_tools": 0.072,
+            "repair_vs_full": 0.027,
+            "selected_vs_base": 0.444,
+            "selected_vs_full": 0.083,
+            "adapter_selected_vs_selected": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "n_cases": 4,
+      "selected_wins_vs_base": 4,
+      "selected_clean_cases": 4,
+      "selected_sources": {
+        "full_decision_tool": 4
+      },
+      "adapter_selected_sources": {
+        "full_with_adapter_decision_tool": 4
+      },
+      "repair_sources": {
+        "full_constrained_repaired": 4
+      },
+      "tool_selected_cases": 4,
+      "repair_or_selection_selected_cases": 4,
+      "repair_candidate_cases": 4,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.13
+        },
+        "skill_vs_base": {
+          "present_cases": 0,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": null
+        },
+        "tools_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.159
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": 0.006
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": 0.001
+        },
+        "repair_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 3,
+          "negative_cases": 0,
+          "zeroish_cases": 1,
+          "mean_delta": 0.177
+        },
+        "selected_vs_base": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.707
+        },
+        "selected_vs_full": {
+          "present_cases": 4,
+          "positive_cases": 4,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.368
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 4,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 4,
+          "mean_delta": 0.0
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.707,
+        "mean_production_delta_vs_base": 0.707,
+        "mean_adapter_tools_delta_vs_tools": 0.001,
+        "mean_full_with_adapter_delta_vs_full": 0.0
+      },
+      "cases": [
+        {
+          "domain": "finance_recon_v1",
+          "task_id": "finance_holdout_001_ap_three_way_match",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.267,
+            "source_rag": 0.4,
+            "skill": null,
+            "tools": 0.447,
+            "adapter_only": 0.276,
+            "adapter_tools": 0.432,
+            "full": 0.622
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.133,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.18,
+            "adapter_only_vs_base": 0.009,
+            "adapter_tools_vs_tools": -0.015,
+            "repair_vs_full": 0.135,
+            "selected_vs_base": 0.733,
+            "selected_vs_full": 0.378,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "finance_recon_v1",
+          "task_id": "finance_holdout_002_accrual_cutoff",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.321,
+            "source_rag": 0.414,
+            "skill": null,
+            "tools": 0.5,
+            "adapter_only": 0.345,
+            "adapter_tools": 0.486,
+            "full": 0.676
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.093,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.179,
+            "adapter_only_vs_base": 0.024,
+            "adapter_tools_vs_tools": -0.014,
+            "repair_vs_full": 0.027,
+            "selected_vs_base": 0.679,
+            "selected_vs_full": 0.324,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "finance_recon_v1",
+          "task_id": "finance_holdout_003_expense_exceptions",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.276,
+            "source_rag": 0.433,
+            "skill": null,
+            "tools": 0.425,
+            "adapter_only": 0.267,
+            "adapter_tools": 0.447,
+            "full": 0.615
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.157,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.149,
+            "adapter_only_vs_base": -0.009,
+            "adapter_tools_vs_tools": 0.022,
+            "repair_vs_full": 0.294,
+            "selected_vs_base": 0.724,
+            "selected_vs_full": 0.385,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "finance_recon_v1",
+          "task_id": "finance_holdout_004_cash_application",
+          "is_tool_contract_run": false,
+          "repair_lane": "full_constrained_repaired",
+          "repair_baseline_lane": "full",
+          "selected_lane": "production_selected",
+          "selected_leaf": "full_decision_tool",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "full_with_adapter_selected",
+          "adapter_selected_leaf": "full_with_adapter_decision_tool",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.31,
+            "source_rag": 0.448,
+            "skill": null,
+            "tools": 0.436,
+            "adapter_only": 0.31,
+            "adapter_tools": 0.447,
+            "full": 0.615
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.138,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.126,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.011,
+            "repair_vs_full": 0.253,
+            "selected_vs_base": 0.69,
+            "selected_vs_full": 0.385,
+            "adapter_selected_vs_selected": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+      "n_cases": 24,
+      "selected_wins_vs_base": 24,
+      "selected_clean_cases": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "adapter_selected_sources": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "repair_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "tool_selected_cases": 24,
+      "repair_or_selection_selected_cases": 24,
+      "repair_candidate_cases": 24,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 21,
+          "negative_cases": 1,
+          "zeroish_cases": 2,
+          "mean_delta": 0.337
+        },
+        "skill_vs_base": {
+          "present_cases": 0,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": null
+        },
+        "tools_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 24,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.653
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 16,
+          "negative_cases": 3,
+          "zeroish_cases": 5,
+          "mean_delta": 0.24
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 24,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 24,
+          "mean_delta": 0.0
+        },
+        "repair_vs_full": {
+          "present_cases": 24,
+          "positive_cases": 16,
+          "negative_cases": 0,
+          "zeroish_cases": 8,
+          "mean_delta": 0.316
+        },
+        "selected_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 24,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.653
+        },
+        "selected_vs_full": {
+          "present_cases": 24,
+          "positive_cases": 7,
+          "negative_cases": 0,
+          "zeroish_cases": 17,
+          "mean_delta": 0.066
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 24,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 24,
+          "mean_delta": 0.0
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.587,
+        "mean_production_delta_vs_base": 0.653,
+        "mean_adapter_tools_delta_vs_tools": 0.0,
+        "mean_full_with_adapter_delta_vs_full": 0.066
+      },
+      "cases": [
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_001",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 0.0,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 0.75
+          },
+          "deltas": {
+            "source_rag_vs_base": -0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 1.0,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.25,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_002",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.417,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.25,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_003",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.5,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.25,
+            "adapter_tools": 1.0,
+            "full": 0.75
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.0,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.5,
+            "adapter_only_vs_base": -0.25,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.5,
+            "selected_vs_full": 0.25,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_004",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.5,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.5,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.0,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.5,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.5,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_005",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.917,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.75,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_006",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.417,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.25,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.083,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.583,
+            "adapter_only_vs_base": -0.167,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.583,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_007",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.0,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.667,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.5,
+            "skill_vs_base": null,
+            "tools_vs_base": 1.0,
+            "adapter_only_vs_base": 0.667,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 1.0,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_008",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.833,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.666,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_009",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.25,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.667,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.25,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.75,
+            "adapter_only_vs_base": 0.417,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.75,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_010",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 0.417,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 0.917
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.084,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.583,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.083,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_011",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.5,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.167,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": 0.167,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "mira_capacity_holdout_012",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.166,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_001",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 1.0,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.636,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_002",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.818,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.454,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_003",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.091,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_004",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_005",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.545,
+            "source_rag": 0.636,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 0.636
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.091,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.455,
+            "adapter_only_vs_base": -0.181,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.364,
+            "selected_vs_base": 0.455,
+            "selected_vs_full": 0.364,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_006",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.545,
+            "source_rag": 0.818,
+            "tools": 1.0,
+            "adapter_only": 0.909,
+            "adapter_tools": 1.0,
+            "full": 0.818
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.273,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.455,
+            "adapter_only_vs_base": 0.364,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.182,
+            "selected_vs_base": 0.455,
+            "selected_vs_full": 0.182,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_007",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 0.818,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 0.818
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.454,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.091,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.182,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.182,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_008",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.455,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.545,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.545,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.545,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_009",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 0.727,
+            "tools": 1.0,
+            "adapter_only": 0.636,
+            "adapter_tools": 1.0,
+            "full": 0.727
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.454,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.363,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.273,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.273,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_010",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 1.0,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.636,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_011",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.455,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 1.0,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.545,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.545,
+            "adapter_only_vs_base": 0.545,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.545,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed2606",
+          "task_id": "novastock_reorder_holdout_012",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.545,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.636,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.455,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.455,
+            "adapter_only_vs_base": 0.091,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.455,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+      "n_cases": 24,
+      "selected_wins_vs_base": 24,
+      "selected_clean_cases": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "adapter_selected_sources": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "repair_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "tool_selected_cases": 24,
+      "repair_or_selection_selected_cases": 24,
+      "repair_candidate_cases": 24,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 24,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.701
+        },
+        "skill_vs_base": {
+          "present_cases": 0,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": null
+        },
+        "tools_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 24,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.701
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 17,
+          "negative_cases": 3,
+          "zeroish_cases": 4,
+          "mean_delta": 0.152
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 24,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 24,
+          "mean_delta": 0.0
+        },
+        "repair_vs_full": {
+          "present_cases": 24,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 24,
+          "mean_delta": 0.0
+        },
+        "selected_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 24,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.701
+        },
+        "selected_vs_full": {
+          "present_cases": 24,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 24,
+          "mean_delta": 0.0
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 24,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 24,
+          "mean_delta": 0.0
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.701,
+        "mean_production_delta_vs_base": 0.701,
+        "mean_adapter_tools_delta_vs_tools": 0.0,
+        "mean_full_with_adapter_delta_vs_full": 0.0
+      },
+      "cases": [
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_001",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.667,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_002",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.0,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.5,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 1.0,
+            "skill_vs_base": null,
+            "tools_vs_base": 1.0,
+            "adapter_only_vs_base": 0.5,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 1.0,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_003",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.167,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.667,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": -0.166,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_004",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.5,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.5,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.5,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.5,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.5,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_005",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.5,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.5,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.5,
+            "adapter_only_vs_base": -0.167,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.5,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_006",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.5,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.5,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.5,
+            "adapter_only_vs_base": -0.167,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.5,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_007",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.5,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.583,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.5,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.5,
+            "adapter_only_vs_base": 0.083,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.5,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_008",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.583,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.583,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.417,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.417,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.417,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_009",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.583,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.667,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.417,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.417,
+            "adapter_only_vs_base": 0.084,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.417,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_010",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.0,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.417,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 1.0,
+            "skill_vs_base": null,
+            "tools_vs_base": 1.0,
+            "adapter_only_vs_base": 0.417,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 1.0,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_011",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.667,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "mira_capacity_holdout_012",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.0,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 1.0,
+            "skill_vs_base": null,
+            "tools_vs_base": 1.0,
+            "adapter_only_vs_base": 0.333,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 1.0,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_001",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.182,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.818,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.818,
+            "adapter_only_vs_base": 0.273,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.818,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_002",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.727,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.182,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_003",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.727,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.091,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_004",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.727,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.091,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_005",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.727,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.182,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_006",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.182,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.818,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.818,
+            "adapter_only_vs_base": 0.273,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.818,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_007",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.727,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.182,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_008",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.091,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_009",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.182,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.273,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.818,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.818,
+            "adapter_only_vs_base": 0.091,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.818,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_010",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.727,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.091,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_011",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.182,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 1.0,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.818,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.818,
+            "adapter_only_vs_base": 0.818,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.818,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed99",
+          "task_id": "novastock_reorder_holdout_012",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.636,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.727,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.363,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+      "n_cases": 24,
+      "selected_wins_vs_base": 24,
+      "selected_clean_cases": 24,
+      "selected_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "adapter_selected_sources": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "repair_sources": {
+        "source_tool_induced_guard": 24
+      },
+      "tool_selected_cases": 24,
+      "repair_or_selection_selected_cases": 24,
+      "repair_candidate_cases": 24,
+      "metrics": {
+        "source_rag_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 19,
+          "negative_cases": 3,
+          "zeroish_cases": 2,
+          "mean_delta": 0.333
+        },
+        "skill_vs_base": {
+          "present_cases": 0,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": null
+        },
+        "tools_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 24,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.632
+        },
+        "adapter_only_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 10,
+          "negative_cases": 4,
+          "zeroish_cases": 10,
+          "mean_delta": 0.062
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 24,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 24,
+          "mean_delta": 0.0
+        },
+        "repair_vs_full": {
+          "present_cases": 24,
+          "positive_cases": 15,
+          "negative_cases": 0,
+          "zeroish_cases": 9,
+          "mean_delta": 0.298
+        },
+        "selected_vs_base": {
+          "present_cases": 24,
+          "positive_cases": 24,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.632
+        },
+        "selected_vs_full": {
+          "present_cases": 24,
+          "positive_cases": 7,
+          "negative_cases": 0,
+          "zeroish_cases": 17,
+          "mean_delta": 0.066
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 24,
+          "positive_cases": 0,
+          "negative_cases": 0,
+          "zeroish_cases": 24,
+          "mean_delta": 0.0
+        }
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "production_artifact_failure_tasks": 0,
+        "production_executable_failure_tasks": 0,
+        "production_meta_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.566,
+        "mean_production_delta_vs_base": 0.632,
+        "mean_adapter_tools_delta_vs_tools": 0.0,
+        "mean_full_with_adapter_delta_vs_full": 0.066
+      },
+      "cases": [
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_001",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 0.417,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.084,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.583,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_002",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.25,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.083,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_003",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.25,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 0.75
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.25,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.75,
+            "adapter_only_vs_base": 0.083,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.75,
+            "selected_vs_full": 0.25,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_004",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.5,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.5,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.0,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.5,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.5,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_005",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.0,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 0.75
+          },
+          "deltas": {
+            "source_rag_vs_base": -0.167,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.166,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 1.0,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.25,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_006",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.583,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.667,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": 0.25,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_007",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.5,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.333,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_008",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.583,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.0,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": -0.083,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.417,
+            "adapter_only_vs_base": -0.583,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.417,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_009",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.583,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.5,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": -0.083,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.417,
+            "adapter_only_vs_base": -0.083,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.417,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_010",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.333,
+            "source_rag": 0.333,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 0.833
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.0,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.667,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.667,
+            "selected_vs_base": 0.667,
+            "selected_vs_full": 0.167,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_011",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.333,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.166,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "mira_capacity_holdout_012",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.167,
+            "source_rag": 0.5,
+            "tools": 1.0,
+            "adapter_only": 0.417,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.333,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.833,
+            "adapter_only_vs_base": 0.25,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.5,
+            "selected_vs_base": 0.833,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_001",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 1.0,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.636,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_002",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.636,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.272,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_003",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_004",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_005",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.545,
+            "source_rag": 0.636,
+            "tools": 1.0,
+            "adapter_only": 0.273,
+            "adapter_tools": 1.0,
+            "full": 0.636
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.091,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.455,
+            "adapter_only_vs_base": -0.272,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.364,
+            "selected_vs_base": 0.455,
+            "selected_vs_full": 0.364,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_006",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.545,
+            "source_rag": 0.909,
+            "tools": 1.0,
+            "adapter_only": 0.909,
+            "adapter_tools": 1.0,
+            "full": 0.909
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.364,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.455,
+            "adapter_only_vs_base": 0.364,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.091,
+            "selected_vs_base": 0.455,
+            "selected_vs_full": 0.091,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_007",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 0.818,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 0.818
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.454,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.182,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.182,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_008",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.455,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.455,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.545,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.545,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.545,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_009",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.273,
+            "source_rag": 0.727,
+            "tools": 1.0,
+            "adapter_only": 0.273,
+            "adapter_tools": 1.0,
+            "full": 0.727
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.454,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.727,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.273,
+            "selected_vs_base": 0.727,
+            "selected_vs_full": 0.273,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_010",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.364,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.364,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.636,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.636,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.636,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_011",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.455,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.273,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.545,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.545,
+            "adapter_only_vs_base": -0.182,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.545,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        },
+        {
+          "domain": "tool_call_lora_probe_v2_seed123",
+          "task_id": "novastock_reorder_holdout_012",
+          "is_tool_contract_run": true,
+          "repair_lane": "source_tool_induced_guard",
+          "repair_baseline_lane": "source_tool",
+          "selected_lane": "source_tool_induced_guard",
+          "selected_leaf": "source_tool_induced_guard",
+          "selected_score": 1.0,
+          "selected_passed": true,
+          "adapter_selected_lane": "adapter_source_tool_induced_guard",
+          "adapter_selected_leaf": "adapter_source_tool_induced_guard",
+          "adapter_selected_score": 1.0,
+          "scores": {
+            "base": 0.636,
+            "source_rag": 1.0,
+            "tools": 1.0,
+            "adapter_only": 0.636,
+            "adapter_tools": 1.0,
+            "full": 1.0
+          },
+          "deltas": {
+            "source_rag_vs_base": 0.364,
+            "skill_vs_base": null,
+            "tools_vs_base": 0.364,
+            "adapter_only_vs_base": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "repair_vs_full": 0.0,
+            "selected_vs_base": 0.364,
+            "selected_vs_full": 0.0,
+            "adapter_selected_vs_selected": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "caveat": "Layer isolation uses the available lanes in the current synthetic proof matrix. It verifies attribution and rejection decisions; it does not add real-user or human-review evidence."
+}

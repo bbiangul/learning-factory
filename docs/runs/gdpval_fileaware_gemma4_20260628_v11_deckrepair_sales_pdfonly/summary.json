@@ -1,0 +1,93 @@
+{
+  "manifest": "docs/runs/gdpval_fileaware_gemma4_20260628_v11_deckrepair_sales_pdfonly/manifest_snapshot.json",
+  "model": "google/gemma-4-E4B-it",
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "n_cases_run": 1,
+  "n_cases_manifest": 1,
+  "lane_structural_means": {
+    "base": 0.25,
+    "attachment_only": 0.25,
+    "attachment_artifact": 1.0,
+    "full_fileaware": 1.0
+  },
+  "structural_deltas_vs_base": {
+    "attachment_only": 0.0,
+    "attachment_artifact": 0.75,
+    "full_fileaware": 0.75
+  },
+  "artifact_failures_by_lane": {
+    "base": 0,
+    "attachment_only": 0,
+    "attachment_artifact": 0,
+    "full_fileaware": 0
+  },
+  "artifact_gate_passed_by_lane": {
+    "attachment_artifact": true,
+    "full_fileaware": true
+  },
+  "cases": [
+    {
+      "occupation": "Sales Managers",
+      "held_out_task_id": "788d2bc6-82df-4dc7-8467-a0f31405dc14",
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "lane_structural": {
+        "base": 0.25,
+        "attachment_only": 0.25,
+        "attachment_artifact": 1.0,
+        "full_fileaware": 1.0
+      },
+      "artifact_validation": {
+        "attachment_artifact": {
+          "requested_artifacts": [
+            "pdf"
+          ],
+          "issues": [],
+          "passed": true,
+          "inspection": {
+            "pdf": {
+              "kind": "pdf",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v11_deckrepair_sales_pdfonly/artifacts/sales_managers_788d2bc6_attachment_artifact.pdf",
+              "exists": true,
+              "bytes": 11039,
+              "ok": true,
+              "error": "",
+              "pages": 15,
+              "text_chars": 5848
+            }
+          }
+        },
+        "full_fileaware": {
+          "requested_artifacts": [
+            "pdf"
+          ],
+          "issues": [],
+          "passed": true,
+          "inspection": {
+            "pdf": {
+              "kind": "pdf",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v11_deckrepair_sales_pdfonly/artifacts/sales_managers_788d2bc6_full_fileaware.pdf",
+              "exists": true,
+              "bytes": 11471,
+              "ok": true,
+              "error": "",
+              "pages": 15,
+              "text_chars": 6667
+            }
+          }
+        }
+      }
+    }
+  ],
+  "base_structural_mean": 0.25,
+  "full_structural_mean": 1.0,
+  "structural_delta": 0.75,
+  "artifact_failures": 0,
+  "artifact_gate_passed": true
+}

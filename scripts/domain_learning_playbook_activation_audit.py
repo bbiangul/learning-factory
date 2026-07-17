@@ -1,0 +1,225 @@
+"""Audit that induced playbooks are activated by the product diagnosis path."""
+from __future__ import annotations
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from learning_core.config import AdapterConfig, EmbeddingConfig, ModelConfig, Settings
+from learning_core.engine import Engine
+
+try:
+    from scripts.domain_learning_playbook_induction_audit import DOMAIN_SPECS, load_jsonl
+except ModuleNotFoundError:  # pragma: no cover - direct script execution path
+    from domain_learning_playbook_induction_audit import DOMAIN_SPECS, load_jsonl  # type: ignore
+
+
+DEFAULT_OUT = "docs/runs/v173_playbook_activation_audit_20260630.json"
+
+
+def check(name: str, passed: bool, evidence: Any, caveat: str = "") -> dict[str, Any]:
+    return {
+        "name": name,
+        "passed": bool(passed),
+        "evidence": evidence,
+        "caveat": caveat,
+    }
+
+
+def _settings(tmp_dir: Path) -> Settings:
+    return Settings(
+        db_path=str(tmp_dir / "activation.db"),
+        model=ModelConfig(runtime="stub"),
+        embedding=EmbeddingConfig(runtime="stub", dim=64),
+        adapter=AdapterConfig(registry_dir=str(tmp_dir / "adapters")),
+    )
+
+
+def _sufficient_task(playbook: dict[str, Any]) -> str:
+    fragments = []
+    for slot in playbook.get("slots", []):
+        cues = slot.get("cues") or []
+        if cues:
+            fragments.append(str(cues[0]))
+    return (
+        f"{playbook.get('label', playbook.get('domain'))} task with known requirements: "
+        + "; ".join(fragments)
+    )
+
+
+def audit_playbook_activation(specs: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    specs = specs or DOMAIN_SPECS
+    cases = []
+    with tempfile.TemporaryDirectory() as tmp:
+        engine = Engine(_settings(Path(tmp)))
+        try:
+            for index, spec in enumerate(specs, start=1):
+                examples = load_jsonl(Path(spec["pack_dir"]) / "training_examples.jsonl")
+                learned = engine.learn_knowledge_gap_playbook(
+                    domain=spec["domain"],
+                    label=spec.get("label"),
+                    keywords=spec.get("keywords", []),
+                    examples=examples,
+                )
+                playbook = learned["playbook"]
+                underspecified = engine.diagnose_knowledge_gap(spec["underspecified_task"])
+                sufficient = engine.diagnose_knowledge_gap(_sufficient_task(playbook))
+                cases.append(
+                    {
+                        "domain": spec["domain"],
+                        "registered_after_learning": learned["registered_playbooks"],
+                        "expected_registered_min": index,
+                        "induced_slots": len(playbook.get("slots", [])),
+                        "underspecified": {
+                            "task": spec["underspecified_task"],
+                            "domain": underspecified["assessment"]["domain"],
+                            "decision": underspecified["assessment"]["decision"],
+                            "question_count": underspecified["assessment"]["question_count"],
+                            "learned_playbooks": underspecified["learned_playbooks"],
+                        },
+                        "sufficient_context": {
+                            "domain": sufficient["assessment"]["domain"],
+                            "decision": sufficient["assessment"]["decision"],
+                            "question_count": sufficient["assessment"]["question_count"],
+                            "learned_playbooks": sufficient["learned_playbooks"],
+                        },
+                    }
+                )
+        finally:
+            engine.close()
+
+    underspecified_correct = sum(
+        1
+        for item in cases
+        if item["underspecified"]["domain"] == item["domain"]
+        and item["underspecified"]["decision"] == "ask_clarifying_questions"
+        and item["underspecified"]["question_count"] >= 3
+    )
+    sufficient_correct = sum(
+        1
+        for item in cases
+        if item["sufficient_context"]["domain"] == item["domain"]
+        and item["sufficient_context"]["decision"] == "answer"
+        and item["sufficient_context"]["question_count"] == 0
+    )
+    registered_clean = all(
+        item["registered_after_learning"] >= item["expected_registered_min"]
+        and item["underspecified"]["learned_playbooks"] >= item["expected_registered_min"]
+        for item in cases
+    )
+    summary = {
+        "domains": sorted(item["domain"] for item in cases),
+        "domain_count": len(cases),
+        "registered_playbooks": cases[-1]["registered_after_learning"] if cases else 0,
+        "underspecified_correct": underspecified_correct,
+        "sufficient_context_correct": sufficient_correct,
+        "min_induced_slots": min((item["induced_slots"] for item in cases), default=0),
+        "product_surface": "Engine.learn_knowledge_gap_playbook -> Engine.diagnose_knowledge_gap",
+        "api_surface": "POST /knowledge-gap/playbooks -> POST /knowledge-gap",
+        "weights_claimed": False,
+    }
+    checks = [
+        check(
+            "learned_playbooks_registered",
+            registered_clean and summary["registered_playbooks"] == summary["domain_count"],
+            {
+                "registered_playbooks": summary["registered_playbooks"],
+                "domain_count": summary["domain_count"],
+                "registered_by_domain": {
+                    item["domain"]: item["registered_after_learning"] for item in cases
+                },
+            },
+        ),
+        check(
+            "ordinary_diagnosis_uses_learned_playbooks",
+            underspecified_correct == len(cases),
+            {
+                "underspecified_correct": underspecified_correct,
+                "cases": len(cases),
+            },
+        ),
+        check(
+            "ordinary_diagnosis_does_not_overask_when_slots_present",
+            sufficient_correct == len(cases),
+            {
+                "sufficient_context_correct": sufficient_correct,
+                "cases": len(cases),
+            },
+        ),
+        check(
+            "learned_playbooks_are_domain_rich",
+            summary["min_induced_slots"] >= 4,
+            {"min_induced_slots": summary["min_induced_slots"]},
+        ),
+        check(
+            "no_weights_overclaim",
+            summary["weights_claimed"] is False,
+            {"weights_claimed": summary["weights_claimed"]},
+            "This proves product-path activation of induced policy playbooks, not LoRA/weights internalization.",
+        ),
+    ]
+    passed = all(item["passed"] for item in checks)
+    return {
+        "status": "playbook_activation_verified" if passed else "playbook_activation_failed",
+        "passed": passed,
+        "goal_complete": False,
+        "summary": summary,
+        "checks": checks,
+        "cases": cases,
+        "safe_claims": [
+            "Induced domain playbooks are registered and used by the ordinary knowledge-gap diagnosis path.",
+            "The product path asks learned domain questions when context is missing and does not over-ask when learned slots are present.",
+        ],
+        "forbidden_claims": [
+            "Learned playbooks are persisted across process restarts.",
+            "Weights learned the question policy.",
+            "The full external learning-factory goal is complete.",
+        ],
+    }
+
+
+def write_markdown(payload: dict[str, Any], path: Path) -> None:
+    summary = payload["summary"]
+    lines = [
+        "# Playbook Activation Audit",
+        "",
+        f"- Status: `{payload['status']}`",
+        f"- Passed: `{payload['passed']}`",
+        f"- Domains: `{summary['domain_count']}`",
+        f"- Registered playbooks: `{summary['registered_playbooks']}`",
+        f"- Underspecified correct: `{summary['underspecified_correct']}/{summary['domain_count']}`",
+        f"- Sufficient-context correct: `{summary['sufficient_context_correct']}/{summary['domain_count']}`",
+        f"- Product surface: `{summary['product_surface']}`",
+        f"- API surface: `{summary['api_surface']}`",
+        f"- Weights claimed: `{summary['weights_claimed']}`",
+        "",
+        "## Checks",
+        "",
+    ]
+    for item in payload["checks"]:
+        lines.append(f"- `{item['name']}`: `{item['passed']}`")
+    lines.extend(["", "## Cases", ""])
+    for item in payload["cases"]:
+        lines.append(
+            f"- `{item['domain']}`: underspecified `{item['underspecified']['decision']}`, "
+            f"sufficient `{item['sufficient_context']['decision']}`"
+        )
+    path.write_text("\n".join(lines).rstrip() + "\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default=DEFAULT_OUT)
+    args = parser.parse_args()
+    out = Path(args.out)
+    payload = audit_playbook_activation()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    write_markdown(payload, out.with_suffix(".md"))
+    print(json.dumps({"status": payload["status"], "passed": payload["passed"], "out": str(out)}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

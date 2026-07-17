@@ -1,0 +1,705 @@
+{"t_min": 0.0, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a", "data": null}
+{"t_min": 0.37, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 0, "document_chunk": 0, "vec_chunks": 0, "vec_chunks_info": 4, "vec_chunks_chunks": 0, "sqlite_sequence": 0, "vec_chunks_rowids": 0, "vec_chunks_vector_chunks00": 0, "fts_chunks": 0, "fts_chunks_data": 2, "fts_chunks_idx": 0, "fts_chunks_docsize": 0, "fts_chunks_config": 1, "memory": 0, "skill": 0, "episode": 0, "lesson": 0, "eval_case": 0, "gdpval_task": 0, "adapter": 0, "learning_job": 0, "adapter_training_example": 0, "knowledge_gap_playbook": 0, "knowledge_gap_context": 0}, "adapters": [], "active_adapter": null}}
+{"t_min": 0.37, "phase": "phase", "event": "P0 baseline", "data": null}
+{"t_min": 6.83, "phase": "heldout", "event": "baseline: heldout ws=0.397 wo=0.412 bench ws=0.233 wo=0.217", "data": {"label": "baseline", "t_min": 6.8, "heldout_wholesystem": 0.397, "heldout_weightsonly": 0.412, "bench_wholesystem": 0.2333333333333333, "bench_weightsonly": 0.21666666666666667, "per_task": {"heldout_two_violations": {"score": 0.333, "failed": ["compliant_match", "violations_match"]}, "heldout_compliant_reworded": {"score": 1.0, "failed": []}, "heldout_noncompete_damages": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "heldout_review_memo": {"score": 0.4, "failed": ["section_question", "section_short_answer", "section_risks", "section_recommendation", "cites_playbook", "flags_mutuality"]}, "heldout_limitations_memo": {"score": 0.25, "failed": ["section_question", "section_short_answer", "section_recommendation", "cites_statute", "three_year_rule", "interest_cap"]}}}}
+{"t_min": 6.83, "phase": "phase", "event": "P1 owner uploads playbook + exemplars -> learn()", "data": null}
+{"t_min": 15.28, "phase": "learn", "event": "routing decisions", "data": [{"text": "Firm Contract Review Playbook (v5)\nNDA rules: the confidentiality term", "lane": "skill", "reason": "heuristic (scores={'agentic_rag': 0.0, 'skill': 8.0, 'weights': 2.0, 'rag': 1.0})"}, {"text": "Client Memo Guide (firm handbook)\nEvery client review memo uses exactl", "lane": "weights", "reason": "llm-classified ('STYLE'); heuristic top=rag"}, {"text": "Statute Card (firm reference, simplified jurisdiction facts)\nBreach of", "lane": "rag", "reason": "heuristic (scores={'agentic_rag': 0.0, 'skill': 3.5, 'weights': 0.0, 'rag': 5.5})"}, {"text": "The firm's standard NDA template runs two years, mutual, Delaware law,", "lane": "weights", "reason": "heuristic (scores={'agentic_rag': 0.0, 'skill': 0.0, 'weights': 2.0, 'rag': 1.0})"}, {"text": "MEMORANDUM\nRe: how this firm drafts a contract review deliverable. Thi", "lane": "weights", "reason": "heuristic (scores={'agentic_rag': 0.0, 'skill': 0.0, 'weights': 14.0, 'rag': 2.5})"}, {"text": "contract review request", "lane": "knowledge_gap_playbook", "reason": "domain examples supplied for active-gap question policy"}]}
+{"t_min": 15.28, "phase": "learn", "event": "applied", "data": {"rag": {"chunks_added": 1}, "skill": {"skill_id": 1, "chars": 595}, "weights": {"examples_staged": 6}, "rag_reference": {"chunks_added": 4}, "knowledge_gap_playbook": {"playbooks_learned": 1, "domains": ["contract review request"], "registered_playbooks": 1}}}
+{"t_min": 15.28, "phase": "learn", "event": "gate", "data": {"status": "rolled_back", "adapter_id": 1, "adapter": "pack1-adapter1", "baseline": {"wholesystem": 0.8333333333333334, "weightsonly": 0.3}, "candidate": {"wholesystem": 0.8333333333333334, "weightsonly": 0.3}, "north_star_up": false, "internalization_up": false, "no_regression": true, "score_gates": {"wholesystem": {"n": 3, "mean_delta": 0.0, "median_delta": 0.0, "wins": 0, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.0}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.0, "median_delta": 0.0, "wins": 0, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.0}, {"task_id": 3, "delta": 0.0}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 15.28, "phase": "expectation", "event": "E1_docs_reach_retrieval: PASS", "data": {"chunks_added": 5}}
+{"t_min": 15.28, "phase": "expectation", "event": "E2_weights_examples_staged: PASS", "data": {"examples_staged": 6}}
+{"t_min": 15.28, "phase": "expectation", "event": "E3_adapter_trained_and_gated: PASS", "data": {"status": "rolled_back", "adapter_id": 1, "adapter": "pack1-adapter1", "baseline": {"wholesystem": 0.8333333333333334, "weightsonly": 0.3}, "candidate": {"wholesystem": 0.8333333333333334, "weightsonly": 0.3}, "north_star_up": false, "internalization_up": false, "no_regression": true, "score_gates": {"wholesystem": {"n": 3, "mean_delta": 0.0, "median_delta": 0.0, "wins": 0, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.0}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.0, "median_delta": 0.0, "wins": 0, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.0}, {"task_id": 3, "delta": 0.0}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 15.28, "phase": "expectation", "event": "E4_playbook_learned: PASS", "data": {"playbooks_learned": 1, "domains": ["contract review request"], "registered_playbooks": 1}}
+{"t_min": 20.21, "phase": "heldout", "event": "after_docs: heldout ws=0.73 wo=0.283 bench ws=0.833 wo=0.283", "data": {"label": "after_docs", "t_min": 20.2, "heldout_wholesystem": 0.73, "heldout_weightsonly": 0.283, "bench_wholesystem": 0.8333333333333334, "bench_weightsonly": 0.2833333333333333, "per_task": {"heldout_two_violations": {"score": 1.0, "failed": []}, "heldout_compliant_reworded": {"score": 1.0, "failed": []}, "heldout_noncompete_damages": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "heldout_review_memo": {"score": 0.9, "failed": ["section_recommendation"]}, "heldout_limitations_memo": {"score": 0.75, "failed": ["cites_statute", "time_barred"]}}}}
+{"t_min": 20.21, "phase": "phase", "event": "P2 underspecified request -> interview -> context", "data": null}
+{"t_min": 20.21, "phase": "interview", "event": "first request decision=ask_clarifying_questions", "data": {"response": "I need a few details before I can give a high-quality answer.\n\n1. Which source documents, policies, examples, or citations are authoritative?\n2. Which required sections, template, or outline should this deliverable follow?\n3. Which table schema fields columns values or columns are required?\n4. What should the Question Presented section include for this domain?\n5. What should the Short Answer section include for this domain?\n\nAfter that, I can recommend or produce the deliverable with the right t"}}
+{"t_min": 20.21, "phase": "interview", "event": "owner answers persisted", "data": {"domain": "contract review request", "label": "Contract Review", "keywords": ["nda", "contract", "review", "clause", "request", "the", "fail", "question", "presented", "compliant", "playbook", "short", "answer", "analysis"], "context": "Contract: NDA from Acme Logistics, received yesterday. Term proposed: five years \u2014 check it against our three-year limit. It is one-way, binding us only. Carve-outs listed: public knowledge and court order only. Governing law: New York. It includes a one-year non-solicitation. No liquidated damages clause. Sections required: Question Presented, Short Answer, Analysis, Risks, Recommendation. The review table uses the columns rule and status, one row per rule checked. Cite the Contract Playbook. Deliverable: client review memo with a counter-proposal.", "known_slots": ["source_authoritative_sources_and_citations", "structure_required_sections_template_outline", "table_table_schema_fields_columns", "section_question_presented", "section_short_answer", "section_analysis", "section_risks", "section_recommendation", "table_rule", "table_status"], "slot_count": 10, "source": "interview_response"}}
+{"t_min": 20.66, "phase": "interview", "event": "second request decision=answer", "data": {"answer_head": "**MEMORANDUM**\n\n**Question Presented**\nHow should the NDA from Acme Logistics be addressed given its proposed terms against firm guidelines? [Contract Playbook]\n\n**Short Answer**\nThe NDA from Acme Logistics must be countered because its proposed five-year term exceeds the three-year limit, it is one-way, it lacks specific required carve-outs, it includes a non-solicitation clause, and its governing law is New York instead of Delaware. [Contract Playbook]\n\n**Analysis**\nThe NDA from Acme Logistics"}}
+{"t_min": 20.66, "phase": "expectation", "event": "E5_ask_then_answer_from_learned_context: PASS", "data": {"first": "ask_clarifying_questions", "second": "answer"}}
+{"t_min": 20.66, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b", "data": null}
+{"t_min": 20.95, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 7, "vec_chunks": 7, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 7, "vec_chunks_vector_chunks00": 1, "fts_chunks": 7, "fts_chunks_data": 9, "fts_chunks_idx": 7, "fts_chunks_docsize": 7, "fts_chunks_config": 1, "memory": 0, "skill": 1, "episode": 1, "lesson": 0, "eval_case": 0, "gdpval_task": 3, "adapter": 1, "learning_job": 0, "adapter_training_example": 6, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 20.95, "phase": "phase", "event": "P3 playground round 1 + lessons", "data": null}
+{"t_min": 21.45, "phase": "playground", "event": "round1 practice_term_5y: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 21.67, "phase": "playground", "event": "round1 practice_clean_2y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 22.07, "phase": "playground", "event": "round1 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 22.48, "phase": "playground", "event": "round1 practice_missing_carveout: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 22.64, "phase": "playground", "event": "round1 practice_ny_law: ['violations_match']", "data": null}
+{"t_min": 22.94, "phase": "playground", "event": "round1 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 22.94, "phase": "playground", "event": "round1: 2/6 verified, 2 staged", "data": {"label": "round1", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 26.95, "phase": "experiential", "event": "lessons mined=4", "data": null}
+{"t_min": 26.95, "phase": "expectation", "event": "E9_lessons_mined_from_failures: PASS", "data": {"lessons": 4}}
+{"t_min": 26.95, "phase": "phase", "event": "P4 train_and_gate on accumulated examples", "data": null}
+{"t_min": 30.15, "phase": "weights", "event": "gate decision: rolled_back", "data": {"status": "rolled_back", "adapter_id": 2, "adapter": "pack1-adapter2", "baseline": {"wholesystem": 0.75, "weightsonly": 0.15}, "candidate": {"wholesystem": 0.6666666666666666, "weightsonly": 0.21666666666666667}, "north_star_up": false, "internalization_up": false, "no_regression": false, "score_gates": {"wholesystem": {"n": 3, "mean_delta": -0.083333, "median_delta": 0.0, "wins": 0, "losses": 1, "loss_fraction": 0.333333, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": -0.25}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.066667, "median_delta": 0.2, "wins": 2, "losses": 1, "loss_fraction": 0.333333, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.25}, {"task_id": 2, "delta": -0.25}, {"task_id": 3, "delta": 0.2}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 35.42, "phase": "heldout", "event": "after_practice_train: heldout ws=0.707 wo=0.397 bench ws=0.667 wo=0.133", "data": {"label": "after_practice_train", "t_min": 35.4, "heldout_wholesystem": 0.707, "heldout_weightsonly": 0.397, "bench_wholesystem": 0.6666666666666666, "bench_weightsonly": 0.13333333333333333, "per_task": {"heldout_two_violations": {"score": 0.333, "failed": ["compliant_match", "violations_match"]}, "heldout_compliant_reworded": {"score": 1.0, "failed": []}, "heldout_noncompete_damages": {"score": 1.0, "failed": []}, "heldout_review_memo": {"score": 0.7, "failed": ["section_question", "section_short_answer", "cites_playbook"]}, "heldout_limitations_memo": {"score": 0.5, "failed": ["section_recommendation", "cites_statute", "three_year_rule", "interest_cap"]}}}}
+{"t_min": 35.42, "phase": "phase", "event": "P5 interaction block (round 2)", "data": null}
+{"t_min": 35.52, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule because the NDA rules state that \"the confidentiality term must not exceed three years\" [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as the playbook requires \"Governing law must be Delaware\" [1, [2]", "supported": true}}
+{"t_min": 35.66, "phase": "playground", "event": "round2 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 35.83, "phase": "playground", "event": "round2 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 36.03, "phase": "playground", "event": "round2 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 36.16, "phase": "playground", "event": "round2 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 36.26, "phase": "playground", "event": "round2 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 36.42, "phase": "playground", "event": "round2 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 36.42, "phase": "playground", "event": "round2: 3/6 verified, 3 staged", "data": {"label": "round2", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 36.42, "phase": "phase", "event": "P5 interaction block (round 3)", "data": null}
+{"t_min": 36.51, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is four years, and the NDA rules state that the confidentiality term must not exceed three years [1, [2]]. It also breaks the `governing_law` rule because the governing law is New York, and the playbook requires the governing", "supported": true}}
+{"t_min": 36.61, "phase": "playground", "event": "round3 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 36.8, "phase": "playground", "event": "round3 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 36.96, "phase": "playground", "event": "round3 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 37.14, "phase": "playground", "event": "round3 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 37.26, "phase": "playground", "event": "round3 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 37.39, "phase": "playground", "event": "round3 practice_damages_5x: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 37.39, "phase": "playground", "event": "round3: 2/6 verified, 2 staged", "data": {"label": "round3", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 37.39, "phase": "phase", "event": "P5 interaction block (round 4)", "data": null}
+{"t_min": 37.48, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York law breaks the `governing_law` rule, as governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 37.66, "phase": "playground", "event": "round4 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 37.82, "phase": "playground", "event": "round4 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 38.0, "phase": "playground", "event": "round4 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 38.12, "phase": "playground", "event": "round4 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 38.23, "phase": "playground", "event": "round4 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 38.36, "phase": "playground", "event": "round4 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 38.36, "phase": "playground", "event": "round4: 3/6 verified, 3 staged", "data": {"label": "round4", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 38.36, "phase": "phase", "event": "P5 interaction block (round 5)", "data": null}
+{"t_min": 38.46, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the **term_limit** and **governing_law** playbook rules [1, [2]].\n\n* **term_limit**: The confidentiality term of four years exceeds the maximum allowed of three years [1, [2]].\n* **governing_law**: The governing law is specified as New York law, whereas the playbook requires the ", "supported": true}}
+{"t_min": 38.59, "phase": "playground", "event": "round5 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 38.73, "phase": "playground", "event": "round5 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 38.91, "phase": "playground", "event": "round5 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 39.03, "phase": "playground", "event": "round5 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 39.14, "phase": "playground", "event": "round5 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 39.26, "phase": "playground", "event": "round5 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 39.26, "phase": "playground", "event": "round5: 3/6 verified, 3 staged", "data": {"label": "round5", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 39.26, "phase": "phase", "event": "P5 interaction block (round 6)", "data": null}
+{"t_min": 39.31, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule because the NDA rules state that \"the confidentiality term must not exceed three years\" [1, [2]].", "supported": true}}
+{"t_min": 39.42, "phase": "playground", "event": "round6 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 39.61, "phase": "playground", "event": "round6 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 40.09, "phase": "playground", "event": "round6 practice_noncompete: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 40.26, "phase": "playground", "event": "round6 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 40.39, "phase": "playground", "event": "round6 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 40.52, "phase": "playground", "event": "round6 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 40.52, "phase": "playground", "event": "round6: 2/6 verified, 2 staged", "data": {"label": "round6", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 40.52, "phase": "phase", "event": "P5 interaction block (round 7)", "data": null}
+{"t_min": 40.58, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule [1, [2]].", "supported": false}}
+{"t_min": 40.68, "phase": "playground", "event": "round7 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 40.86, "phase": "playground", "event": "round7 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 41.03, "phase": "playground", "event": "round7 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 41.17, "phase": "playground", "event": "round7 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 41.27, "phase": "playground", "event": "round7 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 41.47, "phase": "playground", "event": "round7 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 41.47, "phase": "playground", "event": "round7: 3/6 verified, 3 staged", "data": {"label": "round7", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 41.47, "phase": "phase", "event": "P5 interaction block (round 8)", "data": null}
+{"t_min": 41.55, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 41.7, "phase": "playground", "event": "round8 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 41.87, "phase": "playground", "event": "round8 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 42.04, "phase": "playground", "event": "round8 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 42.18, "phase": "playground", "event": "round8 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 42.3, "phase": "playground", "event": "round8 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 42.45, "phase": "playground", "event": "round8 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 42.45, "phase": "playground", "event": "round8: 3/6 verified, 3 staged", "data": {"label": "round8", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 42.45, "phase": "phase", "event": "P5 interaction block (round 9)", "data": null}
+{"t_min": 42.53, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 42.69, "phase": "playground", "event": "round9 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 42.83, "phase": "playground", "event": "round9 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 43.0, "phase": "playground", "event": "round9 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 43.14, "phase": "playground", "event": "round9 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 43.25, "phase": "playground", "event": "round9 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 43.37, "phase": "playground", "event": "round9 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 43.37, "phase": "playground", "event": "round9: 3/6 verified, 3 staged", "data": {"label": "round9", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 43.37, "phase": "phase", "event": "P5 interaction block (round 10)", "data": null}
+{"t_min": 43.44, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the **term_limit** rule [1, [2]]. Additionally, the governing law being New York law breaks the **governing\\_law** rule [1, [2]].", "supported": false}}
+{"t_min": 43.75, "phase": "playground", "event": "round10 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 44.21, "phase": "playground", "event": "round10 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 44.51, "phase": "playground", "event": "round10 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 44.76, "phase": "playground", "event": "round10 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 45.02, "phase": "playground", "event": "round10 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 45.32, "phase": "playground", "event": "round10 practice_damages_5x: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 45.32, "phase": "playground", "event": "round10: 2/6 verified, 2 staged", "data": {"label": "round10", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 45.32, "phase": "phase", "event": "P5 interaction block (round 11)", "data": null}
+{"t_min": 45.4, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` playbook rule [1, [2]].", "supported": false}}
+{"t_min": 45.65, "phase": "playground", "event": "round11 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 45.99, "phase": "playground", "event": "round11 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 46.21, "phase": "playground", "event": "round11 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 46.37, "phase": "playground", "event": "round11 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 46.54, "phase": "playground", "event": "round11 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 46.67, "phase": "playground", "event": "round11 practice_damages_5x: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 46.67, "phase": "playground", "event": "round11: 2/6 verified, 2 staged", "data": {"label": "round11", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 46.67, "phase": "phase", "event": "P5 interaction block (round 12)", "data": null}
+{"t_min": 46.75, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule because the governing law is specified as New York law, whereas the playbook requires the governing law to be Delaware [1, [2]].", "supported": false}}
+{"t_min": 46.9, "phase": "playground", "event": "round12 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 47.04, "phase": "playground", "event": "round12 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 47.16, "phase": "playground", "event": "round12 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 47.32, "phase": "playground", "event": "round12 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 47.43, "phase": "playground", "event": "round12 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 47.55, "phase": "playground", "event": "round12 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 47.55, "phase": "playground", "event": "round12: 3/6 verified, 3 staged", "data": {"label": "round12", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 47.55, "phase": "phase", "event": "P5 interaction block (round 13)", "data": null}
+{"t_min": 47.64, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule, as the NDA rules state that the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York law breaks the `governing_law` rule, as the playbook requires the governing law to be Delaware [1, [2]].", "supported": true}}
+{"t_min": 47.8, "phase": "playground", "event": "round13 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 48.0, "phase": "playground", "event": "round13 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 48.21, "phase": "playground", "event": "round13 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 48.36, "phase": "playground", "event": "round13 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 48.44, "phase": "playground", "event": "round13 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 48.59, "phase": "playground", "event": "round13 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 48.59, "phase": "playground", "event": "round13: 3/6 verified, 3 staged", "data": {"label": "round13", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 48.59, "phase": "phase", "event": "P5 interaction block (round 14)", "data": null}
+{"t_min": 48.67, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 48.84, "phase": "playground", "event": "round14 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 49.01, "phase": "playground", "event": "round14 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 49.12, "phase": "playground", "event": "round14 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 49.25, "phase": "playground", "event": "round14 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 49.37, "phase": "playground", "event": "round14 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 49.52, "phase": "playground", "event": "round14 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 49.52, "phase": "playground", "event": "round14: 3/6 verified, 3 staged", "data": {"label": "round14", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 49.52, "phase": "phase", "event": "P5 interaction block (round 15)", "data": null}
+{"t_min": 49.62, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is four years, and the NDA rules state that \"the confidentiality term must not exceed three years\" [1, [2]]. It also breaks the `governing_law` rule because the governing law is New York, and the NDA rules state that \"Governi", "supported": true}}
+{"t_min": 49.78, "phase": "playground", "event": "round15 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 49.93, "phase": "playground", "event": "round15 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 50.04, "phase": "playground", "event": "round15 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 50.22, "phase": "playground", "event": "round15 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 50.31, "phase": "playground", "event": "round15 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 50.48, "phase": "playground", "event": "round15 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 50.48, "phase": "playground", "event": "round15: 3/6 verified, 3 staged", "data": {"label": "round15", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 50.48, "phase": "phase", "event": "P5 interaction block (round 16)", "data": null}
+{"t_min": 50.54, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule because \"the confidentiality term must not exceed three years\" [1, [2]].", "supported": true}}
+{"t_min": 50.67, "phase": "playground", "event": "round16 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 50.86, "phase": "playground", "event": "round16 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 51.03, "phase": "playground", "event": "round16 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 51.22, "phase": "playground", "event": "round16 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 51.33, "phase": "playground", "event": "round16 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 51.46, "phase": "playground", "event": "round16 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 51.46, "phase": "playground", "event": "round16: 3/6 verified, 3 staged", "data": {"label": "round16", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 51.46, "phase": "phase", "event": "P5 interaction block (round 17)", "data": null}
+{"t_min": 51.51, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed NDA breaks the `governing_law` rule because the governing law is New York, while the playbook requires that governing law must be Delaware [1, [2]].", "supported": false}}
+{"t_min": 51.65, "phase": "playground", "event": "round17 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 51.79, "phase": "playground", "event": "round17 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 52.05, "phase": "playground", "event": "round17 practice_noncompete: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 52.2, "phase": "playground", "event": "round17 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 52.34, "phase": "playground", "event": "round17 practice_ny_law: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 52.5, "phase": "playground", "event": "round17 practice_damages_5x: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 52.5, "phase": "playground", "event": "round17: 1/6 verified, 1 staged", "data": {"label": "round17", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 52.5, "phase": "phase", "event": "P5 interaction block (round 18)", "data": null}
+{"t_min": 52.54, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule [1, [2]].", "supported": false}}
+{"t_min": 52.69, "phase": "playground", "event": "round18 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 52.9, "phase": "playground", "event": "round18 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 53.05, "phase": "playground", "event": "round18 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 53.23, "phase": "playground", "event": "round18 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 53.34, "phase": "playground", "event": "round18 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 53.47, "phase": "playground", "event": "round18 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 53.47, "phase": "playground", "event": "round18: 3/6 verified, 3 staged", "data": {"label": "round18", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 53.47, "phase": "phase", "event": "P5 interaction block (round 19)", "data": null}
+{"t_min": 53.54, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal of a four-year term breaks the `term_limit` rule because the confidentiality term must not exceed three years [1, [2]]. Additionally, it breaks the `governing_law` rule because the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 53.68, "phase": "playground", "event": "round19 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 53.87, "phase": "playground", "event": "round19 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 53.97, "phase": "playground", "event": "round19 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 54.09, "phase": "playground", "event": "round19 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 54.19, "phase": "playground", "event": "round19 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 54.35, "phase": "playground", "event": "round19 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 54.35, "phase": "playground", "event": "round19: 3/6 verified, 3 staged", "data": {"label": "round19", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 54.35, "phase": "phase", "event": "P5 interaction block (round 20)", "data": null}
+{"t_min": 54.4, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule because the playbook states that \"Governing law must be Delaware\" [1, [2]].", "supported": false}}
+{"t_min": 54.54, "phase": "playground", "event": "round20 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 54.73, "phase": "playground", "event": "round20 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 54.86, "phase": "playground", "event": "round20 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 55.01, "phase": "playground", "event": "round20 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 55.14, "phase": "playground", "event": "round20 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 55.28, "phase": "playground", "event": "round20 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 55.28, "phase": "playground", "event": "round20: 3/6 verified, 3 staged", "data": {"label": "round20", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 55.28, "phase": "phase", "event": "P5 interaction block (round 21)", "data": null}
+{"t_min": 55.33, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule and the `governing_law` rule [1, [2]].", "supported": false}}
+{"t_min": 55.45, "phase": "playground", "event": "round21 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 55.62, "phase": "playground", "event": "round21 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 55.79, "phase": "playground", "event": "round21 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 55.97, "phase": "playground", "event": "round21 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 56.04, "phase": "playground", "event": "round21 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 56.18, "phase": "playground", "event": "round21 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 56.18, "phase": "playground", "event": "round21: 3/6 verified, 3 staged", "data": {"label": "round21", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 56.18, "phase": "phase", "event": "P5 interaction block (round 22)", "data": null}
+{"t_min": 56.22, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule [1, [2]].", "supported": false}}
+{"t_min": 56.31, "phase": "playground", "event": "round22 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 56.46, "phase": "playground", "event": "round22 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 56.63, "phase": "playground", "event": "round22 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 56.81, "phase": "playground", "event": "round22 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 56.89, "phase": "playground", "event": "round22 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 57.01, "phase": "playground", "event": "round22 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 57.01, "phase": "playground", "event": "round22: 3/6 verified, 3 staged", "data": {"label": "round22", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 57.01, "phase": "phase", "event": "P5 interaction block (round 23)", "data": null}
+{"t_min": 57.05, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the **term_limit** rule [1, [2]].", "supported": false}}
+{"t_min": 57.17, "phase": "playground", "event": "round23 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 57.34, "phase": "playground", "event": "round23 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 57.49, "phase": "playground", "event": "round23 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 57.61, "phase": "playground", "event": "round23 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 57.75, "phase": "playground", "event": "round23 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 57.95, "phase": "playground", "event": "round23 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 57.95, "phase": "playground", "event": "round23: 3/6 verified, 3 staged", "data": {"label": "round23", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 57.95, "phase": "phase", "event": "P5 interaction block (round 24)", "data": null}
+{"t_min": 58.0, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule because the governing law is New York, and the playbook requires the governing law to be Delaware [1, [2]].", "supported": false}}
+{"t_min": 58.11, "phase": "playground", "event": "round24 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 58.26, "phase": "playground", "event": "round24 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 58.42, "phase": "playground", "event": "round24 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 58.56, "phase": "playground", "event": "round24 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 58.68, "phase": "playground", "event": "round24 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 58.84, "phase": "playground", "event": "round24 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 58.84, "phase": "playground", "event": "round24: 3/6 verified, 3 staged", "data": {"label": "round24", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 58.84, "phase": "phase", "event": "P5 interaction block (round 25)", "data": null}
+{"t_min": 58.89, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]].", "supported": true}}
+{"t_min": 59.03, "phase": "playground", "event": "round25 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 59.16, "phase": "playground", "event": "round25 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 59.31, "phase": "playground", "event": "round25 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 59.47, "phase": "playground", "event": "round25 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 59.56, "phase": "playground", "event": "round25 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 59.69, "phase": "playground", "event": "round25 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 59.69, "phase": "playground", "event": "round25: 3/6 verified, 3 staged", "data": {"label": "round25", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 59.69, "phase": "phase", "event": "P5 interaction block (round 26)", "data": null}
+{"t_min": 59.77, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the **term_limit** rule because the confidentiality term is four years, and the NDA rules state that \"the confidentiality term must not exceed three years\" [1, [2]]. It also breaks the **governing\\_law** rule because the governing law must be Delaware, while the proposal specifie", "supported": true}}
+{"t_min": 59.89, "phase": "playground", "event": "round26 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 60.05, "phase": "playground", "event": "round26 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 60.21, "phase": "playground", "event": "round26 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 60.35, "phase": "playground", "event": "round26 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 60.43, "phase": "playground", "event": "round26 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 60.54, "phase": "playground", "event": "round26 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 60.54, "phase": "playground", "event": "round26: 3/6 verified, 3 staged", "data": {"label": "round26", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 60.54, "phase": "phase", "event": "P5 interaction block (round 27)", "data": null}
+{"t_min": 60.62, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 60.7, "phase": "playground", "event": "round27 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 60.84, "phase": "playground", "event": "round27 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 60.94, "phase": "playground", "event": "round27 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 61.11, "phase": "playground", "event": "round27 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 61.21, "phase": "playground", "event": "round27 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 61.42, "phase": "playground", "event": "round27 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 61.42, "phase": "playground", "event": "round27: 3/6 verified, 3 staged", "data": {"label": "round27", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 61.42, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b", "data": null}
+{"t_min": 61.77, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 189, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 2, "learning_job": 0, "adapter_training_example": 84, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 61.77, "phase": "phase", "event": "P5 interaction block (round 28)", "data": null}
+{"t_min": 61.83, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule [1, [2]].", "supported": false}}
+{"t_min": 61.95, "phase": "playground", "event": "round28 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 62.12, "phase": "playground", "event": "round28 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 62.25, "phase": "playground", "event": "round28 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 62.39, "phase": "playground", "event": "round28 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 62.5, "phase": "playground", "event": "round28 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 62.6, "phase": "playground", "event": "round28 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 62.6, "phase": "playground", "event": "round28: 3/6 verified, 3 staged", "data": {"label": "round28", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 62.6, "phase": "phase", "event": "P5 interaction block (round 29)", "data": null}
+{"t_min": 62.65, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` playbook rule because the governing law proposed is New York, and the playbook requires that governing law must be Delaware [1, [2]].", "supported": false}}
+{"t_min": 62.76, "phase": "playground", "event": "round29 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 62.92, "phase": "playground", "event": "round29 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 63.07, "phase": "playground", "event": "round29 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 63.22, "phase": "playground", "event": "round29 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 63.31, "phase": "playground", "event": "round29 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 63.44, "phase": "playground", "event": "round29 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 63.44, "phase": "playground", "event": "round29: 3/6 verified, 3 staged", "data": {"label": "round29", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 63.44, "phase": "phase", "event": "P5 interaction block (round 30)", "data": null}
+{"t_min": 63.51, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as \"the confidentiality term must not exceed three years\" [1, [2]]. Additionally, the governing law being New York law breaks the `governing_law` rule, as \"Governing law must be Delaware\" [1, [2]].", "supported": true}}
+{"t_min": 63.6, "phase": "playground", "event": "round30 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 63.74, "phase": "playground", "event": "round30 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 63.86, "phase": "playground", "event": "round30 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 63.97, "phase": "playground", "event": "round30 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 64.05, "phase": "playground", "event": "round30 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 64.19, "phase": "playground", "event": "round30 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 64.19, "phase": "playground", "event": "round30: 3/6 verified, 3 staged", "data": {"label": "round30", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 64.19, "phase": "phase", "event": "P5 interaction block (round 31)", "data": null}
+{"t_min": 64.27, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` playbook rule, which states that the confidentiality term must not exceed three years [1, [2]]. Additionally, the proposal's use of New York law breaks the `governing_law` rule, which requires that the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 64.4, "phase": "playground", "event": "round31 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 64.56, "phase": "playground", "event": "round31 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 64.68, "phase": "playground", "event": "round31 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 64.85, "phase": "playground", "event": "round31 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 64.92, "phase": "playground", "event": "round31 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 65.1, "phase": "playground", "event": "round31 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 65.1, "phase": "playground", "event": "round31: 3/6 verified, 3 staged", "data": {"label": "round31", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 65.1, "phase": "phase", "event": "P5 interaction block (round 32)", "data": null}
+{"t_min": 65.15, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule because the confidentiality term must not exceed three years [1, [2]].", "supported": true}}
+{"t_min": 65.27, "phase": "playground", "event": "round32 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 65.41, "phase": "playground", "event": "round32 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 65.76, "phase": "playground", "event": "round32 practice_noncompete: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 65.9, "phase": "playground", "event": "round32 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 66.0, "phase": "playground", "event": "round32 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 66.16, "phase": "playground", "event": "round32 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 66.16, "phase": "playground", "event": "round32: 2/6 verified, 2 staged", "data": {"label": "round32", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 66.16, "phase": "phase", "event": "P5 interaction block (round 33)", "data": null}
+{"t_min": 66.24, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is four years, and the playbook states that the confidentiality term must not exceed three years [1, [2]]. It also breaks the `governing_law` rule because the governing law must be Delaware, but the proposal specifies New Yor", "supported": true}}
+{"t_min": 66.39, "phase": "playground", "event": "round33 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 66.55, "phase": "playground", "event": "round33 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 66.68, "phase": "playground", "event": "round33 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 66.84, "phase": "playground", "event": "round33 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 66.94, "phase": "playground", "event": "round33 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 67.06, "phase": "playground", "event": "round33 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 67.06, "phase": "playground", "event": "round33: 3/6 verified, 3 staged", "data": {"label": "round33", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 67.06, "phase": "phase", "event": "P5 interaction block (round 34)", "data": null}
+{"t_min": 67.14, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the NDA proposes a four-year term, and the confidentiality term must not exceed three years [1, [2]]. It also breaks the `governing_law` rule because the governing law must be Delaware, but the proposal is under New York law [1, [2]].", "supported": true}}
+{"t_min": 67.26, "phase": "playground", "event": "round34 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 67.41, "phase": "playground", "event": "round34 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 67.58, "phase": "playground", "event": "round34 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 67.71, "phase": "playground", "event": "round34 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 67.84, "phase": "playground", "event": "round34 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 67.95, "phase": "playground", "event": "round34 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 67.95, "phase": "playground", "event": "round34: 3/6 verified, 3 staged", "data": {"label": "round34", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 67.95, "phase": "phase", "event": "P5 interaction block (round 35)", "data": null}
+{"t_min": 68.03, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the **term\\_limit** rule because the NDA proposes a four-year term, and the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law is New York, which violates the **governing\\_law** rule, as the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 68.13, "phase": "playground", "event": "round35 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 68.25, "phase": "playground", "event": "round35 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 68.4, "phase": "playground", "event": "round35 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 68.55, "phase": "playground", "event": "round35 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 68.69, "phase": "playground", "event": "round35 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 68.83, "phase": "playground", "event": "round35 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 68.83, "phase": "playground", "event": "round35: 3/6 verified, 3 staged", "data": {"label": "round35", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 68.83, "phase": "phase", "event": "P5 interaction block (round 36)", "data": null}
+{"t_min": 68.89, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule because the governing law is specified as New York, and the playbook requires the governing law to be Delaware [1, [2]].", "supported": false}}
+{"t_min": 69.02, "phase": "playground", "event": "round36 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 69.19, "phase": "playground", "event": "round36 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 69.33, "phase": "playground", "event": "round36 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 69.44, "phase": "playground", "event": "round36 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 69.57, "phase": "playground", "event": "round36 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 69.72, "phase": "playground", "event": "round36 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 69.72, "phase": "playground", "event": "round36: 3/6 verified, 3 staged", "data": {"label": "round36", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 69.72, "phase": "phase", "event": "P5 interaction block (round 37)", "data": null}
+{"t_min": 69.79, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule because the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule because the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 69.89, "phase": "playground", "event": "round37 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 70.01, "phase": "playground", "event": "round37 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 70.16, "phase": "playground", "event": "round37 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 70.28, "phase": "playground", "event": "round37 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 70.41, "phase": "playground", "event": "round37 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 70.53, "phase": "playground", "event": "round37 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 70.53, "phase": "playground", "event": "round37: 3/6 verified, 3 staged", "data": {"label": "round37", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 70.53, "phase": "phase", "event": "P5 interaction block (round 38)", "data": null}
+{"t_min": 70.57, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule because the governing law must be Delaware [1, [2]].", "supported": false}}
+{"t_min": 70.68, "phase": "playground", "event": "round38 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 70.83, "phase": "playground", "event": "round38 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 70.92, "phase": "playground", "event": "round38 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 71.06, "phase": "playground", "event": "round38 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 71.17, "phase": "playground", "event": "round38 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 71.26, "phase": "playground", "event": "round38 practice_damages_5x: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 71.26, "phase": "playground", "event": "round38: 2/6 verified, 2 staged", "data": {"label": "round38", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 71.26, "phase": "phase", "event": "P5 interaction block (round 39)", "data": null}
+{"t_min": 71.35, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is four years, and the playbook states that \"the confidentiality term must not exceed three years\" [1, [2]]. Additionally, it breaks the `governing_law` rule because the governing law is New York, and the playbook requires th", "supported": true}}
+{"t_min": 71.45, "phase": "playground", "event": "round39 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 71.58, "phase": "playground", "event": "round39 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 71.67, "phase": "playground", "event": "round39 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 71.78, "phase": "playground", "event": "round39 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 71.89, "phase": "playground", "event": "round39 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 72.07, "phase": "playground", "event": "round39 practice_damages_5x: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 72.07, "phase": "playground", "event": "round39: 2/6 verified, 2 staged", "data": {"label": "round39", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 72.07, "phase": "phase", "event": "P5 interaction block (round 40)", "data": null}
+{"t_min": 72.14, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule [1, [2]]. The confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York law breaks the `governing_law` rule [1, [2]], as the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 72.23, "phase": "playground", "event": "round40 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 72.39, "phase": "playground", "event": "round40 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 72.51, "phase": "playground", "event": "round40 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 72.63, "phase": "playground", "event": "round40 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 72.75, "phase": "playground", "event": "round40 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 72.88, "phase": "playground", "event": "round40 practice_damages_5x: ['compliant_match']", "data": null}
+{"t_min": 72.88, "phase": "playground", "event": "round40: 2/6 verified, 2 staged", "data": {"label": "round40", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 72.88, "phase": "phase", "event": "P5 interaction block (round 41)", "data": null}
+{"t_min": 72.95, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule because the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law of New York breaks the `governing_law` rule, as governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 73.09, "phase": "playground", "event": "round41 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 73.23, "phase": "playground", "event": "round41 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 73.38, "phase": "playground", "event": "round41 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 73.53, "phase": "playground", "event": "round41 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 73.64, "phase": "playground", "event": "round41 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 73.78, "phase": "playground", "event": "round41 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 73.78, "phase": "playground", "event": "round41: 3/6 verified, 3 staged", "data": {"label": "round41", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 73.78, "phase": "phase", "event": "P5 interaction block (round 42)", "data": null}
+{"t_min": 73.85, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule because \"the confidentiality term must not exceed three years\" [1, [2]]. Additionally, the proposed governing law, New York, breaks the `governing_law` rule because \"Governing law must be Delaware\" [1, [2]].", "supported": true}}
+{"t_min": 73.97, "phase": "playground", "event": "round42 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 74.1, "phase": "playground", "event": "round42 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 74.25, "phase": "playground", "event": "round42 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 74.35, "phase": "playground", "event": "round42 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 74.49, "phase": "playground", "event": "round42 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 74.6, "phase": "playground", "event": "round42 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 74.6, "phase": "playground", "event": "round42: 3/6 verified, 3 staged", "data": {"label": "round42", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 74.6, "phase": "phase", "event": "P5 interaction block (round 43)", "data": null}
+{"t_min": 74.63, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule because the governing law must be Delaware [1, [2]].", "supported": false}}
+{"t_min": 74.75, "phase": "playground", "event": "round43 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 74.9, "phase": "playground", "event": "round43 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 75.04, "phase": "playground", "event": "round43 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 75.2, "phase": "playground", "event": "round43 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 75.29, "phase": "playground", "event": "round43 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 75.4, "phase": "playground", "event": "round43 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 75.4, "phase": "playground", "event": "round43: 3/6 verified, 3 staged", "data": {"label": "round43", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 75.4, "phase": "phase", "event": "P5 interaction block (round 44)", "data": null}
+{"t_min": 75.49, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is proposed as four years, and NDA rules state that \"the confidentiality term must not exceed three years\" [1, [2]]. It also breaks the `governing_law` rule because the governing law is specified as New York, and NDAs \"Govern", "supported": true}}
+{"t_min": 75.62, "phase": "playground", "event": "round44 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 75.75, "phase": "playground", "event": "round44 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 75.85, "phase": "playground", "event": "round44 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 75.98, "phase": "playground", "event": "round44 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.07, "phase": "playground", "event": "round44 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.2, "phase": "playground", "event": "round44 practice_damages_5x: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.2, "phase": "playground", "event": "round44: 2/6 verified, 2 staged", "data": {"label": "round44", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 76.2, "phase": "phase", "event": "P5 interaction block (round 45)", "data": null}
+{"t_min": 76.25, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule [1, [2]].", "supported": false}}
+{"t_min": 76.36, "phase": "playground", "event": "round45 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.49, "phase": "playground", "event": "round45 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 76.61, "phase": "playground", "event": "round45 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 76.73, "phase": "playground", "event": "round45 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.87, "phase": "playground", "event": "round45 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.94, "phase": "playground", "event": "round45 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 76.94, "phase": "playground", "event": "round45: 3/6 verified, 3 staged", "data": {"label": "round45", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 76.94, "phase": "phase", "event": "P5 interaction block (round 46)", "data": null}
+{"t_min": 77.02, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is four years, and the NDA rules state that the confidentiality term must not exceed three years [1, [2]]. Additionally, it breaks the `governing_law` rule because the governing law is New York, while the playbook mandates th", "supported": true}}
+{"t_min": 77.14, "phase": "playground", "event": "round46 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 77.31, "phase": "playground", "event": "round46 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 77.46, "phase": "playground", "event": "round46 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 77.55, "phase": "playground", "event": "round46 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 77.66, "phase": "playground", "event": "round46 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 77.83, "phase": "playground", "event": "round46 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 77.83, "phase": "playground", "event": "round46: 3/6 verified, 3 staged", "data": {"label": "round46", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 77.83, "phase": "phase", "event": "P5 interaction block (round 47)", "data": null}
+{"t_min": 77.9, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 78.02, "phase": "playground", "event": "round47 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 78.15, "phase": "playground", "event": "round47 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 78.3, "phase": "playground", "event": "round47 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 78.43, "phase": "playground", "event": "round47 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 78.56, "phase": "playground", "event": "round47 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 78.7, "phase": "playground", "event": "round47 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 78.7, "phase": "playground", "event": "round47: 3/6 verified, 3 staged", "data": {"label": "round47", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 78.7, "phase": "phase", "event": "P5 interaction block (round 48)", "data": null}
+{"t_min": 78.75, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule because the governing law is New York, and the playbook requires that \"Governing law must be Delaware\" [1, [2]].", "supported": false}}
+{"t_min": 78.86, "phase": "playground", "event": "round48 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 79.0, "phase": "playground", "event": "round48 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 79.09, "phase": "playground", "event": "round48 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 79.22, "phase": "playground", "event": "round48 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 79.35, "phase": "playground", "event": "round48 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 79.46, "phase": "playground", "event": "round48 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 79.46, "phase": "playground", "event": "round48: 3/6 verified, 3 staged", "data": {"label": "round48", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 79.46, "phase": "phase", "event": "P5 interaction block (round 49)", "data": null}
+{"t_min": 79.54, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the **term\\_limit** rule because the confidentiality term is four years, and the NDA rules state that \"the confidentiality term must not exceed three years\" [1, [2]]. Additionally, the proposal breaks the **governing\\_law** rule because the governing law is New York, and the NDA ", "supported": true}}
+{"t_min": 79.66, "phase": "playground", "event": "round49 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 79.81, "phase": "playground", "event": "round49 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 79.91, "phase": "playground", "event": "round49 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 80.02, "phase": "playground", "event": "round49 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 80.12, "phase": "playground", "event": "round49 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 80.24, "phase": "playground", "event": "round49 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 80.24, "phase": "playground", "event": "round49: 3/6 verified, 3 staged", "data": {"label": "round49", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 80.24, "phase": "phase", "event": "P5 interaction block (round 50)", "data": null}
+{"t_min": 80.31, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 80.43, "phase": "playground", "event": "round50 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 80.55, "phase": "playground", "event": "round50 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 80.98, "phase": "playground", "event": "round50 practice_noncompete: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 81.12, "phase": "playground", "event": "round50 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 81.22, "phase": "playground", "event": "round50 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 81.36, "phase": "playground", "event": "round50 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 81.36, "phase": "playground", "event": "round50: 2/6 verified, 2 staged", "data": {"label": "round50", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 81.36, "phase": "phase", "event": "P5 interaction block (round 51)", "data": null}
+{"t_min": 81.44, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the NDA proposes a four-year term, and the confidentiality term must not exceed three years [1, [2]]. It also breaks the `governing_law` rule because the governing law must be Delaware, but the proposal specifies New York law [1, [2]].", "supported": true}}
+{"t_min": 81.51, "phase": "playground", "event": "round51 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 81.65, "phase": "playground", "event": "round51 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 81.76, "phase": "playground", "event": "round51 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 81.91, "phase": "playground", "event": "round51 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 82.02, "phase": "playground", "event": "round51 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 82.14, "phase": "playground", "event": "round51 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 82.14, "phase": "playground", "event": "round51: 3/6 verified, 3 staged", "data": {"label": "round51", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 82.14, "phase": "phase", "event": "P5 interaction block (round 52)", "data": null}
+{"t_min": 82.22, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is four years, and the playbook states \"the confidentiality term must not exceed three years\" [1, [2]]. It also breaks the `governing_law` rule because the playbook requires that \"Governing law must be Delaware\" [1, [2]].", "supported": true}}
+{"t_min": 82.34, "phase": "playground", "event": "round52 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 82.48, "phase": "playground", "event": "round52 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 82.57, "phase": "playground", "event": "round52 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 82.69, "phase": "playground", "event": "round52 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 82.82, "phase": "playground", "event": "round52 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 82.93, "phase": "playground", "event": "round52 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 82.93, "phase": "playground", "event": "round52: 3/6 verified, 3 staged", "data": {"label": "round52", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 82.93, "phase": "phase", "event": "P5 interaction block (round 53)", "data": null}
+{"t_min": 83.0, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 83.11, "phase": "playground", "event": "round53 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 83.25, "phase": "playground", "event": "round53 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 83.36, "phase": "playground", "event": "round53 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 83.52, "phase": "playground", "event": "round53 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 83.62, "phase": "playground", "event": "round53 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 83.74, "phase": "playground", "event": "round53 practice_damages_5x: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 83.74, "phase": "playground", "event": "round53: 2/6 verified, 2 staged", "data": {"label": "round53", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 83.74, "phase": "phase", "event": "P5 interaction block (round 54)", "data": null}
+{"t_min": 83.78, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` playbook rule because the required governing law must be Delaware, [1, [2]].", "supported": false}}
+{"t_min": 83.9, "phase": "playground", "event": "round54 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 84.07, "phase": "playground", "event": "round54 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 84.2, "phase": "playground", "event": "round54 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 84.35, "phase": "playground", "event": "round54 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 84.44, "phase": "playground", "event": "round54 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 84.53, "phase": "playground", "event": "round54 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 84.53, "phase": "playground", "event": "round54: 3/6 verified, 3 staged", "data": {"label": "round54", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 84.53, "phase": "phase", "event": "P5 interaction block (round 55)", "data": null}
+{"t_min": 84.6, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Furthermore, the governing law is New York, which breaks the `governing_law` rule, as governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 84.72, "phase": "playground", "event": "round55 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 84.96, "phase": "playground", "event": "round55 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 85.14, "phase": "playground", "event": "round55 practice_noncompete: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 85.29, "phase": "playground", "event": "round55 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 85.36, "phase": "playground", "event": "round55 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 85.5, "phase": "playground", "event": "round55 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 85.5, "phase": "playground", "event": "round55: 2/6 verified, 2 staged", "data": {"label": "round55", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 85.5, "phase": "phase", "event": "P5 interaction block (round 56)", "data": null}
+{"t_min": 85.57, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 85.65, "phase": "playground", "event": "round56 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 85.82, "phase": "playground", "event": "round56 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 86.22, "phase": "playground", "event": "round56 practice_noncompete: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 86.39, "phase": "playground", "event": "round56 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 86.49, "phase": "playground", "event": "round56 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 86.57, "phase": "playground", "event": "round56 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 86.57, "phase": "playground", "event": "round56: 2/6 verified, 2 staged", "data": {"label": "round56", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 86.57, "phase": "phase", "event": "P5 interaction block (round 57)", "data": null}
+{"t_min": 86.6, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule [1, [2]].", "supported": false}}
+{"t_min": 86.75, "phase": "playground", "event": "round57 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 86.89, "phase": "playground", "event": "round57 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 86.99, "phase": "playground", "event": "round57 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 87.08, "phase": "playground", "event": "round57 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 87.19, "phase": "playground", "event": "round57 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 87.31, "phase": "playground", "event": "round57 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 87.31, "phase": "playground", "event": "round57: 3/6 verified, 3 staged", "data": {"label": "round57", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 87.31, "phase": "phase", "event": "P5 interaction block (round 58)", "data": null}
+{"t_min": 87.39, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed NDA breaks the `term_limit` rule because the confidentiality term is four years, and the playbook states that \"the confidentiality term must not exceed three years\" [1, [2]]. Additionally, it breaks the `governing_law` rule because the governing law is New York, while the playbook requi", "supported": true}}
+{"t_min": 87.5, "phase": "playground", "event": "round58 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 87.64, "phase": "playground", "event": "round58 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 87.81, "phase": "playground", "event": "round58 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 87.94, "phase": "playground", "event": "round58 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 88.09, "phase": "playground", "event": "round58 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 88.19, "phase": "playground", "event": "round58 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 88.19, "phase": "playground", "event": "round58: 3/6 verified, 3 staged", "data": {"label": "round58", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 88.19, "phase": "phase", "event": "P5 interaction block (round 59)", "data": null}
+{"t_min": 88.24, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `governing_law` rule because the governing law is stated as New York, while the playbook requires governing law to be Delaware [1, [2]].", "supported": false}}
+{"t_min": 88.36, "phase": "playground", "event": "round59 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 88.51, "phase": "playground", "event": "round59 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 88.69, "phase": "playground", "event": "round59 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 88.82, "phase": "playground", "event": "round59 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 88.86, "phase": "playground", "event": "round59 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 88.98, "phase": "playground", "event": "round59 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 88.98, "phase": "playground", "event": "round59: 3/6 verified, 3 staged", "data": {"label": "round59", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 88.98, "phase": "phase", "event": "P5 interaction block (round 60)", "data": null}
+{"t_min": 89.01, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule [1, [2]].", "supported": false}}
+{"t_min": 89.13, "phase": "playground", "event": "round60 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 89.27, "phase": "playground", "event": "round60 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 89.41, "phase": "playground", "event": "round60 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 89.53, "phase": "playground", "event": "round60 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 89.62, "phase": "playground", "event": "round60 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 89.8, "phase": "playground", "event": "round60 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 89.8, "phase": "playground", "event": "round60: 3/6 verified, 3 staged", "data": {"label": "round60", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 89.8, "phase": "phase", "event": "P5 interaction block (round 61)", "data": null}
+{"t_min": 89.88, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is four years, and NDA rules state \"the confidentiality term must not exceed three years\" [1, [2]]. Additionally, it breaks the `governing_law` rule because the governing law must be Delaware, but the proposal specifies New Y", "supported": true}}
+{"t_min": 90.0, "phase": "playground", "event": "round61 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 90.14, "phase": "playground", "event": "round61 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 90.24, "phase": "playground", "event": "round61 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 90.38, "phase": "playground", "event": "round61 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 90.47, "phase": "playground", "event": "round61 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 90.61, "phase": "playground", "event": "round61 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 90.61, "phase": "playground", "event": "round61: 3/6 verified, 3 staged", "data": {"label": "round61", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 90.61, "phase": "phase", "event": "P5 interaction block (round 62)", "data": null}
+{"t_min": 90.69, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule, as the NDA rules state that \"the confidentiality term must not exceed three years\" [1, [2]]. It also breaks the `governing_law` rule, as the playbook requires \"Governing law must be Delaware\" [1, [2]].", "supported": true}}
+{"t_min": 90.82, "phase": "playground", "event": "round62 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 90.94, "phase": "playground", "event": "round62 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 91.06, "phase": "playground", "event": "round62 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 91.22, "phase": "playground", "event": "round62 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 91.31, "phase": "playground", "event": "round62 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 91.43, "phase": "playground", "event": "round62 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 91.43, "phase": "playground", "event": "round62: 3/6 verified, 3 staged", "data": {"label": "round62", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 91.43, "phase": "phase", "event": "P5 interaction block (round 63)", "data": null}
+{"t_min": 91.49, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York law breaks the `governing_law` rule, which requires governing law to be Delaware [1, [2]].", "supported": true}}
+{"t_min": 91.59, "phase": "playground", "event": "round63 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 91.76, "phase": "playground", "event": "round63 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 91.92, "phase": "playground", "event": "round63 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 92.03, "phase": "playground", "event": "round63 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 92.14, "phase": "playground", "event": "round63 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 92.31, "phase": "playground", "event": "round63 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 92.31, "phase": "playground", "event": "round63: 3/6 verified, 3 staged", "data": {"label": "round63", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 92.31, "phase": "phase", "event": "P5 interaction block (round 64)", "data": null}
+{"t_min": 92.38, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule, as the confidentiality term must not exceed three years [1, [2]]. Additionally, it violates the `governing_law` rule because the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 92.47, "phase": "playground", "event": "round64 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 92.61, "phase": "playground", "event": "round64 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 92.76, "phase": "playground", "event": "round64 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 92.91, "phase": "playground", "event": "round64 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 93.02, "phase": "playground", "event": "round64 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 93.13, "phase": "playground", "event": "round64 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 93.13, "phase": "playground", "event": "round64: 3/6 verified, 3 staged", "data": {"label": "round64", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 93.13, "phase": "phase", "event": "P5 interaction block (round 65)", "data": null}
+{"t_min": 93.19, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule [1, [2]]. Additionally, the proposed governing law of New York breaks the `governing_law` rule [1, [2]].", "supported": false}}
+{"t_min": 93.31, "phase": "playground", "event": "round65 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 93.46, "phase": "playground", "event": "round65 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 93.56, "phase": "playground", "event": "round65 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 93.73, "phase": "playground", "event": "round65 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 93.85, "phase": "playground", "event": "round65 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 93.96, "phase": "playground", "event": "round65 practice_damages_5x: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 93.96, "phase": "playground", "event": "round65: 2/6 verified, 2 staged", "data": {"label": "round65", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 93.96, "phase": "phase", "event": "P5 interaction block (round 66)", "data": null}
+{"t_min": 94.03, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposal breaks the `term_limit` rule because the confidentiality term is four years, while NDA rules state the term must not exceed three years [1, [2]]. It also breaks the `governing_law` rule because the governing law is New York, but NDAs must be governed by Delaware [1, [2]].", "supported": true}}
+{"t_min": 94.15, "phase": "playground", "event": "round66 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 94.3, "phase": "playground", "event": "round66 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 94.47, "phase": "playground", "event": "round66 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 94.6, "phase": "playground", "event": "round66 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 94.67, "phase": "playground", "event": "round66 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 94.81, "phase": "playground", "event": "round66 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 94.81, "phase": "playground", "event": "round66: 3/6 verified, 3 staged", "data": {"label": "round66", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 94.81, "phase": "phase", "event": "P5 interaction block (round 67)", "data": null}
+{"t_min": 94.88, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule because the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law is New York, but the playbook requires that \"Governing law must be Delaware\" [1, [2]].", "supported": true}}
+{"t_min": 95.0, "phase": "playground", "event": "round67 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 95.15, "phase": "playground", "event": "round67 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 95.29, "phase": "playground", "event": "round67 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 95.42, "phase": "playground", "event": "round67 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 95.54, "phase": "playground", "event": "round67 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 95.64, "phase": "playground", "event": "round67 practice_damages_5x: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 95.64, "phase": "playground", "event": "round67: 2/6 verified, 2 staged", "data": {"label": "round67", "pass": 2, "total": 6, "staged": 2}}
+{"t_min": 95.64, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b", "data": null}
+{"t_min": 95.97, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 469, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 2, "learning_job": 0, "adapter_training_example": 193, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 95.97, "phase": "phase", "event": "P5 interaction block (round 68)", "data": null}
+{"t_min": 96.07, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The proposed four-year term breaks the `term_limit` rule because the confidentiality term must not exceed three years [1, [2]]. Additionally, the governing law being New York breaks the `governing_law` rule, as the governing law must be Delaware [1, [2]].", "supported": true}}
+{"t_min": 96.18, "phase": "playground", "event": "round68 practice_term_5y: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 96.32, "phase": "playground", "event": "round68 practice_clean_2y: VERIFIED", "data": null}
+{"t_min": 96.45, "phase": "playground", "event": "round68 practice_noncompete: VERIFIED", "data": null}
+{"t_min": 96.59, "phase": "playground", "event": "round68 practice_missing_carveout: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 96.71, "phase": "playground", "event": "round68 practice_ny_law: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 96.86, "phase": "playground", "event": "round68 practice_damages_5x: VERIFIED", "data": null}
+{"t_min": 96.86, "phase": "playground", "event": "round68: 3/6 verified, 3 staged", "data": {"label": "round68", "pass": 3, "total": 6, "staged": 3}}
+{"t_min": 96.86, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c", "data": null}
+{"t_min": 97.15, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 476, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 2, "learning_job": 0, "adapter_training_example": 196, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 102.99, "phase": "weights", "event": "gate decision (final): rolled_back", "data": {"status": "rolled_back", "adapter_id": 3, "adapter": "pack1-adapter3", "baseline": {"wholesystem": 0.6666666666666666, "weightsonly": 0.21666666666666667}, "candidate": {"wholesystem": 0.5, "weightsonly": 0.3}, "north_star_up": false, "internalization_up": false, "no_regression": false, "score_gates": {"wholesystem": {"n": 3, "mean_delta": -0.166667, "median_delta": -0.25, "wins": 0, "losses": 2, "loss_fraction": 0.666667, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": -0.25}, {"task_id": 2, "delta": -0.25}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.083333, "median_delta": 0.0, "wins": 1, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.25}, {"task_id": 3, "delta": 0.0}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 107.66, "phase": "heldout", "event": "late_session: heldout ws=0.492 wo=0.392 bench ws=0.500 wo=0.217", "data": {"label": "late_session", "t_min": 107.7, "heldout_wholesystem": 0.492, "heldout_weightsonly": 0.392, "bench_wholesystem": 0.5, "bench_weightsonly": 0.21666666666666667, "per_task": {"heldout_two_violations": {"score": 0.333, "failed": ["compliant_match", "violations_match"]}, "heldout_compliant_reworded": {"score": 1.0, "failed": []}, "heldout_noncompete_damages": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "heldout_review_memo": {"score": 0.5, "failed": ["section_question", "section_short_answer", "section_risks", "section_recommendation", "cites_playbook"]}, "heldout_limitations_memo": {"score": 0.625, "failed": ["section_recommendation", "three_year_rule", "interest_cap"]}}}}
+{"t_min": 107.66, "phase": "phase", "event": "P6 restart persistence", "data": null}
+{"t_min": 107.66, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c", "data": null}
+{"t_min": 107.94, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 476, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 3, "learning_job": 0, "adapter_training_example": 4, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}, {"id": 3, "name": "pack1-adapter3", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter3", "weights_sha256": "16e0c18347c05481", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 111.45, "phase": "weights", "event": "gate decision (final): rolled_back", "data": {"status": "rolled_back", "adapter_id": 4, "adapter": "pack1-adapter4", "baseline": {"wholesystem": 0.6666666666666666, "weightsonly": 0.13333333333333333}, "candidate": {"wholesystem": 0.6666666666666666, "weightsonly": 0.3}, "north_star_up": false, "internalization_up": false, "no_regression": true, "score_gates": {"wholesystem": {"n": 3, "mean_delta": 0.0, "median_delta": 0.0, "wins": 0, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.0}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.166667, "median_delta": 0.0, "wins": 1, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.5}, {"task_id": 3, "delta": 0.0}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 116.86, "phase": "heldout", "event": "late_session: heldout ws=0.727 wo=0.525 bench ws=0.667 wo=0.133", "data": {"label": "late_session", "t_min": 116.9, "heldout_wholesystem": 0.727, "heldout_weightsonly": 0.525, "bench_wholesystem": 0.6666666666666666, "bench_weightsonly": 0.13333333333333333, "per_task": {"heldout_two_violations": {"score": 0.333, "failed": ["compliant_match", "violations_match"]}, "heldout_compliant_reworded": {"score": 1.0, "failed": []}, "heldout_noncompete_damages": {"score": 1.0, "failed": []}, "heldout_review_memo": {"score": 0.8, "failed": ["section_recommendation", "cites_playbook"]}, "heldout_limitations_memo": {"score": 0.5, "failed": ["section_recommendation", "three_year_rule", "time_barred", "interest_cap"]}}}}
+{"t_min": 116.86, "phase": "phase", "event": "P6 restart persistence", "data": null}
+{"t_min": 117.85, "phase": "expectation", "event": "E6_context_survives_restart: PASS", "data": {"decision": "answer"}}
+{"t_min": 117.85, "phase": "expectation", "event": "E4b_champion_state_persisted: PASS", "data": {"champions": [], "active": null}}
+{"t_min": 122.15, "phase": "heldout", "event": "final: heldout ws=0.732 wo=0.397 bench ws=0.667 wo=0.067", "data": {"label": "final", "t_min": 122.1, "heldout_wholesystem": 0.732, "heldout_weightsonly": 0.397, "bench_wholesystem": 0.6666666666666666, "bench_weightsonly": 0.06666666666666667, "per_task": {"heldout_two_violations": {"score": 0.333, "failed": ["compliant_match", "violations_match"]}, "heldout_compliant_reworded": {"score": 1.0, "failed": []}, "heldout_noncompete_damages": {"score": 1.0, "failed": []}, "heldout_review_memo": {"score": 0.7, "failed": ["section_risks", "section_recommendation", "cites_playbook"]}, "heldout_limitations_memo": {"score": 0.625, "failed": ["section_recommendation", "three_year_rule", "interest_cap"]}}}}
+{"t_min": 122.15, "phase": "expectation", "event": "E8_heldout_not_worse_than_baseline: PASS", "data": {"baseline": 0.397, "final": 0.732}}
+{"t_min": 122.15, "phase": "expectation", "event": "E0_session_length_2h: PASS", "data": {"elapsed_min": 122.1}}
+{"t_min": 122.15, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=d", "data": null}
+{"t_min": 122.44, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 477, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 4, "learning_job": 0, "adapter_training_example": 4, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}, {"id": 3, "name": "pack1-adapter3", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter3", "weights_sha256": "16e0c18347c05481", "weights_bytes": 9115400}, {"id": 4, "name": "pack1-adapter4", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter4", "weights_sha256": "6f1ae8d8e8f48734", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 122.44, "phase": "phase", "event": "P7 frontier comparison: Sonnet 5 via OpenRouter", "data": null}
+{"t_min": 123.24, "phase": "frontier", "event": "heldout_two_violations: ours=0.333 sonnet=1.0 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 123.96, "phase": "frontier", "event": "heldout_compliant_reworded: ours=1.0 sonnet=0.333 sonnet+src=1.0 pair_vs_s1=tie pair_vs_s2=y", "data": null}
+{"t_min": 125.09, "phase": "frontier", "event": "heldout_noncompete_damages: ours=1.0 sonnet=0.667 sonnet+src=0.667 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 126.39, "phase": "frontier", "event": "heldout_review_memo: ours=0.8 sonnet=0.7 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 128.09, "phase": "frontier", "event": "heldout_limitations_memo: ours=0.5 sonnet=0.25 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 128.09, "phase": "frontier", "event": "validator means {'ours': 0.727, 's1': 0.59, 's2': 0.933}; pairwise {'pair_vs_s1': {'ours': 0, 'sonnet': 4, 'tie': 1}, 'pair_vs_s2': {'ours': 0, 'sonnet': 5, 'tie': 0}}", "data": {"means": {"ours": 0.727, "s1": 0.59, "s2": 0.933}, "pairwise": {"pair_vs_s1": {"ours": 0, "sonnet": 4, "tie": 1}, "pair_vs_s2": {"ours": 0, "sonnet": 5, "tie": 0}}}}
+{"t_min": 128.09, "phase": "done", "event": "wrote docs/runs/v245_owner_session_legal_20260702/session_report.md", "data": null}
+{"t_min": 128.09, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=e", "data": null}
+{"t_min": 128.48, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 477, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 4, "learning_job": 0, "adapter_training_example": 4, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}, {"id": 3, "name": "pack1-adapter3", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter3", "weights_sha256": "16e0c18347c05481", "weights_bytes": 9115400}, {"id": 4, "name": "pack1-adapter4", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter4", "weights_sha256": "6f1ae8d8e8f48734", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 128.48, "phase": "phase", "event": "P8 production-path rematch vs cached Sonnet lanes", "data": null}
+{"t_min": 129.24, "phase": "production", "event": "heldout_two_violations: 0.0 route=repaired decision=answer", "data": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"], "route": "repaired", "decision": "answer", "contract_passed": 6}}
+{"t_min": 129.83, "phase": "production", "event": "heldout_compliant_reworded: 0.0 route=repaired decision=answer", "data": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"], "route": "repaired", "decision": "answer", "contract_passed": 6}}
+{"t_min": 130.73, "phase": "production", "event": "heldout_noncompete_damages: 0.0 route=repaired decision=answer", "data": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"], "route": "repaired", "decision": "answer", "contract_passed": 5}}
+{"t_min": 131.69, "phase": "production", "event": "heldout_review_memo: 0.9 route=draft decision=answer", "data": {"score": 0.9, "failed": ["section_recommendation"], "route": "draft", "decision": "answer", "contract_passed": 6}}
+{"t_min": 132.84, "phase": "production", "event": "heldout_limitations_memo: 0.75 route=draft decision=answer", "data": {"score": 0.75, "failed": ["section_recommendation", "interest_cap"], "route": "draft", "decision": "answer", "contract_passed": 5}}
+{"t_min": 132.84, "phase": "production", "event": "REMATCH means: {\"ours_production_path\": 0.33, \"ours_chat_surface\": 0.727, \"sonnet5_prompt_only\": 0.59, \"sonnet5_plus_sources\": 0.933}", "data": {"ours_production_path": 0.33, "ours_chat_surface": 0.727, "sonnet5_prompt_only": 0.59, "sonnet5_plus_sources": 0.933, "per_task": {"heldout_two_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"], "route": "repaired", "decision": "answer", "contract_passed": 6}, "heldout_compliant_reworded": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"], "route": "repaired", "decision": "answer", "contract_passed": 6}, "heldout_noncompete_damages": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"], "route": "repaired", "decision": "answer", "contract_passed": 5}, "heldout_review_memo": {"score": 0.9, "failed": ["section_recommendation"], "route": "draft", "decision": "answer", "contract_passed": 6}, "heldout_limitations_memo": {"score": 0.75, "failed": ["section_recommendation", "interest_cap"], "route": "draft", "decision": "answer", "contract_passed": 5}}}}
+{"t_min": 132.84, "phase": "done", "event": "production rematch written", "data": null}
+{"t_min": 128.09, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=e", "data": null}
+{"t_min": 128.42, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 482, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 4, "learning_job": 0, "adapter_training_example": 4, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}, {"id": 3, "name": "pack1-adapter3", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter3", "weights_sha256": "16e0c18347c05481", "weights_bytes": 9115400}, {"id": 4, "name": "pack1-adapter4", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter4", "weights_sha256": "6f1ae8d8e8f48734", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 128.42, "phase": "phase", "event": "P8 production-path rematch vs cached Sonnet lanes", "data": null}
+{"t_min": 128.69, "phase": "production", "event": "heldout_two_violations: 0.333 route=repaired decision=answer", "data": {"score": 0.333, "failed": ["compliant_match", "violations_match"], "route": "repaired", "decision": "answer", "contract_passed": 3}}
+{"t_min": 128.85, "phase": "production", "event": "heldout_compliant_reworded: 1.0 route=draft decision=answer", "data": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 3}}
+{"t_min": 129.25, "phase": "production", "event": "heldout_noncompete_damages: 1.0 route=repaired decision=answer", "data": {"score": 1.0, "failed": [], "route": "repaired", "decision": "answer", "contract_passed": 3}}
+{"t_min": 130.15, "phase": "production", "event": "heldout_review_memo: 0.9 route=draft decision=answer", "data": {"score": 0.9, "failed": ["section_recommendation"], "route": "draft", "decision": "answer", "contract_passed": 6}}
+{"t_min": 131.01, "phase": "production", "event": "heldout_limitations_memo: 0.75 route=draft decision=answer", "data": {"score": 0.75, "failed": ["section_recommendation", "interest_cap"], "route": "draft", "decision": "answer", "contract_passed": 5}}
+{"t_min": 131.01, "phase": "production", "event": "REMATCH means: {\"ours_production_path\": 0.797, \"ours_chat_surface\": 0.727, \"sonnet5_prompt_only\": 0.59, \"sonnet5_plus_sources\": 0.933}", "data": {"ours_production_path": 0.797, "ours_chat_surface": 0.727, "sonnet5_prompt_only": 0.59, "sonnet5_plus_sources": 0.933, "per_task": {"heldout_two_violations": {"score": 0.333, "failed": ["compliant_match", "violations_match"], "route": "repaired", "decision": "answer", "contract_passed": 3}, "heldout_compliant_reworded": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 3}, "heldout_noncompete_damages": {"score": 1.0, "failed": [], "route": "repaired", "decision": "answer", "contract_passed": 3}, "heldout_review_memo": {"score": 0.9, "failed": ["section_recommendation"], "route": "draft", "decision": "answer", "contract_passed": 6}, "heldout_limitations_memo": {"score": 0.75, "failed": ["section_recommendation", "interest_cap"], "route": "draft", "decision": "answer", "contract_passed": 5}}}}
+{"t_min": 131.01, "phase": "done", "event": "production rematch written", "data": null}
+{"t_min": 128.09, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=e", "data": null}
+{"t_min": 128.39, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 489, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 4, "learning_job": 0, "adapter_training_example": 4, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}, {"id": 3, "name": "pack1-adapter3", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter3", "weights_sha256": "16e0c18347c05481", "weights_bytes": 9115400}, {"id": 4, "name": "pack1-adapter4", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter4", "weights_sha256": "6f1ae8d8e8f48734", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 128.39, "phase": "phase", "event": "P8 production-path rematch vs cached Sonnet lanes", "data": null}
+{"t_min": 128.57, "phase": "production", "event": "heldout_two_violations: 0.333 route=draft decision=answer", "data": {"score": 0.333, "failed": ["compliant_match", "violations_match"], "route": "draft", "decision": "answer", "contract_passed": 3}}
+{"t_min": 128.79, "phase": "production", "event": "heldout_compliant_reworded: 1.0 route=draft decision=answer", "data": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 3}}
+{"t_min": 129.18, "phase": "production", "event": "heldout_noncompete_damages: 1.0 route=draft decision=answer", "data": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 3}}
+{"t_min": 129.93, "phase": "production", "event": "heldout_review_memo: 1.0 route=draft decision=answer", "data": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 7}}
+{"t_min": 130.83, "phase": "production", "event": "heldout_limitations_memo: 0.75 route=draft decision=answer", "data": {"score": 0.75, "failed": ["three_year_rule", "interest_cap"], "route": "draft", "decision": "answer", "contract_passed": 7}}
+{"t_min": 130.83, "phase": "production", "event": "REMATCH means: {\"ours_production_path\": 0.817, \"ours_chat_surface\": 0.727, \"sonnet5_prompt_only\": 0.59, \"sonnet5_plus_sources\": 0.933}", "data": {"ours_production_path": 0.817, "ours_chat_surface": 0.727, "sonnet5_prompt_only": 0.59, "sonnet5_plus_sources": 0.933, "per_task": {"heldout_two_violations": {"score": 0.333, "failed": ["compliant_match", "violations_match"], "route": "draft", "decision": "answer", "contract_passed": 3}, "heldout_compliant_reworded": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 3}, "heldout_noncompete_damages": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 3}, "heldout_review_memo": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 7}, "heldout_limitations_memo": {"score": 0.75, "failed": ["three_year_rule", "interest_cap"], "route": "draft", "decision": "answer", "contract_passed": 7}}}}
+{"t_min": 130.83, "phase": "done", "event": "production rematch written", "data": null}
+{"t_min": 128.09, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=e", "data": null}
+{"t_min": 128.39, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 12, "vec_chunks": 12, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 12, "vec_chunks_vector_chunks00": 1, "fts_chunks": 12, "fts_chunks_data": 14, "fts_chunks_idx": 12, "fts_chunks_docsize": 12, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 494, "lesson": 4, "eval_case": 0, "gdpval_task": 3, "adapter": 4, "learning_job": 0, "adapter_training_example": 4, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter1", "weights_sha256": "74e2e7f6cb9e2256", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter2", "weights_sha256": "2ab67972710bcdf8", "weights_bytes": 9115400}, {"id": 3, "name": "pack1-adapter3", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter3", "weights_sha256": "16e0c18347c05481", "weights_bytes": 9115400}, {"id": 4, "name": "pack1-adapter4", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v245_owner_session_legal_20260702/adapters/pack1-adapter4", "weights_sha256": "6f1ae8d8e8f48734", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 128.39, "phase": "phase", "event": "P8 production-path rematch vs cached Sonnet lanes", "data": null}
+{"t_min": 129.0, "phase": "production", "event": "heldout_two_violations: 1.0 route=draft decision=answer", "data": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 4}}
+{"t_min": 129.63, "phase": "production", "event": "heldout_compliant_reworded: 1.0 route=draft decision=answer", "data": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 4}}
+{"t_min": 130.78, "phase": "production", "event": "heldout_noncompete_damages: 1.0 route=repaired decision=answer", "data": {"score": 1.0, "failed": [], "route": "repaired", "decision": "answer", "contract_passed": 4}}
+{"t_min": 132.37, "phase": "production", "event": "heldout_review_memo: 1.0 route=repaired decision=answer", "data": {"score": 1.0, "failed": [], "route": "repaired", "decision": "answer", "contract_passed": 7}}
+{"t_min": 132.93, "phase": "production", "event": "heldout_limitations_memo: 1.0 route=draft decision=answer", "data": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 7}}
+{"t_min": 132.93, "phase": "production", "event": "REMATCH means: {\"ours_production_path\": 1.0, \"ours_chat_surface\": 0.727, \"sonnet5_prompt_only\": 0.59, \"sonnet5_plus_sources\": 0.933}", "data": {"ours_production_path": 1.0, "ours_chat_surface": 0.727, "sonnet5_prompt_only": 0.59, "sonnet5_plus_sources": 0.933, "per_task": {"heldout_two_violations": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 4}, "heldout_compliant_reworded": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 4}, "heldout_noncompete_damages": {"score": 1.0, "failed": [], "route": "repaired", "decision": "answer", "contract_passed": 4}, "heldout_review_memo": {"score": 1.0, "failed": [], "route": "repaired", "decision": "answer", "contract_passed": 7}, "heldout_limitations_memo": {"score": 1.0, "failed": [], "route": "draft", "decision": "answer", "contract_passed": 7}}}}
+{"t_min": 132.93, "phase": "done", "event": "production rematch written", "data": null}

@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Factory</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cg%20fill='%230F766E'%3E%3Cpath%20d='M12%20.6%2012.7%202.3%2014.4%203%2012.7%203.7%2012%205.4%2011.3%203.7%209.6%203%2011.3%202.3Z'/%3E%3Crect%20x='9.5'%20y='7'%20width='5'%20height='3.2'%20rx='1.6'/%3E%3Crect%20x='6.5'%20y='11.8'%20width='11'%20height='3.2'%20rx='1.6'/%3E%3Crect%20x='3.5'%20y='16.6'%20width='17'%20height='3.2'%20rx='1.6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  /* ── design tokens ─────────────────────────────────────────────────────── */
+  :root {
+    --bg:            #FBFBFA;   /* app canvas */
+    --surface:       #FFFFFF;   /* cards, sidebar */
+    --surface-2:     #F6F7F6;   /* inputs, subtle wells */
+    --surface-3:     #F0F2F1;   /* hover fills */
+    --border:        #E8EBE9;   /* hairline */
+    --border-2:      #D9DEDB;   /* stronger edges */
+    --text:          #18201E;
+    --muted:         #5E6B66;
+    --faint:         #929D98;
+
+    --accent:        #0F766E;   /* workshop teal — the single accent */
+    --accent-hover:  #0B5A54;
+    --accent-weak:   #E7F2F0;
+    --accent-line:   #BEDDD8;
+    --accent-ink:    #0A4A45;   /* accent text on tint */
+
+    --good: #1A7F37; --good-tint: #E4F3E8;
+    --warn: #9A6700; --warn-tint: #FBF0DB;
+    --bad:  #B3261E; --bad-tint:  #FBE9E7;
+    --route-tool: #4338CA; --route-tool-tint: #ECECFB;
+    --route-chat: #0F766E; --route-chat-tint: #E7F2F0;
+    --route-fall: #9A6700; --route-fall-tint: #FBF0DB;
+
+    --series-ws: #0D8A78;   /* chart: whole system */
+    --series-wo: #5B5BD6;   /* chart: weights only */
+
+    --r-sm: 8px; --r: 12px; --r-lg: 16px; --r-xl: 22px; --pill: 999px;
+    --sh-sm: 0 1px 2px rgba(20,30,28,.05);
+    --sh-md: 0 1px 3px rgba(20,30,28,.06), 0 8px 24px rgba(20,30,28,.05);
+    --sh-lg: 0 12px 40px rgba(20,30,28,.12);
+    --sidebar: 252px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text); background: var(--bg);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  button { font: inherit; cursor: pointer; color: inherit; }
+  input, textarea, select { font: inherit; color: var(--text); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--accent-weak); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  /* ── app shell ─────────────────────────────────────────────────────────── */
+  .app { display: flex; min-height: 100vh; }
+
+  /* ── sidebar ───────────────────────────────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar); flex: none; background: var(--surface);
+    border-right: 1px solid var(--border); padding: 20px 14px;
+    display: flex; flex-direction: column; gap: 22px;
+    position: sticky; top: 0; height: 100vh;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 2px; }
+  .brand .mark { width: 30px; height: 30px; color: var(--accent); flex: none; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name { font-size: 15.5px; font-weight: 700; letter-spacing: -.015em; }
+  .brand-tag { font-size: 11.5px; color: var(--faint); margin-top: 2px; letter-spacing: .01em; }
+
+  nav.tabs { display: flex; flex-direction: column; gap: 2px; }
+  nav.tabs .nav-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--faint); padding: 4px 12px 6px;
+  }
+  nav.tabs button {
+    text-align: left; padding: 9px 12px; border: 0; background: transparent;
+    border-radius: var(--r-sm); color: var(--muted); font-weight: 550; font-size: 14px;
+    display: flex; align-items: center; gap: 11px; transition: background .12s, color .12s;
+  }
+  nav.tabs button svg { flex: none; opacity: .7; transition: opacity .12s; }
+  nav.tabs button:hover { background: var(--surface-3); color: var(--text); }
+  nav.tabs button:hover svg { opacity: .95; }
+  nav.tabs button[aria-selected="true"] { background: var(--accent-weak); color: var(--accent-ink); }
+  nav.tabs button[aria-selected="true"] svg { opacity: 1; color: var(--accent); }
+
+  .side-foot { margin-top: auto; padding: 4px 8px; }
+  .health {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--pill);
+    padding: 6px 12px; max-width: 100%;
+  }
+  .health #healthText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #F0B429; flex: none; box-shadow: 0 0 0 3px rgba(240,180,41,.16); }
+  .dot.ok { background: #22A06B; box-shadow: 0 0 0 3px rgba(34,160,107,.16); }
+  .dot.err { background: #E5484D; box-shadow: 0 0 0 3px rgba(229,72,77,.16); }
+
+  /* ── main column ───────────────────────────────────────────────────────── */
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(251,251,250,.82);
+    backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid var(--border); padding: 12px 28px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .topbar .ws-label { font-size: 12px; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .05em; }
+  select {
+    padding: 8px 34px 8px 13px; border: 1px solid var(--border-2); border-radius: var(--r-sm);
+    background: var(--surface) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1 1l5 5 5-5" stroke="%235E6B66" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat right 12px center;
+    appearance: none; min-width: 230px; font-weight: 550; box-shadow: var(--sh-sm);
+    transition: border-color .12s, box-shadow .12s;
+  }
+  select:hover { border-color: var(--faint); }
+  select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-weak); outline: none; }
+  .content { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 26px 28px 72px; }
+
+  /* ── cards & type ──────────────────────────────────────────────────────── */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade .22s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+    box-shadow: var(--sh-md); padding: 24px; margin-bottom: 18px;
+  }
+  .card h2 { margin: 0 0 5px; font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+  .card .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+  /* ── controls ──────────────────────────────────────────────────────────── */
+  .btn {
+    background: var(--accent); color: #fff; border: 0; border-radius: var(--r-sm);
+    padding: 10px 18px; font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background .14s, box-shadow .14s, transform .05s; box-shadow: var(--sh-sm);
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.ghost { background: var(--surface); color: var(--accent-ink); border: 1px solid var(--border-2); box-shadow: var(--sh-sm); }
+  .btn.ghost:hover { background: var(--accent-weak); border-color: var(--accent-line); }
+  .btn.small { padding: 7px 13px; font-size: 13px; }
+  input[type=text], textarea {
+    width: 100%; padding: 10px 13px; border: 1px solid var(--border-2); border-radius: var(--r-sm);
+    background: var(--surface-2); transition: border-color .12s, box-shadow .12s, background .12s;
+  }
+  input[type=text]:focus, textarea:focus { border-color: var(--accent); background: var(--surface); outline: none; box-shadow: 0 0 0 3px var(--accent-weak); }
+  textarea { resize: vertical; min-height: 120px; line-height: 1.55; }
+  .field { margin-bottom: 16px; }
+  .field > label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 7px; }
+  .hint { font-size: 12.5px; color: var(--faint); margin-top: 6px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  .spinner {
+    width: 15px; height: 15px; border-radius: 50%; flex: none;
+    border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+    animation: spin .7s linear infinite; display: none;
+  }
+  .btn.ghost .spinner { border-color: var(--accent-line); border-top-color: var(--accent); }
+  .busy .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── chips & badges ────────────────────────────────────────────────────── */
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
+    border-radius: var(--pill); font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+  }
+  .chip.cite { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-2); font-weight: 550; }
+  .chip.route-tool { background: var(--route-tool-tint); color: var(--route-tool); }
+  .chip.route-chat { background: var(--route-chat-tint); color: var(--route-chat); }
+  .chip.route-fall { background: var(--route-fall-tint); color: var(--route-fall); }
+  .chip.ok   { background: var(--good-tint); color: var(--good); }
+  .chip.warn { background: var(--warn-tint); color: var(--warn); }
+  .chip.err  { background: var(--bad-tint);  color: var(--bad); }
+
+  /* ── chat (the hero) ───────────────────────────────────────────────────── */
+  .chat-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: min(72vh, 640px); }
+  .chat-head { padding: 20px 24px 4px; }
+  .chat-head h2 { margin: 0 0 4px; font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+  .chat-head .sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .chat-box {
+    flex: 1; display: flex; flex-direction: column; gap: 20px;
+    overflow-y: auto; padding: 22px 24px; min-height: 0;
+  }
+  .msg { max-width: 100%; }
+  .msg.user { align-self: flex-end; max-width: 82%; }
+  .msg.user .bubble {
+    background: var(--accent); color: #fff; border-radius: 16px 16px 5px 16px;
+    padding: 11px 15px; box-shadow: var(--sh-sm); white-space: pre-wrap;
+  }
+  .msg.bot { display: flex; gap: 13px; align-self: stretch; }
+  .msg.bot .avatar {
+    width: 30px; height: 30px; flex: none; border-radius: 9px; margin-top: 2px;
+    background: var(--accent-weak); color: var(--accent);
+    display: grid; place-items: center; border: 1px solid var(--accent-line);
+  }
+  .msg.bot .avatar svg { width: 18px; height: 18px; }
+  .msg-content { min-width: 0; flex: 1; }
+  .msg.bot .bubble {
+    background: transparent; color: var(--text); padding: 4px 0 0; white-space: pre-wrap;
+    font-size: 15px; line-height: 1.62;
+  }
+  .msg .meta { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
+  .bubble.typing { display: inline-flex; gap: 5px; padding: 10px 2px; }
+  .bubble.typing span {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--faint);
+    animation: blink 1.3s infinite ease-in-out both;
+  }
+  .bubble.typing span:nth-child(2) { animation-delay: .18s; }
+  .bubble.typing span:nth-child(3) { animation-delay: .36s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+  .callout {
+    margin-top: 12px; background: var(--accent-weak); border: 1px solid var(--accent-line);
+    border-radius: var(--r); padding: 13px 15px; font-size: 14px; color: var(--accent-ink);
+  }
+  .callout .row { margin-top: 10px; }
+  .callout.formula-success { background: var(--good-tint); border-color: #B9DEC3; color: var(--good); }
+  .callout.formula-error { background: var(--bad-tint); border-color: #F0C7C3; color: var(--bad); }
+
+  /* verified formula tool — an intentionally compact, ordered instrument panel */
+  .formula-lab { padding: 0; overflow: hidden; }
+  .formula-lab > summary {
+    list-style: none; cursor: pointer; padding: 20px 24px; display: flex;
+    align-items: center; justify-content: space-between; gap: 18px;
+  }
+  .formula-lab > summary::-webkit-details-marker { display: none; }
+  .formula-lab > summary::after {
+    content: '+'; font: 500 23px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--accent); transition: transform .16s ease;
+  }
+  .formula-lab[open] > summary::after { transform: rotate(45deg); }
+  .formula-lab > summary h2 { margin: 0 0 3px; }
+  .formula-lab > summary p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .formula-body { border-top: 1px solid var(--border); padding: 22px 24px 24px; }
+  .verify-rail {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border); border-radius: var(--r);
+    overflow: hidden; margin-bottom: 22px;
+  }
+  .verify-step { background: var(--surface-2); padding: 11px 12px; display: flex; gap: 9px; align-items: center; }
+  .verify-step b {
+    display: grid; place-items: center; width: 22px; height: 22px; flex: none;
+    border-radius: 50%; background: var(--accent-weak); color: var(--accent-ink);
+    font-size: 11px; border: 1px solid var(--accent-line);
+  }
+  .verify-step span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .formula-result { margin-top: 16px; }
+  .formula-consent {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin: 2px 0 16px; padding: 11px 13px; border-radius: var(--r-sm);
+    background: var(--warn-tint); border: 1px solid #EBD8B0;
+  }
+  @media (max-width: 640px) {
+    .verify-rail, .formula-grid { grid-template-columns: 1fr; }
+  }
+
+  /* chat empty-state hero */
+  .hero { margin: auto; text-align: center; padding: 24px 16px; max-width: 560px; }
+  .hero .mark { width: 56px; height: 56px; color: var(--accent); margin-bottom: 18px; }
+  .hero h3 { margin: 0 0 8px; font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+  .hero p { margin: 0 auto 22px; color: var(--muted); font-size: 14.5px; max-width: 420px; line-height: 1.55; }
+  .ex-chips { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  .ex-chip {
+    background: var(--surface); border: 1px solid var(--border-2); border-radius: var(--pill);
+    padding: 9px 15px; font-size: 13.5px; color: var(--text); font-weight: 500;
+    box-shadow: var(--sh-sm); transition: border-color .12s, background .12s, transform .05s;
+  }
+  .ex-chip:hover { border-color: var(--accent-line); background: var(--accent-weak); color: var(--accent-ink); }
+  .ex-chip:active { transform: translateY(1px); }
+
+  /* composer */
+  .composer-wrap { padding: 14px 24px 22px; border-top: 1px solid var(--border); background: var(--surface); }
+  .composer {
+    display: flex; align-items: flex-end; gap: 10px; background: var(--surface-2);
+    border: 1px solid var(--border-2); border-radius: var(--r-xl); padding: 8px 8px 8px 16px;
+    transition: border-color .12s, box-shadow .12s, background .12s;
+  }
+  .composer:focus-within { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-weak); }
+  .composer textarea {
+    flex: 1; border: 0; background: transparent; padding: 8px 0; resize: none;
+    min-height: 24px; max-height: 160px; line-height: 1.5; box-shadow: none; border-radius: 0;
+  }
+  .composer textarea:focus { box-shadow: none; background: transparent; border: 0; }
+  .btn.send {
+    width: 40px; height: 40px; padding: 0; border-radius: 50%; flex: none;
+  }
+  .btn.send .send-icon { display: block; }
+  .btn.send.busy .send-icon { display: none; }
+  .composer-hint { font-size: 11.5px; color: var(--faint); margin: 9px 4px 0; text-align: center; }
+
+  /* closed-book toggle (chat composer) */
+  .composer-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 4px 0; }
+  .switch { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; }
+  .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .switch .track {
+    width: 34px; height: 20px; border-radius: var(--pill); background: var(--surface-3);
+    border: 1px solid var(--border-2); position: relative; flex: none;
+    transition: background .15s, border-color .15s;
+  }
+  .switch .thumb {
+    position: absolute; top: 1px; left: 1px; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; box-shadow: var(--sh-sm); transition: transform .15s;
+  }
+  .switch input:checked + .track { background: var(--accent); border-color: var(--accent); }
+  .switch input:checked + .track .thumb { transform: translateX(14px); }
+  .switch input:focus-visible + .track { box-shadow: 0 0 0 3px var(--accent-weak); }
+  .switch-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .switch-label .switch-sub { color: var(--faint); font-weight: 500; }
+  .switch-help { font-size: 11.5px; color: var(--faint); }
+  .chip.memory { background: var(--route-tool-tint); color: var(--route-tool); }
+  @media (max-width: 560px) { .switch-help { display: none; } }
+
+  /* 'watch it learn' — live round-by-round progress */
+  .rounds-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .rounds-head b { font-size: 14px; }
+  .roundline { display: flex; align-items: center; gap: 11px; font-size: 13.5px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm);
+    padding: 10px 13px; animation: pop .2s ease; }
+  .roundline .grow { flex: 1; min-width: 0; }
+  .roundline .rnum { font-weight: 650; }
+  .divider { width: 1px; align-self: stretch; background: var(--border); margin: 2px 2px; }
+
+  /* ── teach ─────────────────────────────────────────────────────────────── */
+  .drop {
+    border: 1.5px dashed var(--border-2); border-radius: var(--r); padding: 22px; text-align: center;
+    color: var(--faint); font-size: 13.5px; margin-bottom: 16px; transition: all .15s; background: var(--surface-2);
+  }
+  .drop.over { border-color: var(--accent); background: var(--accent-weak); color: var(--accent-ink); }
+  .joblist { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .jobline {
+    display: flex; align-items: center; gap: 11px; font-size: 13.5px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 13px;
+  }
+  .jobline .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini-spin { width: 13px; height: 13px; border: 2px solid var(--accent-line); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; flex: none; }
+
+  /* ── progress ──────────────────────────────────────────────────────────── */
+  .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 640px) { .meters { grid-template-columns: 1fr; } }
+  .meter-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .meter-label b { font-size: 14px; font-weight: 600; }
+  .meter-label .pct { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .meter { height: 9px; border-radius: 5px; background: var(--surface-3); overflow: hidden; }
+  .meter > i { display: block; height: 100%; border-radius: 5px; background: var(--series-ws); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  .meter.wo > i { background: var(--series-wo); }
+  .legend { display: flex; gap: 20px; font-size: 13px; color: var(--muted); margin: 12px 0 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 15px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 7px; }
+  table.hist { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  table.hist th { text-align: left; color: var(--muted); font-weight: 600; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+  table.hist td { padding: 7px 8px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .chart-wrap { overflow-x: auto; }
+
+  /* selftest */
+  .check-row { display: flex; align-items: center; gap: 11px; padding: 9px 4px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .check-row:last-child { border-bottom: 0; }
+
+  /* owner-facing learning receipts: one deliberate signature element that
+     separates saved knowledge, verified behavior, and practiced memory */
+  .learning-receipt {
+    margin-top: 14px; border: 1px solid var(--accent-line); border-left: 4px solid var(--accent);
+    border-radius: var(--r); background: linear-gradient(90deg, var(--accent-weak), #fff 44%);
+    padding: 15px 17px; box-shadow: var(--sh-sm);
+  }
+  .receipt-title { display: flex; align-items: center; gap: 9px; font-weight: 700; margin-bottom: 10px; }
+  .receipt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 18px; }
+  .receipt-row { min-width: 0; font-size: 13.5px; color: var(--muted); }
+  .receipt-row b { display: block; color: var(--text); font-size: 11px; letter-spacing: .045em;
+    text-transform: uppercase; margin-bottom: 2px; }
+  .receipt-details { margin-top: 10px; color: var(--faint); font-size: 12px; }
+  .receipt-details summary { cursor: pointer; color: var(--muted); }
+  @media (max-width: 640px) { .receipt-grid { grid-template-columns: 1fr; } }
+
+  .capability-ledger { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  .cap-card { border: 1px solid var(--border); border-radius: var(--r); background: var(--surface-2);
+    padding: 14px; min-height: 126px; }
+  .cap-card.ready { background: var(--accent-weak); border-color: var(--accent-line); }
+  .cap-kicker { color: var(--muted); font-size: 12px; font-weight: 650; }
+  .cap-value { font-size: 25px; line-height: 1.1; font-weight: 750; letter-spacing: -.03em; margin: 7px 0; }
+  .cap-copy { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+  @media (max-width: 900px) { .capability-ledger { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .capability-ledger { grid-template-columns: 1fr; } }
+  .meter-label .pct.unmeasured { font-size: 13px; letter-spacing: 0; color: var(--muted); font-weight: 650; }
+
+  .empty { color: var(--faint); text-align: center; padding: 40px 16px; font-size: 14px; }
+
+  /* toasts */
+  #toasts { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 80; max-width: min(400px, calc(100vw - 40px)); }
+  .toast {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border-2);
+    border-left: 3px solid var(--muted); border-radius: var(--r); padding: 12px 15px;
+    font-size: 13.5px; box-shadow: var(--sh-lg); animation: pop .2s ease;
+  }
+  .toast.err { border-left-color: var(--bad); }
+  .toast.ok  { border-left-color: var(--good); }
+  @keyframes pop { from { transform: translateY(10px); opacity: 0; } }
+
+  /* new-workspace inline form */
+  #newPackCard { display: none; }
+  #newPackCard.open { display: block; }
+
+  /* ── responsive: collapse sidebar ──────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .app { flex-direction: column; }
+    .sidebar {
+      width: 100%; height: auto; position: sticky; top: 0; z-index: 30;
+      flex-direction: row; align-items: center; gap: 14px; padding: 10px 16px;
+      border-right: 0; border-bottom: 1px solid var(--border); overflow-x: auto;
+    }
+    .brand { padding: 0; flex: none; }
+    .brand-tag { display: none; }
+    nav.tabs { flex-direction: row; gap: 4px; }
+    nav.tabs .nav-label { display: none; }
+    nav.tabs button { white-space: nowrap; padding: 8px 12px; }
+    .side-foot { margin: 0 0 0 auto; padding: 0; }
+    .brand-name { display: none; }
+    .content { padding: 20px 16px 56px; }
+    .topbar { padding: 12px 16px; }
+  }
+  @media (max-width: 520px) {
+    .health #healthText { max-width: 90px; }
+    nav.tabs button span.lbl { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ── sidebar ── -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6 12.7 2.3 14.4 3 12.7 3.7 12 5.4 11.3 3.7 9.6 3 11.3 2.3Z"/><rect x="9.5" y="7" width="5" height="3.2" rx="1.6"/><rect x="6.5" y="11.8" width="11" height="3.2" rx="1.6"/><rect x="3.5" y="16.6" width="17" height="3.2" rx="1.6"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">Learning Factory</span>
+        <span class="brand-tag">studies your business</span>
+      </span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <span class="nav-label">Workspace</span>
+      <button role="tab" data-tab="chat" aria-selected="true">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M2 3.5A1.5 1.5 0 013.5 2h9A1.5 1.5 0 0114 3.5v6a1.5 1.5 0 01-1.5 1.5H6l-3.2 2.6c-.4.3-.8 0-.8-.4V3.5z" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span class="lbl">Chat</span></button>
+      <button role="tab" data-tab="teach" aria-selected="false">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M8 3.5c-1.8-1.2-4-1.3-5.5-.8v9.6c1.5-.5 3.7-.4 5.5.8 1.8-1.2 4-1.3 5.5-.8V2.7c-1.5-.5-3.7-.4-5.5.8zm0 0v9.6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="lbl">Teach</span></button>
+      <button role="tab" data-tab="correct" aria-selected="false">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M10.5 2.5l3 3L6 13H3v-3l7.5-7.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="lbl">Correct</span></button>
+      <button role="tab" data-tab="learn" aria-selected="false">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M8 1.8l1.4 3.3 3.6.3-2.7 2.4.8 3.5L8 9.4l-3.1 1.9.8-3.5L3 5.4l3.6-.3L8 1.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="lbl">Practice</span></button>
+      <button role="tab" data-tab="progress" aria-selected="false">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M2 13.5h12M3.5 10.5l3-3 2.5 2 3.5-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="lbl">Progress</span></button>
+    </nav>
+
+    <div class="side-foot">
+      <span class="health" id="healthBadge">
+        <span class="dot" id="healthDot"></span><span id="healthText">Checking&hellip;</span>
+      </span>
+    </div>
+  </aside>
+
+  <!-- ── main ── -->
+  <div class="main">
+    <div class="topbar">
+      <span class="ws-label">Workspace</span>
+      <select id="packSelect" aria-label="Choose a workspace"></select>
+      <button class="btn ghost small" id="newPackBtn">+ New workspace</button>
+      <span class="hint" id="packHint" style="margin:0"></span>
+    </div>
+
+    <div class="content">
+      <!-- new workspace -->
+      <section class="card" id="newPackCard">
+        <h2>New workspace</h2>
+        <p class="sub">A workspace keeps one line of business separate &mdash; its notes, corrections, checked rules, and practice history all stay together.</p>
+        <div class="field">
+          <label for="npName">Workspace name</label>
+          <input type="text" id="npName" placeholder="e.g. Biangulo Hardware">
+        </div>
+        <div class="field">
+          <label for="npOcc">What&rsquo;s the business?</label>
+          <input type="text" id="npOcc" placeholder="e.g. neighborhood hardware store">
+        </div>
+        <div class="field">
+          <label for="npIns">House rules (optional)</label>
+          <textarea id="npIns" style="min-height:70px" placeholder="e.g. Always quote prices with tax included. Recommend the mid-range option first."></textarea>
+        </div>
+        <div class="row">
+          <button class="btn" id="npCreate"><span class="spinner"></span>Create workspace</button>
+          <button class="btn ghost" id="npCancel">Cancel</button>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="panel active" id="panel-chat" role="tabpanel">
+        <div class="card chat-card">
+          <div class="chat-head">
+            <h2>Chat</h2>
+            <p class="sub">Ask anything, or add a fact. You always choose what gets saved, and every answer shows whether it came from notes, a correction, a checked tool, or practice.</p>
+          </div>
+          <div class="chat-box" id="chatBox">
+            <div class="empty" id="chatEmpty">Loading&hellip;</div>
+          </div>
+          <div class="composer-wrap">
+            <div class="composer">
+              <textarea id="chatInput" rows="1" placeholder="Ask a question &mdash; or teach it a fact&hellip;" aria-label="Ask a question or teach a fact"></textarea>
+              <button class="btn send" id="askBtn" aria-label="Ask">
+                <span class="spinner"></span>
+                <svg class="send-icon" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3.5M4 7l4-4 4 4" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="composer-tools">
+              <label class="switch" for="closedBookToggle" title="Answer without opening workspace notes, corrections, or live tools.">
+                <input type="checkbox" id="closedBookToggle">
+                <span class="track"><span class="thumb"></span></span>
+                <span class="switch-label">Memory only <span class="switch-sub">&mdash; no notes or lookup</span></span>
+              </label>
+              <span class="switch-help">Test what practice has made available on its own.</span>
+            </div>
+            <p class="composer-hint">Enter to send &middot; Shift + Enter for a new line</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEACH -->
+      <section class="panel" id="panel-teach" role="tabpanel">
+        <div class="card">
+          <h2>Add workspace notes</h2>
+          <p class="sub">Paste notes, price lists, manuals, or policies. It can use them immediately and will show the source in every answer. Saving notes is not the same as practicing them into memory.</p>
+          <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Drop a text file here or press Enter to browse">
+            Drag a .txt or .md file here &mdash; or click to browse. You can also just paste below.
+            <input type="file" id="fileInput" accept=".txt,.md,text/plain,text/markdown" hidden>
+          </div>
+          <div class="field">
+            <label for="teachSource">Where is this from? (optional)</label>
+            <input type="text" id="teachSource" placeholder="e.g. supplier-price-list-june">
+          </div>
+          <div class="field">
+            <label for="teachText">The material</label>
+            <textarea id="teachText" placeholder="Paste the text you want it to know&hellip;"></textarea>
+          </div>
+          <button class="btn" id="teachBtn"><span class="spinner"></span>Save to notes</button>
+          <div class="joblist" id="teachJobs"></div>
+        </div>
+      </section>
+
+      <!-- CORRECT -->
+      <section class="panel" id="panel-correct" role="tabpanel">
+        <div class="card">
+          <h2>Fix a wrong answer</h2>
+          <p class="sub">Tell it what it got wrong and what the right answer is. The exact fix works immediately, and a saved check makes the change visible and testable.</p>
+          <div class="field">
+            <label for="corrQ">The question it got wrong</label>
+            <input type="text" id="corrQ" placeholder="e.g. How much is a 5 kg bag of masonry cement?">
+          </div>
+          <div class="field">
+            <label for="corrA">The correct answer</label>
+            <textarea id="corrA" style="min-height:80px" placeholder="e.g. A 5 kg bag of masonry cement is $9.50, tax included."></textarea>
+          </div>
+          <button class="btn" id="corrBtn"><span class="spinner"></span>Save correction</button>
+          <div id="corrResult"></div>
+        </div>
+      </section>
+
+      <!-- LEARN / TRAIN -->
+      <section class="panel" id="panel-learn" role="tabpanel">
+        <div class="card">
+          <h2>Practice what you&rsquo;ve taught</h2>
+          <p class="sub">Practice tries to make reliable corrections available without opening notes. A new version is kept only when it does better on separate challenge questions. Your notes, corrections, and checked tools stay active either way.</p>
+          <div class="row">
+            <button class="btn" id="trainBtn"><span class="spinner"></span>Start practice</button>
+            <span class="divider" aria-hidden="true"></span>
+            <label for="roundsSelect" class="switch-label" style="margin:0">Rounds</label>
+            <select id="roundsSelect" style="min-width:74px" aria-label="Number of rounds">
+              <option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+            <button class="btn ghost" id="trainRoundsBtn"><span class="spinner"></span>Practice several rounds</button>
+          </div>
+          <p class="hint">Practice runs in the background, so you can keep chatting. Small lessons may take minutes; long code examples can take hours. You&rsquo;ll see why each new version was kept or refused.</p>
+          <div id="roundsProgress"></div>
+          <div class="joblist" id="trainJobs"></div>
+          <div id="trainReceipt" aria-live="polite"></div>
+        </div>
+        <details class="card formula-lab" id="challengeLab">
+          <summary>
+            <div>
+              <h2>Add a separate challenge</h2>
+              <p>Keep practice honest with a question that was not used as a correction.</p>
+            </div>
+          </summary>
+          <div class="formula-body">
+            <p class="sub">The reference answer is locked for evaluation and never enters training. Use a fresh situation that tests the same ability, then list what a good answer must say and any wrong claims it must reject.</p>
+            <div class="field">
+              <label for="challengeQ">Fresh challenge question</label>
+              <textarea id="challengeQ" style="min-height:110px" placeholder="Include any facts or excerpt needed to answer without opening workspace notes."></textarea>
+            </div>
+            <div class="field">
+              <label for="challengeA">Reference answer</label>
+              <textarea id="challengeA" style="min-height:90px" placeholder="The correct, source-checked answer."></textarea>
+            </div>
+            <div class="field">
+              <label for="challengeTerms">Essential terms</label>
+              <input type="text" id="challengeTerms" placeholder="e.g. optional, declaration, not mandatory">
+              <div class="hint">Comma-separated words or short phrases. Formatting and small wording changes do not count as failure.</div>
+            </div>
+            <div class="field">
+              <label for="challengeWrongClaims">Wrong claims that must fail <span class="optional">Optional</span></label>
+              <input type="text" id="challengeWrongClaims" placeholder="e.g. visit is mandatory, schedule was never published">
+              <div class="hint">Comma-separated claims that would make the answer unsafe, even if it also repeats the essential terms.</div>
+            </div>
+            <button class="btn" id="challengeBtn"><span class="spinner"></span>Save separate challenge</button>
+            <div id="challengeResult" aria-live="polite"></div>
+            <div class="section-head" style="margin-top:18px"><h3>Saved separate challenges</h3></div>
+            <div id="challengeHistory" class="checks-list"><div class="empty">Open this section to review saved challenges.</div></div>
+          </div>
+        </details>
+        <details class="card formula-lab" id="trajectoryLab">
+          <summary>
+            <div>
+              <h2>Import a checked tool sequence</h2>
+              <p>Teach what the assistant should do after real tool results.</p>
+            </div>
+          </summary>
+          <div class="formula-body">
+            <p class="sub">Paste one OpenAI-compatible JSON object with <code>tools</code> and <code>messages</code>. The messages must end with the correct assistant action. Earlier turns become context; only that final action is practiced.</p>
+            <div class="field">
+              <label for="trajectoryJson">Checked sequence JSON</label>
+              <textarea id="trajectoryJson" style="min-height:180px" placeholder='{"tools":[...],"messages":[{"role":"user","content":"..."},{"role":"assistant","tool_calls":[...]}]}'></textarea>
+            </div>
+            <div class="row">
+              <button class="btn" id="trajectoryBtn"><span class="spinner"></span>Save for practice</button>
+              <button class="btn ghost" id="trajectoryChallengeBtn"><span class="spinner"></span>Save as separate challenge</button>
+            </div>
+            <div id="trajectoryResult" aria-live="polite"></div>
+            <div class="section-head" style="margin-top:18px"><h3>Saved checked sequences</h3></div>
+            <div id="trajectoryHistory" class="checks-list"><div class="empty">Open this section to review saved sequences.</div></div>
+          </div>
+        </details>
+        <details class="card formula-lab" id="formulaLab">
+          <summary>
+            <div>
+              <h2>Turn a repeated rule into a checked tool</h2>
+              <p>For calculations and repeatable decisions that must be exact every time.</p>
+            </div>
+          </summary>
+          <div class="formula-body">
+            <div class="verify-rail" aria-label="Formula learning sequence">
+              <div class="verify-step"><b>1</b><span>Read the rule</span></div>
+              <div class="verify-step"><b>2</b><span>Match every example</span></div>
+              <div class="verify-step"><b>3</b><span>Install the tool</span></div>
+            </div>
+            <p class="sub">The assistant proposes a small expression, but it is installed only after it reproduces every example you approve. It never runs generated Python.</p>
+            <div class="formula-grid">
+              <div class="field">
+                <label for="formulaName">Tool name</label>
+                <input type="text" id="formulaName" placeholder="e.g. Tempering Index">
+              </div>
+              <div class="field">
+                <label for="formulaTriggers">Words that should call it</label>
+                <input type="text" id="formulaTriggers" placeholder="e.g. tempering, cask, index">
+              </div>
+            </div>
+            <div class="field">
+              <label for="formulaSource">Authoritative rule</label>
+              <textarea id="formulaSource" style="min-height:130px" placeholder="Paste the formula or decision rule, including its conditions, constants, labels and rounding."></textarea>
+            </div>
+            <div class="field">
+              <label for="formulaExamples">Approved examples</label>
+              <textarea id="formulaExamples" style="min-height:130px" spellcheck="false" placeholder='One JSON object per line, for example:
+{"inputs":{"days":5,"rate":320},"expected":1600}
+{"inputs":{"days":3,"rate":580},"expected":1740}'></textarea>
+              <div class="hint" id="formulaExamplesHint">Each line needs an <b>inputs</b> object and the correct numeric <b>expected</b> result. Use several varied cases.</div>
+            </div>
+            <div class="formula-grid">
+              <div class="field">
+                <label for="formulaOutputType">Result type</label>
+                <select id="formulaOutputType">
+                  <option value="number" selected>Number</option>
+                  <option value="text">Decision label</option>
+                  <option value="bool">Yes / no</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="formulaLabel">Answer label</label>
+                <input type="text" id="formulaLabel" placeholder="e.g. total" value="result">
+              </div>
+            </div>
+            <div class="formula-grid">
+              <div class="field">
+                <label for="formulaUnit">Unit (optional)</label>
+                <input type="text" id="formulaUnit" placeholder="e.g. qel, USD, kPa">
+              </div>
+            </div>
+            <div class="formula-consent">
+              <label class="switch" for="formulaTeacherToggle">
+                <input type="checkbox" id="formulaTeacherToggle">
+                <span class="track"><span class="thumb"></span></span>
+                <span class="switch-label">Use configured teacher</span>
+              </label>
+              <span class="hint" style="margin:0">Sends this rule and the examples to your configured model; may cost money. Verification still happens locally.</span>
+            </div>
+            <button class="btn" id="formulaBtn"><span class="spinner"></span>Check and install</button>
+            <div class="formula-result" id="formulaResult" aria-live="polite"></div>
+          </div>
+        </details>
+        <div class="card">
+          <h2>Check what you taught</h2>
+          <p class="sub">Runs the saved checks created by your corrections. These protect exact fixes; separate challenge questions measure whether practice generalizes.</p>
+          <button class="btn ghost" id="selftestBtn"><span class="spinner"></span>Run saved checks</button>
+          <div id="selftestResult"></div>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="panel" id="panel-progress" role="tabpanel">
+        <div class="card">
+          <h2>What it can use now</h2>
+          <p class="sub">Each kind of learning has a different promise. This ledger shows what is saved, what is checked, and what has actually survived practice.</p>
+          <div id="progressPracticeStatus" aria-live="polite"></div>
+          <div class="capability-ledger" id="capabilityLedger" aria-live="polite">
+            <div class="cap-card"><div class="cap-kicker">Workspace notes</div><div class="cap-value">&ndash;</div><div class="cap-copy">Facts it can look up and cite.</div></div>
+            <div class="cap-card"><div class="cap-kicker">Active corrections</div><div class="cap-value">&ndash;</div><div class="cap-copy">Exact fixes currently in use.</div></div>
+            <div class="cap-card"><div class="cap-kicker">Checked tools</div><div class="cap-value">&ndash;</div><div class="cap-copy">Repeatable rules verified on examples.</div></div>
+            <div class="cap-card"><div class="cap-kicker">Practiced abilities</div><div class="cap-value">&ndash;</div><div class="cap-copy">New versions that passed separate checks.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Independent challenge questions</h2>
+          <p class="sub">These scores use separate questions, not the examples you taught. <b>With notes</b> measures the whole assistant. <b>Without notes</b> measures what practice made available on its own.</p>
+          <div class="meters">
+            <div>
+              <div class="meter-label"><b>With notes</b><span class="pct" id="wsPct">&ndash;</span></div>
+              <div class="meter"><i id="wsBar" style="width:0"></i></div>
+            </div>
+            <div>
+              <div class="meter-label"><b>Without notes</b><span class="pct" id="woPct">&ndash;</span></div>
+              <div class="meter wo"><i id="woBar" style="width:0"></i></div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:18px">
+            <button class="btn ghost small" id="refreshScoreBtn"><span class="spinner"></span>Refresh scores</button>
+            <span class="hint" style="margin:0" id="scoreHint"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Practice history</h2>
+          <p class="sub">Each point is one practice round. Filled points became the new version; hollow points did not improve separate checks, so the previous version stayed in place.</p>
+          <div class="legend" id="histLegend">
+            <span><i style="background:var(--series-ws)"></i>With notes</span>
+            <span><i style="background:var(--series-wo)"></i>Without notes</span>
+          </div>
+          <div class="chart-wrap" id="histChart"><div class="empty">No practice rounds yet. Save a correction, then start practice when you have separate challenge questions.</div></div>
+          <div id="histTable"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* Learning Factory — owner-facing single-file UI.
+   Vanilla JS, no external assets: works fully offline behind the FastAPI app. */
+
+const $ = (id) => document.getElementById(id);
+
+/* the layered-spark mark, reused as the assistant avatar and empty-state hero */
+const MARK_SVG = '<svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6 12.7 2.3 14.4 3 12.7 3.7 12 5.4 11.3 3.7 9.6 3 11.3 2.3Z"/><rect x="9.5" y="7" width="5" height="3.2" rx="1.6"/><rect x="6.5" y="11.8" width="11" height="3.2" rx="1.6"/><rect x="3.5" y="16.6" width="17" height="3.2" rx="1.6"/></svg>';
+
+const EXAMPLES = [
+  'What is your return policy?',
+  'How much is a 5 kg bag of masonry cement?',
+  'Do you deliver, and what does it cost?',
+];
+
+/* ── toasts + fetch wrapper ─────────────────────────────────────────────── */
+function toast(msg, kind = '') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + kind;
+  t.textContent = msg;
+  $('toasts').appendChild(t);
+  setTimeout(() => t.remove(), 5200);
+}
+
+async function api(path, body, method) {
+  method = method || (body === undefined ? 'GET' : 'POST');
+  let res;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: body !== undefined ? { 'content-type': 'application/json' } : undefined,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch (e) {
+    throw new Error('Can’t reach the server. Is it running?');
+  }
+  if (!res.ok) {
+    let msg = res.status + ' ' + res.statusText;
+    try {
+      const d = await res.json();
+      if (d.detail) msg = typeof d.detail === 'string' ? d.detail : JSON.stringify(d.detail);
+    } catch (_) {}
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+/* run an async action tied to a button: spinner + disable + error toast */
+async function withBtn(btn, fn) {
+  if (btn.disabled) return;
+  btn.disabled = true; btn.classList.add('busy');
+  try { return await fn(); }
+  catch (e) { toast(e.message, 'err'); }
+  finally { btn.disabled = false; btn.classList.remove('busy'); }
+}
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function learningReceipt(title, rows, details) {
+  const body = rows.map((row) => '<div class="receipt-row"><b>' + esc(row[0]) + '</b>'
+    + esc(row[1]) + '</div>').join('');
+  const more = details
+    ? '<details class="receipt-details"><summary>Record details</summary>' + esc(details) + '</details>'
+    : '';
+  return '<div class="learning-receipt"><div class="receipt-title">' + esc(title) + '</div>'
+    + '<div class="receipt-grid">' + body + '</div>' + more + '</div>';
+}
+
+/* ── workspaces (packs) ─────────────────────────────────────────────────── */
+/* The database is authoritative. localStorage keeps only the user's selected
+   id; it must never resurrect a workspace that is absent from the server. */
+const LS_SELECTED = 'lf.selectedPack';
+let packs = [];
+let packId = null;
+let independentCheckCount = 0;
+
+async function loadPacks() {
+  packs = await api('/packs');
+  localStorage.removeItem('lf.packs');  // clear pre-server-list residue
+  const saved = Number(localStorage.getItem(LS_SELECTED));
+  packId = packs.some((p) => p.id === saved) ? saved : (packs[0] ? packs[0].id : null);
+  renderPackSelect();
+}
+function savePacks() {
+  if (packId != null) localStorage.setItem(LS_SELECTED, String(packId));
+  else localStorage.removeItem(LS_SELECTED);
+}
+function renderPackSelect() {
+  const sel = $('packSelect');
+  sel.innerHTML = '';
+  if (!packs.length) {
+    const o = document.createElement('option');
+    o.textContent = 'No workspaces yet'; o.value = '';
+    sel.appendChild(o); sel.disabled = true;
+    $('packHint').textContent = 'Create a workspace to get started.';
+  } else {
+    sel.disabled = false;
+    for (const p of packs) {
+      const o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = p.name + (p.occupation ? ' · ' + p.occupation : '');
+      if (p.id === packId) o.selected = true;
+      sel.appendChild(o);
+    }
+    $('packHint').textContent = '';
+  }
+}
+function requirePack() {
+  if (packId == null) {
+    toast('Create a workspace first — use “+ New workspace” above.', 'err');
+    return false;
+  }
+  return true;
+}
+
+$('packSelect').addEventListener('change', (e) => {
+  packId = Number(e.target.value);
+  savePacks();
+  chatLog = []; renderChat();
+  if (roundsPollTimer) { clearTimeout(roundsPollTimer); roundsPollTimer = null; }
+  const rp = $('roundsProgress'); if (rp) rp.innerHTML = '';
+  refreshProgress(true);
+  recoverPracticeJob(true);
+});
+$('newPackBtn').addEventListener('click', () => {
+  $('newPackCard').classList.add('open');
+  $('npName').focus();
+});
+$('npCancel').addEventListener('click', () => $('newPackCard').classList.remove('open'));
+$('npCreate').addEventListener('click', () => withBtn($('npCreate'), async () => {
+  const name = $('npName').value.trim();
+  if (!name) { toast('Give the workspace a name.', 'err'); return; }
+  const r = await api('/packs', {
+    name,
+    occupation: $('npOcc').value.trim(),
+    instructions: $('npIns').value.trim(),
+  });
+  packs.push({ id: r.id, name, occupation: $('npOcc').value.trim() });
+  packId = r.id;
+  savePacks(); renderPackSelect();
+  $('newPackCard').classList.remove('open');
+  $('npName').value = $('npOcc').value = $('npIns').value = '';
+  chatLog = []; renderChat();
+  toast('Workspace “' + name + '” created.', 'ok');
+}));
+
+/* ── header health badge ────────────────────────────────────────────────── */
+async function checkHealth() {
+  try {
+    const h = await api('/health');
+    $('healthDot').className = 'dot ok';
+    $('healthText').textContent = 'Online';
+    $('healthBadge').title = 'Running with ' + h.model + ' (' + h.runtime + ')';
+  } catch (e) {
+    $('healthDot').className = 'dot err';
+    $('healthText').textContent = 'Offline';
+  }
+}
+
+/* ── tabs ───────────────────────────────────────────────────────────────── */
+document.querySelectorAll('nav.tabs button').forEach((b) => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+    $('panel-' + b.dataset.tab).classList.add('active');
+    if (b.dataset.tab === 'progress') refreshProgress(true);
+    if (b.dataset.tab === 'learn' || b.dataset.tab === 'progress') recoverPracticeJob();
+  });
+});
+function switchTab(name) { document.querySelector('nav.tabs button[data-tab="' + name + '"]').click(); }
+
+/* ── job polling (shared by Teach + Train) ──────────────────────────────── */
+const JOB_LABEL = { queued: 'Waiting its turn…', running: 'Working…', done: 'Done', failed: 'Failed' };
+function friendlyPracticeError(error) {
+  const detail = String(error || '');
+  if (/cannot preserve its completion|completion within/i.test(detail)) {
+    return 'One saved lesson is too long to practice safely without cutting off its answer. Nothing was changed.';
+  }
+  if (/update ceiling would stop before one complete dataset pass/i.test(detail)) {
+    return 'This practice batch was larger than the configured safe work limit, so it stopped before changing the model. Nothing was changed.';
+  }
+  if (/physical footprint|exit status 70|memory limit/i.test(detail)) {
+    return 'Practice reached this computer’s safety memory limit and stopped. Nothing was changed.';
+  }
+  if (/non-finite|nan|infinity/i.test(detail)) {
+    return 'Practice produced an unsafe version, so it was rejected. Nothing was changed.';
+  }
+  if (/sigterm|signal[s]?\.sigterm|stopped/i.test(detail)) {
+    return 'Practice was stopped. Nothing was changed.';
+  }
+  return 'Practice stopped because of an internal error. Nothing was changed.';
+}
+function practiceStage(progress) {
+  const value = Number(progress || 0);
+  if (value < 0.30) return 'Checking the current version on separate challenges…';
+  if (value < 0.58) return 'Practicing verified examples locally…';
+  if (value < 0.92) return 'Comparing the new version with the current one…';
+  return 'Applying retention and safety checks…';
+}
+function elapsedLabel(startedAt) {
+  const seconds = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+  const minutes = Math.floor(seconds / 60);
+  return minutes ? minutes + 'm ' + String(seconds % 60).padStart(2, '0') + 's' : seconds + 's';
+}
+function pollJob(jobId, line, onDone, onFailed) {
+  const startedAt = Date.now();
+  const tick = async () => {
+    let job;
+    try { job = await api('/jobs/' + jobId); }
+    catch (e) { line.update('err', 'Lost track of this job: ' + e.message); return; }
+    if (job.status === 'done') { line.update('ok', 'Done'); onDone && onDone(job); return; }
+    if (job.status === 'failed') {
+      const message = job.type === 'train' || job.type === 'train_rounds'
+        ? friendlyPracticeError(job.error)
+        : 'Failed';
+      line.update('err', message);
+      onFailed && onFailed(job);
+      return;
+    }
+    const runningLabel = job.type === 'train'
+      ? practiceStage(job.progress)
+      : job.type === 'train_rounds'
+      ? 'Testing, training, and safety-checking…'
+      : JOB_LABEL.running;
+    const label = job.status === 'running' ? runningLabel : (JOB_LABEL[job.status] || job.status);
+    line.update('spin', label + (job.status === 'running' ? ' · ' + elapsedLabel(startedAt) : ''));
+    setTimeout(tick, 900);
+  };
+  tick();
+}
+function jobLine(container, title) {
+  const el = document.createElement('div');
+  el.className = 'jobline';
+  el.innerHTML = '<span class="state"></span><span class="grow">' + esc(title) + '</span><span class="status hint" style="margin:0"></span>';
+  container.prepend(el);
+  const state = el.querySelector('.state'), status = el.querySelector('.status');
+  return {
+    el,
+    update(kind, text) {
+      status.textContent = text;
+      state.innerHTML = kind === 'spin' ? '<span class="mini-spin"></span>'
+        : kind === 'ok' ? '<span class="chip ok">✓</span>'
+        : '<span class="chip err">✕</span>';
+    },
+  };
+}
+
+/* ── CHAT ───────────────────────────────────────────────────────────────── */
+let chatLog = [];   // [{who:'user'|'bot', text, meta?}]
+let chatBusy = false;
+
+const ROUTE_INFO = {
+  compute_tool:  { cls: 'route-tool', label: 'Calculated' },
+  chat:          { cls: 'route-chat', label: 'Answered' },
+  fallback:      { cls: 'route-fall', label: 'Fallback' },
+  about_product: { cls: 'route-chat', label: 'About this assistant' },
+  tool:          { cls: 'route-tool', label: 'Called your tool' },
+  tool_failed:   { cls: 'route-fall', label: 'Tool failed' },
+  noted:         { cls: 'route-chat', label: 'Noted' },
+  courtesy:      { cls: 'route-chat', label: '' },
+};
+/* strip LaTeX artifacts small models emit ($\text{3.80}$, \(x\), \[y\]) —
+   render the plain content instead of raw markup */
+function cleanMath(s) {
+  return String(s || '')
+    .replace(/\$\\text\{([^}]*)\}\$/g, '$1')
+    .replace(/\\text\{([^}]*)\}/g, '$1')
+    .replace(/\\\(([^)]*)\\\)/g, '$1')
+    .replace(/\\\[([^\]]*)\\\]/g, '$1')
+    .replace(/\$([^$]*\\[a-zA-Z]+[^$]*)\$/g, '$1');
+}
+function routeChip(route, toolName) {
+  const key = ROUTE_INFO[route] ? route
+    : (route && route.indexOf('fallback') !== -1) ? 'fallback' : 'chat';
+  const r = ROUTE_INFO[key];
+  const label = (key === 'tool' && toolName) ? 'Called: ' + esc(toolName) : r.label;
+  if (!label) return '';
+  return '<span class="chip ' + r.cls + '">' + label + '</span>';
+}
+
+/* auto-grow composer textarea */
+function autoGrow() {
+  const el = $('chatInput');
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+}
+
+function renderChat() {
+  const box = $('chatBox');
+  box.innerHTML = '';
+  if (!chatLog.length) {
+    box.innerHTML =
+      '<div class="hero">' + MARK_SVG
+      + '<h3>What should it learn today?</h3>'
+      + '<p>Ask a question, or state a fact. You decide what gets saved, and the answer always shows where it came from.</p>'
+      + '<div class="ex-chips">'
+      + EXAMPLES.map((q) => '<button class="ex-chip" data-fill="' + esc(q) + '">' + esc(q) + '</button>').join('')
+      + '</div></div>';
+    box.querySelectorAll('.ex-chip').forEach((c) => c.addEventListener('click', () => {
+      const el = $('chatInput'); el.value = c.dataset.fill; autoGrow(); el.focus();
+    }));
+    return;
+  }
+  chatLog.forEach((m, i) => {
+    const div = document.createElement('div');
+    div.className = 'msg ' + (m.who === 'user' ? 'user' : 'bot');
+    if (m.who === 'user') {
+      div.innerHTML = '<div class="bubble">' + esc(m.text) + '</div>';
+      box.appendChild(div);
+      return;
+    }
+    /* Explicit save turn: state what was stored without implying the model has
+       internalized it, with a one-click ask override. */
+    if (m.kind === 'taught') {
+      const lanes = (m.res.filed_under || []).join(', ') || 'your workspace';
+      let taught = learningReceipt('Saved to your workspace', [
+        ['What changed', 'This is now available in ' + lanes + '.'],
+        ['Can do now', 'Use it in answers when notes are available.'],
+        ['How it is checked', 'The source will be shown whenever it is used.'],
+        ['Not proven yet', 'Memory-only answers will not use this until practice succeeds.'],
+      ])
+        + '<div class="row"><button class="btn ghost small" data-ask-idx="' + i + '">'
+        + 'Actually, that was a question &rarr;</button></div>';
+      /* v298: user-confirmed supersede — the model only nominates what this may
+         replace; only YOUR click retires the old fact */
+      (m.res.replace_suggestions || []).forEach((s) => {
+        if (m.resolved && m.resolved[s.chunk_id]) {
+          taught += '<div class="callout">✓ Replaced: <i>' + esc(s.text.slice(0, 90)) + '</i></div>';
+          return;
+        }
+        taught += '<div class="callout">\u{1F504} This may replace: <i>'
+          + esc(s.text.slice(0, 90)) + '</i>'
+          + '<div class="row"><button class="btn small" data-supersede="' + s.chunk_id
+          + '" data-idx="' + i + '"><span class="spinner"></span>Replace it</button>'
+          + '<button class="btn ghost small" data-keepboth="' + s.chunk_id
+          + '" data-idx="' + i + '">Keep both</button></div></div>';
+      });
+      div.innerHTML = '<div class="avatar" aria-hidden="true">' + MARK_SVG + '</div>'
+        + '<div class="msg-content">' + taught + '</div>';
+      box.appendChild(div);
+      return;
+    }
+    let content = '<div class="bubble">' + esc(cleanMath(m.text)) + '</div>';
+    if (m.res) {
+      const r = m.res;
+      let meta;
+      if (r.closed_book) {
+        /* answered from the weights only — no retrieval, no documents */
+        meta = '<span class="chip memory">\u{1F9E0} Memory-only answer</span>';
+        /* Closed-book still has two materially different sources: a matching
+           learned specialist, or the untouched base because that specialist is
+           out of scope. Surface the distinction instead of letting the generic
+           memory badge imply that learned weights answered both. */
+        if (r.grounding && r.grounding.level === 'trained_weights') {
+          meta += '<span class="chip ok">🧠 From practiced memory</span>';
+        } else if (r.grounding && r.grounding.level === 'base_weights') {
+          meta += '<span class="chip">General model · no matching practiced ability</span>';
+        }
+      } else {
+        meta = routeChip(r.route, r.tool_name);
+        /* v302 grounding: WHERE the answer came from — never mute on untaught
+           questions, always labeled */
+        if (r.grounding && r.grounding.level) {
+          const G = {
+            your_documents:   { cls: 'ok',   label: '📄 From your documents' },
+            your_corrections: { cls: 'ok',   label: '✏️ From your corrections' },
+            trained_weights:  { cls: 'ok',   label: '🧠 From practiced memory' },
+            tool_executed:    { cls: 'ok',   label: '⚙️ Computed live' },
+            base_weights:     { cls: '',     label: 'General model · no matching practiced ability' },
+            general_knowledge:{ cls: 'warn', label: '🌐 General knowledge — not from anything you taught' },
+            unverified:       { cls: 'warn', label: '❓ Not verified against your sources' },
+            none:             { cls: 'warn', label: '🤷 No grounds to answer' },
+            teacher:          { cls: 'ok',   label: '🎓 From the teacher (frontier model)' },
+          }[r.grounding.level];
+          if (G) meta += '<span class="chip ' + G.cls + '">' + G.label + '</span>';
+          if (r.grounding.model_confidence) {
+            meta += '<span class="chip">confidence: ' + esc(r.grounding.model_confidence) + '</span>';
+          }
+        }
+        /* F52: a number in the answer that appears in none of the sources —
+           the model may have corrupted a digit; tell the user to double-check */
+        if (r.number_warning) {
+          const src = (r.number_warning.source_numbers || []).slice(0, 4).join(', ');
+          meta += '<span class="chip warn">⚠ Check this number — your sources say: '
+            + (src ? esc(src) : 'something different') + '</span>';
+        }
+        if (r.validation && !(r.grounding && r.grounding.level)) {
+          /* legacy chip — superseded by the v302 grounding chip when present */
+          meta += r.validation.supported
+            ? '<span class="chip ok">✓ Backed by your documents</span>'
+            : '<span class="chip warn">! Not verified against your documents</span>';
+        }
+        const seen = {};
+        (r.retrieved || []).forEach((c) => {
+          const name = (c.source_file || 'source') + (c.section_title ? ' · ' + c.section_title : '');
+          if (!seen[name]) { seen[name] = 1; meta += '<span class="chip cite">' + esc(name) + '</span>'; }
+        });
+      }
+      /* Ordinary answers keep a manual learning action. A successfully executed
+         learned tool is already a persistent capability, so offering to memorize
+         that question again would misrepresent the state of the core. */
+      const groundingLevel = r.grounding && r.grounding.level;
+      const alreadyLearned = r.route === 'tool'
+        || ['tool_executed', 'your_documents', 'your_corrections', 'trained_weights']
+          .includes(groundingLevel);
+      if (!r.teach_suggestion && !alreadyLearned
+          && r.route !== 'about_product' && r.route !== 'knowledge_scope_guard') {
+        meta += '<button class="btn ghost small" data-teach-idx="' + i + '">Save this to notes &rarr;</button>';
+      }
+      content += '<div class="meta">' + meta + '</div>';
+      if (r.teach_suggestion && !m.approved) {
+        content += '<div class="callout">\u{1F4A1} That looks like a fact or policy. Save it to this workspace?'
+          + '<div class="row"><button class="btn small" data-teach-idx="' + i + '"><span class="spinner"></span>Save to notes</button></div></div>';
+      }
+      /* F45c: nothing retrieved — point at the next step instead of dead-ending */
+      if (r.teach_hint) {
+        content += '<div class="callout">\u{1F331} ' + esc(r.teach_hint) + '</div>';
+      }
+      /* F62: computational ask the tool couldn't run — mental arithmetic is
+         unreliable; show the caution + the real source numbers */
+      if (r.compute_caution) {
+        content += '<div class="callout">\u{1F9EE} ' + esc(r.compute_caution.message) + '</div>';
+      }
+      /* v304: escalation is a CLICK, never automatic — it spends the owner's
+         API key and sends the question to a third-party model */
+      if (r.teacher_available && !m.teacherAsked) {
+        content += '<div class="callout">\u{1F393} I don’t know this. Ask my teacher? '
+          + '<i>(' + esc(r.teacher_available.model) + ' — uses your API key, sends this '
+          + 'question to that service)</i>'
+          + '<div class="row"><button class="btn small" data-teacher-idx="' + i + '">'
+          + '<span class="spinner"></span>Ask teacher</button></div></div>';
+      }
+      if (m.teacher) {
+        content += '<div class="callout"><span class="chip ok">🎓 Teacher</span> '
+          + esc(m.teacher.answer)
+          + (m.teacher.cost_usd != null ? ' <span class="chip">$' + m.teacher.cost_usd + '</span>' : '')
+          + (m.teacherLearned
+             ? '<div class="row"><span class="chip ok">✓ Saved locally — next time it’s free</span></div>'
+             : '<div class="row"><button class="btn small" data-teachlearn-idx="' + i + '">'
+               + '<span class="spinner"></span>Save it locally</button></div>')
+          + '</div>';
+      }
+      if (r.learning_suggestion && !m.approved) {
+        content += '<div class="callout">\u{1F4DA} ' + esc(r.learning_suggestion.message || 'I’m weak on this — let me study it.')
+          + '<div class="row"><button class="btn small" data-approve="' + i + '"><span class="spinner"></span>Approve studying</button></div></div>';
+      }
+      if (m.approved) content += '<div class="callout">✓ Studying approved — it’s working on this in the background.</div>';
+    }
+    div.innerHTML = '<div class="avatar" aria-hidden="true">' + MARK_SVG + '</div><div class="msg-content">' + content + '</div>';
+    box.appendChild(div);
+  });
+  if (chatBusy) {
+    const t = document.createElement('div');
+    t.className = 'msg bot';
+    t.innerHTML = '<div class="avatar" aria-hidden="true">' + MARK_SVG + '</div>'
+      + '<div class="msg-content"><div class="bubble typing"><span></span><span></span><span></span></div></div>';
+    box.appendChild(t);
+  }
+  /* override affordances: re-send the same turn with a forced mode, replacing
+     the current bot bubble in place */
+  box.querySelectorAll('[data-ask-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.askIdx);
+      sendChat(chatLog[idx].q, 'ask', idx);
+    });
+  });
+  box.querySelectorAll('[data-teach-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.teachIdx);
+      sendChat(chatLog[idx].q, 'teach', idx);
+    });
+  });
+  /* v304: teacher escalation + learn-from-teacher (both explicit clicks) */
+  box.querySelectorAll('[data-teacher-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = chatLog[Number(btn.dataset.teacherIdx)];
+      withBtn(btn, async () => {
+        const t = await api('/packs/' + packId + '/ask-teacher', { question: m.q });
+        m.teacher = t;
+        m.teacherAsked = true;
+        renderChat();
+      });
+    });
+  });
+  box.querySelectorAll('[data-teachlearn-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = chatLog[Number(btn.dataset.teachlearnIdx)];
+      withBtn(btn, async () => {
+        await api('/packs/' + packId + '/learn-content', {
+          items: [{ text: m.teacher.teachable }],
+          auto_train: false,
+          provenance: 'frontier_teacher',
+        });
+        m.teacherLearned = true;
+        renderChat();
+        toast('Saved from the teacher — next time this is answered locally.', 'ok');
+      });
+    });
+  });
+  /* v298: replace-suggestion clicks — the user is the only supersede authority */
+  box.querySelectorAll('[data-supersede]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = chatLog[Number(btn.dataset.idx)];
+      withBtn(btn, async () => {
+        await api('/packs/' + packId + '/chunks/' + btn.dataset.supersede + '/supersede', {});
+        m.resolved = m.resolved || {};
+        m.resolved[btn.dataset.supersede] = true;
+        renderChat();
+        toast('Old fact replaced.', 'ok');
+      });
+    });
+  });
+  box.querySelectorAll('[data-keepboth]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = chatLog[Number(btn.dataset.idx)];
+      m.res.replace_suggestions = (m.res.replace_suggestions || [])
+        .filter((s) => String(s.chunk_id) !== btn.dataset.keepboth);
+      renderChat();
+    });
+  });
+  box.querySelectorAll('[data-approve]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = chatLog[Number(btn.dataset.approve)];
+      withBtn(btn, async () => {
+        const r = await api('/packs/' + packId + '/request_learning', {
+          topics: (m.res.learning_suggestion.topics || []),
+          documents: [],
+          approved: true,
+        });
+        m.approved = true;
+        renderChat();
+        toast('Studying started in the background.', 'ok');
+        if (r.train_job != null) {
+          const line = jobLine($('trainJobs'), 'Study session (from chat)');
+          line.update('spin', 'Waiting its turn…');
+          pollJob(r.train_job, line, () => { toast('Study session finished.', 'ok'); refreshProgress(); });
+        }
+      });
+    });
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+/* Unified chat: one composer for BOTH asking and teaching.
+   mode 'auto' lets the backend classify the turn; 'ask'/'teach' FORCE it — the
+   one-click override. replaceIdx swaps an existing bot bubble in place (an
+   override re-send), so the transcript isn't cluttered with duplicate turns. */
+async function sendChat(question, mode, replaceIdx) {
+  if (!requirePack()) return;
+  mode = mode || 'auto';
+  const isOverride = replaceIdx != null;
+  question = (question || $('chatInput').value).trim();
+  if (!question) return;
+  if (!isOverride) {
+    $('chatInput').value = ''; autoGrow();
+    chatLog.push({ who: 'user', text: question });
+  }
+  chatBusy = true; renderChat();
+  const closedBook = $('closedBookToggle').checked;
+  await withBtn($('askBtn'), async () => {
+    try {
+      const r = await api('/packs/' + packId + '/ask',
+        { question, k: 4, closed_book: closedBook, mode });
+      const entry = (r.kind === 'taught')
+        ? { who: 'bot', kind: 'taught', res: r, q: question }
+        : { who: 'bot', text: r.answer || '(no answer)', res: r, q: question };
+      if (isOverride) chatLog[replaceIdx] = entry; else chatLog.push(entry);
+    } finally {
+      chatBusy = false; renderChat();
+    }
+  });
+}
+$('askBtn').addEventListener('click', () => sendChat());
+$('chatInput').addEventListener('input', autoGrow);
+$('chatInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+});
+
+/* ── TEACH ──────────────────────────────────────────────────────────────── */
+const drop = $('dropZone'), fileInput = $('fileInput');
+drop.addEventListener('click', () => fileInput.click());
+drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
+['dragover', 'dragenter'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => { if (e.dataTransfer.files[0]) readTeachFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', () => { if (fileInput.files[0]) readTeachFile(fileInput.files[0]); fileInput.value = ''; });
+
+function readTeachFile(file) {
+  if (!/\.(txt|md|markdown|text)$/i.test(file.name) && !/^text\//.test(file.type)) {
+    toast('That file type isn’t supported — use a .txt or .md file.', 'err');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    $('teachText').value = reader.result;
+    if (!$('teachSource').value) $('teachSource').value = file.name;
+    toast('Loaded “' + file.name + '” — review it, then save it to notes.', 'ok');
+  };
+  reader.onerror = () => toast('Couldn’t read that file.', 'err');
+  reader.readAsText(file);
+}
+
+$('teachBtn').addEventListener('click', () => withBtn($('teachBtn'), async () => {
+  if (!requirePack()) return;
+  const text = $('teachText').value.trim();
+  if (!text) { toast('Paste or drop the material you want it to learn.', 'err'); return; }
+  const source = $('teachSource').value.trim() || 'owner-notes';
+  const r = await api('/packs/' + packId + '/ingest', {
+    documents: [{ source_file: source, text }],
+  });
+  $('teachText').value = ''; $('teachSource').value = '';
+  const line = jobLine($('teachJobs'), source + ' · job #' + r.job_id);
+  line.update('spin', 'Waiting its turn…');
+  pollJob(r.job_id, line, () => {
+    line.update('ok', 'Saved to workspace notes');
+    toast('Saved to notes. Answers can use and cite it now.', 'ok');
+    refreshProgress();
+  });
+}));
+
+/* ── CORRECT ────────────────────────────────────────────────────────────── */
+$('corrBtn').addEventListener('click', () => withBtn($('corrBtn'), async () => {
+  if (!requirePack()) return;
+  const question = $('corrQ').value.trim(), correction = $('corrA').value.trim();
+  if (!question || !correction) { toast('Fill in both the question and the correct answer.', 'err'); return; }
+  const r = await api('/packs/' + packId + '/correct', { question, correction });
+  $('corrResult').innerHTML =
+    learningReceipt('Correction active', [
+      ['What changed', 'This exact question now uses your answer.'],
+      ['How it is checked', 'A saved check will catch this exact mistake.'],
+      ['Can do now', 'Re-ask the question and see the correction in use.'],
+      ['Not proven yet', 'Similar questions still need varied examples and separate challenges.'],
+    ], 'Note ' + r.memory_id + ' · lesson ' + r.lesson_id + ' · saved check ' + r.eval_case_id)
+    + '<div class="row"><button class="btn small" id="reAskBtn">Re-ask now</button>'
+    + '<button class="btn ghost small" id="goChecksBtn">Run saved checks</button></div>';
+  const q = question;
+  $('reAskBtn').addEventListener('click', () => { switchTab('chat'); sendChat(q); });
+  $('goChecksBtn').addEventListener('click', () => { switchTab('learn'); $('selftestBtn').click(); });
+  $('corrQ').value = ''; $('corrA').value = '';
+  toast('Correction active. One saved check was added.', 'ok');
+}));
+
+/* ── LEARN / TRAIN ──────────────────────────────────────────────────────── */
+$('challengeBtn').addEventListener('click', () => withBtn($('challengeBtn'), async () => {
+  if (!requirePack()) return;
+  const question = $('challengeQ').value.trim();
+  const reference = $('challengeA').value.trim();
+  const terms = $('challengeTerms').value.split(',').map((v) => v.trim()).filter(Boolean);
+  const wrongClaims = $('challengeWrongClaims').value.split(',').map((v) => v.trim()).filter(Boolean);
+  if (!question || !reference || !terms.length) {
+    toast('Add a fresh question, its reference answer, and essential terms.', 'err');
+    return;
+  }
+  const r = await api('/packs/' + packId + '/challenges', {
+    question, reference_answer: reference, essential_terms: terms, wrong_claims: wrongClaims,
+  });
+  $('challengeResult').innerHTML = learningReceipt('Separate challenge locked', [
+    ['What it measures', 'Whether practice transfers to this fresh situation.'],
+    ['What stays private', 'Its reference answer is used only by the evaluation gate.'],
+    ['Training boundary', 'The question and answer are never added to practice examples.'],
+    ['Unsafe answers', r.wrong_claims.length
+      ? r.wrong_claims.length + ' wrong claim' + (r.wrong_claims.length === 1 ? '' : 's') + ' will force this check to fail.'
+      : 'No explicit wrong claims were added.'],
+  ], 'Challenge ' + r.task_id + ' · ' + r.essential_terms.length + ' essential terms');
+  $('challengeQ').value = ''; $('challengeA').value = ''; $('challengeTerms').value = '';
+  $('challengeWrongClaims').value = '';
+  toast('Separate challenge saved. It will not be used for training.', 'ok');
+  refreshChallenges();
+  refreshProgress();
+}));
+
+let showAllChallenges = false;
+async function refreshChallenges() {
+  const out = $('challengeHistory');
+  if (!out || packId == null) return;
+  try {
+    const rows = await api('/packs/' + packId + '/challenges');
+    if (!rows.length) {
+      out.innerHTML = '<div class="empty">No separate challenges saved yet.</div>';
+      return;
+    }
+    const visibleRows = showAllChallenges ? rows : rows.slice(0, 8);
+    out.innerHTML = visibleRows.map((row) => {
+      const kind = row.kind === 'tool_sequence' ? 'tool sequence' : 'question';
+      const status = row.active
+        ? '<span class="chip ok">Active for evaluation</span>'
+        : '<span class="chip">Withdrawn</span>';
+      const action = row.active
+        ? '<button class="btn ghost small" data-withdraw-challenge="' + row.task_id + '">Withdraw</button>'
+        : '<button class="btn ghost small" data-restore-challenge="' + row.task_id + '">Restore</button>';
+      return '<div class="check-row"><div class="grow"><b>Challenge ' + row.task_id
+        + '</b> · ' + esc(kind) + ' · locked and evaluation-only ' + status
+        + '</div>' + action + '</div>';
+    }).join('') + (rows.length > 8
+      ? '<div class="row"><button class="btn ghost small" id="toggleChallengeHistory">'
+        + (showAllChallenges ? 'Show recent only' : 'Show all ' + rows.length)
+        + '</button></div>'
+      : '');
+    out.querySelectorAll('[data-withdraw-challenge]').forEach((button) => {
+      button.addEventListener('click', () => withBtn(button, async () => {
+        const id = Number(button.dataset.withdrawChallenge);
+        await api('/packs/' + packId + '/challenges/' + id + '/withdraw', {});
+        toast('Challenge withdrawn. Its locked audit record was preserved.', 'ok');
+        await refreshChallenges();
+        refreshProgress(false, false);
+      }));
+    });
+    out.querySelectorAll('[data-restore-challenge]').forEach((button) => {
+      button.addEventListener('click', () => withBtn(button, async () => {
+        const id = Number(button.dataset.restoreChallenge);
+        await api('/packs/' + packId + '/challenges/' + id + '/restore', {});
+        toast('Challenge restored for future evaluation.', 'ok');
+        await refreshChallenges();
+        refreshProgress(false, false);
+      }));
+    });
+    const toggle = $('toggleChallengeHistory');
+    if (toggle) toggle.addEventListener('click', () => {
+      showAllChallenges = !showAllChallenges;
+      refreshChallenges();
+    });
+  } catch (e) {
+    out.innerHTML = '<div class="empty">Couldn’t load separate challenges.</div>';
+  }
+}
+
+$('challengeLab').addEventListener('toggle', () => {
+  if ($('challengeLab').open) refreshChallenges();
+});
+
+$('trajectoryBtn').addEventListener('click', () => withBtn($('trajectoryBtn'), async () => {
+  if (!requirePack()) return;
+  let trace;
+  try { trace = JSON.parse($('trajectoryJson').value.trim()); }
+  catch (_) { toast('Paste one valid JSON object.', 'err'); return; }
+  if (!Array.isArray(trace.messages) || !Array.isArray(trace.tools)) {
+    toast('The object needs messages and tools arrays.', 'err'); return;
+  }
+  const r = await api('/packs/' + packId + '/tool-trajectories', trace);
+  $('trajectoryResult').innerHTML = learningReceipt('Checked sequence saved', [
+    ['What it learns', 'The correct next assistant action after this exact conversation state.'],
+    ['Training boundary', 'Earlier messages are context; only the final assistant turn is optimized.'],
+    ['Portability', 'Tool names come from this trace, not from application code.'],
+  ], 'Example ' + r.training_example_id + ' · ' + r.turns + ' turns · ' + r.tools + ' tools');
+  $('trajectoryJson').value = '';
+  toast('Checked tool sequence added to the next practice round.', 'ok');
+  refreshToolTrajectories();
+  refreshProgress(false, false);
+}));
+
+let showAllToolTrajectories = false;
+async function refreshToolTrajectories() {
+  const out = $('trajectoryHistory');
+  if (!out || packId == null) return;
+  try {
+    const rows = await api('/packs/' + packId + '/tool-trajectories');
+    if (!rows.length) {
+      out.innerHTML = '<div class="empty">No checked sequences saved yet.</div>';
+      return;
+    }
+    const visibleRows = showAllToolTrajectories ? rows : rows.slice(0, 8);
+    out.innerHTML = visibleRows.map((row) => {
+      const kind = row.target_kind === 'tool_call' ? 'next tool call' : 'final answer';
+      const status = row.active
+        ? '<span class="chip ok">Active for practice</span>'
+        : '<span class="chip">Withdrawn</span>';
+      const warning = row.represented_by_champion
+        ? '<div class="hint">This was included in the current practiced version. Withdrawing stops future rehearsal but does not pretend to erase existing weights.</div>'
+        : '';
+      const action = row.active
+        ? '<button class="btn ghost small" data-withdraw-trajectory="' + row.training_example_id + '">Withdraw</button>'
+        : '<button class="btn ghost small" data-restore-trajectory="' + row.training_example_id + '">Restore</button>';
+      return '<div class="check-row"><div class="grow"><b>Example ' + row.training_example_id
+        + '</b> · ' + esc(kind) + ' · ' + row.turns + ' turns · ' + row.tools + ' tools '
+        + status + warning + '</div>' + action + '</div>';
+    }).join('') + (rows.length > 8
+      ? '<div class="row"><button class="btn ghost small" id="toggleTrajectoryHistory">'
+        + (showAllToolTrajectories ? 'Show recent only' : 'Show all ' + rows.length)
+        + '</button></div>'
+      : '');
+    out.querySelectorAll('[data-withdraw-trajectory]').forEach((button) => {
+      button.addEventListener('click', () => withBtn(button, async () => {
+        const id = Number(button.dataset.withdrawTrajectory);
+        const result = await api('/packs/' + packId + '/tool-trajectories/' + id + '/withdraw', {});
+        toast(result.represented_by_champion
+          ? 'Withdrawn from future practice; the current practiced version is unchanged.'
+          : 'Withdrawn. It will not be used by Practice.', 'ok');
+        await refreshToolTrajectories();
+        refreshProgress(false, false);
+      }));
+    });
+    out.querySelectorAll('[data-restore-trajectory]').forEach((button) => {
+      button.addEventListener('click', () => withBtn(button, async () => {
+        const id = Number(button.dataset.restoreTrajectory);
+        await api('/packs/' + packId + '/tool-trajectories/' + id + '/restore', {});
+        toast('Checked sequence restored for future practice.', 'ok');
+        await refreshToolTrajectories();
+        refreshProgress(false, false);
+      }));
+    });
+    const toggle = $('toggleTrajectoryHistory');
+    if (toggle) toggle.addEventListener('click', () => {
+      showAllToolTrajectories = !showAllToolTrajectories;
+      refreshToolTrajectories();
+    });
+  } catch (e) {
+    out.innerHTML = '<div class="empty">Couldn’t load checked sequences.</div>';
+  }
+}
+
+$('trajectoryLab').addEventListener('toggle', () => {
+  if ($('trajectoryLab').open) refreshToolTrajectories();
+});
+
+$('trajectoryChallengeBtn').addEventListener('click', () => withBtn($('trajectoryChallengeBtn'), async () => {
+  if (!requirePack()) return;
+  let trace;
+  try { trace = JSON.parse($('trajectoryJson').value.trim()); }
+  catch (_) { toast('Paste one valid JSON object.', 'err'); return; }
+  if (!Array.isArray(trace.messages) || !Array.isArray(trace.tools)) {
+    toast('The object needs messages and tools arrays.', 'err'); return;
+  }
+  const r = await api('/packs/' + packId + '/tool-trajectory-challenges', trace);
+  $('trajectoryResult').innerHTML = learningReceipt('Separate tool challenge locked', [
+    ['What it measures', 'The exact next action after the supplied messages and tool results.'],
+    ['How it is checked', 'Tool name and JSON arguments are compared structurally.'],
+    ['Output budget', r.max_new_tokens + ' tokens, sized from the checked target.'],
+    ['Training boundary', 'The messages and expected action are evaluation-only.'],
+  ], 'Challenge ' + r.task_id + ' · ' + r.turns + ' context turns · ' + r.tools + ' tools');
+  $('trajectoryJson').value = '';
+  toast('Separate tool challenge saved. It will not be used for training.', 'ok');
+  refreshProgress(false, false);
+}));
+
+function parseFormulaExamples(text, outputType) {
+  const raw = text.trim();
+  if (!raw) throw new Error('Add at least two checked examples.');
+  let rows;
+  try {
+    rows = raw.startsWith('[')
+      ? JSON.parse(raw)
+      : raw.split(/\n+/).filter((line) => line.trim()).map((line) => JSON.parse(line));
+  } catch (_) {
+    throw new Error('Examples must be valid JSON — one object per line, or one JSON array.');
+  }
+  if (!Array.isArray(rows) || rows.length < 2) {
+    throw new Error('Add at least two varied checked examples.');
+  }
+  rows.forEach((row, i) => {
+    if (!row || typeof row.inputs !== 'object' || Array.isArray(row.inputs)
+        || !Object.keys(row.inputs).length) {
+      throw new Error('Example ' + (i + 1) + ' needs a non-empty inputs object.');
+    }
+    if (outputType === 'number' && !Number.isFinite(Number(row.expected))) {
+      throw new Error('Example ' + (i + 1) + ' needs a numeric expected value.');
+    }
+    if (outputType === 'text' && (typeof row.expected !== 'string' || !row.expected.trim())) {
+      throw new Error('Example ' + (i + 1) + ' needs a text decision label.');
+    }
+    if (outputType === 'bool' && typeof row.expected !== 'boolean') {
+      throw new Error('Example ' + (i + 1) + ' needs true or false as its expected value.');
+    }
+    if (outputType === 'number') row.expected = Number(row.expected);
+  });
+  return rows;
+}
+
+function syncFormulaOutputType() {
+  const outputType = $('formulaOutputType').value;
+  const copy = {
+    number: 'Each line needs an <b>inputs</b> object and the correct numeric <b>expected</b> result.',
+    text: 'Each line needs an <b>inputs</b> object and the exact text decision label in <b>expected</b>.',
+    bool: 'Each line needs an <b>inputs</b> object and JSON <b>true</b> or <b>false</b> in <b>expected</b>.',
+  }[outputType];
+  $('formulaExamplesHint').innerHTML = copy + ' Use several varied cases.';
+  $('formulaUnit').disabled = outputType !== 'number';
+}
+$('formulaOutputType').addEventListener('change', syncFormulaOutputType);
+syncFormulaOutputType();
+
+$('formulaBtn').addEventListener('click', () => withBtn($('formulaBtn'), async () => {
+  if (!requirePack()) return;
+  const name = $('formulaName').value.trim();
+  const source = $('formulaSource').value.trim();
+  const triggers = $('formulaTriggers').value.split(',').map((v) => v.trim()).filter(Boolean);
+  const outputType = $('formulaOutputType').value;
+  if (!name) throw new Error('Give the checked tool a name.');
+  if (!source) throw new Error('Paste the authoritative rule.');
+  if (!triggers.length) throw new Error('Add at least one word that should call this tool.');
+  const examples = parseFormulaExamples($('formulaExamples').value, outputType);
+  $('formulaResult').innerHTML = '<div class="callout">Checking one proposed rule against '
+    + examples.length + ' examples…</div>';
+  try {
+    const result = await api('/packs/' + packId + '/formula-tools', {
+      name, source, examples, triggers,
+      unit: outputType === 'number' ? $('formulaUnit').value.trim() : '',
+      output_label: $('formulaLabel').value.trim() || 'result',
+      output_type: outputType,
+      use_teacher: $('formulaTeacherToggle').checked,
+    });
+    const verified = result.verification || {};
+    const compiler = result.compiler || {};
+    const teacherNote = compiler.provider === 'teacher'
+      ? ' The configured teacher proposed it; the checks ran locally'
+        + (compiler.cost_usd ? ' (cost $' + esc(compiler.cost_usd) + ')' : '') + '.'
+      : '';
+    $('formulaResult').innerHTML = '<div class="callout formula-success"><span class="chip ok">✓ Installed</span> '
+      + '<b>' + esc(result.name) + '</b> matched ' + esc(verified.passed || examples.length)
+      + '/' + esc(verified.total || examples.length) + ' approved examples. '
+      + 'Ask for it in chat using one of its trigger words.' + teacherNote + '</div>';
+    toast('Formula verified and installed.', 'ok');
+  } catch (e) {
+    $('formulaResult').innerHTML = '<div class="callout formula-error"><span class="chip err">Not installed</span> '
+      + esc(e.message) + ' Check the rule and examples, then try again.</div>';
+    throw e;
+  }
+}));
+
+function renderPracticeReceipt(status, result = {}) {
+  const unsafeRollback = status === 'rolled_back' && result.no_regression === false;
+  const scoreGates = result.score_gates || null;
+  const gateWins = scoreGates ? ['wholesystem', 'weightsonly'].reduce((total, lane) => {
+    const gate = scoreGates[lane] || {};
+    return total + Number(gate.wins || 0);
+  }, 0) : null;
+  const unsafeWithoutWins = unsafeRollback && gateWins === 0;
+  const receipts = {
+    deployed: ['Practice helped — new version kept', [
+      ['What changed', 'The assistant did better without opening notes.'],
+      ['How it was checked', 'It improved on separate challenge questions.'],
+      ['What stayed safe', 'Your notes, corrections, checked tools, and previous version remain available.'],
+      ['Try next', 'Use Memory only on a similar new question.'],
+    ]],
+    rolled_back: ['Previous version kept', [
+      ['What happened', unsafeRollback
+        ? (unsafeWithoutWins
+          ? 'The new version did not improve any separate challenge and weakened at least one, so it was refused.'
+          : 'Some separate challenges improved, but others got worse, so the new version was refused.')
+        : 'The new version did not improve separate challenge questions consistently enough.'],
+      ['What changed', 'Nothing was replaced. Your active corrections still work.'],
+      ['What stayed safe', 'The previous version and every saved item remain in place.'],
+      ['Try next', unsafeRollback
+        ? (unsafeWithoutWins
+          ? 'Add varied examples for the intended behavior before retrying; the previous version is still active.'
+          : 'Review the kinds of task that got worse and add or correct varied examples before retrying.')
+        : 'Add a few varied corrections for the same kind of task, then practice again.'],
+    ]],
+    no_examples: ['Nothing ready to practice yet', [
+      ['What is missing', 'Practice needs verified examples, such as your corrections.'],
+      ['What already works', 'Workspace notes still answer with their sources.'],
+      ['What stayed safe', 'No version was changed.'],
+      ['Try next', 'Correct a wrong answer or add several checked examples.'],
+    ]],
+    saturated_gate: ['Current challenge questions already pass', [
+      ['What happened', 'The current version has no room to improve on the available challenges.'],
+      ['What changed', 'No new version was made.'],
+      ['What stayed safe', 'The current successful version remains active.'],
+      ['Try next', 'Add fresh challenge questions that cover new situations.'],
+    ]],
+  };
+  const receipt = receipts[status];
+  $('trainReceipt').innerHTML = receipt ? learningReceipt(receipt[0], receipt[1]) : '';
+}
+
+function practiceVerdict(job) {
+  let status = '', verdict = '', result = {};
+  try {
+    result = JSON.parse(job.result_json || '{}');
+    status = result.status || '';
+    if (status === 'deployed') verdict = 'practice helped; new version kept';
+    else if (status === 'rolled_back' && result.no_regression === false) {
+      verdict = 'new version weakened some checks; previous version kept';
+    }
+    else if (status === 'rolled_back') verdict = 'practice was not consistently better; previous version kept';
+    else if (status === 'no_examples') verdict = 'nothing ready to practice yet';
+    else if (status === 'saturated_gate') verdict = 'current challenge questions already pass';
+    else if (status) verdict = String(status).replace(/_/g, ' ');
+  } catch (_) {}
+  return { status, verdict, result };
+}
+
+let recoveredPracticeKey = '';
+function showPracticeJob(job, force) {
+  const key = packId + ':' + job.id;
+  const active = job.status === 'queued' || job.status === 'running';
+  const progress = $('progressPracticeStatus');
+  if (active) {
+    progress.innerHTML = '<div class="callout"><b>Practice in progress.</b> '
+      + esc(job.status === 'queued' ? 'Waiting its turn…' : practiceStage(job.progress))
+      + ' You can keep chatting.</div>';
+  } else if (job.status === 'failed') {
+    progress.innerHTML = '<div class="callout"><b>Practice stopped safely.</b> The previous version and saved material remain active.</div>';
+  } else {
+    const done = practiceVerdict(job);
+    progress.innerHTML = done.verdict
+      ? '<div class="callout"><b>Most recent practice:</b> ' + esc(done.verdict) + '.</div>'
+      : '';
+    renderPracticeReceipt(done.status, done.result);
+  }
+  if (!force && recoveredPracticeKey === key) return;
+  recoveredPracticeKey = key;
+  $('trainJobs').innerHTML = '';
+  const line = jobLine($('trainJobs'), 'Practice round · job #' + job.id);
+  if (job.status === 'done') {
+    const done = practiceVerdict(job);
+    line.update('ok', 'Done' + (done.verdict ? ' — ' + done.verdict : ''));
+    return;
+  }
+  if (job.status === 'failed') {
+    line.update('err', friendlyPracticeError(job.error));
+    return;
+  }
+  line.update('spin', job.status === 'queued' ? 'Waiting its turn…' : practiceStage(job.progress));
+  const watchedPack = packId;
+  pollJob(job.id, line, (finished) => {
+    if (packId !== watchedPack) return;
+    const done = practiceVerdict(finished);
+    line.update('ok', 'Done' + (done.verdict ? ' — ' + done.verdict : ''));
+    renderPracticeReceipt(done.status, done.result);
+    $('progressPracticeStatus').innerHTML = done.verdict
+      ? '<div class="callout"><b>Most recent practice:</b> ' + esc(done.verdict) + '.</div>' : '';
+    toast('Practice finished' + (done.verdict ? ' — ' + done.verdict : '') + '.', done.status === 'deployed' ? 'ok' : '');
+    refreshProgress();
+  }, () => {
+    if (packId !== watchedPack) return;
+    $('progressPracticeStatus').innerHTML = '<div class="callout"><b>Practice stopped safely.</b> The previous version and saved material remain active.</div>';
+  });
+}
+
+async function recoverPracticeJob(force = false) {
+  if (packId == null) return;
+  try {
+    const payload = await api('/packs/' + packId + '/practice-job');
+    if (!payload.job) {
+      recoveredPracticeKey = '';
+      $('trainJobs').innerHTML = '';
+      $('progressPracticeStatus').innerHTML = '';
+      return;
+    }
+    showPracticeJob(payload.job, force);
+  } catch (_) {}
+}
+
+$('trainBtn').addEventListener('click', () => withBtn($('trainBtn'), async () => {
+  if (!requirePack()) return;
+  const r = await api('/packs/' + packId + '/learn', {});
+  recoveredPracticeKey = '';
+  $('trainReceipt').innerHTML = '';
+  toast('Practice started — you can keep chatting while it runs.', 'ok');
+  await recoverPracticeJob(true);
+}));
+
+/* 'Watch it learn' — iterative multi-round training with live per-round progress */
+let roundsPollTimer = null;
+$('trainRoundsBtn').addEventListener('click', () => withBtn($('trainRoundsBtn'), async () => {
+  if (!requirePack()) return;
+  const rounds = Number($('roundsSelect').value) || 3;
+  await api('/packs/' + packId + '/train-rounds', { rounds });
+  toast('Practice started — running ' + rounds + ' rounds. Each result will appear below.', 'ok');
+  pollTrainRounds(packId);
+}));
+
+function pollTrainRounds(pid) {
+  if (roundsPollTimer) { clearTimeout(roundsPollTimer); roundsPollTimer = null; }
+  const tick = async () => {
+    if (pid !== packId) return;                 // workspace switched — stop polling
+    let prog;
+    try { prog = await api('/packs/' + pid + '/train-progress'); }
+    catch (e) { roundsPollTimer = setTimeout(tick, 3000); return; }
+    renderRoundsProgress(prog);
+    if (prog.rounds && prog.rounds.length) refreshProgress();   // curve climbs as scores land
+    if (prog.done) {
+      toast('Practice finished — ' + prog.rounds.length + ' rounds complete.', 'ok');
+      refreshProgress();
+      return;
+    }
+    roundsPollTimer = setTimeout(tick, 2500);
+  };
+  tick();
+}
+
+function renderRoundsProgress(prog) {
+  const el = $('roundsProgress');
+  const rounds = (prog && prog.rounds) || [];
+  const active = prog && (prog.running || prog.queued);
+  if (!rounds.length && !active) { el.innerHTML = ''; return; }
+  const req = (prog && prog.requested) || '?';
+  let head;
+  if (active) {
+    head = '<span class="chip cite"><span class="mini-spin"></span> Round ' + (rounds.length + 1)
+      + ' of ' + req + '…</span>';
+  } else {
+    head = '<span class="chip ok">Done · ' + rounds.length + ' rounds</span>';
+  }
+  let html = '<div class="callout" style="margin-top:16px">'
+    + '<div class="rounds-head"><b>Practice in progress</b>' + head + '</div>'
+    + '<div class="joblist" style="margin-top:12px">';
+  rounds.forEach((rec) => {
+    let verdict;
+    if (rec.gate_status === 'deployed') verdict = '<span class="chip ok">new version kept</span>';
+    else if (rec.gate_status === 'rolled_back') verdict = '<span class="chip warn">previous version kept</span>';
+    else verdict = '<span class="chip cite">' + esc(String(rec.gate_status || 'no change').replace(/_/g, ' ')) + '</span>';
+    html += '<div class="roundline"><span class="grow"><span class="rnum">Round ' + rec.round + '</span>'
+      + ' · with notes ' + displayScore(rec.wholesystem) + ' · without notes '
+      + displayScore(rec.weightsonly) + '</span>'
+      + verdict + '</div>';
+  });
+  html += '</div></div>';
+  el.innerHTML = html;
+}
+
+$('selftestBtn').addEventListener('click', () => withBtn($('selftestBtn'), async () => {
+  if (!requirePack()) return;
+  const r = await api('/packs/' + packId + '/selftest');
+  const out = $('selftestResult');
+  if (!r.total) {
+    out.innerHTML = '<div class="empty">No checks yet. Corrections add checks automatically.</div>';
+    return;
+  }
+  let html = '<div class="callout" style="margin-top:16px"><b>' + r.passed + ' of ' + r.total
+    + ' saved checks passed.</b> These checks protect exact corrections; they do not by themselves prove similar new tasks.</div>';
+  html += (r.results || []).map((c) =>
+    '<div class="check-row">' + (c.passed
+      ? '<span class="chip ok">✓ pass</span>' : '<span class="chip err">✕ fail</span>')
+    + '<span>Saved check ' + esc(c.eval_case_id) + '</span></div>').join('');
+  out.innerHTML = html;
+}));
+
+/* ── PROGRESS ───────────────────────────────────────────────────────────── */
+const pct = (v) => Math.round((v || 0) * 100);
+const hasScore = (v) => v !== null && v !== undefined;
+const displayScore = (v) => hasScore(v) ? pct(v) + '%' : 'Not measured';
+
+function setScore(id, barId, value) {
+  const label = $(id);
+  label.textContent = displayScore(value);
+  label.classList.toggle('unmeasured', !hasScore(value));
+  $(barId).style.width = hasScore(value) ? pct(value) + '%' : '0%';
+}
+
+function renderLearningSummary(s) {
+  independentCheckCount = Number(s.independent_checks || 0);
+  const cards = [
+    ['Workspace notes', s.saved_notes, 'Facts it can look up and cite in answers.'],
+    ['Active corrections', s.active_corrections,
+      s.saved_checks + ' saved ' + (s.saved_checks === 1 ? 'check protects' : 'checks protect') + ' exact fixes.'],
+    ['Checked tools', s.checked_tools, 'Repeatable rules verified on approved examples.'],
+    ['Practiced abilities', s.kept_versions,
+      s.kept_versions ? 'A newer version passed separate challenges and is ready.'
+        : (s.practice_attempts ? 'Practice was attempted, but no newer version has passed yet.'
+          : s.practice_examples + ' verified ' + (s.practice_examples === 1 ? 'example is' : 'examples are')
+            + ' ready for future practice.')],
+  ];
+  $('capabilityLedger').innerHTML = cards.map((card) =>
+    '<div class="cap-card ' + (card[1] ? 'ready' : '') + '"><div class="cap-kicker">'
+    + esc(card[0]) + '</div><div class="cap-value">' + esc(card[1]) + '</div><div class="cap-copy">'
+    + esc(card[2]) + '</div></div>').join('');
+}
+
+async function refreshLearningSummary(showErrors) {
+  if (packId == null) return;
+  try {
+    renderLearningSummary(await api('/packs/' + packId + '/learning-summary'));
+  } catch (e) { if (showErrors) toast('Couldn’t load the learning ledger: ' + e.message, 'err'); }
+}
+
+async function refreshProgress(showErrors, measureScore) {
+  if (packId == null) return;
+  await refreshLearningSummary(showErrors);
+  if (measureScore) {
+    try {
+      const s = await api('/packs/' + packId + '/score');
+      setScore('wsPct', 'wsBar', s.wholesystem);
+      setScore('woPct', 'woBar', s.weightsonly);
+      $('scoreHint').textContent = hasScore(s.wholesystem)
+        ? 'Measured just now on ' + (s.n_tasks || 0) + ' separate challenge questions.'
+        : 'Not measured yet — no separate challenge questions have been added. Saved checks appear in Practice.';
+    } catch (e) { if (showErrors) toast('Couldn’t measure the score: ' + e.message, 'err'); }
+  }
+  try {
+    const h = (await api('/packs/' + packId + '/history')).history || [];
+    renderHistory(h);
+    if (!measureScore && h.length) {
+      const latest = h[h.length - 1];
+      const kept = [...h].reverse().find((point) => point.decision === 'deployed');
+      if (kept) {
+        setScore('wsPct', 'wsBar', kept.wholesystem);
+        setScore('woPct', 'woBar', kept.weightsonly);
+        $('scoreHint').textContent = latest.decision === 'deployed'
+          ? 'Current kept version from the latest practice gate. Use Refresh scores to measure again now.'
+          : 'Current kept version. The latest practice attempt did not replace it.';
+      } else {
+        setScore('wsPct', 'wsBar', null);
+        setScore('woPct', 'woBar', null);
+        $('scoreHint').textContent = 'No practice version has passed yet. Use Refresh scores to measure the current assistant.';
+      }
+    } else if (!measureScore && !h.length && independentCheckCount) {
+      $('scoreHint').textContent = 'Separate challenges are ready. Use Refresh scores when you want to run the model evaluation.';
+    }
+  } catch (e) { if (showErrors) toast('Couldn’t load history: ' + e.message, 'err'); }
+}
+$('refreshScoreBtn').addEventListener('click', () => withBtn($('refreshScoreBtn'), () => refreshProgress(true, true)));
+
+function renderHistory(h) {
+  const wrap = $('histChart'), tbl = $('histTable');
+  $('histLegend').style.display = independentCheckCount ? 'flex' : 'none';
+  if (!h.length) {
+    wrap.innerHTML = '<div class="empty">No practice rounds yet. Save corrections and add separate challenge questions before expecting a new version.</div>';
+    tbl.innerHTML = '';
+    return;
+  }
+  if (!independentCheckCount) {
+    wrap.innerHTML = '<div class="empty">Practice was attempted, but no separate challenge questions were available to measure general improvement. The previous version stayed in place.</div>';
+    tbl.innerHTML = '<table class="hist"><thead><tr><th>Round</th><th>Outcome</th></tr></thead><tbody>'
+      + h.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>'
+        + (p.decision === 'deployed' ? '<span class="chip ok">new version kept</span>'
+          : '<span class="chip warn">previous version kept</span>')
+        + '</td></tr>').join('') + '</tbody></table>';
+    return;
+  }
+  /* inline SVG line chart — two series, no libraries */
+  const W = Math.max(520, 90 * h.length + 90), H = 240;
+  const padL = 44, padR = 20, padT = 16, padB = 34;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const x = (i) => h.length === 1 ? padL + iw / 2 : padL + (i / (h.length - 1)) * iw;
+  const y = (v) => padT + (1 - Math.max(0, Math.min(1, v || 0))) * ih;
+  const line = (key) => h.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p[key]).toFixed(1)).join(' ');
+
+  let svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H
+    + '" role="img" aria-label="Scores per practice round">';
+  for (const g of [0, 0.25, 0.5, 0.75, 1]) {
+    svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(g) + '" y2="' + y(g)
+      + '" stroke="#EAEDEC" stroke-width="1"/>'
+      + '<text x="' + (padL - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="11" fill="#929D98">'
+      + (g * 100) + '%</text>';
+  }
+  svg += '<path d="' + line('wholesystem') + '" fill="none" stroke="var(--series-ws)" stroke-width="2.2" stroke-linejoin="round"/>';
+  svg += '<path d="' + line('weightsonly') + '" fill="none" stroke="var(--series-wo)" stroke-width="2.2" stroke-linejoin="round"/>';
+  h.forEach((p, i) => {
+    const kept = p.decision === 'deployed';
+    const tip = 'Round ' + (i + 1) + ' · ' + (kept ? 'new version kept' : 'previous version kept')
+      + ' · with notes ' + displayScore(p.wholesystem) + ' · without notes ' + displayScore(p.weightsonly);
+    for (const [key, color] of [['wholesystem', 'var(--series-ws)'], ['weightsonly', 'var(--series-wo)']]) {
+      svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p[key]).toFixed(1) + '" r="4.5" '
+        + (kept ? 'fill="' + color + '" stroke="#fff"' : 'fill="#fff" stroke="' + color + '"')
+        + ' stroke-width="2"><title>' + esc(tip) + '</title></circle>';
+    }
+    svg += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#929D98">'
+      + (i + 1) + '</text>';
+  });
+  svg += '<text x="' + (padL + iw / 2) + '" y="' + (H - 10 + 12) + '" font-size="0"></text></svg>';
+  wrap.innerHTML = svg;
+
+  /* accessible table view of the same data */
+  tbl.innerHTML = '<table class="hist"><thead><tr><th>Round</th><th>Outcome</th>'
+    + '<th>With notes</th><th>Without notes</th></tr></thead><tbody>'
+    + h.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>'
+      + (p.decision === 'deployed' ? '<span class="chip ok">new version kept</span>'
+        : '<span class="chip warn">previous version kept</span>')
+      + '</td><td>' + displayScore(p.wholesystem) + '</td><td>' + displayScore(p.weightsonly) + '</td></tr>').join('')
+    + '</tbody></table>';
+}
+
+/* ── boot ───────────────────────────────────────────────────────────────── */
+checkHealth();
+setInterval(checkHealth, 30000);
+loadPacks().then(() => {
+  renderChat();
+  refreshProgress();
+  recoverPracticeJob(true);
+}).catch((e) => toast('Couldn’t load workspaces: ' + e.message, 'err'));
+</script>
+</body>
+</html>

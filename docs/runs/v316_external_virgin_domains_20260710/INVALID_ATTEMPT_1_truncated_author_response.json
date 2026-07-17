@@ -1,0 +1,29 @@
+{
+  "model_requested": "anthropic/claude-sonnet-5",
+  "model_returned": "anthropic/claude-sonnet-5-20260630",
+  "content": "{\"domains\": [{\"id\": \"vorthane_kiln_watch\", \"title\": \"Vorthane Kiln Watch\", \"kind\": \"classification\", \"source\": \"Vorthane Kiln Watch is a private ceramics-safety protocol used to flag stoneware batches before high-fire cycles. Every batch entering the watch log is described by five readings: clay_moisture (percent water remaining in the clay body), chamber_temp (target firing temperature in degrees), glaze_thickness (coat depth in millimeters), vent_open (whether the kiln's top vent is open during ramp-up), and soak_minutes (planned hold time at peak temperature, logged for scheduling only and not used in verdicts). A batch is marked CRACKRISK when either of two danger patterns appears. The first pattern is high residual moisture combined with an aggressive firing target: clay_moisture above 10 percent together with chamber_temp above 950 degrees traps steam and shatters the ware. The second pattern is a heavy glaze applied without ventilation: glaze_thickness above 3.0 millimeters while vent_open is false prevents off-gassing and blisters the surface. If neither pattern is present, the batch is marked FIRETIGHT and cleared for firing. soak_minutes is recorded for kiln scheduling and never changes the verdict. Watch officers must record all five readings on every ticket regardless of the eventual verdict. Report the verdict using the fixed phrase 'VERDICT: <LABEL>' with no additional commentary.\", \"fields\": [{\"name\": \"clay_moisture\", \"type\": \"float\", \"min\": 2.0, \"max\": 18.0, \"decimals\": 1}, {\"name\": \"chamber_temp\", \"type\": \"int\", \"min\": 400, \"max\": 1300}, {\"name\": \"glaze_thickness\", \"type\": \"float\", \"min\": 0.2, \"max\": 4.0, \"decimals\": 1}, {\"name\": \"vent_open\", \"type\": \"bool\"}, {\"name\": \"soak_minutes\", \"type\": \"int\", \"min\": 5, \"max\": 90}], \"train_templates\": [\"Vorthane Kiln Watch logs a load: clay_moisture {clay_moisture}%, chamber_temp {chamber_temp}, glaze_thickness {glaze_thickness}mm, vent_open {vent_open}, soak_minutes {soak_minutes}. Provide the watch verdict.\", \"During a Vorthane Kiln Watch inspection, the kiln operator records clay_moisture={clay_moisture}%, chamber_temp={chamber_temp}, glaze_thickness={glaze_thickness}mm, vent_open={vent_open}, and soak_minutes={soak_minutes}. What is the verdict?\", \"Vorthane Kiln Watch case file: a batch entering the chamber has clay_moisture of {clay_moisture} percent, is fired to chamber_temp {chamber_temp}, carries glaze_thickness {glaze_thickness} millimeters, vent_open is {vent_open}, soak_minutes set at {soak_minutes}. Determine the outcome.\", \"For the Vorthane Kiln Watch report, note the following batch: {clay_moisture}% moisture, {chamber_temp} chamber temperature, {glaze_thickness}mm glaze coat, vent status {vent_open}, and a {soak_minutes}-minute soak. Assign the verdict.\", \"A technician submits a Vorthane Kiln Watch ticket where clay_moisture reads {clay_moisture}, chamber_temp reads {chamber_temp}, glaze_thickness reads {glaze_thickness}, vent_open reads {vent_open}, and soak_minutes reads {soak_minutes}. Issue the verdict.\", \"Vorthane Kiln Watch daily sheet: moisture {clay_moisture}%, temp {chamber_temp}, glaze {glaze_thickness}mm, vent {vent_open}, soak {soak_minutes} min. What verdict applies?\"], \"labels\": [\"CRACKRISK\", \"FIRETIGHT\"], \"oracle\": {\"op\": \"if\", \"args\": [{\"op\": \"or\", \"args\": [{\"op\": \"and\", \"args\": [{\"op\": \"gt\", \"args\": [{\"field\": \"clay_moisture\"}, 10]}, {\"op\": \"gt\", \"args\": [{\"field\": \"chamber_temp\"}, 950]}]}, {\"op\": \"and\", \"args\": [{\"op\": \"gt\", \"args\": [{\"field\": \"glaze_thickness\"}, 3.0]}, {\"op\": \"not\", \"args\": [{\"field\": \"vent_open\"}]}]}]}, \"CRACKRISK\", \"FIRETIGHT\"]}, \"answer_format\": \"VERDICT: <LABEL>\"}, {\"id\": \"fennrick_cordage_tension\", \"title\": \"Fennrick Cordage Tension\", \"kind\": \"numeric\", \"source\": \"Fennrick Cordage Tension is a private rigging-desk method for rating handmade cordage before it is trusted with a load. Each sample is logged with rope_diameter (millimeters), strand_count (number of twisted strands), wet_flag (true if the rope is currently wet), load_angle (the angle in degrees at which the load will pull against the anchor), and anchor_age (years since the anchor point was last serviced). The rating begins with a base figure equal to rope_diameter multiplied by strand_count. This base is then scaled by an angle factor: if load_angle exceeds 45 degrees the base is scaled by 0.28, otherwise it is scaled by 0.35. The angle-scaled figure is then scaled again by a wetness factor: wet_flag true applies a 0.9 multiplier, while a dry rope keeps the figure unchanged (multiplier 1.0). Finally, an age penalty equal to anchor_age multiplied by 0.15 is subtracted from the scaled figure. The result is rounded to two decimal places and reported in kilonewtons (kN).",
+  "usage": {
+    "prompt_tokens": 1296,
+    "completion_tokens": 12000,
+    "total_tokens": 13296,
+    "cost": 0.12136608,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.122592,
+      "upstream_inference_prompt_cost": 0.002592,
+      "upstream_inference_completions_cost": 0.12
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "latency_s": 100.43
+}

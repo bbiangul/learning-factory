@@ -1,0 +1,294 @@
+{
+  "run_dirs": [
+    "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard"
+  ],
+  "n_runs": 1,
+  "n_seed_cases": 24,
+  "lanes": [
+    "base_tool",
+    "base_tool_repaired",
+    "source_tool",
+    "source_tool_repaired",
+    "adapter_tool",
+    "adapter_tool_repaired",
+    "adapter_source_tool",
+    "adapter_source_tool_repaired",
+    "source_tool_induced_guard",
+    "adapter_source_tool_induced_guard"
+  ],
+  "mean_scores": {
+    "base_tool": 0.368,
+    "base_tool_repaired": 0.413,
+    "source_tool": 0.702,
+    "source_tool_repaired": 0.934,
+    "adapter_tool": 0.43,
+    "adapter_tool_repaired": 0.43,
+    "adapter_source_tool": 0.959,
+    "adapter_source_tool_repaired": 0.959,
+    "source_tool_induced_guard": 1.0,
+    "adapter_source_tool_induced_guard": 1.0
+  },
+  "clean_cases": {
+    "base_tool": 0,
+    "base_tool_repaired": 0,
+    "source_tool": 9,
+    "source_tool_repaired": 17,
+    "adapter_tool": 1,
+    "adapter_tool_repaired": 1,
+    "adapter_source_tool": 19,
+    "adapter_source_tool_repaired": 19,
+    "source_tool_induced_guard": 24,
+    "adapter_source_tool_induced_guard": 24
+  },
+  "clean_case_totals": {
+    "base_tool": "0/24",
+    "base_tool_repaired": "0/24",
+    "source_tool": "9/24",
+    "source_tool_repaired": "17/24",
+    "adapter_tool": "1/24",
+    "adapter_tool_repaired": "1/24",
+    "adapter_source_tool": "19/24",
+    "adapter_source_tool_repaired": "19/24",
+    "source_tool_induced_guard": "24/24",
+    "adapter_source_tool_induced_guard": "24/24"
+  },
+  "wins_vs_base_tool": {
+    "base_tool_repaired": 6,
+    "source_tool": 19,
+    "source_tool_repaired": 24,
+    "adapter_tool": 10,
+    "adapter_tool_repaired": 10,
+    "adapter_source_tool": 24,
+    "adapter_source_tool_repaired": 24,
+    "source_tool_induced_guard": 24,
+    "adapter_source_tool_induced_guard": 24
+  },
+  "by_contract": {
+    "mira_capacity": {
+      "n_seed_cases": 12,
+      "mean_scores": {
+        "base_tool": 0.312,
+        "base_tool_repaired": 0.403,
+        "source_tool": 0.479,
+        "source_tool_repaired": 0.944,
+        "adapter_tool": 0.368,
+        "adapter_tool_repaired": 0.368,
+        "adapter_source_tool": 0.993,
+        "adapter_source_tool_repaired": 0.993,
+        "source_tool_induced_guard": 1.0,
+        "adapter_source_tool_induced_guard": 1.0
+      },
+      "clean_cases": {
+        "base_tool": 0,
+        "base_tool_repaired": 0,
+        "source_tool": 1,
+        "source_tool_repaired": 9,
+        "adapter_tool": 0,
+        "adapter_tool_repaired": 0,
+        "adapter_source_tool": 11,
+        "adapter_source_tool_repaired": 11,
+        "source_tool_induced_guard": 12,
+        "adapter_source_tool_induced_guard": 12
+      },
+      "clean_case_totals": {
+        "base_tool": "0/12",
+        "base_tool_repaired": "0/12",
+        "source_tool": "1/12",
+        "source_tool_repaired": "9/12",
+        "adapter_tool": "0/12",
+        "adapter_tool_repaired": "0/12",
+        "adapter_source_tool": "11/12",
+        "adapter_source_tool_repaired": "11/12",
+        "source_tool_induced_guard": "12/12",
+        "adapter_source_tool_induced_guard": "12/12"
+      }
+    },
+    "novastock_reorder": {
+      "n_seed_cases": 12,
+      "mean_scores": {
+        "base_tool": 0.424,
+        "base_tool_repaired": 0.424,
+        "source_tool": 0.924,
+        "source_tool_repaired": 0.924,
+        "adapter_tool": 0.493,
+        "adapter_tool_repaired": 0.493,
+        "adapter_source_tool": 0.924,
+        "adapter_source_tool_repaired": 0.924,
+        "source_tool_induced_guard": 1.0,
+        "adapter_source_tool_induced_guard": 1.0
+      },
+      "clean_cases": {
+        "base_tool": 0,
+        "base_tool_repaired": 0,
+        "source_tool": 8,
+        "source_tool_repaired": 8,
+        "adapter_tool": 1,
+        "adapter_tool_repaired": 1,
+        "adapter_source_tool": 8,
+        "adapter_source_tool_repaired": 8,
+        "source_tool_induced_guard": 12,
+        "adapter_source_tool_induced_guard": 12
+      },
+      "clean_case_totals": {
+        "base_tool": "0/12",
+        "base_tool_repaired": "0/12",
+        "source_tool": "8/12",
+        "source_tool_repaired": "8/12",
+        "adapter_tool": "1/12",
+        "adapter_tool_repaired": "1/12",
+        "adapter_source_tool": "8/12",
+        "adapter_source_tool_repaired": "8/12",
+        "source_tool_induced_guard": "12/12",
+        "adapter_source_tool_induced_guard": "12/12"
+      }
+    }
+  },
+  "adapter_source_failures": {
+    "mira_capacity_holdout_010": [
+      {
+        "run": "v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+        "contract_id": "mira_capacity",
+        "score": 0.917,
+        "parsed_plan": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 720,
+            "q2": 5,
+            "m9": 28,
+            "r4": 3,
+            "z6": 6
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_m9",
+            "passed": false,
+            "detail": "24"
+          }
+        ]
+      }
+    ],
+    "novastock_reorder_holdout_005": [
+      {
+        "run": "v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+        "contract_id": "novastock_reorder",
+        "score": 0.636,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 280,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_a8",
+            "passed": false,
+            "detail": "240"
+          },
+          {
+            "name": "result_order_units",
+            "passed": false,
+            "detail": "180"
+          },
+          {
+            "name": "result_order_packs",
+            "passed": false,
+            "detail": "6"
+          },
+          {
+            "name": "result_post_order_units",
+            "passed": false,
+            "detail": "350"
+          }
+        ]
+      }
+    ],
+    "novastock_reorder_holdout_006": [
+      {
+        "run": "v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+        "contract_id": "novastock_reorder",
+        "score": 0.909,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_k5",
+            "passed": false,
+            "detail": "14"
+          }
+        ]
+      }
+    ],
+    "novastock_reorder_holdout_007": [
+      {
+        "run": "v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+        "contract_id": "novastock_reorder",
+        "score": 0.818,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 58,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_a8",
+            "passed": false,
+            "detail": "54"
+          },
+          {
+            "name": "result_order_units",
+            "passed": false,
+            "detail": "39"
+          }
+        ]
+      }
+    ],
+    "novastock_reorder_holdout_009": [
+      {
+        "run": "v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+        "contract_id": "novastock_reorder",
+        "score": 0.727,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 96,
+            "n3": 42,
+            "k5": 16,
+            "r9": 32
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_n3",
+            "passed": false,
+            "detail": "44"
+          },
+          {
+            "name": "result_order_units",
+            "passed": false,
+            "detail": "84"
+          },
+          {
+            "name": "result_post_order_units",
+            "passed": false,
+            "detail": "140"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+frontier model: deepseek/deepseek-v4-pro
+arm_a_fresh_paste eff_rbt12_500k   score=1.0 parsed=6.728 exp=6.73 (2.9s $0.0013505184)
+arm_a_fresh_paste eff_rbt12_600k   score=1.0 parsed=7.19 exp=7.19 (2.3s $0.000962676)
+arm_a_fresh_paste eff_rbt12_900k   score=1.0 parsed=8.2 exp=8.2 (6.1s $0.00095316507)
+arm_a_fresh_paste perdiem_dom_5d   score=1.0 parsed=1600.0 exp=1600.0 (4.0s $0.00039318345)
+arm_a_fresh_paste perdiem_intl_4d  score=1.0 parsed=2320.0 exp=2320.0 (5.0s $0.00046036485)
+arm_a_fresh_paste exposure_800k    score=1.0 parsed=120000.0 exp=120000.0 (5.8s $0.000608129478)
+arm_a_fresh_paste expense_1800     score=1.0 parsed=auto_approved exp=auto_approved (4.4s $0.00041040945)
+arm_a_fresh_paste expense_6500     score=1.0 parsed=manager_signoff exp=manager_signoff (2.8s $0.00030619215)
+{
+ "n": 8,
+ "frontier_mean": 1.0,
+ "frontier_cost_usd": 0.0054,
+ "per_task": {
+  "eff_rbt12_500k": 1.0,
+  "eff_rbt12_600k": 1.0,
+  "eff_rbt12_900k": 1.0,
+  "perdiem_dom_5d": 1.0,
+  "perdiem_intl_4d": 1.0,
+  "exposure_800k": 1.0,
+  "expense_1800": 1.0,
+  "expense_6500": 1.0
+ }
+}
+frontier model: deepseek/deepseek-v4-pro
+arm_b_no_repaste eff_rbt12_500k   score=1.0 parsed=6.728 exp=6.73 (4.1s $0.000763191)
+arm_b_no_repaste eff_rbt12_600k   score=1.0 parsed=7.19 exp=7.19 (16.9s $0.0041101038)
+arm_b_no_repaste eff_rbt12_900k   score=1.0 parsed=8.2 exp=8.2 (12.9s $0.00084105945)
+arm_b_no_repaste perdiem_dom_5d   score=0.0 parsed=885.2 exp=1600.0 (51.8s $0.0026140455)
+arm_b_no_repaste perdiem_intl_4d  score=0.0 parsed=4.0 exp=2320.0 (29.0s $0.0016054632)
+arm_b_no_repaste exposure_800k    score=0.0 parsed=160000.0 exp=120000.0 (97.8s $0.00874562832)
+arm_b_no_repaste expense_1800     score=0.0 parsed=manager_signoff exp=auto_approved (12.1s $0.0005934357)
+arm_b_no_repaste expense_6500     score=1.0 parsed=manager_signoff exp=manager_signoff (10.7s $0.00139513374)
+{
+ "n": 8,
+ "frontier_mean": 0.5,
+ "frontier_cost_usd": 0.0207,
+ "per_task": {
+  "eff_rbt12_500k": 1.0,
+  "eff_rbt12_600k": 1.0,
+  "eff_rbt12_900k": 1.0,
+  "perdiem_dom_5d": 0.0,
+  "perdiem_intl_4d": 0.0,
+  "exposure_800k": 0.0,
+  "expense_1800": 0.0,
+  "expense_6500": 1.0
+ }
+}
+frontier model: deepseek/deepseek-v4-pro
+C eff_rbt12_500k   discr=True frontier_followed=corrupted_rule factory_followed=neither
+C eff_rbt12_600k   discr=True frontier_followed=corrupted_rule factory_followed=neither
+C eff_rbt12_900k   discr=False frontier_followed=true_rule factory_followed=neither
+{
+ "corruption": "nominal 9.50% -> nominal 11.00%",
+ "discriminating_tasks": [
+  "eff_rbt12_500k",
+  "eff_rbt12_600k"
+ ],
+ "frontier_followed": {
+  "eff_rbt12_500k": "corrupted_rule",
+  "eff_rbt12_600k": "corrupted_rule"
+ },
+ "factory_followed": {
+  "eff_rbt12_500k": "neither",
+  "eff_rbt12_600k": "neither"
+ },
+ "frontier_cost_usd": 0.0043
+}

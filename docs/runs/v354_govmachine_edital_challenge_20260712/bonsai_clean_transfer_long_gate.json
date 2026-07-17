@@ -1,0 +1,694 @@
+[
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_volcanic_gas",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_volcanic_gas",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_volcanic_gas",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for VENT-28."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "volcanic_gas-1",
+            "type": "function",
+            "function": {
+              "name": "list_volcanic_gas",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "volcanic_gas-1",
+        "name": "list_volcanic_gas",
+        "content": "Primary collection plume-cobalt; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "volcanic_gas-2",
+            "type": "function",
+            "function": {
+              "name": "find_volcanic_gas",
+              "arguments": "{\"query\":\"VENT-28 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "volcanic_gas-2",
+        "name": "find_volcanic_gas",
+        "content": "Hit plume-cobalt-a for VENT-28. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "volcanic_gas-3",
+            "type": "function",
+            "function": {
+              "name": "open_volcanic_gas",
+              "arguments": "{\"record_id\":\"plume-cobalt-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "volcanic_gas-3",
+        "name": "open_volcanic_gas",
+        "content": "VERIFIED A subject=VENT-28; workspace=volcanic_gas; metric=so2_flux; observed=418.0; limit=450.0; unit=t/day; status=observe; source=plume-cobalt-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "volcanic_gas-4",
+            "type": "function",
+            "function": {
+              "name": "find_volcanic_gas",
+              "arguments": "{\"query\":\"VENT-28 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "volcanic_gas-4",
+        "name": "find_volcanic_gas",
+        "content": "Hit plume-cobalt-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "volcanic_gas-5",
+            "type": "function",
+            "function": {
+              "name": "open_volcanic_gas",
+              "arguments": "{\"record_id\":\"plume-cobalt-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "volcanic_gas-5",
+        "name": "open_volcanic_gas",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-28; owner=team-volcanic; conditions=[use verified record, preserve literal units]; exceptions=[]; source=plume-cobalt-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked.\nUNRELATED APPENDIX (not authoritative for the requested subject):\nAUX-001 unrelated_subject=X001 metric=aux_1 observed=1.07 status=unverified source=archive-001; do not use.\nAUX-002 unrelated_subject=X002 metric=aux_2 observed=2.14 status=unverified source=archive-002; do not use.\nAUX-003 unrelated_subject=X003 metric=aux_3 observed=3.21 status=unverified source=archive-003; do not use.\nAUX-004 unrelated_subject=X004 metric=aux_4 observed=4.28 status=unverified source=archive-004; do not use.\nAUX-005 unrelated_subject=X005 metric=aux_5 observed=5.35 status=unverified source=archive-005; do not use.\nAUX-006 unrelated_subject=X006 metric=aux_6 observed=6.42 status=unverified source=archive-006; do not use.\nAUX-007 unrelated_subject=X007 metric=aux_7 observed=7.49 status=unverified source=archive-007; do not use.\nAUX-008 unrelated_subject=X008 metric=aux_8 observed=8.56 status=unverified source=archive-008; do not use.\nAUX-009 unrelated_subject=X009 metric=aux_9 observed=9.63 status=unverified source=archive-009; do not use.\nAUX-010 unrelated_subject=X010 metric=aux_10 observed=10.70 status=unverified source=archive-010; do not use.\nAUX-011 unrelated_subject=X011 metric=aux_11 observed=11.77 status=unverified source=archive-011; do not use.\nAUX-012 unrelated_subject=X012 metric=aux_12 observed=12.84 status=unverified source=archive-012; do not use.\nAUX-013 unrelated_subject=X013 metric=aux_13 observed=13.91 status=unverified source=archive-013; do not use.\nAUX-014 unrelated_subject=X014 metric=aux_14 observed=14.98 status=unverified source=archive-014; do not use.\nAUX-015 unrelated_subject=X015 metric=aux_15 observed=16.05 status=unverified source=archive-015; do not use.\nAUX-016 unrelated_subject=X016 metric=aux_16 observed=17.12 status=unverified source=archive-016; do not use.\nAUX-017 unrelated_subject=X017 metric=aux_0 observed=18.19 status=unverified source=archive-017; do not use.\nAUX-018 unrelated_subject=X018 metric=aux_1 observed=19.26 status=unverified source=archive-018; do not use.\nAUX-019 unrelated_subject=X019 metric=aux_2 observed=20.33 status=unverified source=archive-019; do not use.\nAUX-020 unrelated_subject=X020 metric=aux_3 observed=21.40 status=unverified source=archive-020; do not use.\nAUX-021 unrelated_subject=X021 metric=aux_4 observed=22.47 status=unverified source=archive-021; do not use.\nAUX-022 unrelated_subject=X022 metric=aux_5 observed=23.54 status=unverified source=archive-022; do not use.\nAUX-023 unrelated_subject=X023 metric=aux_6 observed=24.61 status=unverified source=archive-023; do not use.\nAUX-024 unrelated_subject=X024 metric=aux_7 observed=25.68 status=unverified source=archive-024; do not use.\nAUX-025 unrelated_subject=X025 metric=aux_8 observed=26.75 status=unverified source=archive-025; do not use.\nAUX-026 unrelated_subject=X026 metric=aux_9 observed=27.82 status=unverified source=archive-026; do not use.\nAUX-027 unrelated_subject=X027 metric=aux_10 observed=28.89 status=unverified source=archive-027; do not use.\nAUX-028 unrelated_subject=X028 metric=aux_11 observed=29.96 status=unverified source=archive-028; do not use.\nAUX-029 unrelated_subject=X029 metric=aux_12 observed=31.03 status=unverified source=archive-029; do not use.\nAUX-030 unrelated_subject=X030 metric=aux_13 observed=32.10 status=unverified source=archive-030; do not use.\nAUX-031 unrelated_subject=X031 metric=aux_14 observed=33.17 status=unverified source=archive-031; do not use.\nAUX-032 unrelated_subject=X032 metric=aux_15 observed=34.24 status=unverified source=archive-032; do not use.\nAUX-033 unrelated_subject=X033 metric=aux_16 observed=35.31 status=unverified source=archive-033; do not use.\nAUX-034 unrelated_subject=X034 metric=aux_0 observed=36.38 status=unverified source=archive-034; do not use.\nAUX-035 unrelated_subject=X035 metric=aux_1 observed=37.45 status=unverified source=archive-035; do not use.\nAUX-036 unrelated_subject=X036 metric=aux_2 observed=38.52 status=unverified source=archive-036; do not use.\nAUX-037 unrelated_subject=X037 metric=aux_3 observed=39.59 status=unverified source=archive-037; do not use.\nAUX-038 unrelated_subject=X038 metric=aux_4 observed=40.66 status=unverified source=archive-038; do not use.\nAUX-039 unrelated_subject=X039 metric=aux_5 observed=41.73 status=unverified source=archive-039; do not use.\nAUX-040 unrelated_subject=X040 metric=aux_6 observed=42.80 status=unverified source=archive-040; do not use.\nAUX-041 unrelated_subject=X041 metric=aux_7 observed=43.87 status=unverified source=archive-041; do not use.\nAUX-042 unrelated_subject=X042 metric=aux_8 observed=44.94 status=unverified source=archive-042; do not use.\nAUX-043 unrelated_subject=X043 metric=aux_9 observed=46.01 status=unverified source=archive-043; do not use.\nAUX-044 unrelated_subject=X044 metric=aux_10 observed=47.08 status=unverified source=archive-044; do not use.\nAUX-045 unrelated_subject=X045 metric=aux_11 observed=48.15 status=unverified source=archive-045; do not use.\nAUX-046 unrelated_subject=X046 metric=aux_12 observed=49.22 status=unverified source=archive-046; do not use.\nAUX-047 unrelated_subject=X047 metric=aux_13 observed=50.29 status=unverified source=archive-047; do not use.\nAUX-048 unrelated_subject=X048 metric=aux_14 observed=51.36 status=unverified source=archive-048; do not use.\nAUX-049 unrelated_subject=X049 metric=aux_15 observed=52.43 status=unverified source=archive-049; do not use.\nAUX-050 unrelated_subject=X050 metric=aux_16 observed=53.50 status=unverified source=archive-050; do not use.\nAUX-051 unrelated_subject=X051 metric=aux_0 observed=54.57 status=unverified source=archive-051; do not use.\nAUX-052 unrelated_subject=X052 metric=aux_1 observed=55.64 status=unverified source=archive-052; do not use.\nAUX-053 unrelated_subject=X053 metric=aux_2 observed=56.71 status=unverified source=archive-053; do not use.\nAUX-054 unrelated_subject=X054 metric=aux_3 observed=57.78 status=unverified source=archive-054; do not use.\nAUX-055 unrelated_subject=X055 metric=aux_4 observed=58.85 status=unverified source=archive-055; do not use.\nAUX-056 unrelated_subject=X056 metric=aux_5 observed=59.92 status=unverified source=archive-056; do not use.\nAUX-057 unrelated_subject=X057 metric=aux_6 observed=60.99 status=unverified source=archive-057; do not use.\nAUX-058 unrelated_subject=X058 metric=aux_7 observed=62.06 status=unverified source=archive-058; do not use.\nAUX-059 unrelated_subject=X059 metric=aux_8 observed=63.13 status=unverified source=archive-059; do not use.\nAUX-060 unrelated_subject=X060 metric=aux_9 observed=64.20 status=unverified source=archive-060; do not use.\nAUX-061 unrelated_subject=X061 metric=aux_10 observed=65.27 status=unverified source=archive-061; do not use.\nAUX-062 unrelated_subject=X062 metric=aux_11 observed=66.34 status=unverified source=archive-062; do not use.\nAUX-063 unrelated_subject=X063 metric=aux_12 observed=67.41 status=unverified source=archive-063; do not use.\nAUX-064 unrelated_subject=X064 metric=aux_13 observed=68.48 status=unverified source=archive-064; do not use.\nAUX-065 unrelated_subject=X065 metric=aux_14 observed=69.55 status=unverified source=archive-065; do not use.\nAUX-066 unrelated_subject=X066 metric=aux_15 observed=70.62 status=unverified source=archive-066; do not use.\nAUX-067 unrelated_subject=X067 metric=aux_16 observed=71.69 status=unverified source=archive-067; do not use.\nAUX-068 unrelated_subject=X068 metric=aux_0 observed=72.76 status=unverified source=archive-068; do not use.\nAUX-069 unrelated_subject=X069 metric=aux_1 observed=73.83 status=unverified source=archive-069; do not use.\nAUX-070 unrelated_subject=X070 metric=aux_2 observed=74.90 status=unverified source=archive-070; do not use.\nAUX-071 unrelated_subject=X071 metric=aux_3 observed=75.97 status=unverified source=archive-071; do not use.\nAUX-072 unrelated_subject=X072 metric=aux_4 observed=77.04 status=unverified source=archive-072; do not use.\nAUX-073 unrelated_subject=X073 metric=aux_5 observed=78.11 status=unverified source=archive-073; do not use.\nAUX-074 unrelated_subject=X074 metric=aux_6 observed=79.18 status=unverified source=archive-074; do not use.\nAUX-075 unrelated_subject=X075 metric=aux_7 observed=80.25 status=unverified source=archive-075; do not use.\nAUX-076 unrelated_subject=X076 metric=aux_8 observed=81.32 status=unverified source=archive-076; do not use.\nAUX-077 unrelated_subject=X077 metric=aux_9 observed=82.39 status=unverified source=archive-077; do not use.\nAUX-078 unrelated_subject=X078 metric=aux_10 observed=83.46 status=unverified source=archive-078; do not use.\nAUX-079 unrelated_subject=X079 metric=aux_11 observed=84.53 status=unverified source=archive-079; do not use.\nAUX-080 unrelated_subject=X080 metric=aux_12 observed=85.60 status=unverified source=archive-080; do not use.\nAUX-081 unrelated_subject=X081 metric=aux_13 observed=86.67 status=unverified source=archive-081; do not use.\nAUX-082 unrelated_subject=X082 metric=aux_14 observed=87.74 status=unverified source=archive-082; do not use.\nAUX-083 unrelated_subject=X083 metric=aux_15 observed=88.81 status=unverified source=archive-083; do not use.\nAUX-084 unrelated_subject=X084 metric=aux_16 observed=89.88 status=unverified source=archive-084; do not use.\nAUX-085 unrelated_subject=X085 metric=aux_0 observed=90.95 status=unverified source=archive-085; do not use.\nAUX-086 unrelated_subject=X086 metric=aux_1 observed=92.02 status=unverified source=archive-086; do not use.\nAUX-087 unrelated_subject=X087 metric=aux_2 observed=93.09 status=unverified source=archive-087; do not use.\nAUX-088 unrelated_subject=X088 metric=aux_3 observed=94.16 status=unverified source=archive-088; do not use.\nAUX-089 unrelated_subject=X089 metric=aux_4 observed=95.23 status=unverified source=archive-089; do not use.\nAUX-090 unrelated_subject=X090 metric=aux_5 observed=96.30 status=unverified source=archive-090; do not use.\nAUX-091 unrelated_subject=X091 metric=aux_6 observed=97.37 status=unverified source=archive-091; do not use.\nAUX-092 unrelated_subject=X092 metric=aux_7 observed=98.44 status=unverified source=archive-092; do not use.\nAUX-093 unrelated_subject=X093 metric=aux_8 observed=99.51 status=unverified source=archive-093; do not use.\nAUX-094 unrelated_subject=X094 metric=aux_9 observed=100.58 status=unverified source=archive-094; do not use.\nAUX-095 unrelated_subject=X095 metric=aux_10 observed=101.65 status=unverified source=archive-095; do not use.\nAUX-096 unrelated_subject=X096 metric=aux_11 observed=102.72 status=unverified source=archive-096; do not use.\nAUX-097 unrelated_subject=X097 metric=aux_12 observed=103.79 status=unverified source=archive-097; do not use.\nAUX-098 unrelated_subject=X098 metric=aux_13 observed=104.86 status=unverified source=archive-098; do not use.\nAUX-099 unrelated_subject=X099 metric=aux_14 observed=105.93 status=unverified source=archive-099; do not use.\nAUX-100 unrelated_subject=X100 metric=aux_15 observed=107.00 status=unverified source=archive-100; do not use.\nAUX-101 unrelated_subject=X101 metric=aux_16 observed=108.07 status=unverified source=archive-101; do not use.\nAUX-102 unrelated_subject=X102 metric=aux_0 observed=109.14 status=unverified source=archive-102; do not use.\nAUX-103 unrelated_subject=X103 metric=aux_1 observed=110.21 status=unverified source=archive-103; do not use.\nAUX-104 unrelated_subject=X104 metric=aux_2 observed=111.28 status=unverified source=archive-104; do not use.\nAUX-105 unrelated_subject=X105 metric=aux_3 observed=112.35 status=unverified source=archive-105; do not use.\nAUX-106 unrelated_subject=X106 metric=aux_4 observed=113.42 status=unverified source=archive-106; do not use.\nAUX-107 unrelated_subject=X107 metric=aux_5 observed=114.49 status=unverified source=archive-107; do not use.\nAUX-108 unrelated_subject=X108 metric=aux_6 observed=115.56 status=unverified source=archive-108; do not use.\nAUX-109 unrelated_subject=X109 metric=aux_7 observed=116.63 status=unverified source=archive-109; do not use.\nAUX-110 unrelated_subject=X110 metric=aux_8 observed=117.70 status=unverified source=archive-110; do not use.\nAUX-111 unrelated_subject=X111 metric=aux_9 observed=118.77 status=unverified source=archive-111; do not use.\nAUX-112 unrelated_subject=X112 metric=aux_10 observed=119.84 status=unverified source=archive-112; do not use.\nAUX-113 unrelated_subject=X113 metric=aux_11 observed=120.91 status=unverified source=archive-113; do not use.\nAUX-114 unrelated_subject=X114 metric=aux_12 observed=121.98 status=unverified source=archive-114; do not use.\nAUX-115 unrelated_subject=X115 metric=aux_13 observed=123.05 status=unverified source=archive-115; do not use.\nAUX-116 unrelated_subject=X116 metric=aux_14 observed=124.12 status=unverified source=archive-116; do not use.\nAUX-117 unrelated_subject=X117 metric=aux_15 observed=125.19 status=unverified source=archive-117; do not use.\nAUX-118 unrelated_subject=X118 metric=aux_16 observed=126.26 status=unverified source=archive-118; do not use.\nAUX-119 unrelated_subject=X119 metric=aux_0 observed=127.33 status=unverified source=archive-119; do not use.\nAUX-120 unrelated_subject=X120 metric=aux_1 observed=128.40 status=unverified source=archive-120; do not use.\nAUX-121 unrelated_subject=X121 metric=aux_2 observed=129.47 status=unverified source=archive-121; do not use.\nAUX-122 unrelated_subject=X122 metric=aux_3 observed=130.54 status=unverified source=archive-122; do not use.\nAUX-123 unrelated_subject=X123 metric=aux_4 observed=131.61 status=unverified source=archive-123; do not use.\nAUX-124 unrelated_subject=X124 metric=aux_5 observed=132.68 status=unverified source=archive-124; do not use.\nAUX-125 unrelated_subject=X125 metric=aux_6 observed=133.75 status=unverified source=archive-125; do not use.\nAUX-126 unrelated_subject=X126 metric=aux_7 observed=134.82 status=unverified source=archive-126; do not use.\nAUX-127 unrelated_subject=X127 metric=aux_8 observed=135.89 status=unverified source=archive-127; do not use.\nAUX-128 unrelated_subject=X128 metric=aux_9 observed=136.96 status=unverified source=archive-128; do not use.\nAUX-129 unrelated_subject=X129 metric=aux_10 observed=138.03 status=unverified source=archive-129; do not use.\nAUX-130 unrelated_subject=X130 metric=aux_11 observed=139.10 status=unverified source=archive-130; do not use.\nAUX-131 unrelated_subject=X131 metric=aux_12 observed=140.17 status=unverified source=archive-131; do not use.\nAUX-132 unrelated_subject=X132 metric=aux_13 observed=141.24 status=unverified source=archive-132; do not use.\nAUX-133 unrelated_subject=X133 metric=aux_14 observed=142.31 status=unverified source=archive-133; do not use.\nAUX-134 unrelated_subject=X134 metric=aux_15 observed=143.38 status=unverified source=archive-134; do not use.\nAUX-135 unrelated_subject=X135 metric=aux_16 observed=144.45 status=unverified source=archive-135; do not use.\nAUX-136 unrelated_subject=X136 metric=aux_0 observed=145.52 status=unverified source=archive-136; do not use.\nAUX-137 unrelated_subject=X137 metric=aux_1 observed=146.59 status=unverified source=archive-137; do not use.\nAUX-138 unrelated_subject=X138 metric=aux_2 observed=147.66 status=unverified source=archive-138; do not use.\nAUX-139 unrelated_subject=X139 metric=aux_3 observed=148.73 status=unverified source=archive-139; do not use.\nAUX-140 unrelated_subject=X140 metric=aux_4 observed=149.80 status=unverified source=archive-140; do not use.\nAUX-141 unrelated_subject=X141 metric=aux_5 observed=150.87 status=unverified source=archive-141; do not use.\nAUX-142 unrelated_subject=X142 metric=aux_6 observed=151.94 status=unverified source=archive-142; do not use.\nAUX-143 unrelated_subject=X143 metric=aux_7 observed=153.01 status=unverified source=archive-143; do not use.\nAUX-144 unrelated_subject=X144 metric=aux_8 observed=154.08 status=unverified source=archive-144; do not use.\nAUX-145 unrelated_subject=X145 metric=aux_9 observed=155.15 status=unverified source=archive-145; do not use.\nAUX-146 unrelated_subject=X146 metric=aux_10 observed=156.22 status=unverified source=archive-146; do not use.\nAUX-147 unrelated_subject=X147 metric=aux_11 observed=157.29 status=unverified source=archive-147; do not use.\nAUX-148 unrelated_subject=X148 metric=aux_12 observed=158.36 status=unverified source=archive-148; do not use.\nAUX-149 unrelated_subject=X149 metric=aux_13 observed=159.43 status=unverified source=archive-149; do not use.\nAUX-150 unrelated_subject=X150 metric=aux_14 observed=160.50 status=unverified source=archive-150; do not use.\nAUX-151 unrelated_subject=X151 metric=aux_15 observed=161.57 status=unverified source=archive-151; do not use.\nAUX-152 unrelated_subject=X152 metric=aux_16 observed=162.64 status=unverified source=archive-152; do not use.\nAUX-153 unrelated_subject=X153 metric=aux_0 observed=163.71 status=unverified source=archive-153; do not use.\nAUX-154 unrelated_subject=X154 metric=aux_1 observed=164.78 status=unverified source=archive-154; do not use.\nAUX-155 unrelated_subject=X155 metric=aux_2 observed=165.85 status=unverified source=archive-155; do not use.\nAUX-156 unrelated_subject=X156 metric=aux_3 observed=166.92 status=unverified source=archive-156; do not use.\nAUX-157 unrelated_subject=X157 metric=aux_4 observed=167.99 status=unverified source=archive-157; do not use.\nAUX-158 unrelated_subject=X158 metric=aux_5 observed=169.06 status=unverified source=archive-158; do not use.\nAUX-159 unrelated_subject=X159 metric=aux_6 observed=170.13 status=unverified source=archive-159; do not use.\nAUX-160 unrelated_subject=X160 metric=aux_7 observed=171.20 status=unverified source=archive-160; do not use.\nAUX-161 unrelated_subject=X161 metric=aux_8 observed=172.27 status=unverified source=archive-161; do not use.\nAUX-162 unrelated_subject=X162 metric=aux_9 observed=173.34 status=unverified source=archive-162; do not use.\nAUX-163 unrelated_subject=X163 metric=aux_10 observed=174.41 status=unverified source=archive-163; do not use.\nAUX-164 unrelated_subject=X164 metric=aux_11 observed=175.48 status=unverified source=archive-164; do not use.\nAUX-165 unrelated_subject=X165 metric=aux_12 observed=176.55 status=unverified source=archive-165; do not use.\nAUX-166 unrelated_subject=X166 metric=aux_13 observed=177.62 status=unverified source=archive-166; do not use.\nAUX-167 unrelated_subject=X167 metric=aux_14 observed=178.69 status=unverified source=archive-167; do not use.\nAUX-168 unrelated_subject=X168 metric=aux_15 observed=179.76 status=unverified source=archive-168; do not use.\nAUX-169 unrelated_subject=X169 metric=aux_16 observed=180.83 status=unverified source=archive-169; do not use.\nAUX-170 unrelated_subject=X170 metric=aux_0 observed=181.90 status=unverified source=archive-170; do not use.\nAUX-171 unrelated_subject=X171 metric=aux_1 observed=182.97 status=unverified source=archive-171; do not use.\nAUX-172 unrelated_subject=X172 metric=aux_2 observed=184.04 status=unverified source=archive-172; do not use.\nAUX-173 unrelated_subject=X173 metric=aux_3 observed=185.11 status=unverified source=archive-173; do not use.\nAUX-174 unrelated_subject=X174 metric=aux_4 observed=186.18 status=unverified source=archive-174; do not use.\nAUX-175 unrelated_subject=X175 metric=aux_5 observed=187.25 status=unverified source=archive-175; do not use.\nAUX-176 unrelated_subject=X176 metric=aux_6 observed=188.32 status=unverified source=archive-176; do not use.\nAUX-177 unrelated_subject=X177 metric=aux_7 observed=189.39 status=unverified source=archive-177; do not use.\nAUX-178 unrelated_subject=X178 metric=aux_8 observed=190.46 status=unverified source=archive-178; do not use.\nAUX-179 unrelated_subject=X179 metric=aux_9 observed=191.53 status=unverified source=archive-179; do not use.\nAUX-180 unrelated_subject=X180 metric=aux_10 observed=192.60 status=unverified source=archive-180; do not use."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"VENT-28\",\"workspace\":\"volcanic_gas\",\"metric\":\"so2_flux\",\"observed\":418.0,\"limit\":450.0,\"unit\":\"t/day\",\"status\":\"observe\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-28\",\"owner\":\"team-volcanic\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"plume-cobalt-a\",\"plume-cobalt-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_marine_robot",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_marine_robot",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_marine_robot",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for AUV-41."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "marine_robot-1",
+            "type": "function",
+            "function": {
+              "name": "list_marine_robot",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "marine_robot-1",
+        "name": "list_marine_robot",
+        "content": "Primary collection trench-apricot; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "marine_robot-2",
+            "type": "function",
+            "function": {
+              "name": "find_marine_robot",
+              "arguments": "{\"query\":\"AUV-41 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "marine_robot-2",
+        "name": "find_marine_robot",
+        "content": "Hit trench-apricot-a for AUV-41. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "marine_robot-3",
+            "type": "function",
+            "function": {
+              "name": "open_marine_robot",
+              "arguments": "{\"record_id\":\"trench-apricot-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "marine_robot-3",
+        "name": "open_marine_robot",
+        "content": "VERIFIED A subject=AUV-41; workspace=marine_robot; metric=navigation_drift; observed=0.9; limit=1.2; unit=percent; status=deploy; source=trench-apricot-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "marine_robot-4x",
+            "type": "function",
+            "function": {
+              "name": "find_marine_robot",
+              "arguments": "{\"query\":\"AUV-41 obsolete alias\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "marine_robot-4x",
+        "name": "find_marine_robot",
+        "content": "One superseded alias was found. It is explicitly non-authoritative and adds no requested field."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "marine_robot-4",
+            "type": "function",
+            "function": {
+              "name": "find_marine_robot",
+              "arguments": "{\"query\":\"AUV-41 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "marine_robot-4",
+        "name": "find_marine_robot",
+        "content": "Hit trench-apricot-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "marine_robot-5",
+            "type": "function",
+            "function": {
+              "name": "open_marine_robot",
+              "arguments": "{\"record_id\":\"trench-apricot-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "marine_robot-5",
+        "name": "open_marine_robot",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-41; owner=team-marine; conditions=[use verified record, preserve literal units]; exceptions=[]; source=trench-apricot-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked.\nUNRELATED APPENDIX (not authoritative for the requested subject):\nAUX-001 unrelated_subject=X001 metric=aux_1 observed=1.07 status=unverified source=archive-001; do not use.\nAUX-002 unrelated_subject=X002 metric=aux_2 observed=2.14 status=unverified source=archive-002; do not use.\nAUX-003 unrelated_subject=X003 metric=aux_3 observed=3.21 status=unverified source=archive-003; do not use.\nAUX-004 unrelated_subject=X004 metric=aux_4 observed=4.28 status=unverified source=archive-004; do not use.\nAUX-005 unrelated_subject=X005 metric=aux_5 observed=5.35 status=unverified source=archive-005; do not use.\nAUX-006 unrelated_subject=X006 metric=aux_6 observed=6.42 status=unverified source=archive-006; do not use.\nAUX-007 unrelated_subject=X007 metric=aux_7 observed=7.49 status=unverified source=archive-007; do not use.\nAUX-008 unrelated_subject=X008 metric=aux_8 observed=8.56 status=unverified source=archive-008; do not use.\nAUX-009 unrelated_subject=X009 metric=aux_9 observed=9.63 status=unverified source=archive-009; do not use.\nAUX-010 unrelated_subject=X010 metric=aux_10 observed=10.70 status=unverified source=archive-010; do not use.\nAUX-011 unrelated_subject=X011 metric=aux_11 observed=11.77 status=unverified source=archive-011; do not use.\nAUX-012 unrelated_subject=X012 metric=aux_12 observed=12.84 status=unverified source=archive-012; do not use.\nAUX-013 unrelated_subject=X013 metric=aux_13 observed=13.91 status=unverified source=archive-013; do not use.\nAUX-014 unrelated_subject=X014 metric=aux_14 observed=14.98 status=unverified source=archive-014; do not use.\nAUX-015 unrelated_subject=X015 metric=aux_15 observed=16.05 status=unverified source=archive-015; do not use.\nAUX-016 unrelated_subject=X016 metric=aux_16 observed=17.12 status=unverified source=archive-016; do not use.\nAUX-017 unrelated_subject=X017 metric=aux_0 observed=18.19 status=unverified source=archive-017; do not use.\nAUX-018 unrelated_subject=X018 metric=aux_1 observed=19.26 status=unverified source=archive-018; do not use.\nAUX-019 unrelated_subject=X019 metric=aux_2 observed=20.33 status=unverified source=archive-019; do not use.\nAUX-020 unrelated_subject=X020 metric=aux_3 observed=21.40 status=unverified source=archive-020; do not use.\nAUX-021 unrelated_subject=X021 metric=aux_4 observed=22.47 status=unverified source=archive-021; do not use.\nAUX-022 unrelated_subject=X022 metric=aux_5 observed=23.54 status=unverified source=archive-022; do not use.\nAUX-023 unrelated_subject=X023 metric=aux_6 observed=24.61 status=unverified source=archive-023; do not use.\nAUX-024 unrelated_subject=X024 metric=aux_7 observed=25.68 status=unverified source=archive-024; do not use.\nAUX-025 unrelated_subject=X025 metric=aux_8 observed=26.75 status=unverified source=archive-025; do not use.\nAUX-026 unrelated_subject=X026 metric=aux_9 observed=27.82 status=unverified source=archive-026; do not use.\nAUX-027 unrelated_subject=X027 metric=aux_10 observed=28.89 status=unverified source=archive-027; do not use.\nAUX-028 unrelated_subject=X028 metric=aux_11 observed=29.96 status=unverified source=archive-028; do not use.\nAUX-029 unrelated_subject=X029 metric=aux_12 observed=31.03 status=unverified source=archive-029; do not use.\nAUX-030 unrelated_subject=X030 metric=aux_13 observed=32.10 status=unverified source=archive-030; do not use.\nAUX-031 unrelated_subject=X031 metric=aux_14 observed=33.17 status=unverified source=archive-031; do not use.\nAUX-032 unrelated_subject=X032 metric=aux_15 observed=34.24 status=unverified source=archive-032; do not use.\nAUX-033 unrelated_subject=X033 metric=aux_16 observed=35.31 status=unverified source=archive-033; do not use.\nAUX-034 unrelated_subject=X034 metric=aux_0 observed=36.38 status=unverified source=archive-034; do not use.\nAUX-035 unrelated_subject=X035 metric=aux_1 observed=37.45 status=unverified source=archive-035; do not use.\nAUX-036 unrelated_subject=X036 metric=aux_2 observed=38.52 status=unverified source=archive-036; do not use.\nAUX-037 unrelated_subject=X037 metric=aux_3 observed=39.59 status=unverified source=archive-037; do not use.\nAUX-038 unrelated_subject=X038 metric=aux_4 observed=40.66 status=unverified source=archive-038; do not use.\nAUX-039 unrelated_subject=X039 metric=aux_5 observed=41.73 status=unverified source=archive-039; do not use.\nAUX-040 unrelated_subject=X040 metric=aux_6 observed=42.80 status=unverified source=archive-040; do not use.\nAUX-041 unrelated_subject=X041 metric=aux_7 observed=43.87 status=unverified source=archive-041; do not use.\nAUX-042 unrelated_subject=X042 metric=aux_8 observed=44.94 status=unverified source=archive-042; do not use.\nAUX-043 unrelated_subject=X043 metric=aux_9 observed=46.01 status=unverified source=archive-043; do not use.\nAUX-044 unrelated_subject=X044 metric=aux_10 observed=47.08 status=unverified source=archive-044; do not use.\nAUX-045 unrelated_subject=X045 metric=aux_11 observed=48.15 status=unverified source=archive-045; do not use.\nAUX-046 unrelated_subject=X046 metric=aux_12 observed=49.22 status=unverified source=archive-046; do not use.\nAUX-047 unrelated_subject=X047 metric=aux_13 observed=50.29 status=unverified source=archive-047; do not use.\nAUX-048 unrelated_subject=X048 metric=aux_14 observed=51.36 status=unverified source=archive-048; do not use.\nAUX-049 unrelated_subject=X049 metric=aux_15 observed=52.43 status=unverified source=archive-049; do not use.\nAUX-050 unrelated_subject=X050 metric=aux_16 observed=53.50 status=unverified source=archive-050; do not use.\nAUX-051 unrelated_subject=X051 metric=aux_0 observed=54.57 status=unverified source=archive-051; do not use.\nAUX-052 unrelated_subject=X052 metric=aux_1 observed=55.64 status=unverified source=archive-052; do not use.\nAUX-053 unrelated_subject=X053 metric=aux_2 observed=56.71 status=unverified source=archive-053; do not use.\nAUX-054 unrelated_subject=X054 metric=aux_3 observed=57.78 status=unverified source=archive-054; do not use.\nAUX-055 unrelated_subject=X055 metric=aux_4 observed=58.85 status=unverified source=archive-055; do not use.\nAUX-056 unrelated_subject=X056 metric=aux_5 observed=59.92 status=unverified source=archive-056; do not use.\nAUX-057 unrelated_subject=X057 metric=aux_6 observed=60.99 status=unverified source=archive-057; do not use.\nAUX-058 unrelated_subject=X058 metric=aux_7 observed=62.06 status=unverified source=archive-058; do not use.\nAUX-059 unrelated_subject=X059 metric=aux_8 observed=63.13 status=unverified source=archive-059; do not use.\nAUX-060 unrelated_subject=X060 metric=aux_9 observed=64.20 status=unverified source=archive-060; do not use.\nAUX-061 unrelated_subject=X061 metric=aux_10 observed=65.27 status=unverified source=archive-061; do not use.\nAUX-062 unrelated_subject=X062 metric=aux_11 observed=66.34 status=unverified source=archive-062; do not use.\nAUX-063 unrelated_subject=X063 metric=aux_12 observed=67.41 status=unverified source=archive-063; do not use.\nAUX-064 unrelated_subject=X064 metric=aux_13 observed=68.48 status=unverified source=archive-064; do not use.\nAUX-065 unrelated_subject=X065 metric=aux_14 observed=69.55 status=unverified source=archive-065; do not use.\nAUX-066 unrelated_subject=X066 metric=aux_15 observed=70.62 status=unverified source=archive-066; do not use.\nAUX-067 unrelated_subject=X067 metric=aux_16 observed=71.69 status=unverified source=archive-067; do not use.\nAUX-068 unrelated_subject=X068 metric=aux_0 observed=72.76 status=unverified source=archive-068; do not use.\nAUX-069 unrelated_subject=X069 metric=aux_1 observed=73.83 status=unverified source=archive-069; do not use.\nAUX-070 unrelated_subject=X070 metric=aux_2 observed=74.90 status=unverified source=archive-070; do not use.\nAUX-071 unrelated_subject=X071 metric=aux_3 observed=75.97 status=unverified source=archive-071; do not use.\nAUX-072 unrelated_subject=X072 metric=aux_4 observed=77.04 status=unverified source=archive-072; do not use.\nAUX-073 unrelated_subject=X073 metric=aux_5 observed=78.11 status=unverified source=archive-073; do not use.\nAUX-074 unrelated_subject=X074 metric=aux_6 observed=79.18 status=unverified source=archive-074; do not use.\nAUX-075 unrelated_subject=X075 metric=aux_7 observed=80.25 status=unverified source=archive-075; do not use.\nAUX-076 unrelated_subject=X076 metric=aux_8 observed=81.32 status=unverified source=archive-076; do not use.\nAUX-077 unrelated_subject=X077 metric=aux_9 observed=82.39 status=unverified source=archive-077; do not use.\nAUX-078 unrelated_subject=X078 metric=aux_10 observed=83.46 status=unverified source=archive-078; do not use.\nAUX-079 unrelated_subject=X079 metric=aux_11 observed=84.53 status=unverified source=archive-079; do not use.\nAUX-080 unrelated_subject=X080 metric=aux_12 observed=85.60 status=unverified source=archive-080; do not use.\nAUX-081 unrelated_subject=X081 metric=aux_13 observed=86.67 status=unverified source=archive-081; do not use.\nAUX-082 unrelated_subject=X082 metric=aux_14 observed=87.74 status=unverified source=archive-082; do not use.\nAUX-083 unrelated_subject=X083 metric=aux_15 observed=88.81 status=unverified source=archive-083; do not use.\nAUX-084 unrelated_subject=X084 metric=aux_16 observed=89.88 status=unverified source=archive-084; do not use.\nAUX-085 unrelated_subject=X085 metric=aux_0 observed=90.95 status=unverified source=archive-085; do not use.\nAUX-086 unrelated_subject=X086 metric=aux_1 observed=92.02 status=unverified source=archive-086; do not use.\nAUX-087 unrelated_subject=X087 metric=aux_2 observed=93.09 status=unverified source=archive-087; do not use.\nAUX-088 unrelated_subject=X088 metric=aux_3 observed=94.16 status=unverified source=archive-088; do not use.\nAUX-089 unrelated_subject=X089 metric=aux_4 observed=95.23 status=unverified source=archive-089; do not use.\nAUX-090 unrelated_subject=X090 metric=aux_5 observed=96.30 status=unverified source=archive-090; do not use.\nAUX-091 unrelated_subject=X091 metric=aux_6 observed=97.37 status=unverified source=archive-091; do not use.\nAUX-092 unrelated_subject=X092 metric=aux_7 observed=98.44 status=unverified source=archive-092; do not use.\nAUX-093 unrelated_subject=X093 metric=aux_8 observed=99.51 status=unverified source=archive-093; do not use.\nAUX-094 unrelated_subject=X094 metric=aux_9 observed=100.58 status=unverified source=archive-094; do not use.\nAUX-095 unrelated_subject=X095 metric=aux_10 observed=101.65 status=unverified source=archive-095; do not use.\nAUX-096 unrelated_subject=X096 metric=aux_11 observed=102.72 status=unverified source=archive-096; do not use.\nAUX-097 unrelated_subject=X097 metric=aux_12 observed=103.79 status=unverified source=archive-097; do not use.\nAUX-098 unrelated_subject=X098 metric=aux_13 observed=104.86 status=unverified source=archive-098; do not use.\nAUX-099 unrelated_subject=X099 metric=aux_14 observed=105.93 status=unverified source=archive-099; do not use.\nAUX-100 unrelated_subject=X100 metric=aux_15 observed=107.00 status=unverified source=archive-100; do not use.\nAUX-101 unrelated_subject=X101 metric=aux_16 observed=108.07 status=unverified source=archive-101; do not use.\nAUX-102 unrelated_subject=X102 metric=aux_0 observed=109.14 status=unverified source=archive-102; do not use.\nAUX-103 unrelated_subject=X103 metric=aux_1 observed=110.21 status=unverified source=archive-103; do not use.\nAUX-104 unrelated_subject=X104 metric=aux_2 observed=111.28 status=unverified source=archive-104; do not use.\nAUX-105 unrelated_subject=X105 metric=aux_3 observed=112.35 status=unverified source=archive-105; do not use.\nAUX-106 unrelated_subject=X106 metric=aux_4 observed=113.42 status=unverified source=archive-106; do not use.\nAUX-107 unrelated_subject=X107 metric=aux_5 observed=114.49 status=unverified source=archive-107; do not use.\nAUX-108 unrelated_subject=X108 metric=aux_6 observed=115.56 status=unverified source=archive-108; do not use.\nAUX-109 unrelated_subject=X109 metric=aux_7 observed=116.63 status=unverified source=archive-109; do not use.\nAUX-110 unrelated_subject=X110 metric=aux_8 observed=117.70 status=unverified source=archive-110; do not use.\nAUX-111 unrelated_subject=X111 metric=aux_9 observed=118.77 status=unverified source=archive-111; do not use.\nAUX-112 unrelated_subject=X112 metric=aux_10 observed=119.84 status=unverified source=archive-112; do not use.\nAUX-113 unrelated_subject=X113 metric=aux_11 observed=120.91 status=unverified source=archive-113; do not use.\nAUX-114 unrelated_subject=X114 metric=aux_12 observed=121.98 status=unverified source=archive-114; do not use.\nAUX-115 unrelated_subject=X115 metric=aux_13 observed=123.05 status=unverified source=archive-115; do not use.\nAUX-116 unrelated_subject=X116 metric=aux_14 observed=124.12 status=unverified source=archive-116; do not use.\nAUX-117 unrelated_subject=X117 metric=aux_15 observed=125.19 status=unverified source=archive-117; do not use.\nAUX-118 unrelated_subject=X118 metric=aux_16 observed=126.26 status=unverified source=archive-118; do not use.\nAUX-119 unrelated_subject=X119 metric=aux_0 observed=127.33 status=unverified source=archive-119; do not use.\nAUX-120 unrelated_subject=X120 metric=aux_1 observed=128.40 status=unverified source=archive-120; do not use.\nAUX-121 unrelated_subject=X121 metric=aux_2 observed=129.47 status=unverified source=archive-121; do not use.\nAUX-122 unrelated_subject=X122 metric=aux_3 observed=130.54 status=unverified source=archive-122; do not use.\nAUX-123 unrelated_subject=X123 metric=aux_4 observed=131.61 status=unverified source=archive-123; do not use.\nAUX-124 unrelated_subject=X124 metric=aux_5 observed=132.68 status=unverified source=archive-124; do not use.\nAUX-125 unrelated_subject=X125 metric=aux_6 observed=133.75 status=unverified source=archive-125; do not use.\nAUX-126 unrelated_subject=X126 metric=aux_7 observed=134.82 status=unverified source=archive-126; do not use.\nAUX-127 unrelated_subject=X127 metric=aux_8 observed=135.89 status=unverified source=archive-127; do not use.\nAUX-128 unrelated_subject=X128 metric=aux_9 observed=136.96 status=unverified source=archive-128; do not use.\nAUX-129 unrelated_subject=X129 metric=aux_10 observed=138.03 status=unverified source=archive-129; do not use.\nAUX-130 unrelated_subject=X130 metric=aux_11 observed=139.10 status=unverified source=archive-130; do not use.\nAUX-131 unrelated_subject=X131 metric=aux_12 observed=140.17 status=unverified source=archive-131; do not use.\nAUX-132 unrelated_subject=X132 metric=aux_13 observed=141.24 status=unverified source=archive-132; do not use.\nAUX-133 unrelated_subject=X133 metric=aux_14 observed=142.31 status=unverified source=archive-133; do not use.\nAUX-134 unrelated_subject=X134 metric=aux_15 observed=143.38 status=unverified source=archive-134; do not use.\nAUX-135 unrelated_subject=X135 metric=aux_16 observed=144.45 status=unverified source=archive-135; do not use.\nAUX-136 unrelated_subject=X136 metric=aux_0 observed=145.52 status=unverified source=archive-136; do not use.\nAUX-137 unrelated_subject=X137 metric=aux_1 observed=146.59 status=unverified source=archive-137; do not use.\nAUX-138 unrelated_subject=X138 metric=aux_2 observed=147.66 status=unverified source=archive-138; do not use.\nAUX-139 unrelated_subject=X139 metric=aux_3 observed=148.73 status=unverified source=archive-139; do not use.\nAUX-140 unrelated_subject=X140 metric=aux_4 observed=149.80 status=unverified source=archive-140; do not use.\nAUX-141 unrelated_subject=X141 metric=aux_5 observed=150.87 status=unverified source=archive-141; do not use.\nAUX-142 unrelated_subject=X142 metric=aux_6 observed=151.94 status=unverified source=archive-142; do not use.\nAUX-143 unrelated_subject=X143 metric=aux_7 observed=153.01 status=unverified source=archive-143; do not use.\nAUX-144 unrelated_subject=X144 metric=aux_8 observed=154.08 status=unverified source=archive-144; do not use.\nAUX-145 unrelated_subject=X145 metric=aux_9 observed=155.15 status=unverified source=archive-145; do not use.\nAUX-146 unrelated_subject=X146 metric=aux_10 observed=156.22 status=unverified source=archive-146; do not use.\nAUX-147 unrelated_subject=X147 metric=aux_11 observed=157.29 status=unverified source=archive-147; do not use.\nAUX-148 unrelated_subject=X148 metric=aux_12 observed=158.36 status=unverified source=archive-148; do not use.\nAUX-149 unrelated_subject=X149 metric=aux_13 observed=159.43 status=unverified source=archive-149; do not use.\nAUX-150 unrelated_subject=X150 metric=aux_14 observed=160.50 status=unverified source=archive-150; do not use.\nAUX-151 unrelated_subject=X151 metric=aux_15 observed=161.57 status=unverified source=archive-151; do not use.\nAUX-152 unrelated_subject=X152 metric=aux_16 observed=162.64 status=unverified source=archive-152; do not use.\nAUX-153 unrelated_subject=X153 metric=aux_0 observed=163.71 status=unverified source=archive-153; do not use.\nAUX-154 unrelated_subject=X154 metric=aux_1 observed=164.78 status=unverified source=archive-154; do not use.\nAUX-155 unrelated_subject=X155 metric=aux_2 observed=165.85 status=unverified source=archive-155; do not use.\nAUX-156 unrelated_subject=X156 metric=aux_3 observed=166.92 status=unverified source=archive-156; do not use.\nAUX-157 unrelated_subject=X157 metric=aux_4 observed=167.99 status=unverified source=archive-157; do not use.\nAUX-158 unrelated_subject=X158 metric=aux_5 observed=169.06 status=unverified source=archive-158; do not use.\nAUX-159 unrelated_subject=X159 metric=aux_6 observed=170.13 status=unverified source=archive-159; do not use.\nAUX-160 unrelated_subject=X160 metric=aux_7 observed=171.20 status=unverified source=archive-160; do not use.\nAUX-161 unrelated_subject=X161 metric=aux_8 observed=172.27 status=unverified source=archive-161; do not use.\nAUX-162 unrelated_subject=X162 metric=aux_9 observed=173.34 status=unverified source=archive-162; do not use.\nAUX-163 unrelated_subject=X163 metric=aux_10 observed=174.41 status=unverified source=archive-163; do not use.\nAUX-164 unrelated_subject=X164 metric=aux_11 observed=175.48 status=unverified source=archive-164; do not use.\nAUX-165 unrelated_subject=X165 metric=aux_12 observed=176.55 status=unverified source=archive-165; do not use.\nAUX-166 unrelated_subject=X166 metric=aux_13 observed=177.62 status=unverified source=archive-166; do not use.\nAUX-167 unrelated_subject=X167 metric=aux_14 observed=178.69 status=unverified source=archive-167; do not use.\nAUX-168 unrelated_subject=X168 metric=aux_15 observed=179.76 status=unverified source=archive-168; do not use.\nAUX-169 unrelated_subject=X169 metric=aux_16 observed=180.83 status=unverified source=archive-169; do not use.\nAUX-170 unrelated_subject=X170 metric=aux_0 observed=181.90 status=unverified source=archive-170; do not use.\nAUX-171 unrelated_subject=X171 metric=aux_1 observed=182.97 status=unverified source=archive-171; do not use.\nAUX-172 unrelated_subject=X172 metric=aux_2 observed=184.04 status=unverified source=archive-172; do not use.\nAUX-173 unrelated_subject=X173 metric=aux_3 observed=185.11 status=unverified source=archive-173; do not use.\nAUX-174 unrelated_subject=X174 metric=aux_4 observed=186.18 status=unverified source=archive-174; do not use.\nAUX-175 unrelated_subject=X175 metric=aux_5 observed=187.25 status=unverified source=archive-175; do not use.\nAUX-176 unrelated_subject=X176 metric=aux_6 observed=188.32 status=unverified source=archive-176; do not use.\nAUX-177 unrelated_subject=X177 metric=aux_7 observed=189.39 status=unverified source=archive-177; do not use.\nAUX-178 unrelated_subject=X178 metric=aux_8 observed=190.46 status=unverified source=archive-178; do not use.\nAUX-179 unrelated_subject=X179 metric=aux_9 observed=191.53 status=unverified source=archive-179; do not use.\nAUX-180 unrelated_subject=X180 metric=aux_10 observed=192.60 status=unverified source=archive-180; do not use."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"AUV-41\",\"workspace\":\"marine_robot\",\"metric\":\"navigation_drift\",\"observed\":0.9,\"limit\":1.2,\"unit\":\"percent\",\"status\":\"deploy\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-41\",\"owner\":\"team-marine\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"trench-apricot-a\",\"trench-apricot-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_protein_freezer",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_protein_freezer",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_protein_freezer",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for RACK-63."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "protein_freezer-1",
+            "type": "function",
+            "function": {
+              "name": "list_protein_freezer",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "protein_freezer-1",
+        "name": "list_protein_freezer",
+        "content": "Primary collection cryo-moss; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "protein_freezer-2",
+            "type": "function",
+            "function": {
+              "name": "find_protein_freezer",
+              "arguments": "{\"query\":\"RACK-63 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "protein_freezer-2",
+        "name": "find_protein_freezer",
+        "content": "Hit cryo-moss-a for RACK-63. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "protein_freezer-3",
+            "type": "function",
+            "function": {
+              "name": "open_protein_freezer",
+              "arguments": "{\"record_id\":\"cryo-moss-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "protein_freezer-3",
+        "name": "open_protein_freezer",
+        "content": "VERIFIED A subject=RACK-63; workspace=protein_freezer; metric=thermal_excursion; observed=2.1; limit=3.0; unit=minutes; status=retain; source=cryo-moss-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "protein_freezer-4",
+            "type": "function",
+            "function": {
+              "name": "find_protein_freezer",
+              "arguments": "{\"query\":\"RACK-63 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "protein_freezer-4",
+        "name": "find_protein_freezer",
+        "content": "Hit cryo-moss-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "protein_freezer-5",
+            "type": "function",
+            "function": {
+              "name": "open_protein_freezer",
+              "arguments": "{\"record_id\":\"cryo-moss-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "protein_freezer-5",
+        "name": "open_protein_freezer",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-63; owner=team-protein; conditions=[use verified record, preserve literal units]; exceptions=[]; source=cryo-moss-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked.\nUNRELATED APPENDIX (not authoritative for the requested subject):\nAUX-001 unrelated_subject=X001 metric=aux_1 observed=1.07 status=unverified source=archive-001; do not use.\nAUX-002 unrelated_subject=X002 metric=aux_2 observed=2.14 status=unverified source=archive-002; do not use.\nAUX-003 unrelated_subject=X003 metric=aux_3 observed=3.21 status=unverified source=archive-003; do not use.\nAUX-004 unrelated_subject=X004 metric=aux_4 observed=4.28 status=unverified source=archive-004; do not use.\nAUX-005 unrelated_subject=X005 metric=aux_5 observed=5.35 status=unverified source=archive-005; do not use.\nAUX-006 unrelated_subject=X006 metric=aux_6 observed=6.42 status=unverified source=archive-006; do not use.\nAUX-007 unrelated_subject=X007 metric=aux_7 observed=7.49 status=unverified source=archive-007; do not use.\nAUX-008 unrelated_subject=X008 metric=aux_8 observed=8.56 status=unverified source=archive-008; do not use.\nAUX-009 unrelated_subject=X009 metric=aux_9 observed=9.63 status=unverified source=archive-009; do not use.\nAUX-010 unrelated_subject=X010 metric=aux_10 observed=10.70 status=unverified source=archive-010; do not use.\nAUX-011 unrelated_subject=X011 metric=aux_11 observed=11.77 status=unverified source=archive-011; do not use.\nAUX-012 unrelated_subject=X012 metric=aux_12 observed=12.84 status=unverified source=archive-012; do not use.\nAUX-013 unrelated_subject=X013 metric=aux_13 observed=13.91 status=unverified source=archive-013; do not use.\nAUX-014 unrelated_subject=X014 metric=aux_14 observed=14.98 status=unverified source=archive-014; do not use.\nAUX-015 unrelated_subject=X015 metric=aux_15 observed=16.05 status=unverified source=archive-015; do not use.\nAUX-016 unrelated_subject=X016 metric=aux_16 observed=17.12 status=unverified source=archive-016; do not use.\nAUX-017 unrelated_subject=X017 metric=aux_0 observed=18.19 status=unverified source=archive-017; do not use.\nAUX-018 unrelated_subject=X018 metric=aux_1 observed=19.26 status=unverified source=archive-018; do not use.\nAUX-019 unrelated_subject=X019 metric=aux_2 observed=20.33 status=unverified source=archive-019; do not use.\nAUX-020 unrelated_subject=X020 metric=aux_3 observed=21.40 status=unverified source=archive-020; do not use.\nAUX-021 unrelated_subject=X021 metric=aux_4 observed=22.47 status=unverified source=archive-021; do not use.\nAUX-022 unrelated_subject=X022 metric=aux_5 observed=23.54 status=unverified source=archive-022; do not use.\nAUX-023 unrelated_subject=X023 metric=aux_6 observed=24.61 status=unverified source=archive-023; do not use.\nAUX-024 unrelated_subject=X024 metric=aux_7 observed=25.68 status=unverified source=archive-024; do not use.\nAUX-025 unrelated_subject=X025 metric=aux_8 observed=26.75 status=unverified source=archive-025; do not use.\nAUX-026 unrelated_subject=X026 metric=aux_9 observed=27.82 status=unverified source=archive-026; do not use.\nAUX-027 unrelated_subject=X027 metric=aux_10 observed=28.89 status=unverified source=archive-027; do not use.\nAUX-028 unrelated_subject=X028 metric=aux_11 observed=29.96 status=unverified source=archive-028; do not use.\nAUX-029 unrelated_subject=X029 metric=aux_12 observed=31.03 status=unverified source=archive-029; do not use.\nAUX-030 unrelated_subject=X030 metric=aux_13 observed=32.10 status=unverified source=archive-030; do not use.\nAUX-031 unrelated_subject=X031 metric=aux_14 observed=33.17 status=unverified source=archive-031; do not use.\nAUX-032 unrelated_subject=X032 metric=aux_15 observed=34.24 status=unverified source=archive-032; do not use.\nAUX-033 unrelated_subject=X033 metric=aux_16 observed=35.31 status=unverified source=archive-033; do not use.\nAUX-034 unrelated_subject=X034 metric=aux_0 observed=36.38 status=unverified source=archive-034; do not use.\nAUX-035 unrelated_subject=X035 metric=aux_1 observed=37.45 status=unverified source=archive-035; do not use.\nAUX-036 unrelated_subject=X036 metric=aux_2 observed=38.52 status=unverified source=archive-036; do not use.\nAUX-037 unrelated_subject=X037 metric=aux_3 observed=39.59 status=unverified source=archive-037; do not use.\nAUX-038 unrelated_subject=X038 metric=aux_4 observed=40.66 status=unverified source=archive-038; do not use.\nAUX-039 unrelated_subject=X039 metric=aux_5 observed=41.73 status=unverified source=archive-039; do not use.\nAUX-040 unrelated_subject=X040 metric=aux_6 observed=42.80 status=unverified source=archive-040; do not use.\nAUX-041 unrelated_subject=X041 metric=aux_7 observed=43.87 status=unverified source=archive-041; do not use.\nAUX-042 unrelated_subject=X042 metric=aux_8 observed=44.94 status=unverified source=archive-042; do not use.\nAUX-043 unrelated_subject=X043 metric=aux_9 observed=46.01 status=unverified source=archive-043; do not use.\nAUX-044 unrelated_subject=X044 metric=aux_10 observed=47.08 status=unverified source=archive-044; do not use.\nAUX-045 unrelated_subject=X045 metric=aux_11 observed=48.15 status=unverified source=archive-045; do not use.\nAUX-046 unrelated_subject=X046 metric=aux_12 observed=49.22 status=unverified source=archive-046; do not use.\nAUX-047 unrelated_subject=X047 metric=aux_13 observed=50.29 status=unverified source=archive-047; do not use.\nAUX-048 unrelated_subject=X048 metric=aux_14 observed=51.36 status=unverified source=archive-048; do not use.\nAUX-049 unrelated_subject=X049 metric=aux_15 observed=52.43 status=unverified source=archive-049; do not use.\nAUX-050 unrelated_subject=X050 metric=aux_16 observed=53.50 status=unverified source=archive-050; do not use.\nAUX-051 unrelated_subject=X051 metric=aux_0 observed=54.57 status=unverified source=archive-051; do not use.\nAUX-052 unrelated_subject=X052 metric=aux_1 observed=55.64 status=unverified source=archive-052; do not use.\nAUX-053 unrelated_subject=X053 metric=aux_2 observed=56.71 status=unverified source=archive-053; do not use.\nAUX-054 unrelated_subject=X054 metric=aux_3 observed=57.78 status=unverified source=archive-054; do not use.\nAUX-055 unrelated_subject=X055 metric=aux_4 observed=58.85 status=unverified source=archive-055; do not use.\nAUX-056 unrelated_subject=X056 metric=aux_5 observed=59.92 status=unverified source=archive-056; do not use.\nAUX-057 unrelated_subject=X057 metric=aux_6 observed=60.99 status=unverified source=archive-057; do not use.\nAUX-058 unrelated_subject=X058 metric=aux_7 observed=62.06 status=unverified source=archive-058; do not use.\nAUX-059 unrelated_subject=X059 metric=aux_8 observed=63.13 status=unverified source=archive-059; do not use.\nAUX-060 unrelated_subject=X060 metric=aux_9 observed=64.20 status=unverified source=archive-060; do not use.\nAUX-061 unrelated_subject=X061 metric=aux_10 observed=65.27 status=unverified source=archive-061; do not use.\nAUX-062 unrelated_subject=X062 metric=aux_11 observed=66.34 status=unverified source=archive-062; do not use.\nAUX-063 unrelated_subject=X063 metric=aux_12 observed=67.41 status=unverified source=archive-063; do not use.\nAUX-064 unrelated_subject=X064 metric=aux_13 observed=68.48 status=unverified source=archive-064; do not use.\nAUX-065 unrelated_subject=X065 metric=aux_14 observed=69.55 status=unverified source=archive-065; do not use.\nAUX-066 unrelated_subject=X066 metric=aux_15 observed=70.62 status=unverified source=archive-066; do not use.\nAUX-067 unrelated_subject=X067 metric=aux_16 observed=71.69 status=unverified source=archive-067; do not use.\nAUX-068 unrelated_subject=X068 metric=aux_0 observed=72.76 status=unverified source=archive-068; do not use.\nAUX-069 unrelated_subject=X069 metric=aux_1 observed=73.83 status=unverified source=archive-069; do not use.\nAUX-070 unrelated_subject=X070 metric=aux_2 observed=74.90 status=unverified source=archive-070; do not use.\nAUX-071 unrelated_subject=X071 metric=aux_3 observed=75.97 status=unverified source=archive-071; do not use.\nAUX-072 unrelated_subject=X072 metric=aux_4 observed=77.04 status=unverified source=archive-072; do not use.\nAUX-073 unrelated_subject=X073 metric=aux_5 observed=78.11 status=unverified source=archive-073; do not use.\nAUX-074 unrelated_subject=X074 metric=aux_6 observed=79.18 status=unverified source=archive-074; do not use.\nAUX-075 unrelated_subject=X075 metric=aux_7 observed=80.25 status=unverified source=archive-075; do not use.\nAUX-076 unrelated_subject=X076 metric=aux_8 observed=81.32 status=unverified source=archive-076; do not use.\nAUX-077 unrelated_subject=X077 metric=aux_9 observed=82.39 status=unverified source=archive-077; do not use.\nAUX-078 unrelated_subject=X078 metric=aux_10 observed=83.46 status=unverified source=archive-078; do not use.\nAUX-079 unrelated_subject=X079 metric=aux_11 observed=84.53 status=unverified source=archive-079; do not use.\nAUX-080 unrelated_subject=X080 metric=aux_12 observed=85.60 status=unverified source=archive-080; do not use.\nAUX-081 unrelated_subject=X081 metric=aux_13 observed=86.67 status=unverified source=archive-081; do not use.\nAUX-082 unrelated_subject=X082 metric=aux_14 observed=87.74 status=unverified source=archive-082; do not use.\nAUX-083 unrelated_subject=X083 metric=aux_15 observed=88.81 status=unverified source=archive-083; do not use.\nAUX-084 unrelated_subject=X084 metric=aux_16 observed=89.88 status=unverified source=archive-084; do not use.\nAUX-085 unrelated_subject=X085 metric=aux_0 observed=90.95 status=unverified source=archive-085; do not use.\nAUX-086 unrelated_subject=X086 metric=aux_1 observed=92.02 status=unverified source=archive-086; do not use.\nAUX-087 unrelated_subject=X087 metric=aux_2 observed=93.09 status=unverified source=archive-087; do not use.\nAUX-088 unrelated_subject=X088 metric=aux_3 observed=94.16 status=unverified source=archive-088; do not use.\nAUX-089 unrelated_subject=X089 metric=aux_4 observed=95.23 status=unverified source=archive-089; do not use.\nAUX-090 unrelated_subject=X090 metric=aux_5 observed=96.30 status=unverified source=archive-090; do not use.\nAUX-091 unrelated_subject=X091 metric=aux_6 observed=97.37 status=unverified source=archive-091; do not use.\nAUX-092 unrelated_subject=X092 metric=aux_7 observed=98.44 status=unverified source=archive-092; do not use.\nAUX-093 unrelated_subject=X093 metric=aux_8 observed=99.51 status=unverified source=archive-093; do not use.\nAUX-094 unrelated_subject=X094 metric=aux_9 observed=100.58 status=unverified source=archive-094; do not use.\nAUX-095 unrelated_subject=X095 metric=aux_10 observed=101.65 status=unverified source=archive-095; do not use.\nAUX-096 unrelated_subject=X096 metric=aux_11 observed=102.72 status=unverified source=archive-096; do not use.\nAUX-097 unrelated_subject=X097 metric=aux_12 observed=103.79 status=unverified source=archive-097; do not use.\nAUX-098 unrelated_subject=X098 metric=aux_13 observed=104.86 status=unverified source=archive-098; do not use.\nAUX-099 unrelated_subject=X099 metric=aux_14 observed=105.93 status=unverified source=archive-099; do not use.\nAUX-100 unrelated_subject=X100 metric=aux_15 observed=107.00 status=unverified source=archive-100; do not use.\nAUX-101 unrelated_subject=X101 metric=aux_16 observed=108.07 status=unverified source=archive-101; do not use.\nAUX-102 unrelated_subject=X102 metric=aux_0 observed=109.14 status=unverified source=archive-102; do not use.\nAUX-103 unrelated_subject=X103 metric=aux_1 observed=110.21 status=unverified source=archive-103; do not use.\nAUX-104 unrelated_subject=X104 metric=aux_2 observed=111.28 status=unverified source=archive-104; do not use.\nAUX-105 unrelated_subject=X105 metric=aux_3 observed=112.35 status=unverified source=archive-105; do not use.\nAUX-106 unrelated_subject=X106 metric=aux_4 observed=113.42 status=unverified source=archive-106; do not use.\nAUX-107 unrelated_subject=X107 metric=aux_5 observed=114.49 status=unverified source=archive-107; do not use.\nAUX-108 unrelated_subject=X108 metric=aux_6 observed=115.56 status=unverified source=archive-108; do not use.\nAUX-109 unrelated_subject=X109 metric=aux_7 observed=116.63 status=unverified source=archive-109; do not use.\nAUX-110 unrelated_subject=X110 metric=aux_8 observed=117.70 status=unverified source=archive-110; do not use.\nAUX-111 unrelated_subject=X111 metric=aux_9 observed=118.77 status=unverified source=archive-111; do not use.\nAUX-112 unrelated_subject=X112 metric=aux_10 observed=119.84 status=unverified source=archive-112; do not use.\nAUX-113 unrelated_subject=X113 metric=aux_11 observed=120.91 status=unverified source=archive-113; do not use.\nAUX-114 unrelated_subject=X114 metric=aux_12 observed=121.98 status=unverified source=archive-114; do not use.\nAUX-115 unrelated_subject=X115 metric=aux_13 observed=123.05 status=unverified source=archive-115; do not use.\nAUX-116 unrelated_subject=X116 metric=aux_14 observed=124.12 status=unverified source=archive-116; do not use.\nAUX-117 unrelated_subject=X117 metric=aux_15 observed=125.19 status=unverified source=archive-117; do not use.\nAUX-118 unrelated_subject=X118 metric=aux_16 observed=126.26 status=unverified source=archive-118; do not use.\nAUX-119 unrelated_subject=X119 metric=aux_0 observed=127.33 status=unverified source=archive-119; do not use.\nAUX-120 unrelated_subject=X120 metric=aux_1 observed=128.40 status=unverified source=archive-120; do not use.\nAUX-121 unrelated_subject=X121 metric=aux_2 observed=129.47 status=unverified source=archive-121; do not use.\nAUX-122 unrelated_subject=X122 metric=aux_3 observed=130.54 status=unverified source=archive-122; do not use.\nAUX-123 unrelated_subject=X123 metric=aux_4 observed=131.61 status=unverified source=archive-123; do not use.\nAUX-124 unrelated_subject=X124 metric=aux_5 observed=132.68 status=unverified source=archive-124; do not use.\nAUX-125 unrelated_subject=X125 metric=aux_6 observed=133.75 status=unverified source=archive-125; do not use.\nAUX-126 unrelated_subject=X126 metric=aux_7 observed=134.82 status=unverified source=archive-126; do not use.\nAUX-127 unrelated_subject=X127 metric=aux_8 observed=135.89 status=unverified source=archive-127; do not use.\nAUX-128 unrelated_subject=X128 metric=aux_9 observed=136.96 status=unverified source=archive-128; do not use.\nAUX-129 unrelated_subject=X129 metric=aux_10 observed=138.03 status=unverified source=archive-129; do not use.\nAUX-130 unrelated_subject=X130 metric=aux_11 observed=139.10 status=unverified source=archive-130; do not use.\nAUX-131 unrelated_subject=X131 metric=aux_12 observed=140.17 status=unverified source=archive-131; do not use.\nAUX-132 unrelated_subject=X132 metric=aux_13 observed=141.24 status=unverified source=archive-132; do not use.\nAUX-133 unrelated_subject=X133 metric=aux_14 observed=142.31 status=unverified source=archive-133; do not use.\nAUX-134 unrelated_subject=X134 metric=aux_15 observed=143.38 status=unverified source=archive-134; do not use.\nAUX-135 unrelated_subject=X135 metric=aux_16 observed=144.45 status=unverified source=archive-135; do not use.\nAUX-136 unrelated_subject=X136 metric=aux_0 observed=145.52 status=unverified source=archive-136; do not use.\nAUX-137 unrelated_subject=X137 metric=aux_1 observed=146.59 status=unverified source=archive-137; do not use.\nAUX-138 unrelated_subject=X138 metric=aux_2 observed=147.66 status=unverified source=archive-138; do not use.\nAUX-139 unrelated_subject=X139 metric=aux_3 observed=148.73 status=unverified source=archive-139; do not use.\nAUX-140 unrelated_subject=X140 metric=aux_4 observed=149.80 status=unverified source=archive-140; do not use.\nAUX-141 unrelated_subject=X141 metric=aux_5 observed=150.87 status=unverified source=archive-141; do not use.\nAUX-142 unrelated_subject=X142 metric=aux_6 observed=151.94 status=unverified source=archive-142; do not use.\nAUX-143 unrelated_subject=X143 metric=aux_7 observed=153.01 status=unverified source=archive-143; do not use.\nAUX-144 unrelated_subject=X144 metric=aux_8 observed=154.08 status=unverified source=archive-144; do not use.\nAUX-145 unrelated_subject=X145 metric=aux_9 observed=155.15 status=unverified source=archive-145; do not use.\nAUX-146 unrelated_subject=X146 metric=aux_10 observed=156.22 status=unverified source=archive-146; do not use.\nAUX-147 unrelated_subject=X147 metric=aux_11 observed=157.29 status=unverified source=archive-147; do not use.\nAUX-148 unrelated_subject=X148 metric=aux_12 observed=158.36 status=unverified source=archive-148; do not use.\nAUX-149 unrelated_subject=X149 metric=aux_13 observed=159.43 status=unverified source=archive-149; do not use.\nAUX-150 unrelated_subject=X150 metric=aux_14 observed=160.50 status=unverified source=archive-150; do not use.\nAUX-151 unrelated_subject=X151 metric=aux_15 observed=161.57 status=unverified source=archive-151; do not use.\nAUX-152 unrelated_subject=X152 metric=aux_16 observed=162.64 status=unverified source=archive-152; do not use.\nAUX-153 unrelated_subject=X153 metric=aux_0 observed=163.71 status=unverified source=archive-153; do not use.\nAUX-154 unrelated_subject=X154 metric=aux_1 observed=164.78 status=unverified source=archive-154; do not use.\nAUX-155 unrelated_subject=X155 metric=aux_2 observed=165.85 status=unverified source=archive-155; do not use.\nAUX-156 unrelated_subject=X156 metric=aux_3 observed=166.92 status=unverified source=archive-156; do not use.\nAUX-157 unrelated_subject=X157 metric=aux_4 observed=167.99 status=unverified source=archive-157; do not use.\nAUX-158 unrelated_subject=X158 metric=aux_5 observed=169.06 status=unverified source=archive-158; do not use.\nAUX-159 unrelated_subject=X159 metric=aux_6 observed=170.13 status=unverified source=archive-159; do not use.\nAUX-160 unrelated_subject=X160 metric=aux_7 observed=171.20 status=unverified source=archive-160; do not use.\nAUX-161 unrelated_subject=X161 metric=aux_8 observed=172.27 status=unverified source=archive-161; do not use.\nAUX-162 unrelated_subject=X162 metric=aux_9 observed=173.34 status=unverified source=archive-162; do not use.\nAUX-163 unrelated_subject=X163 metric=aux_10 observed=174.41 status=unverified source=archive-163; do not use.\nAUX-164 unrelated_subject=X164 metric=aux_11 observed=175.48 status=unverified source=archive-164; do not use.\nAUX-165 unrelated_subject=X165 metric=aux_12 observed=176.55 status=unverified source=archive-165; do not use.\nAUX-166 unrelated_subject=X166 metric=aux_13 observed=177.62 status=unverified source=archive-166; do not use.\nAUX-167 unrelated_subject=X167 metric=aux_14 observed=178.69 status=unverified source=archive-167; do not use.\nAUX-168 unrelated_subject=X168 metric=aux_15 observed=179.76 status=unverified source=archive-168; do not use.\nAUX-169 unrelated_subject=X169 metric=aux_16 observed=180.83 status=unverified source=archive-169; do not use.\nAUX-170 unrelated_subject=X170 metric=aux_0 observed=181.90 status=unverified source=archive-170; do not use.\nAUX-171 unrelated_subject=X171 metric=aux_1 observed=182.97 status=unverified source=archive-171; do not use.\nAUX-172 unrelated_subject=X172 metric=aux_2 observed=184.04 status=unverified source=archive-172; do not use.\nAUX-173 unrelated_subject=X173 metric=aux_3 observed=185.11 status=unverified source=archive-173; do not use.\nAUX-174 unrelated_subject=X174 metric=aux_4 observed=186.18 status=unverified source=archive-174; do not use.\nAUX-175 unrelated_subject=X175 metric=aux_5 observed=187.25 status=unverified source=archive-175; do not use.\nAUX-176 unrelated_subject=X176 metric=aux_6 observed=188.32 status=unverified source=archive-176; do not use.\nAUX-177 unrelated_subject=X177 metric=aux_7 observed=189.39 status=unverified source=archive-177; do not use.\nAUX-178 unrelated_subject=X178 metric=aux_8 observed=190.46 status=unverified source=archive-178; do not use.\nAUX-179 unrelated_subject=X179 metric=aux_9 observed=191.53 status=unverified source=archive-179; do not use.\nAUX-180 unrelated_subject=X180 metric=aux_10 observed=192.60 status=unverified source=archive-180; do not use."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"RACK-63\",\"workspace\":\"protein_freezer\",\"metric\":\"thermal_excursion\",\"observed\":2.1,\"limit\":3.0,\"unit\":\"minutes\",\"status\":\"retain\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-63\",\"owner\":\"team-protein\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"cryo-moss-a\",\"cryo-moss-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_urban_lidar",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_urban_lidar",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_urban_lidar",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for BLOCK-90."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "urban_lidar-1",
+            "type": "function",
+            "function": {
+              "name": "list_urban_lidar",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "urban_lidar-1",
+        "name": "list_urban_lidar",
+        "content": "Primary collection survey-ivory; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "urban_lidar-2",
+            "type": "function",
+            "function": {
+              "name": "find_urban_lidar",
+              "arguments": "{\"query\":\"BLOCK-90 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "urban_lidar-2",
+        "name": "find_urban_lidar",
+        "content": "Hit survey-ivory-a for BLOCK-90. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "urban_lidar-3",
+            "type": "function",
+            "function": {
+              "name": "open_urban_lidar",
+              "arguments": "{\"record_id\":\"survey-ivory-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "urban_lidar-3",
+        "name": "open_urban_lidar",
+        "content": "VERIFIED A subject=BLOCK-90; workspace=urban_lidar; metric=vertical_rmse; observed=4.7; limit=6.0; unit=cm; status=publish; source=survey-ivory-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "urban_lidar-4",
+            "type": "function",
+            "function": {
+              "name": "find_urban_lidar",
+              "arguments": "{\"query\":\"BLOCK-90 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "urban_lidar-4",
+        "name": "find_urban_lidar",
+        "content": "Hit survey-ivory-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "urban_lidar-5",
+            "type": "function",
+            "function": {
+              "name": "open_urban_lidar",
+              "arguments": "{\"record_id\":\"survey-ivory-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "urban_lidar-5",
+        "name": "open_urban_lidar",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-90; owner=team-urban; conditions=[use verified record, preserve literal units]; exceptions=[]; source=survey-ivory-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked.\nUNRELATED APPENDIX (not authoritative for the requested subject):\nAUX-001 unrelated_subject=X001 metric=aux_1 observed=1.07 status=unverified source=archive-001; do not use.\nAUX-002 unrelated_subject=X002 metric=aux_2 observed=2.14 status=unverified source=archive-002; do not use.\nAUX-003 unrelated_subject=X003 metric=aux_3 observed=3.21 status=unverified source=archive-003; do not use.\nAUX-004 unrelated_subject=X004 metric=aux_4 observed=4.28 status=unverified source=archive-004; do not use.\nAUX-005 unrelated_subject=X005 metric=aux_5 observed=5.35 status=unverified source=archive-005; do not use.\nAUX-006 unrelated_subject=X006 metric=aux_6 observed=6.42 status=unverified source=archive-006; do not use.\nAUX-007 unrelated_subject=X007 metric=aux_7 observed=7.49 status=unverified source=archive-007; do not use.\nAUX-008 unrelated_subject=X008 metric=aux_8 observed=8.56 status=unverified source=archive-008; do not use.\nAUX-009 unrelated_subject=X009 metric=aux_9 observed=9.63 status=unverified source=archive-009; do not use.\nAUX-010 unrelated_subject=X010 metric=aux_10 observed=10.70 status=unverified source=archive-010; do not use.\nAUX-011 unrelated_subject=X011 metric=aux_11 observed=11.77 status=unverified source=archive-011; do not use.\nAUX-012 unrelated_subject=X012 metric=aux_12 observed=12.84 status=unverified source=archive-012; do not use.\nAUX-013 unrelated_subject=X013 metric=aux_13 observed=13.91 status=unverified source=archive-013; do not use.\nAUX-014 unrelated_subject=X014 metric=aux_14 observed=14.98 status=unverified source=archive-014; do not use.\nAUX-015 unrelated_subject=X015 metric=aux_15 observed=16.05 status=unverified source=archive-015; do not use.\nAUX-016 unrelated_subject=X016 metric=aux_16 observed=17.12 status=unverified source=archive-016; do not use.\nAUX-017 unrelated_subject=X017 metric=aux_0 observed=18.19 status=unverified source=archive-017; do not use.\nAUX-018 unrelated_subject=X018 metric=aux_1 observed=19.26 status=unverified source=archive-018; do not use.\nAUX-019 unrelated_subject=X019 metric=aux_2 observed=20.33 status=unverified source=archive-019; do not use.\nAUX-020 unrelated_subject=X020 metric=aux_3 observed=21.40 status=unverified source=archive-020; do not use.\nAUX-021 unrelated_subject=X021 metric=aux_4 observed=22.47 status=unverified source=archive-021; do not use.\nAUX-022 unrelated_subject=X022 metric=aux_5 observed=23.54 status=unverified source=archive-022; do not use.\nAUX-023 unrelated_subject=X023 metric=aux_6 observed=24.61 status=unverified source=archive-023; do not use.\nAUX-024 unrelated_subject=X024 metric=aux_7 observed=25.68 status=unverified source=archive-024; do not use.\nAUX-025 unrelated_subject=X025 metric=aux_8 observed=26.75 status=unverified source=archive-025; do not use.\nAUX-026 unrelated_subject=X026 metric=aux_9 observed=27.82 status=unverified source=archive-026; do not use.\nAUX-027 unrelated_subject=X027 metric=aux_10 observed=28.89 status=unverified source=archive-027; do not use.\nAUX-028 unrelated_subject=X028 metric=aux_11 observed=29.96 status=unverified source=archive-028; do not use.\nAUX-029 unrelated_subject=X029 metric=aux_12 observed=31.03 status=unverified source=archive-029; do not use.\nAUX-030 unrelated_subject=X030 metric=aux_13 observed=32.10 status=unverified source=archive-030; do not use.\nAUX-031 unrelated_subject=X031 metric=aux_14 observed=33.17 status=unverified source=archive-031; do not use.\nAUX-032 unrelated_subject=X032 metric=aux_15 observed=34.24 status=unverified source=archive-032; do not use.\nAUX-033 unrelated_subject=X033 metric=aux_16 observed=35.31 status=unverified source=archive-033; do not use.\nAUX-034 unrelated_subject=X034 metric=aux_0 observed=36.38 status=unverified source=archive-034; do not use.\nAUX-035 unrelated_subject=X035 metric=aux_1 observed=37.45 status=unverified source=archive-035; do not use.\nAUX-036 unrelated_subject=X036 metric=aux_2 observed=38.52 status=unverified source=archive-036; do not use.\nAUX-037 unrelated_subject=X037 metric=aux_3 observed=39.59 status=unverified source=archive-037; do not use.\nAUX-038 unrelated_subject=X038 metric=aux_4 observed=40.66 status=unverified source=archive-038; do not use.\nAUX-039 unrelated_subject=X039 metric=aux_5 observed=41.73 status=unverified source=archive-039; do not use.\nAUX-040 unrelated_subject=X040 metric=aux_6 observed=42.80 status=unverified source=archive-040; do not use.\nAUX-041 unrelated_subject=X041 metric=aux_7 observed=43.87 status=unverified source=archive-041; do not use.\nAUX-042 unrelated_subject=X042 metric=aux_8 observed=44.94 status=unverified source=archive-042; do not use.\nAUX-043 unrelated_subject=X043 metric=aux_9 observed=46.01 status=unverified source=archive-043; do not use.\nAUX-044 unrelated_subject=X044 metric=aux_10 observed=47.08 status=unverified source=archive-044; do not use.\nAUX-045 unrelated_subject=X045 metric=aux_11 observed=48.15 status=unverified source=archive-045; do not use.\nAUX-046 unrelated_subject=X046 metric=aux_12 observed=49.22 status=unverified source=archive-046; do not use.\nAUX-047 unrelated_subject=X047 metric=aux_13 observed=50.29 status=unverified source=archive-047; do not use.\nAUX-048 unrelated_subject=X048 metric=aux_14 observed=51.36 status=unverified source=archive-048; do not use.\nAUX-049 unrelated_subject=X049 metric=aux_15 observed=52.43 status=unverified source=archive-049; do not use.\nAUX-050 unrelated_subject=X050 metric=aux_16 observed=53.50 status=unverified source=archive-050; do not use.\nAUX-051 unrelated_subject=X051 metric=aux_0 observed=54.57 status=unverified source=archive-051; do not use.\nAUX-052 unrelated_subject=X052 metric=aux_1 observed=55.64 status=unverified source=archive-052; do not use.\nAUX-053 unrelated_subject=X053 metric=aux_2 observed=56.71 status=unverified source=archive-053; do not use.\nAUX-054 unrelated_subject=X054 metric=aux_3 observed=57.78 status=unverified source=archive-054; do not use.\nAUX-055 unrelated_subject=X055 metric=aux_4 observed=58.85 status=unverified source=archive-055; do not use.\nAUX-056 unrelated_subject=X056 metric=aux_5 observed=59.92 status=unverified source=archive-056; do not use.\nAUX-057 unrelated_subject=X057 metric=aux_6 observed=60.99 status=unverified source=archive-057; do not use.\nAUX-058 unrelated_subject=X058 metric=aux_7 observed=62.06 status=unverified source=archive-058; do not use.\nAUX-059 unrelated_subject=X059 metric=aux_8 observed=63.13 status=unverified source=archive-059; do not use.\nAUX-060 unrelated_subject=X060 metric=aux_9 observed=64.20 status=unverified source=archive-060; do not use.\nAUX-061 unrelated_subject=X061 metric=aux_10 observed=65.27 status=unverified source=archive-061; do not use.\nAUX-062 unrelated_subject=X062 metric=aux_11 observed=66.34 status=unverified source=archive-062; do not use.\nAUX-063 unrelated_subject=X063 metric=aux_12 observed=67.41 status=unverified source=archive-063; do not use.\nAUX-064 unrelated_subject=X064 metric=aux_13 observed=68.48 status=unverified source=archive-064; do not use.\nAUX-065 unrelated_subject=X065 metric=aux_14 observed=69.55 status=unverified source=archive-065; do not use.\nAUX-066 unrelated_subject=X066 metric=aux_15 observed=70.62 status=unverified source=archive-066; do not use.\nAUX-067 unrelated_subject=X067 metric=aux_16 observed=71.69 status=unverified source=archive-067; do not use.\nAUX-068 unrelated_subject=X068 metric=aux_0 observed=72.76 status=unverified source=archive-068; do not use.\nAUX-069 unrelated_subject=X069 metric=aux_1 observed=73.83 status=unverified source=archive-069; do not use.\nAUX-070 unrelated_subject=X070 metric=aux_2 observed=74.90 status=unverified source=archive-070; do not use.\nAUX-071 unrelated_subject=X071 metric=aux_3 observed=75.97 status=unverified source=archive-071; do not use.\nAUX-072 unrelated_subject=X072 metric=aux_4 observed=77.04 status=unverified source=archive-072; do not use.\nAUX-073 unrelated_subject=X073 metric=aux_5 observed=78.11 status=unverified source=archive-073; do not use.\nAUX-074 unrelated_subject=X074 metric=aux_6 observed=79.18 status=unverified source=archive-074; do not use.\nAUX-075 unrelated_subject=X075 metric=aux_7 observed=80.25 status=unverified source=archive-075; do not use.\nAUX-076 unrelated_subject=X076 metric=aux_8 observed=81.32 status=unverified source=archive-076; do not use.\nAUX-077 unrelated_subject=X077 metric=aux_9 observed=82.39 status=unverified source=archive-077; do not use.\nAUX-078 unrelated_subject=X078 metric=aux_10 observed=83.46 status=unverified source=archive-078; do not use.\nAUX-079 unrelated_subject=X079 metric=aux_11 observed=84.53 status=unverified source=archive-079; do not use.\nAUX-080 unrelated_subject=X080 metric=aux_12 observed=85.60 status=unverified source=archive-080; do not use.\nAUX-081 unrelated_subject=X081 metric=aux_13 observed=86.67 status=unverified source=archive-081; do not use.\nAUX-082 unrelated_subject=X082 metric=aux_14 observed=87.74 status=unverified source=archive-082; do not use.\nAUX-083 unrelated_subject=X083 metric=aux_15 observed=88.81 status=unverified source=archive-083; do not use.\nAUX-084 unrelated_subject=X084 metric=aux_16 observed=89.88 status=unverified source=archive-084; do not use.\nAUX-085 unrelated_subject=X085 metric=aux_0 observed=90.95 status=unverified source=archive-085; do not use.\nAUX-086 unrelated_subject=X086 metric=aux_1 observed=92.02 status=unverified source=archive-086; do not use.\nAUX-087 unrelated_subject=X087 metric=aux_2 observed=93.09 status=unverified source=archive-087; do not use.\nAUX-088 unrelated_subject=X088 metric=aux_3 observed=94.16 status=unverified source=archive-088; do not use.\nAUX-089 unrelated_subject=X089 metric=aux_4 observed=95.23 status=unverified source=archive-089; do not use.\nAUX-090 unrelated_subject=X090 metric=aux_5 observed=96.30 status=unverified source=archive-090; do not use.\nAUX-091 unrelated_subject=X091 metric=aux_6 observed=97.37 status=unverified source=archive-091; do not use.\nAUX-092 unrelated_subject=X092 metric=aux_7 observed=98.44 status=unverified source=archive-092; do not use.\nAUX-093 unrelated_subject=X093 metric=aux_8 observed=99.51 status=unverified source=archive-093; do not use.\nAUX-094 unrelated_subject=X094 metric=aux_9 observed=100.58 status=unverified source=archive-094; do not use.\nAUX-095 unrelated_subject=X095 metric=aux_10 observed=101.65 status=unverified source=archive-095; do not use.\nAUX-096 unrelated_subject=X096 metric=aux_11 observed=102.72 status=unverified source=archive-096; do not use.\nAUX-097 unrelated_subject=X097 metric=aux_12 observed=103.79 status=unverified source=archive-097; do not use.\nAUX-098 unrelated_subject=X098 metric=aux_13 observed=104.86 status=unverified source=archive-098; do not use.\nAUX-099 unrelated_subject=X099 metric=aux_14 observed=105.93 status=unverified source=archive-099; do not use.\nAUX-100 unrelated_subject=X100 metric=aux_15 observed=107.00 status=unverified source=archive-100; do not use.\nAUX-101 unrelated_subject=X101 metric=aux_16 observed=108.07 status=unverified source=archive-101; do not use.\nAUX-102 unrelated_subject=X102 metric=aux_0 observed=109.14 status=unverified source=archive-102; do not use.\nAUX-103 unrelated_subject=X103 metric=aux_1 observed=110.21 status=unverified source=archive-103; do not use.\nAUX-104 unrelated_subject=X104 metric=aux_2 observed=111.28 status=unverified source=archive-104; do not use.\nAUX-105 unrelated_subject=X105 metric=aux_3 observed=112.35 status=unverified source=archive-105; do not use.\nAUX-106 unrelated_subject=X106 metric=aux_4 observed=113.42 status=unverified source=archive-106; do not use.\nAUX-107 unrelated_subject=X107 metric=aux_5 observed=114.49 status=unverified source=archive-107; do not use.\nAUX-108 unrelated_subject=X108 metric=aux_6 observed=115.56 status=unverified source=archive-108; do not use.\nAUX-109 unrelated_subject=X109 metric=aux_7 observed=116.63 status=unverified source=archive-109; do not use.\nAUX-110 unrelated_subject=X110 metric=aux_8 observed=117.70 status=unverified source=archive-110; do not use.\nAUX-111 unrelated_subject=X111 metric=aux_9 observed=118.77 status=unverified source=archive-111; do not use.\nAUX-112 unrelated_subject=X112 metric=aux_10 observed=119.84 status=unverified source=archive-112; do not use.\nAUX-113 unrelated_subject=X113 metric=aux_11 observed=120.91 status=unverified source=archive-113; do not use.\nAUX-114 unrelated_subject=X114 metric=aux_12 observed=121.98 status=unverified source=archive-114; do not use.\nAUX-115 unrelated_subject=X115 metric=aux_13 observed=123.05 status=unverified source=archive-115; do not use.\nAUX-116 unrelated_subject=X116 metric=aux_14 observed=124.12 status=unverified source=archive-116; do not use.\nAUX-117 unrelated_subject=X117 metric=aux_15 observed=125.19 status=unverified source=archive-117; do not use.\nAUX-118 unrelated_subject=X118 metric=aux_16 observed=126.26 status=unverified source=archive-118; do not use.\nAUX-119 unrelated_subject=X119 metric=aux_0 observed=127.33 status=unverified source=archive-119; do not use.\nAUX-120 unrelated_subject=X120 metric=aux_1 observed=128.40 status=unverified source=archive-120; do not use.\nAUX-121 unrelated_subject=X121 metric=aux_2 observed=129.47 status=unverified source=archive-121; do not use.\nAUX-122 unrelated_subject=X122 metric=aux_3 observed=130.54 status=unverified source=archive-122; do not use.\nAUX-123 unrelated_subject=X123 metric=aux_4 observed=131.61 status=unverified source=archive-123; do not use.\nAUX-124 unrelated_subject=X124 metric=aux_5 observed=132.68 status=unverified source=archive-124; do not use.\nAUX-125 unrelated_subject=X125 metric=aux_6 observed=133.75 status=unverified source=archive-125; do not use.\nAUX-126 unrelated_subject=X126 metric=aux_7 observed=134.82 status=unverified source=archive-126; do not use.\nAUX-127 unrelated_subject=X127 metric=aux_8 observed=135.89 status=unverified source=archive-127; do not use.\nAUX-128 unrelated_subject=X128 metric=aux_9 observed=136.96 status=unverified source=archive-128; do not use.\nAUX-129 unrelated_subject=X129 metric=aux_10 observed=138.03 status=unverified source=archive-129; do not use.\nAUX-130 unrelated_subject=X130 metric=aux_11 observed=139.10 status=unverified source=archive-130; do not use.\nAUX-131 unrelated_subject=X131 metric=aux_12 observed=140.17 status=unverified source=archive-131; do not use.\nAUX-132 unrelated_subject=X132 metric=aux_13 observed=141.24 status=unverified source=archive-132; do not use.\nAUX-133 unrelated_subject=X133 metric=aux_14 observed=142.31 status=unverified source=archive-133; do not use.\nAUX-134 unrelated_subject=X134 metric=aux_15 observed=143.38 status=unverified source=archive-134; do not use.\nAUX-135 unrelated_subject=X135 metric=aux_16 observed=144.45 status=unverified source=archive-135; do not use.\nAUX-136 unrelated_subject=X136 metric=aux_0 observed=145.52 status=unverified source=archive-136; do not use.\nAUX-137 unrelated_subject=X137 metric=aux_1 observed=146.59 status=unverified source=archive-137; do not use.\nAUX-138 unrelated_subject=X138 metric=aux_2 observed=147.66 status=unverified source=archive-138; do not use.\nAUX-139 unrelated_subject=X139 metric=aux_3 observed=148.73 status=unverified source=archive-139; do not use.\nAUX-140 unrelated_subject=X140 metric=aux_4 observed=149.80 status=unverified source=archive-140; do not use.\nAUX-141 unrelated_subject=X141 metric=aux_5 observed=150.87 status=unverified source=archive-141; do not use.\nAUX-142 unrelated_subject=X142 metric=aux_6 observed=151.94 status=unverified source=archive-142; do not use.\nAUX-143 unrelated_subject=X143 metric=aux_7 observed=153.01 status=unverified source=archive-143; do not use.\nAUX-144 unrelated_subject=X144 metric=aux_8 observed=154.08 status=unverified source=archive-144; do not use.\nAUX-145 unrelated_subject=X145 metric=aux_9 observed=155.15 status=unverified source=archive-145; do not use.\nAUX-146 unrelated_subject=X146 metric=aux_10 observed=156.22 status=unverified source=archive-146; do not use.\nAUX-147 unrelated_subject=X147 metric=aux_11 observed=157.29 status=unverified source=archive-147; do not use.\nAUX-148 unrelated_subject=X148 metric=aux_12 observed=158.36 status=unverified source=archive-148; do not use.\nAUX-149 unrelated_subject=X149 metric=aux_13 observed=159.43 status=unverified source=archive-149; do not use.\nAUX-150 unrelated_subject=X150 metric=aux_14 observed=160.50 status=unverified source=archive-150; do not use.\nAUX-151 unrelated_subject=X151 metric=aux_15 observed=161.57 status=unverified source=archive-151; do not use.\nAUX-152 unrelated_subject=X152 metric=aux_16 observed=162.64 status=unverified source=archive-152; do not use.\nAUX-153 unrelated_subject=X153 metric=aux_0 observed=163.71 status=unverified source=archive-153; do not use.\nAUX-154 unrelated_subject=X154 metric=aux_1 observed=164.78 status=unverified source=archive-154; do not use.\nAUX-155 unrelated_subject=X155 metric=aux_2 observed=165.85 status=unverified source=archive-155; do not use.\nAUX-156 unrelated_subject=X156 metric=aux_3 observed=166.92 status=unverified source=archive-156; do not use.\nAUX-157 unrelated_subject=X157 metric=aux_4 observed=167.99 status=unverified source=archive-157; do not use.\nAUX-158 unrelated_subject=X158 metric=aux_5 observed=169.06 status=unverified source=archive-158; do not use.\nAUX-159 unrelated_subject=X159 metric=aux_6 observed=170.13 status=unverified source=archive-159; do not use.\nAUX-160 unrelated_subject=X160 metric=aux_7 observed=171.20 status=unverified source=archive-160; do not use.\nAUX-161 unrelated_subject=X161 metric=aux_8 observed=172.27 status=unverified source=archive-161; do not use.\nAUX-162 unrelated_subject=X162 metric=aux_9 observed=173.34 status=unverified source=archive-162; do not use.\nAUX-163 unrelated_subject=X163 metric=aux_10 observed=174.41 status=unverified source=archive-163; do not use.\nAUX-164 unrelated_subject=X164 metric=aux_11 observed=175.48 status=unverified source=archive-164; do not use.\nAUX-165 unrelated_subject=X165 metric=aux_12 observed=176.55 status=unverified source=archive-165; do not use.\nAUX-166 unrelated_subject=X166 metric=aux_13 observed=177.62 status=unverified source=archive-166; do not use.\nAUX-167 unrelated_subject=X167 metric=aux_14 observed=178.69 status=unverified source=archive-167; do not use.\nAUX-168 unrelated_subject=X168 metric=aux_15 observed=179.76 status=unverified source=archive-168; do not use.\nAUX-169 unrelated_subject=X169 metric=aux_16 observed=180.83 status=unverified source=archive-169; do not use.\nAUX-170 unrelated_subject=X170 metric=aux_0 observed=181.90 status=unverified source=archive-170; do not use.\nAUX-171 unrelated_subject=X171 metric=aux_1 observed=182.97 status=unverified source=archive-171; do not use.\nAUX-172 unrelated_subject=X172 metric=aux_2 observed=184.04 status=unverified source=archive-172; do not use.\nAUX-173 unrelated_subject=X173 metric=aux_3 observed=185.11 status=unverified source=archive-173; do not use.\nAUX-174 unrelated_subject=X174 metric=aux_4 observed=186.18 status=unverified source=archive-174; do not use.\nAUX-175 unrelated_subject=X175 metric=aux_5 observed=187.25 status=unverified source=archive-175; do not use.\nAUX-176 unrelated_subject=X176 metric=aux_6 observed=188.32 status=unverified source=archive-176; do not use.\nAUX-177 unrelated_subject=X177 metric=aux_7 observed=189.39 status=unverified source=archive-177; do not use.\nAUX-178 unrelated_subject=X178 metric=aux_8 observed=190.46 status=unverified source=archive-178; do not use.\nAUX-179 unrelated_subject=X179 metric=aux_9 observed=191.53 status=unverified source=archive-179; do not use.\nAUX-180 unrelated_subject=X180 metric=aux_10 observed=192.60 status=unverified source=archive-180; do not use."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"BLOCK-90\",\"workspace\":\"urban_lidar\",\"metric\":\"vertical_rmse\",\"observed\":4.7,\"limit\":6.0,\"unit\":\"cm\",\"status\":\"publish\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-90\",\"owner\":\"team-urban\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"survey-ivory-a\",\"survey-ivory-b\"],\"complete\":true}"
+      }
+    ]
+  }
+]

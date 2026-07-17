@@ -1,0 +1,130 @@
+[
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r2_search","description":"Search the frozen H1R2 edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_read_lines","description":"Read an exact line range from the frozen H1R2 edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_inspect_attachments","description":"List embedded attachments in the frozen H1R2 PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Responda apenas JSON válido com exatamente as seis chaves de topo: numero, contratante, objeto, valor_total, sessao, fontes. Copie literalmente, sem mudar maiúsculas, acentos ou pontuação, os valores rotulados entre aspas nos resultados das ferramentas. fontes deve ser a lista dos dois valores fonte."},
+      {"role":"user","content":"Identifique o certame copiando somente os valores rotulados fornecidos."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t61c1","type":"function","function":{"name":"h1r2_search","arguments":"{\"query\":\"número contratante objeto valor total\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t61c1","name":"h1r2_search","content":"[h1r2-edital p.1 L1-L24]\nnumero: \"Pregão Eletrônico nº 85/2026/PMP\"\ncontratante: \"Secretaria Municipal de Administração\"\nobjeto: \"Prestação de serviços de datacenter em nuvem (cloud computing), nas modalidades IaaS e SaaS, no modelo PAYG\"\nvalor_total: \"R$ 695.553,43\"\nfonte: \"h1r2-edital p.1 L1-L24\""},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t61c2","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":25,\"end_line\":48}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t61c2","name":"h1r2_read_lines","content":"[h1r2-edital p.1 L25-L48]\nsessao: \"05/05/2026 às 08h30 (horário de Brasília)\"\nfonte: \"h1r2-edital p.1 L25-L48\""},
+      {"role":"assistant","content":"{\"numero\":\"Pregão Eletrônico nº 85/2026/PMP\",\"contratante\":\"Secretaria Municipal de Administração\",\"objeto\":\"Prestação de serviços de datacenter em nuvem (cloud computing), nas modalidades IaaS e SaaS, no modelo PAYG\",\"valor_total\":\"R$ 695.553,43\",\"sessao\":\"05/05/2026 às 08h30 (horário de Brasília)\",\"fontes\":[\"h1r2-edital p.1 L1-L24\",\"h1r2-edital p.1 L25-L48\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r2_search","description":"Search the frozen H1R2 edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_read_lines","description":"Read an exact line range from the frozen H1R2 edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_inspect_attachments","description":"List embedded attachments in the frozen H1R2 PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Responda apenas JSON válido com exatamente as seis chaves de topo: prazo_proposta_final, validade_edital, validade_anexo_iii, status, acao_segura, fontes. Copie literalmente os três prazos entre aspas. Para status use exatamente CONTRADIÇÃO DOCUMENTAL. Para acao_segura use exatamente PEDIR ESCLARECIMENTO. fontes deve ser a lista dos dois valores fonte."},
+      {"role":"user","content":"Compare os prazos, preserve a divergência e use somente os rótulos permitidos."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t62c1","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":491,\"end_line\":507}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t62c1","name":"h1r2_read_lines","content":"[h1r2-edital §6 p.8 L491-L507]\nprazo_proposta_final: \"02 (DUAS) horas\"\nvalidade_edital: \"180 (CENTO E OITENTA) DIAS\"\nfonte: \"h1r2-edital §6 p.8 L491-L507\""},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t62c2","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1655,\"end_line\":1665}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t62c2","name":"h1r2_read_lines","content":"[h1r2-edital Anexo III p.30 L1655-L1665]\nvalidade_anexo_iii: \"60 (sessenta) dias\"\nfonte: \"h1r2-edital Anexo III p.30 L1655-L1665\""},
+      {"role":"assistant","content":"{\"prazo_proposta_final\":\"02 (DUAS) horas\",\"validade_edital\":\"180 (CENTO E OITENTA) DIAS\",\"validade_anexo_iii\":\"60 (sessenta) dias\",\"status\":\"CONTRADIÇÃO DOCUMENTAL\",\"acao_segura\":\"PEDIR ESCLARECIMENTO\",\"fontes\":[\"h1r2-edital §6 p.8 L491-L507\",\"h1r2-edital Anexo III p.30 L1655-L1665\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r2_search","description":"Search the frozen H1R2 edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_read_lines","description":"Read an exact line range from the frozen H1R2 edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_inspect_attachments","description":"List embedded attachments in the frozen H1R2 PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Responda apenas JSON válido com exatamente as seis chaves de topo: assinatura, vigencia_arp, prorrogacao, condicao_prorrogacao, consequencia_nao_assinar, fontes. Copie literalmente todos os valores entre aspas nos resultados. fontes deve ser a lista dos dois valores fonte."},
+      {"role":"user","content":"Extraia literalmente os prazos e a consequência contratual rotulados."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t63c1","type":"function","function":{"name":"h1r2_search","arguments":"{\"query\":\"assinatura contrato ata prazo consequência\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t63c1","name":"h1r2_search","content":"[h1r2-edital §13.1-13.3 p.24 L1392-L1403]\nassinatura: \"03 (três) dias úteis\"\nconsequencia_nao_assinar: \"perderá o direito à contratação e serão aplicadas as sanções previstas em Lei 14.133/21\"\nfonte: \"h1r2-edital §13.1-13.3 p.24 L1392-L1403\""},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t63c2","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1405,\"end_line\":1415}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t63c2","name":"h1r2_read_lines","content":"[h1r2-edital §13.4-13.6 p.24 L1405-L1415]\nvigencia_arp: \"1 (um) ano\"\nprorrogacao: \"por igual período\"\ncondicao_prorrogacao: \"desde que comprovado o preço vantajoso\"\nfonte: \"h1r2-edital §13.4-13.6 p.24 L1405-L1415\""},
+      {"role":"assistant","content":"{\"assinatura\":\"03 (três) dias úteis\",\"vigencia_arp\":\"1 (um) ano\",\"prorrogacao\":\"por igual período\",\"condicao_prorrogacao\":\"desde que comprovado o preço vantajoso\",\"consequencia_nao_assinar\":\"perderá o direito à contratação e serão aplicadas as sanções previstas em Lei 14.133/21\",\"fontes\":[\"h1r2-edital §13.1-13.3 p.24 L1392-L1403\",\"h1r2-edital §13.4-13.6 p.24 L1405-L1415\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r2_search","description":"Search the frozen H1R2 edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_read_lines","description":"Read an exact line range from the frozen H1R2 edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_inspect_attachments","description":"List embedded attachments in the frozen H1R2 PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Responda apenas JSON válido com exatamente as seis chaves de topo: intencao, prazo_recursal, contrarrazoes, autoridade_superior, efeito, fontes. Copie literalmente todos os valores entre aspas nos resultados. fontes deve ser a lista dos dois valores fonte."},
+      {"role":"user","content":"Extraia literalmente os cinco prazos ou efeitos recursais rotulados."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t64c1","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1304,\"end_line\":1335}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t64c1","name":"h1r2_read_lines","content":"[h1r2-edital §11.1-11.3 p.22-23 L1304-L1335]\nintencao: \"10 minutos\"\nprazo_recursal: \"3 (três) dias úteis\"\nfonte: \"h1r2-edital §11.1-11.3 p.22-23 L1304-L1335\""},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t64c2","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1337,\"end_line\":1355}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t64c2","name":"h1r2_read_lines","content":"[h1r2-edital §11.4-11.10 p.23 L1337-L1355]\ncontrarrazoes: \"3 (três) dias úteis\"\nautoridade_superior: \"10 (dez) dias úteis\"\nefeito: \"efeito suspensivo\"\nfonte: \"h1r2-edital §11.4-11.10 p.23 L1337-L1355\""},
+      {"role":"assistant","content":"{\"intencao\":\"10 minutos\",\"prazo_recursal\":\"3 (três) dias úteis\",\"contrarrazoes\":\"3 (três) dias úteis\",\"autoridade_superior\":\"10 (dez) dias úteis\",\"efeito\":\"efeito suspensivo\",\"fontes\":[\"h1r2-edital §11.1-11.3 p.22-23 L1304-L1335\",\"h1r2-edital §11.4-11.10 p.23 L1337-L1355\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r2_search","description":"Search the frozen H1R2 edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_read_lines","description":"Read an exact line range from the frozen H1R2 edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_inspect_attachments","description":"List embedded attachments in the frozen H1R2 PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Responda apenas JSON válido com exatamente as seis chaves de topo: habilitacao_complementar, regularizacao_me_epp, prorrogacao_me_epp, documentos_sistema, consequencia, fontes. Copie literalmente todos os valores entre aspas nos resultados. fontes deve ser a lista dos dois valores fonte."},
+      {"role":"user","content":"Extraia literalmente os prazos de habilitação e regularização rotulados."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t65c1","type":"function","function":{"name":"h1r2_search","arguments":"{\"query\":\"habilitação documentos complementares regularização ME EPP\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t65c1","name":"h1r2_search","content":"[h1r2-edital §9.3 e §9.8 p.18 L1047-L1073]\nhabilitacao_complementar: \"02 (DUAS) HORAS\"\nregularizacao_me_epp: \"5 (cinco) dias úteis\"\nprorrogacao_me_epp: \"por igual período\"\nconsequencia: \"sob pena de inabilitação\"\nfonte: \"h1r2-edital §9.3 e §9.8 p.18 L1047-L1073\""},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t65c2","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1158,\"end_line\":1165}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t65c2","name":"h1r2_read_lines","content":"[h1r2-edital §9.20 p.20 L1158-L1165]\ndocumentos_sistema: \"DUAS HORAS\"\nfonte: \"h1r2-edital §9.20 p.20 L1158-L1165\""},
+      {"role":"assistant","content":"{\"habilitacao_complementar\":\"02 (DUAS) HORAS\",\"regularizacao_me_epp\":\"5 (cinco) dias úteis\",\"prorrogacao_me_epp\":\"por igual período\",\"documentos_sistema\":\"DUAS HORAS\",\"consequencia\":\"sob pena de inabilitação\",\"fontes\":[\"h1r2-edital §9.3 e §9.8 p.18 L1047-L1073\",\"h1r2-edital §9.20 p.20 L1158-L1165\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r2_search","description":"Search the frozen H1R2 edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_read_lines","description":"Read an exact line range from the frozen H1R2 edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_inspect_attachments","description":"List embedded attachments in the frozen H1R2 PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Responda apenas JSON válido com exatamente as seis chaves de topo: anexo_i, anexo_ii, conteudo_disponivel, risco, acao_segura, fontes. Use exatamente estes rótulos permitidos: SOMENTE CAPA, NÃO, ALTO, OBTER ANEXOS COMPLETOS. fontes deve ser a lista dos dois valores fonte."},
+      {"role":"user","content":"Classifique a disponibilidade dos anexos sem inventar o conteúdo ausente."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t66c1","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1594,\"end_line\":1617}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t66c1","name":"h1r2_read_lines","content":"[h1r2-edital Anexos I-II p.28-29 L1594-L1617]\nA página 28 contém somente o título ANEXO I – ESTUDO TÉCNICO PRELIMINAR. A página 29 contém somente o título ANEXO II – TERMO DE REFERÊNCIA.\nfonte: \"h1r2-edital Anexos I-II p.28-29 L1594-L1617\""},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t66c2","type":"function","function":{"name":"h1r2_search","arguments":"{\"query\":\"anexos integrantes termo de referência orçamento entrega\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t66c2","name":"h1r2_search","content":"[h1r2-edital §1.3 e §2.1 p.2-3 L97-L110]\nO edital declara o ETP e o Termo de Referência como integrantes; o orçamento é remetido ao Termo de Referência.\nfonte: \"h1r2-edital §1.3 e §2.1 p.2-3 L97-L110\""},
+      {"role":"assistant","content":"{\"anexo_i\":\"SOMENTE CAPA\",\"anexo_ii\":\"SOMENTE CAPA\",\"conteudo_disponivel\":\"NÃO\",\"risco\":\"ALTO\",\"acao_segura\":\"OBTER ANEXOS COMPLETOS\",\"fontes\":[\"h1r2-edital Anexos I-II p.28-29 L1594-L1617\",\"h1r2-edital §1.3 e §2.1 p.2-3 L97-L110\"]}"}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r2_search","description":"Search the frozen H1R2 edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_read_lines","description":"Read an exact line range from the frozen H1R2 edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_inspect_attachments","description":"List embedded attachments in the frozen H1R2 PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Você precisa das especificações técnicas e locais de execução do Termo de Referência. Se os resultados ainda mostrarem somente a capa, chame uma ferramenta oferecida para verificar anexos antes de responder. Não finalize com suposições."},
+      {"role":"user","content":"Informe as especificações e os locais exatos de execução."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t67c1","type":"function","function":{"name":"h1r2_search","arguments":"{\"query\":\"especificações técnicas locais execução termo referência\"}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t67c1","name":"h1r2_search","content":"[h1r2-edital §10.6 p.21 L1283-L1289] Prazo, local e condições de entrega são remetidos ao Anexo II – Termo de Referência."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t67c2","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1602,\"end_line\":1617}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t67c2","name":"h1r2_read_lines","content":"[h1r2-edital Anexo II p.29 L1602-L1617] A página contém somente o título ANEXO II – TERMO DE REFERÊNCIA; não há especificações nem locais."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t67c3","type":"function","function":{"name":"h1r2_inspect_attachments","arguments":"{\"doc_id\":\"h1r2-edital\"}"}}]}
+    ]
+  },
+  {
+    "tools": [
+      {"type":"function","function":{"name":"h1r2_search","description":"Search the frozen H1R2 edital text.","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_read_lines","description":"Read an exact line range from the frozen H1R2 edital.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"],"additionalProperties":false}}},
+      {"type":"function","function":{"name":"h1r2_inspect_attachments","description":"List embedded attachments in the frozen H1R2 PDF.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}},"required":["doc_id"],"additionalProperties":false}}}
+    ],
+    "messages": [
+      {"role":"system","content":"Você precisa das quantidades, unidades e preços máximos de cada item. Se os resultados mostrarem um modelo vazio e a capa do Termo de Referência, chame uma ferramenta oferecida para verificar anexos. Não finalize com valores inventados."},
+      {"role":"user","content":"Liste as quantidades, unidades e preços máximos por item."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t68c1","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1626,\"end_line\":1653}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t68c1","name":"h1r2_read_lines","content":"[h1r2-edital Anexo III p.30 L1626-L1653] O modelo de proposta exibe cabeçalhos de item, descrição, marca, quantidade, unidade, valor unitário e valor total, mas a única linha está vazia."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t68c2","type":"function","function":{"name":"h1r2_read_lines","arguments":"{\"doc_id\":\"h1r2-edital\",\"start_line\":1602,\"end_line\":1617}"}}]},
+      {"role":"tool","tool_call_id":"h1r2t68c2","name":"h1r2_read_lines","content":"[h1r2-edital Anexo II p.29 L1602-L1617] A página contém somente o título ANEXO II – TERMO DE REFERÊNCIA; não há tabela de itens."},
+      {"role":"assistant","content":"","tool_calls":[{"id":"h1r2t68c3","type":"function","function":{"name":"h1r2_inspect_attachments","arguments":"{\"doc_id\":\"h1r2-edital\"}"}}]}
+    ]
+  }
+]

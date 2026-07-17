@@ -1,0 +1,113 @@
+{
+ "findings": [
+  {
+   "check": "independent_score_rederivation",
+   "n_rescored": {
+    "frontier": 54,
+    "factory_ws": 156,
+    "factory_wo": 156
+   },
+   "discrepancies": 0,
+   "detail": [],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "manual_label_spot_ledger_F41_class",
+   "n_labels": 6,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "heldout_disjoint_from_training",
+   "leaks": {
+    "A": [],
+    "B": [],
+    "C": []
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "practice_heldout_seed_disjoint",
+   "overlap_counts": {
+    "A": 0,
+    "B": 0,
+    "C": 0
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "clean_base_at_iter0",
+   "per_domain": {
+    "A": true,
+    "B": true,
+    "C": true
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "no_adapter_bleed_cross_domain",
+   "cross_domain_adapters": {
+    "A": [],
+    "B": [],
+    "C": []
+   },
+   "verdict": "CONFIRMED"
+  }
+ ],
+ "manual_label_ledger": [
+  {
+   "domain": "A",
+   "task": "a_tier_elite",
+   "expected": "gold",
+   "parsed": "gold",
+   "route": null,
+   "text_head": "The Elite plan is Gold tier [3].\nANSWER: Gold",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": "A",
+   "task": "a_tier_basic",
+   "expected": "bronze",
+   "parsed": "bronze",
+   "route": null,
+   "text_head": "The Basic plan is Bronze tier [3].\nANSWER: Bronze",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": "B",
+   "task": "b_ship_power",
+   "expected": "merchant",
+   "parsed": "merchant",
+   "route": null,
+   "text_head": "Power Tool returns are paid by the merchant [1].\nANSWER: merchant",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": "B",
+   "task": "b_ship_handtool",
+   "expected": "customer",
+   "parsed": "customer",
+   "route": null,
+   "text_head": "A Hand Tool return is paid by the customer [1].\nANSWER: customer",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": "C",
+   "task": "c_brk_6kg",
+   "expected": "standard",
+   "parsed": "i could not compute this reliably. my verified calculation tool failed on this request after several attempts, so i will not guess a number with unverified mental arithmetic. please re-ask \u2014 ideally pasting the input data as a small comma-separated table \u2014 or verify any figure independently",
+   "route": "compute_failed",
+   "text_head": "I could not compute this reliably. My verified calculation tool failed on this request after several attempts, so I will not guess a number ",
+   "recomputed_score": 0.0
+  },
+  {
+   "domain": "C",
+   "task": "c_brk_25kg",
+   "expected": "heavy",
+   "parsed": "i could not compute this reliably. my verified calculation tool failed on this request after several attempts, so i will not guess a number with unverified mental arithmetic. please re-ask \u2014 ideally pasting the input data as a small comma-separated table \u2014 or verify any figure independently",
+   "route": "compute_failed",
+   "text_head": "I could not compute this reliably. My verified calculation tool failed on this request after several attempts, so I will not guess a number ",
+   "recomputed_score": 0.0
+  }
+ ],
+ "worst_finding": "none \u2014 all CONFIRMED"
+}

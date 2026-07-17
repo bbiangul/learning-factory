@@ -1,0 +1,53 @@
+db_path: docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_9b_production_scale_v8_1l_r64/learning_factory.db
+
+model:
+  runtime: mlx
+  name: mlx-community/Qwen3.5-9B-MLX-4bit
+  device: mps
+  quantization: 4bit
+  context_window: 32768
+  kv_cache_bits: 4
+  kv_cache_quantization_start: 16384
+  temperature: 0.0
+  max_new_tokens: 2048
+
+adapter:
+  enabled: true
+  registry_dir: docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_9b_production_scale_v8_1l_r64/adapters
+  train_epochs: 2
+  train_lr: 0.00001
+  lora_r: 64
+  mlx_lora_layers: 1
+  mlx_max_train_updates: 48
+  mlx_lora_scale: 16
+  mlx_weight_decay: 0.01
+  mlx_memory_limit_gb: 18
+  max_train_length: 4096
+  min_train_examples: 24
+  fresh_max_examples: 24
+  replay_anchors: 0
+  incremental_from_champion: false
+  incremental_replay_examples: 0
+  balance_tool_trajectory_actions: true
+  incremental_max_new_examples: 0
+  ortho_lambda: 0.0
+  completion_only_loss: true
+  tool_policy_only: true
+  learned_tool_stop_signal: true
+  learned_tool_stop_return_adapter_final: true
+  learned_tool_stop_validate_adapter_final: true
+  learned_tool_stop_require_tool_support: false
+  learned_tool_stop_min_prior_calls: 2
+  max_tool_calls_before_recovery: 18
+
+embedding:
+  runtime: stub
+  name: nomic-ai/nomic-embed-text-v1.5
+  dim: 768
+
+grader:
+  runtime: stub
+  judge_model: mlx-community/Qwen3.5-9B-MLX-4bit
+
+inference_preempts_training: true
+adapter_train_threshold_n: 24

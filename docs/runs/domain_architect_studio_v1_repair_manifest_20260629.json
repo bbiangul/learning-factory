@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-06-29T14:13:40.692622+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "pack": "docs/domain_packs/architect_studio_v1",
+  "domain": "architect_studio_v1",
+  "selection_policy": "Frozen hand-authored held-out tasks. Training examples may use the same source documents, but not these prompts or rubrics.",
+  "train_example_ids": [
+    "train_001",
+    "train_002",
+    "train_003",
+    "train_004",
+    "train_005",
+    "train_006"
+  ],
+  "source_hashes": {
+    "constraint_cards.md": "bc476324b69c7114",
+    "studio_handbook.md": "46bd3f203649eef7"
+  },
+  "lanes": [
+    "base",
+    "source_grounded",
+    "skill_only",
+    "tools_only",
+    "adapter_only",
+    "adapter_tools",
+    "full",
+    "full_repaired",
+    "full_with_adapter",
+    "full_with_adapter_repaired"
+  ],
+  "leakage_policy": {
+    "train_on_heldout_prompts": false,
+    "train_on_heldout_rubrics": false,
+    "heldout_tasks_used_for": [
+      "generation",
+      "validation",
+      "judging"
+    ]
+  },
+  "cases": [
+    {
+      "task_id": "arch_holdout_001_rowhouse_annex",
+      "title": "Rowhouse Arts Annex Concept Memo",
+      "prompt_hash": "c102b73a9ff72369",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "task_id": "arch_holdout_002_micro_clinic",
+      "title": "Riverside Micro-Clinic Feasibility Memo",
+      "prompt_hash": "9af2c78669df494f",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "arch_holdout_003_warehouse_coworking",
+      "title": "Warehouse Coworking Conversion Constraint Matrix",
+      "prompt_hash": "6e382ac9d17a316a",
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "task_id": "arch_holdout_004_youth_library",
+      "title": "Youth Library Wing Client Presentation",
+      "prompt_hash": "b210239c5f1998b0",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    }
+  ]
+}

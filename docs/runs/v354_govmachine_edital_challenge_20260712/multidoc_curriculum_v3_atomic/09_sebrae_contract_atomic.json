@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-SEBRAE-CONTRACT-ATOMIC",
+  "source_family": "sebrae_pe09",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Differentiate the price-registration record from the contract and preserve document conflict. Use exactly is_srp, vigencia_ata, vigencia_contrato and fontes. JSON only."},
+    {"role":"user","content":"Record SRP, record validity and the two conflicting initial contract terms."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"registro preços ata contrato 24 12 meses\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[sebrae-edital L46-L55 §15.6-15.8 p.14] registro de preços; ata 12 meses; contrato 24 meses.\n[sebrae-tr L33-L38 §12.1 p.17] contrato 12 meses, prorrogável."},
+    {"role":"assistant","content":"{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação nos limites do regulamento\",\"vigencia_contrato\":\"conflito: edital 24 meses; termo de referência 12 meses\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"}
+  ]
+}

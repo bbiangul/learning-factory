@@ -1,0 +1,47 @@
+# External Evidence Intake
+
+- Status: `waiting_for_external_evidence`
+- Passed: `True`
+- Goal complete: `False`
+- External evidence supplied: `False`
+- Next action: Collect missing or corrected external review rows and real/anonymized same-pack proof artifacts, then rerun this intake.
+
+## Child Statuses
+
+| child | status | goal/completion |
+|---|---|---|
+| `blind_review_consensus` | `waiting_for_reviews` | `False` |
+| `real_user_pipeline` | `real_user_pipeline_not_ready` | `False` |
+| `external_validity` | `external_validity_open` | `False` |
+| `dossier` | `core_proof_ready_external_admission_open` | `False` |
+
+## Checks
+
+| check | passed | evidence | caveat |
+|---|---|---|---|
+| `blind_review_evidence_accounted` | `True` | `{"blind_consensus": "docs/runs/v38_blind_review_consensus_audit_20260630.json", "blind_goal_requirement_satisfied": false, "blind_score": null, "blind_status": "waiting_for_reviews", "review_results_supplied": [], "review_rows_received": 0, "reviewer_manifest": null}` |  |
+| `real_user_evidence_accounted` | `True` | `{"matrix": null, "pack_intake": "docs/runs/v73_real_user_external_pipeline_20260630/real_user_pack_intake_audit.json", "pipeline": "docs/runs/v73_real_user_external_pipeline_20260630/real_user_external_pipeline.json", "pipeline_status": "real_user_pipeline_not_ready", "proof_admission": "docs/run...` |  |
+| `external_validity_recomputed` | `True` | `{"external_goal_complete": false, "external_status": "external_validity_open", "open_requirements": ["blind_human_or_expert_review", "real_or_anonymized_user_domain_material"], "path": "docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/external_validity_status...` |  |
+| `dossier_recomputed_without_overclaim` | `True` | `{"computed_goal_complete": false, "dossier_goal_complete": false, "dossier_passed": true, "dossier_status": "core_proof_ready_external_admission_open", "path": "docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/external_proof_dossier.json"}` |  |
+| `completion_requires_both_external_gates` | `True` | `{"blind_goal_requirement_satisfied": false, "goal_complete": false, "pack_goal_requirement_satisfied": false, "proof_goal_requirement_satisfied": false}` |  |
+
+## Artifacts
+
+- `blind_score`: `None`
+- `blind_score_markdown`: `None`
+- `blind_consensus`: `docs/runs/v38_blind_review_consensus_audit_20260630.json`
+- `blind_consensus_markdown`: `docs/runs/v38_blind_review_consensus_audit_20260630.md`
+- `real_user_pipeline`: `docs/runs/v73_real_user_external_pipeline_20260630/real_user_external_pipeline.json`
+- `external_validity_status`: `docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/external_validity_status_audit.json`
+- `external_validity_status_markdown`: `docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/external_validity_status_audit.md`
+- `goal_status_after_external_intake`: `docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/goal_status_after_external_intake.json`
+- `external_proof_dossier`: `docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/external_proof_dossier.json`
+- `external_proof_dossier_markdown`: `docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/external_proof_dossier.md`
+- `intake`: `docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/external_evidence_intake.json`
+- `intake_markdown`: `docs/runs/v110_external_return_pipeline_receipt_artifact_20260630/inbox_run/intake_run/external_evidence_intake.md`
+
+## Forbidden Claims
+
+- External proof is complete.
+- Blank reviewer templates satisfy human review.
+- A real-user pack is admitted without same-pack proof artifacts.

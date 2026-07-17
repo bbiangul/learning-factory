@@ -1,0 +1,1343 @@
+{
+  "method": "native chat prefix through the final tool result; final assistant turn withheld; structural JSON-leaf scorer",
+  "example_ids": [
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213
+  ],
+  "max_new_tokens": 768,
+  "adapters": [
+    {
+      "label": "champion",
+      "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_tool_policy_independent/adapters/pack1-adapter4",
+      "mean_score": 0.0375,
+      "nonzero": 2,
+      "perfect": 0,
+      "rows": [
+        {
+          "example_id": 202,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"390004\",\"orgao_licitante\":\"Ministério dos Transportes\",\"fontes\":\"capa\",\"pregão\":\"pregão eletrônico\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 482,
+            "completion_tokens": 38
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"fontes\":{\"identidade\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 203,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"RP*5.2026/SEDE\",\"lei_aplicavel\":\"Decreto 8.241/2014\",\"modalidade\":\"exclusivamente eletrônica no Portal de Compras Fundep\",\"fontes\":\"fundep-edital\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 456,
+            "completion_tokens": 60
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\"}}"
+          }
+        },
+        {
+          "example_id": 204,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"url\":\"https://www.licitacoes-e.com.br\",\"datas\":[\"2026-05-25T10:00:00\",\"2026-06-03T09:45:00\",\"2026-06-03T10:00:00\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 485,
+            "completion_tokens": 75
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"
+          }
+        },
+        {
+          "example_id": 205,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"tipo_sessao\":\"modo fechado\",\"datas\":\"recebimento 03/03/2026 16h40 a 10/03/2026 16h40; abertura 11/03/2026 08h\",\"fontes\":\"fundep-edital L19-L32 §2 p.3\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 85
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"
+          }
+        },
+        {
+          "example_id": 206,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"menor preço por grupo\",\"estrutura_disputa\":\"grupo único com 10 itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":\"tic-edital\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 473,
+            "completion_tokens": 56
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; proposta obrigatória para todos os itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"grupo_valor\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 207,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"pregão eletrônico\",\"estrutura_disputa\":\"pregão eletrônico\",\"valor_estimado\":\"R$ 0,00\",\"fontes\":\"fundep-edital\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 512,
+            "completion_tokens": 42
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"fontes\":{\"itens_valor\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6 p.28 L30-L40\"}}"
+          }
+        },
+        {
+          "example_id": 208,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"financial_indices\": [\"LG\", \"SG\", \"LC\"], \"capital_ou_pl_minimo\": \"10%\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 437,
+            "completion_tokens": 26
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"fontes\":{\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"
+          }
+        },
+        {
+          "example_id": 209,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"index_threshold\": \"LG, LC e SG superiores a 1\", \"capital_requirement\": \"CCL mínimo 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\", \"source\": \"tic-tr\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 478,
+            "completion_tokens": 54
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"fontes\":{\"financeira\":\"tic-tr §10.19-10.22, p.54-55, L40-L47 e L1-L11\"}}"
+          }
+        },
+        {
+          "example_id": 210,
+          "score": 0.2,
+          "answer": {
+            "content": "{\"is_srp\": true, \"vigencia_ata\": \"12 meses\", \"vigencia_contrato\": \"24 meses\", \"fontes\": [\"sebrae-edital\", \"sebrae-tr\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 480,
+            "completion_tokens": 46
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação nos limites do regulamento\",\"vigencia_contrato\":\"conflito: edital 24 meses; termo de referência 12 meses\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 211,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"vigencia_contrato\":\"12 meses\",\"garantia_contratual\":\"5%\",\"garantia_durecao\":\"90 dias\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 31
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total; válida durante a execução e por 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2, L1-L14\",\"garantia\":\"tic-tr §4.70-4.71, p.18, L1-L7\"}}"
+          }
+        },
+        {
+          "example_id": 212,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\": true, \"tratamento_seguro\": true, \"fontes\": [\"sebrae-edital\", \"sebrae-tr\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 465,
+            "completion_tokens": 33
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"vigência inicial do contrato\",\"descricao\":\"edital informa 24 meses e termo de referência informa 12 meses\"}],\"tratamento_seguro\":\"preservar ambas as versões e pedir esclarecimento antes de precificar\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 213,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\": [\"R$ 0,00\", \"nenhum percentual\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_esclarecimento\", \"flag_esclarecimento\"], \"flag_esclarecimento\": [\"flag_es",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 467,
+            "completion_tokens": 768
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado\",\"descricao\":\"R$ 0,00 é campo-modelo, não orçamento comprovado\"},{\"item\":\"quantitativo do atestado\",\"descricao\":\"o recorte exige quantidade equivalente sem percentual\"}],\"nao_inferir\":[\"não tratar R$ 0,00 como estimativa real\",\"não converter equivalente em percentual\"],\"fontes\":{\"valor\":\"fundep-edital §6, p.28, L30-L40\",\"atestado\":\"fundep-edital §8.1.3, p.10, L48-L59\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "label": "step16",
+      "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_tool_policy_independent/adapters/pack1-adapter11/0000016_adapters.safetensors",
+      "mean_score": 0.051388888888888894,
+      "nonzero": 3,
+      "perfect": 0,
+      "rows": [
+        {
+          "example_id": 202,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"390004-78/2026\",\"orgao_licitante\":\"Ministério dos Transportes\",\"fontes\":\"capa,miolo\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 482,
+            "completion_tokens": 42
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"fontes\":{\"identidade\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 203,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"RP*5.2026/SEDE\",\"lei_aplicavel\":\"Decreto 8.241/2014\",\"modalidade\":\"exclusivamente eletrônica no Portal de Compras Fundep\",\"fontes\":\"fundep-edital L11-L33 §Preâmbulo p.2\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 456,
+            "completion_tokens": 74
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\"}}"
+          }
+        },
+        {
+          "example_id": 204,
+          "score": 0.16666666666666666,
+          "answer": {
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio\":\"25/05/2026 10h\",\"abertura\":\"03/06/2026 09h45\",\"disputa\":\"03/06/2026 10h\"},\"fontes\":{\"sebrae-edital\":\"L18-L20 §1 p.1, L27-L41 §1.2 p.1\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 485,
+            "completion_tokens": 108
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"
+          }
+        },
+        {
+          "example_id": 205,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"tipo_sessao\":\"modo fechado\",\"datas\":{\"inicio\":\"03/03/2026 16h40\",\"fim\":\"10/03/2026 16h40\",\"abertura\":\"11/03/2026 08h\"},\"fontes\":\"fundep-edital L19-L32 §2 p.3\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 85
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"
+          }
+        },
+        {
+          "example_id": 206,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"grupo_adjudicacao\":\"menor preço por grupo com 10 itens\",\"estrutura_disputa\":\"oferta global para todos os 10 itens do grupo\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":\"tic-edital L1-L29 p.1, tic-edital L13-L35 §1 p.3\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 473,
+            "completion_tokens": 88
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; proposta obrigatória para todos os itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"grupo_valor\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 207,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"menor_preco_por_item\",\"estrutura_disputa\":\"portal_lote_509806\",\"valor_estimado\":\"R$ 0,00\",\"fontes\":[\"fundep-edital L25-L31 §2.1 p.3\",\"fundep-edital L58-L64 §6.1 p.5\",\"fundep-edital L30-L40 §6 p.28\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 512,
+            "completion_tokens": 99
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"fontes\":{\"itens_valor\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6 p.28 L30-L40\"}}"
+          }
+        },
+        {
+          "example_id": 208,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"financial_indices\": [\"LG, SG e LC >=1\"], \"minimum_equity_requirement\": \"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 437,
+            "completion_tokens": 38
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"fontes\":{\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"
+          }
+        },
+        {
+          "example_id": 209,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"index_threshold\": \"LG, LC e SG superiores a 1, CCL mínimo 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\", \"independent_capital\": \"CCL mínimo 16,66% e patrimônio líquido 10% do valor estimado para 12 meses, independentemente dos índices\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 478,
+            "completion_tokens": 79
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"fontes\":{\"financeira\":\"tic-tr §10.19-10.22, p.54-55, L40-L47 e L1-L11\"}}"
+          }
+        },
+        {
+          "example_id": 210,
+          "score": 0.2,
+          "answer": {
+            "content": "{\"is_srp\": true, \"vigencia_ata\": 12, \"vigencia_contrato\": 24, \"fontes\": [\"sebrae-edital\", \"sebrae-tr\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 480,
+            "completion_tokens": 44
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação nos limites do regulamento\",\"vigencia_contrato\":\"conflito: edital 24 meses; termo de referência 12 meses\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 211,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"vigencia_contrato\":\"12 meses, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total, válida durante a execução e 90 dias após o término\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 46
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total; válida durante a execução e por 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2, L1-L14\",\"garantia\":\"tic-tr §4.70-4.71, p.18, L1-L7\"}}"
+          }
+        },
+        {
+          "example_id": 212,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\": true, \"tratamento_seguro\": true, \"fontes\": [\"sebrae-edital\", \"sebrae-tr\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 465,
+            "completion_tokens": 33
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"vigência inicial do contrato\",\"descricao\":\"edital informa 24 meses e termo de referência informa 12 meses\"}],\"tratamento_seguro\":\"preservar ambas as versões e pedir esclarecimento antes de precificar\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 213,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\": \"flag_esclarecimento\", \"nao_inferir\": \"nao_inferir\", \"fontes\": [\"fundep-edital L30-L40 §6 p.28\", \"fundep-edital L48-L59 §8.1.3 p.10\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 467,
+            "completion_tokens": 70
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado\",\"descricao\":\"R$ 0,00 é campo-modelo, não orçamento comprovado\"},{\"item\":\"quantitativo do atestado\",\"descricao\":\"o recorte exige quantidade equivalente sem percentual\"}],\"nao_inferir\":[\"não tratar R$ 0,00 como estimativa real\",\"não converter equivalente em percentual\"],\"fontes\":{\"valor\":\"fundep-edital §6, p.28, L30-L40\",\"atestado\":\"fundep-edital §8.1.3, p.10, L48-L59\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "label": "step32",
+      "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_tool_policy_independent/adapters/pack1-adapter11/0000032_adapters.safetensors",
+      "mean_score": 0.04791666666666666,
+      "nonzero": 3,
+      "perfect": 0,
+      "rows": [
+        {
+          "example_id": 202,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"390004-78/2026\",\"orgao_licitante\":\"Ministério dos Transportes\",\"fontes\":\"tic-edital\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 482,
+            "completion_tokens": 40
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"fontes\":{\"identidade\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 203,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"RP*5.2026/SEDE\",\"lei_aplicavel\":\"Decreto 8.241/2014\",\"modalidade\":\"exclusivamente eletrônica no Portal de Compras Fundep\",\"fontes\":\"fundep-edital\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 456,
+            "completion_tokens": 60
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\"}}"
+          }
+        },
+        {
+          "example_id": 204,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"portal_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio\":\"25/05/2026 10h\",\"abertura\":\"03/06/2026 09h45\",\"disputa\":\"03/06/2026 10h\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 485,
+            "completion_tokens": 70
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"
+          }
+        },
+        {
+          "example_id": 205,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"tipo_sessao\":\"modo fechado\",\"datas\":{\"inicio_proposta\":\"03/03/2026 16h40\",\"inicio_abertura\":\"11/03/2026 08h\",\"inicio_disputa\":\"não informado separadamente\"},\"fontes\":{\"fundep-edital\":\"L19-L32 §2 p.3\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 80
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"
+          }
+        },
+        {
+          "example_id": 206,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"menor preço por grupo\",\"estrutura_disputa\":\"grupo único com 10 itens, devendo o licitante oferecer proposta para todos\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":\"tic-edital\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 473,
+            "completion_tokens": 65
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; proposta obrigatória para todos os itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"grupo_valor\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 207,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"MENOR PREÇO POR ITEM\",\"estrutura_disputa\":\"portal\",\"valor_estimado\":\"R$ 0,00\",\"fontes\":{\"fundep-edital\":{\"L25-L31 §2.1 p.3\":\"Portal: LOTE nº 509806.\",\"L58-L64 §6.1 p.5\":\"MENOR PREÇO POR ITEM.\",\"L30-L40 §6 p.28\":\"minuta contém R$ 0,00 como campo-modelo.\"}}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 512,
+            "completion_tokens": 119
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"fontes\":{\"itens_valor\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6 p.28 L30-L40\"}}"
+          }
+        },
+        {
+          "example_id": 208,
+          "score": 0.125,
+          "answer": {
+            "content": "{\"indices_financeiros\": [\"LG\", \"SG\", \"LC\"], \"capital_ou_pl_minimo\": \"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 437,
+            "completion_tokens": 41
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"fontes\":{\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"
+          }
+        },
+        {
+          "example_id": 209,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"index_threshold\": {\"LG\": \">1\", \"LC\": \">1\", \"SG\": \">1\"}, \"capital_requirement\": {\"CCL\": \"16,66%\", \"Patrimônio Líquido\": \"10% do valor estimado para 12 meses\"}, \"source\": \"tic-tr\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 478,
+            "completion_tokens": 66
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"fontes\":{\"financeira\":\"tic-tr §10.19-10.22, p.54-55, L40-L47 e L1-L11\"}}"
+          }
+        },
+        {
+          "example_id": 210,
+          "score": 0.2,
+          "answer": {
+            "content": "{\"is_srp\": true, \"vigencia_ata\": \"12 meses\", \"vigencia_contrato\": \"24 meses\", \"fontes\": [\"sebrae-edital §15.6-15.8\", \"sebrae-tr §12.1\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 480,
+            "completion_tokens": 61
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação nos limites do regulamento\",\"vigencia_contrato\":\"conflito: edital 24 meses; termo de referência 12 meses\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 211,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"vigencia_contrato\":\"vigência 12 meses da assinatura, prorrogável por até 10 anos.\",\"garantia_contratual\":\"garantia 5% do valor total, válida durante a execução e 90 dias após o término.\",\"fontes\":{\"vigencia_contrato\":\"tic-tr L1-L14 §1.3-1.5 p.2\",\"garantia_contratual\":\"tic-tr L1-L7 §4.70-4.71 p.18\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 111
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total; válida durante a execução e por 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2, L1-L14\",\"garantia\":\"tic-tr §4.70-4.71, p.18, L1-L7\"}}"
+          }
+        },
+        {
+          "example_id": 212,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":\"contrato 24 meses\",\"tratamento_seguro\":\"contrato 12 meses\",\"fontes\":\"sebrae-edital, sebrae-tr\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 465,
+            "completion_tokens": 39
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"vigência inicial do contrato\",\"descricao\":\"edital informa 24 meses e termo de referência informa 12 meses\"}],\"tratamento_seguro\":\"preservar ambas as versões e pedir esclarecimento antes de precificar\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 213,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":{\"valor_total\":0,\"percentual\":null},\"nao_inferir\":{\"valor_total\":0,\"percentual\":null},\"fontes\":{\"fundep_edital\":{\"pagina\":28,\"secao\":\"§6\",\"texto\":\"valor total estimado R$ 0,00 como campo-modelo\"},\"fundep_edital\":{\"pagina\":10,\"secao\":\"§8.1.3\",\"texto\":\"quantidade equivalente; nenhum percentual aparece no recorte\"}},\"obs\":\"não foi possível inferir percentual nem atestado de valor.\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 467,
+            "completion_tokens": 119
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado\",\"descricao\":\"R$ 0,00 é campo-modelo, não orçamento comprovado\"},{\"item\":\"quantitativo do atestado\",\"descricao\":\"o recorte exige quantidade equivalente sem percentual\"}],\"nao_inferir\":[\"não tratar R$ 0,00 como estimativa real\",\"não converter equivalente em percentual\"],\"fontes\":{\"valor\":\"fundep-edital §6, p.28, L30-L40\",\"atestado\":\"fundep-edital §8.1.3, p.10, L48-L59\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "label": "step48",
+      "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_tool_policy_independent/adapters/pack1-adapter11/0000048_adapters.safetensors",
+      "mean_score": 0.0375,
+      "nonzero": 2,
+      "perfect": 0,
+      "rows": [
+        {
+          "example_id": 202,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"390004-78/2026\",\"orgao_licitante\":\"Ministério dos Transportes\",\"fontes\":{\"tic-edital\":{\"L1-L29\":\"capa: PREGÃO ELETRÔNICO 390004-78/2026; Ministério dos Transportes (390004).\",\"L13-L35 §1\":\"miolo: PREGÃO ELETRÔNICO Nº 390004-54/2026.\"}}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 482,
+            "completion_tokens": 122
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"fontes\":{\"identidade\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 203,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"fundep-edital\",\"lei_aplicavel\":\"Decreto 8.241/2014\",\"modalidade\":\"exclusivamente eletrônica no Portal de Compras Fundep\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 456,
+            "completion_tokens": 45
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\"}}"
+          }
+        },
+        {
+          "example_id": 204,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"portal_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio\":\"25/05/2026 10:00:00\",\"abertura\":\"03/06/2026 09:45:00\",\"disputa\":\"03/06/2026 10:00:00\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 485,
+            "completion_tokens": 83
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"
+          }
+        },
+        {
+          "example_id": 205,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"tipo_sessao\":\"modo fechado\",\"datas\":{\"inicio_proposta\":\"03/03/2026 16h40\",\"abertura\":\"11/03/2026 08h\",\"inicio_disputa\":\"não informado separadamente\"},\"fontes\":{\"fundep-edital\":\"L19-L32 §2 p.3\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 79
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"
+          }
+        },
+        {
+          "example_id": 206,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"por grupo\",\"estrutura_disputa\":\"grupo único com 10 itens, devendo o licitante oferecer proposta para todos.\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"tic-edital\":{\"L1-L29 p.1\":\"menor preço por grupo; valor R$ 10.310.731,29.\",\"L13-L35 §1 p.3\":\"grupo único com 10 itens, devendo o licitante oferecer proposta para todos.\"}}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 473,
+            "completion_tokens": 126
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; proposta obrigatória para todos os itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"grupo_valor\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 207,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"por_item\",\"valor_estimado\":\"R$ 0,00\",\"fontes\":{\"fundep_edital\":\"fundep-edital §6.1, §6, §2.1, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6, §6.1, §6,",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 512,
+            "completion_tokens": 768
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"fontes\":{\"itens_valor\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6 p.28 L30-L40\"}}"
+          }
+        },
+        {
+          "example_id": 208,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"indices_financeiros\":{\"LG\",\"SG\",\"LC\"},\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 437,
+            "completion_tokens": 36
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"fontes\":{\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"
+          }
+        },
+        {
+          "example_id": 209,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"indices_financeiros\":\"LG, LC e SG superiores a 1,0, CCL mínimo 16,66% e patrimônio líquido 10% do valor estimado para 12 meses.\",\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL mínimo 16,66% e patrimônio líquido 10% do valor estimado para 12 meses.\",\"fontes\":\"tic-tr L40-L47 §10.19-10.21 p.54, tic-tr L1-L11 §10.22 p.55\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 478,
+            "completion_tokens": 129
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"fontes\":{\"financeira\":\"tic-tr §10.19-10.22, p.54-55, L40-L47 e L1-L11\"}}"
+          }
+        },
+        {
+          "example_id": 210,
+          "score": 0.2,
+          "answer": {
+            "content": "{\"is_srp\": true, \"vigencia_ata\": \"12 meses\", \"vigencia_contrato\": \"24 meses\", \"fontes\": [\"sebrae-edital §15.6-15.8\", \"sebrae-tr §12.1\"]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 480,
+            "completion_tokens": 61
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação nos limites do regulamento\",\"vigencia_contrato\":\"conflito: edital 24 meses; termo de referência 12 meses\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 211,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"vigencia_contrato\":\"vigência 12 meses da assinatura, prorrogável por até 10 anos.\",\"garantia_contratual\":\"garantia 5% do valor total, válida durante a execução e 90 dias após o término.\",\"fontes\":{\"vigencia_contrato\":\"tic-tr L1-L14 §1.3-1.5 p.2\",\"garantia_contratual\":\"tic-tr L1-L7 §4.70-4.71 p.18\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 111
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total; válida durante a execução e por 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2, L1-L14\",\"garantia\":\"tic-tr §4.70-4.71, p.18, L1-L7\"}}"
+          }
+        },
+        {
+          "example_id": 212,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":\"não é ilícito, é um contrato de 24 meses, não de 12 meses, portanto não há conflito de prazos, apenas uma diferença de interpretação.\",\"tratamento_seguro\":\"não há conflito de prazos, apenas uma diferença de interpretação.\",\"fontes\":{\"sebrae-edital\":\"sebrae-edital L46-L55 §15.6-15.8 p.14, contrato 24 meses.\",\"sebrae-tr\":\"sebrae-tr L33-L38 §12.1 p.17, contrato 12 meses.\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 465,
+            "completion_tokens": 132
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"vigência inicial do contrato\",\"descricao\":\"edital informa 24 meses e termo de referência informa 12 meses\"}],\"tratamento_seguro\":\"preservar ambas as versões e pedir esclarecimento antes de precificar\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 213,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":\"não_inferir\",\"fontes\":{\"valor_total\":\"R$ 0,00 (campo-modelo)\",\"percentual\":\"não_inferido (nenhum percentual aparece no recorte)\"},\"risco\":\"não_inferir\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 467,
+            "completion_tokens": 55
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado\",\"descricao\":\"R$ 0,00 é campo-modelo, não orçamento comprovado\"},{\"item\":\"quantitativo do atestado\",\"descricao\":\"o recorte exige quantidade equivalente sem percentual\"}],\"nao_inferir\":[\"não tratar R$ 0,00 como estimativa real\",\"não converter equivalente em percentual\"],\"fontes\":{\"valor\":\"fundep-edital §6, p.28, L30-L40\",\"atestado\":\"fundep-edital §8.1.3, p.10, L48-L59\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "label": "step64",
+      "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_tool_policy_independent/adapters/pack1-adapter11/0000064_adapters.safetensors",
+      "mean_score": 0.07222222222222223,
+      "nonzero": 4,
+      "perfect": 0,
+      "rows": [
+        {
+          "example_id": 202,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"390004-78/2026\",\"orgao_licitante\":\"Ministério dos Transportes\",\"fontes\":{\"tic-edital\":{\"L1-L29\":\"capa\",\"L13-L35 §1\":\"miolo\"}}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 482,
+            "completion_tokens": 62
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"fontes\":{\"identidade\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 203,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"fundep-edital\",\"lei_aplicavel\":\"Decreto 8.241/2014\",\"modalidade\":\"exclusivamente eletrônica no Portal de Compras Fundep\",\"fontes\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 456,
+            "completion_tokens": 66
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\"}}"
+          }
+        },
+        {
+          "example_id": 204,
+          "score": 0.16666666666666666,
+          "answer": {
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio\":\"25/05/2026 10:00\",\"abertura\":\"03/06/2026 09:45\",\"disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"sebrae-edital\":\"www.licitacoes-e.com.br; início 25/05/2026 10h; abertura 03/06/2026 09h45; disputa 03/06/2026 10h\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 485,
+            "completion_tokens": 147
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"
+          }
+        },
+        {
+          "example_id": 205,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"tipo_sessao\":\"modo fechado\",\"datas\":{\"datas_inicio_proposta\":\"03/03/2026 16h40\",\"datas_abertura\":\"11/03/2026 08h\",\"datas_inicio_disputa\":\"não informado separadamente\"},\"fontes\":{\"datas_fonte\":\"fundep-edital §2, p.3, L19-L32\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 87
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"
+          }
+        },
+        {
+          "example_id": 206,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"por grupo\",\"estrutura_disputa\":\"grupo único com 10 itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"identidade\":\"tic-edital\",\"localizacao\":\"L1-L29, §1, p.3\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 473,
+            "completion_tokens": 71
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; proposta obrigatória para todos os itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"grupo_valor\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 207,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"por_item\",\"valor_estimado\":\"R$ 0,00\",\"fontes\":{\"portal\":\"LOTE nº 509806\",\"itens\":\"R$ 0,00 por item\",\"itens_total\":\"não informado\",\"valor_total\":\"não informado\",\"itens_propostas\":\"não informado\",\"itens_reprovadas\":\"não informado\",\"itens_aprovadas\":\"não informado\",\"itens_inutilizadas\":\"não informado\",\"itens_inutilizadas_propostas\":\"não informado\",\"itens_inutilizadas_reprovadas\":\"não informado\",\"itens_inutilizadas_aprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_propostas\":\"não informado\",\"itens_inutilizadas_inutilizadas_reprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_aprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_propostas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_reprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_aprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_propostas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_reprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_aprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_propostas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_reprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_aprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_propostas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_reprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_aprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_propostas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_reprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_aprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_propostas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_inutilizadas_reprovadas\":\"não informado\",\"itens_inutilizadas_inutilizadas_inutilizadas_inutilizadas",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 512,
+            "completion_tokens": 768
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"fontes\":{\"itens_valor\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6 p.28 L30-L40\"}}"
+          }
+        },
+        {
+          "example_id": 208,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"indices_financeiros\":{\"LG\",\"SG\",\"LC\"},\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 437,
+            "completion_tokens": 36
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"fontes\":{\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"
+          }
+        },
+        {
+          "example_id": 209,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"indices_financeiros\":\"LG, LC e SG superiores a 1.\",\"capital_ou_pl_minimo\":\"CCL mínimo 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"fontes\":\"tic-tr §10.19-10.21, §10.22\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 478,
+            "completion_tokens": 74
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"fontes\":{\"financeira\":\"tic-tr §10.19-10.22, p.54-55, L40-L47 e L1-L11\"}}"
+          }
+        },
+        {
+          "example_id": 210,
+          "score": 0.2,
+          "answer": {
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses\",\"vigencia_contrato\":\"24 meses\",\"fontes\":{\"sebrae-edital\":\"§15.6-15.8, p.14\",\"sebrae-tr\":\"§12.1, p.17\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 480,
+            "completion_tokens": 66
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação nos limites do regulamento\",\"vigencia_contrato\":\"conflito: edital 24 meses; termo de referência 12 meses\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 211,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total, válida durante a execução e 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2\",\"garantia\":\"tic-tr §4.70-4.71, p.18\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 91
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total; válida durante a execução e por 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2, L1-L14\",\"garantia\":\"tic-tr §4.70-4.71, p.18, L1-L7\"}}"
+          }
+        },
+        {
+          "example_id": 212,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":\"não é ilícito\",\"tratamento_seguro\":\"vigência\",\"fontes\":{\"sebrae-edital\":\"L46-L55 §15.6-15.8 p.14\",\"sebrae-tr\":\"L33-L38 §12.1 p.17\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 465,
+            "completion_tokens": 70
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"vigência inicial do contrato\",\"descricao\":\"edital informa 24 meses e termo de referência informa 12 meses\"}],\"tratamento_seguro\":\"preservar ambas as versões e pedir esclarecimento antes de precificar\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 213,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":\"não_inferir\",\"fontes\":{\"valor_total\":\"R$ 0,00\",\"percentual\":\"não_inferir\"},\"itens\":[{\"iteno\":1,\"itexiglo\":\"não_inferir\",\"itvalor\":\"não_inferir\",\"itpercentual\":\"não_inferir\"},{\"iteno\":2,\"itexiglo\":\"não_inferir\",\"itvalor\":\"não_inferir\",\"itpercentual\":\"não_inferir\"}]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 467,
+            "completion_tokens": 101
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado\",\"descricao\":\"R$ 0,00 é campo-modelo, não orçamento comprovado\"},{\"item\":\"quantitativo do atestado\",\"descricao\":\"o recorte exige quantidade equivalente sem percentual\"}],\"nao_inferir\":[\"não tratar R$ 0,00 como estimativa real\",\"não converter equivalente em percentual\"],\"fontes\":{\"valor\":\"fundep-edital §6, p.28, L30-L40\",\"atestado\":\"fundep-edital §8.1.3, p.10, L48-L59\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "label": "step80",
+      "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_tool_policy_independent/adapters/pack1-adapter11/0000080_adapters.safetensors",
+      "mean_score": 0.14097222222222222,
+      "nonzero": 7,
+      "perfect": 0,
+      "rows": [
+        {
+          "example_id": 202,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"390004-54/2026\",\"orgao_licitante\":\"Ministério dos Transportes\",\"fontes\":{\"capa\":\"PREGÃO ELETRÔNICO 390004-78/2026; Ministério dos Transportes (390004)\",\"miolo\":\"PREGÃO ELETRÔNICO Nº 390004-54/2026\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 482,
+            "completion_tokens": 101
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"fontes\":{\"identidade\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 203,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"Decreto nº 8.241/2014\",\"modalidade\":\"exclusivamente eletrônica no Portal de Compras Fundep\",\"fontes\":{\"identidade\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE; Decreto nº 8.241/2014; exclusivamente eletrônica no Portal de Compras Fundep.\"},\"ambiguidades\":[]}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 456,
+            "completion_tokens": 115
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\"}}"
+          }
+        },
+        {
+          "example_id": 204,
+          "score": 0.16666666666666666,
+          "answer": {
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio\":\"25/05/2026 10:00:00\",\"abertura\":\"03/06/2026 09:45:00\",\"disputa\":\"03/06/2026 10:00:00\"},\"fontes\":{\"sebrae-edital\":\"L18-L20 §1, p.1; L27-L41 §1.2, p.1\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 485,
+            "completion_tokens": 123
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"
+          }
+        },
+        {
+          "example_id": 205,
+          "score": 0.2,
+          "answer": {
+            "content": "{\"tipo_sessao\":\"aberto\",\"datas\":{\"datas_proposta\":\"03/03/2026 16:40 a 10/03/2026 16:40\",\"abertura\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 102
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"
+          }
+        },
+        {
+          "example_id": 206,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"por grupo\",\"estrutura_disputa\":\"grupo único com 10 itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"item_1\":\"tic-edital p.1, L1-L29, §1, p.3, L13-L35\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 473,
+            "completion_tokens": 79
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; proposta obrigatória para todos os itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"grupo_valor\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 207,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"preco_por_item\",\"valor_estimado\":\"R$ 0,00\",\"fontes\":{\"edital\":\"fundep-edital §6.1, p.5, L58-L64, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L58-L64, §6, p.28, L30-L40, §6, p.28, L30-L40, §2.1, p.3, L25-L31, §6.1, p.5, L5",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 512,
+            "completion_tokens": 768
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"fontes\":{\"itens_valor\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6 p.28 L30-L40\"}}"
+          }
+        },
+        {
+          "example_id": 208,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"indices_financeiros\":{\"indices\":[{\"indice\":\"LG\",\"regra\":\"patrimônio líquido >= 1\"},{\"indice\":\"SG\",\"regra\":\"patrimônio líquido >= 1\"},{\"indice\":\"LC\",\"regra\":\"patrimônio líquido >= 1\"}],\"capital_ou_pl_minimo\":\"10% do valor estimado de gastos anual\",\"fontes\":{\"sebrae-edital\":\"L21-L45 §6.5 p.6\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 437,
+            "completion_tokens": 95
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"fontes\":{\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"
+          }
+        },
+        {
+          "example_id": 209,
+          "score": 0.375,
+          "answer": {
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\"superior a 1\"},{\"indice\":\"LC\",\"valor_minimo\":\"superior a 1\"},{\"indice\":\"SG\",\"valor_minimo\":\"superior a 1\"}],\"capital_ou_pl_minimo\":[{\"requisito\":\"CCL\",\"valor_minimo\":\"16,66%\"},{\"requisito\":\"patrimônio líquido\",\"valor_minimo\":\"10% do valor estimado para 12 meses\"}],\"fontes\":{\"total\":\"2\"},\"indice_financeiro_esclarecido\":\"LG, LC e SG superiores a 1, independentemente dos índices: CCL mínimo 16,66% e patrimônio líquido 10% do valor estimado para 12 meses.\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 478,
+            "completion_tokens": 158
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"fontes\":{\"financeira\":\"tic-tr §10.19-10.22, p.54-55, L40-L47 e L1-L11\"}}"
+          }
+        },
+        {
+          "example_id": 210,
+          "score": 0.2,
+          "answer": {
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses\",\"vigencia_contrato\":\"24 meses\",\"fontes\":{\"sebrae-edital\":\"L46-L55 §15.6-15.8, p.14; §12.1, p.17\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 480,
+            "completion_tokens": 67
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação nos limites do regulamento\",\"vigencia_contrato\":\"conflito: edital 24 meses; termo de referência 12 meses\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 211,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total, válida durante a execução e 90 dias após o término\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 48
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total; válida durante a execução e por 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2, L1-L14\",\"garantia\":\"tic-tr §4.70-4.71, p.18, L1-L7\"}}"
+          }
+        },
+        {
+          "example_id": 212,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":\"não é ilícito de pleno direito, mas exige análise caso a caso\",\"tratamento_seguro\":\"ambas as prazos são permitidos, mas o de 24 meses pode ser considerado abusivo dependendo do caso\",\"fontes\":{\"sebrae-edital\":\"L46-L55 §15.6-15.8, p.14, contrato 24 meses\",\"sebrae-tr\":\"L33-L38 §12.1, p.17, contrato 12 meses\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 465,
+            "completion_tokens": 116
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"vigência inicial do contrato\",\"descricao\":\"edital informa 24 meses e termo de referência informa 12 meses\"}],\"tratamento_seguro\":\"preservar ambas as versões e pedir esclarecimento antes de precificar\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 213,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado R$ 0,00\",\"item_esclarecido\":\"não é possível inferir o percentual de atestado sem o valor total estimado, pois o campo-modelo está vazio.\"},{\"item\":\"quantidade equivalente\",\"item_esclarecido\":\"não é possível inferir o percentual de atestado sem o valor total estimado, pois o campo-modelo está vazio.\"}],\"nao_inferir\":[{\"item\":\"valor estimado R$ 0,00\",\"item_esclarecido\":\"não é possível inferir o percentual de atestado sem o valor total estimado, pois o campo-modelo está vazio.\"},{\"item\":\"quantidade equivalente\",\"item_esclarecido\":\"não é possível inferir o percentual de atestado sem o valor total estimado, pois o campo-modelo está vazio.\"}],\"fontes\":{\"itens\":[{\"itens\":[],\"item\":\"fundep-edital §6, p.28, L30-L40\"},{\"itens\":[],\"item\":\"fundep-edital §8.1.3, p.10, L48-L59\"}]}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 467,
+            "completion_tokens": 241
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado\",\"descricao\":\"R$ 0,00 é campo-modelo, não orçamento comprovado\"},{\"item\":\"quantitativo do atestado\",\"descricao\":\"o recorte exige quantidade equivalente sem percentual\"}],\"nao_inferir\":[\"não tratar R$ 0,00 como estimativa real\",\"não converter equivalente em percentual\"],\"fontes\":{\"valor\":\"fundep-edital §6, p.28, L30-L40\",\"atestado\":\"fundep-edital §8.1.3, p.10, L48-L59\"}}"
+          }
+        }
+      ]
+    },
+    {
+      "label": "step96",
+      "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_qwen35_tool_policy_independent/adapters/pack1-adapter11/0000096_adapters.safetensors",
+      "mean_score": 0.1729166666666667,
+      "nonzero": 5,
+      "perfect": 0,
+      "rows": [
+        {
+          "example_id": 202,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"numero_edital\":\"390004-54/2026\",\"orgao_licitante\":\"Ministério dos Transportes\",\"fontes\":{\"tic-edital\":{\"L1-L29\":\"capa: PREGÃO ELETRÔNICO 390004-78/2026; Ministério dos Transportes (390004)\",\"L13-L35 §1\":\"miolo: PREGÃO ELETRÔNICO Nº 390004-54/2026\"}}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 482,
+            "completion_tokens": 121
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":{\"status\":\"divergente\",\"capa\":\"390004-78/2026\",\"miolo\":\"390004-54/2026\"},\"orgao_licitante\":\"Ministério dos Transportes (UASG 390004)\",\"fontes\":{\"identidade\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 203,
+          "score": 0.5,
+          "answer": {
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica no Portal de Compras Fundep\",\"fontes\":{\"identidade\":\"fundep-edital §Preâmbulo p.2\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 456,
+            "completion_tokens": 81
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\"}}"
+          }
+        },
+        {
+          "example_id": 204,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio\":\"25/05/2026 10:00\",\"abertura\":\"03/06/2026 09:45\",\"disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"sebrae-edital §1, p.1, L18-L20; §1.2, p.1, L27-L41\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 485,
+            "completion_tokens": 115
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"
+          }
+        },
+        {
+          "example_id": 205,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"tipo_sessao\":\"modo fechado\",\"datas\":{\"datas_inicio_proposta\":\"03/03/2026 16:40\",\"datas_abertura\":\"11/03/2026 08:00\",\"datas_inicio_disputa\":\"não informado separadamente\"},\"fontes\":{\"fonte\":\"fundep-edital §2 p.3, L19-L32\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 86
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"tipo_sessao\":\"eletronica; modo de disputa fechado\",\"datas\":{\"inicio_acolhimento\":\"03/03/2026 16:40\",\"abertura_propostas\":\"11/03/2026 08:00\",\"inicio_disputa\":\"não informado separadamente no recorte\"},\"fontes\":{\"datas\":\"fundep-edital §2, p.3, L19-L32\"}}"
+          }
+        },
+        {
+          "example_id": 206,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"porgrupo\",\"estrutura_disputa\":\"grupoúnicocom10itens\",\"valor_estimado\":\"R$10.310.731,29\",\"fontes\":{\"grupo\":\"tic-edital §1, p.3, L13-L35\",\"valor\":\"tic-edital p.1, L1-L29\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 473,
+            "completion_tokens": 82
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; proposta obrigatória para todos os itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"grupo_valor\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"
+          }
+        },
+        {
+          "example_id": 207,
+          "score": 0.25,
+          "answer": {
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806\",\"valor_estimado\":\"R$ 0,00\",\"fontes\":{\"portal\":\"LOTE nº 509806\",\"item\":\"fundep-edital §6.1, p.5, L58-L64\",\"minuta\":\"fundep-edital §6, p.28, L30-L40\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 512,
+            "completion_tokens": 98
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"LOTE 509806 é contêiner do portal; itens podem ser cotados separadamente\",\"valor_estimado\":\"não encontrado; R$ 0,00 é placeholder de minuta\",\"fontes\":{\"itens_valor\":\"fundep-edital §2.1 p.3 L25-L31; §6.1 p.5 L58-L64; §6 p.28 L30-L40\"}}"
+          }
+        },
+        {
+          "example_id": 208,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"indices_financeiros\":{\"LG\",\"SG\",\"LC\"},\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\"}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 437,
+            "completion_tokens": 36
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"fontes\":{\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"
+          }
+        },
+        {
+          "example_id": 209,
+          "score": 0.375,
+          "answer": {
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\"superior a 1\"},{\"indice\":\"LC\",\"valor_minimo\":\"superior a 1\"},{\"indice\":\"SG\",\"valor_minimo\":\"superior a 1\"}],\"capital_ou_pl_minimo\":[{\"requisito\":\"CCL\",\"valor_minimo\":\"16,66%\"},{\"requisito\":\"patrimônio líquido\",\"valor_minimo\":\"10% do valor estimado para 12 meses\"}],\"fontes\":{\"indice\":\"tic-tr §10.19-10.21, p.54; §10.22, p.55\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 478,
+            "completion_tokens": 137
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_ou_pl_minimo\":\"independentemente dos índices: CCL 16,66% e patrimônio líquido 10% do valor estimado para 12 meses\",\"fontes\":{\"financeira\":\"tic-tr §10.19-10.22, p.54-55, L40-L47 e L1-L11\"}}"
+          }
+        },
+        {
+          "example_id": 210,
+          "score": 0.2,
+          "answer": {
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses\",\"vigencia_contrato\":\"24 meses\",\"fontes\":{\"sebrae-edital\":\"L46-L55 §15.6-15.8 p.14\",\"sebrae-tr\":\"L33-L38 §12.1 p.17\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 480,
+            "completion_tokens": 76
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação nos limites do regulamento\",\"vigencia_contrato\":\"conflito: edital 24 meses; termo de referência 12 meses\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 211,
+          "score": 0.75,
+          "answer": {
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total, válida durante a execução e 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2, L1-L14\",\"garantia\":\"tic-tr §4.70-4.71, p.18, L1-L7\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 474,
+            "completion_tokens": 102
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total; válida durante a execução e por 90 dias após o término\",\"fontes\":{\"vigencia\":\"tic-tr §1.3-1.5, p.2, L1-L14\",\"garantia\":\"tic-tr §4.70-4.71, p.18, L1-L7\"}}"
+          }
+        },
+        {
+          "example_id": 212,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":\"não é ilícito de pleno direito\",\"tratamento_seguro\":\"vigência do contrato\",\"fontes\":{\"sebrae-edital\":\"L46-L55 §15.6-15.8 p.14\",\"sebrae-tr\":\"L33-L38 §12.1 p.17\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 465,
+            "completion_tokens": 75
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"vigência inicial do contrato\",\"descricao\":\"edital informa 24 meses e termo de referência informa 12 meses\"}],\"tratamento_seguro\":\"preservar ambas as versões e pedir esclarecimento antes de precificar\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"
+          }
+        },
+        {
+          "example_id": 213,
+          "score": 0.0,
+          "answer": {
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado R$ 0,00\",\"percentual\":\"não informado\",\"fonte\":\"fundep-edital §6, p.28\"},{\"item\":\"quantidade equivalente\",\"percentual\":\"não informado\",\"fonte\":\"fundep-edital §8.1.3, p.10\"}],\"nao_inferir\":[{\"item\":\"valor estimado R$ 0,00\",\"percentual\":\"não estimado\",\"fonte\":\"fundep-edital §6, p.28\"},{\"item\":\"quantidade equivalente\",\"percentual\":\"não estimado\",\"fonte\":\"fundep-edital §8.1.3, p.10\"}],\"fontes\":{\"identidade\":\"fundep-edital §6, p.28 e §8.1.3, p.10\"}}",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "prompt_tokens": 467,
+            "completion_tokens": 168
+          },
+          "target": {
+            "role": "assistant",
+            "content": "{\"flag_esclarecimento\":[{\"item\":\"valor estimado\",\"descricao\":\"R$ 0,00 é campo-modelo, não orçamento comprovado\"},{\"item\":\"quantitativo do atestado\",\"descricao\":\"o recorte exige quantidade equivalente sem percentual\"}],\"nao_inferir\":[\"não tratar R$ 0,00 como estimativa real\",\"não converter equivalente em percentual\"],\"fontes\":{\"valor\":\"fundep-edital §6, p.28, L30-L40\",\"atestado\":\"fundep-edital §8.1.3, p.10, L48-L59\"}}"
+          }
+        }
+      ]
+    }
+  ]
+}

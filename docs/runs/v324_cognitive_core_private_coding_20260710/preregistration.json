@@ -1,0 +1,60 @@
+{
+  "protocol": "private_coding_continual_learning_v1",
+  "created_before_local_model_load": true,
+  "external_packet_sha256": "1911d5d8966a010342872410e2be4283374c299b988d542fdb064c1153e102a5",
+  "task_hashes": {
+    "train": "8ffc8b32c2754a1c714075992a90932869f52a521a49084393734b7125f5be00",
+    "probe": "a30ba63cd97dc85bb504dc50506e94350c866255a39649eb61d257185ee6c2fb",
+    "heldout": "abf2a5c24ead0a99c6fa8881af018fcdf2241ee9dbbb9c5e176294d1cb26d868"
+  },
+  "model": "google/gemma-4-E4B-it",
+  "seed": 32301,
+  "splits": {
+    "train": 120,
+    "probe_gate": 18,
+    "heldout": 36
+  },
+  "training": "three cumulative product-gated rounds: 40, 80, 120 verified corrections",
+  "evaluation": "greedy code generation; nine hidden JSON cases per task; no handbook/retrieval",
+  "primary_gate": "final heldout gain >= 0.25, final exact >= 0.60",
+  "retention_gate": "general control loss <= 0.05 and prior symbolic tools unchanged",
+  "anti_overfit": [
+    "packet authored after harness structure; local model not loaded",
+    "all reference programs execution-verified before freeze",
+    "pipeline signatures disjoint across train/probe/heldout",
+    "probe gates but never trains; heldout never gates",
+    "production source contains none of the fictional tokens"
+  ],
+  "claim_boundary": "private SDK composition with executable tests; not arbitrary software engineering, repository editing, debugging, or broad frontier parity",
+  "counts": {
+    "train_rounds": {
+      "1": 40,
+      "2": 40,
+      "3": 40
+    },
+    "train_operator_uses": {
+      "parity_shift": 62,
+      "indexed_filter": 61,
+      "window_fold": 55,
+      "chunk_rotate": 61,
+      "neighbor_delta": 63,
+      "stable_weave": 58
+    },
+    "probe_operator_uses": {
+      "parity_shift": 8,
+      "neighbor_delta": 10,
+      "indexed_filter": 7,
+      "window_fold": 9,
+      "stable_weave": 11,
+      "chunk_rotate": 9
+    },
+    "heldout_operator_uses": {
+      "parity_shift": 27,
+      "chunk_rotate": 25,
+      "window_fold": 22,
+      "indexed_filter": 19,
+      "neighbor_delta": 29,
+      "stable_weave": 22
+    }
+  }
+}

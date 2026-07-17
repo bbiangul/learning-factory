@@ -1,0 +1,118 @@
+{
+  "status": "real_user_proof_admitted",
+  "passed": true,
+  "goal_requirement_satisfied": true,
+  "checks": [
+    {
+      "name": "real_user_pack_intake_passed",
+      "passed": true,
+      "evidence": {
+        "pack_intake_status": "real_user_pack_ready",
+        "goal_requirement_satisfied": true,
+        "pack_dir": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/item_base_advantage_rejected/inbox/real_user_pack"
+      },
+      "caveat": "A template or synthetic pack cannot be admitted as real/anonymized user evidence."
+    },
+    {
+      "name": "proof_artifacts_present",
+      "passed": true,
+      "evidence": {
+        "matrix_present": true,
+        "proof_audit_present": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "proof_audit_passed",
+      "passed": true,
+      "evidence": {
+        "proof_status": "real_user_system_proof_verified",
+        "proof_passed": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "proof_runs_use_intake_pack",
+      "passed": true,
+      "evidence": {
+        "runs": [
+          {
+            "run_dir": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/item_base_advantage_rejected/inbox/proof_artifacts/fixture_run",
+            "manifest_pack": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/item_base_advantage_rejected/inbox/real_user_pack",
+            "expected_pack": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/item_base_advantage_rejected/inbox/real_user_pack"
+          }
+        ],
+        "missing_manifests": [],
+        "pack_mismatches": [],
+        "passed": true
+      },
+      "caveat": "Every admitted run must have a manifest_snapshot.json whose pack equals the pack that passed intake."
+    },
+    {
+      "name": "heldout_case_count_sufficient",
+      "passed": true,
+      "evidence": {
+        "matrix_cases": 16,
+        "minimum": 16,
+        "intake_min_heldout_tasks": 16
+      },
+      "caveat": ""
+    },
+    {
+      "name": "base_is_deliberately_weak",
+      "passed": true,
+      "evidence": {
+        "base_mean": 0.3,
+        "maximum": 0.6
+      },
+      "caveat": ""
+    },
+    {
+      "name": "factory_materially_stronger",
+      "passed": true,
+      "evidence": {
+        "delta": 0.62,
+        "minimum_delta": 0.2,
+        "wins": 16,
+        "cases": 16
+      },
+      "caveat": ""
+    },
+    {
+      "name": "production_clean_all_cases",
+      "passed": true,
+      "evidence": {
+        "production_clean_cases": 16,
+        "cases": 16,
+        "production_clean_runs": 1,
+        "runs": 1
+      },
+      "caveat": ""
+    },
+    {
+      "name": "layer_isolation_lanes_present",
+      "passed": true,
+      "evidence": {
+        "required_lanes": [
+          "base",
+          "source_grounded",
+          "tools_only",
+          "adapter_only",
+          "adapter_tools",
+          "full"
+        ],
+        "missing_by_run": {},
+        "runs": 1,
+        "passed": true
+      },
+      "caveat": "The admitted proof must still isolate source/RAG, tools, and LoRA/weights lanes."
+    }
+  ],
+  "criteria": {
+    "min_heldout_cases": 16,
+    "min_delta": 0.2,
+    "max_base_mean": 0.6
+  },
+  "pack_dir": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/item_base_advantage_rejected/inbox/real_user_pack",
+  "next_action": "Use this admitted proof as the real/anonymized user evidence in the external-validity status audit."
+}

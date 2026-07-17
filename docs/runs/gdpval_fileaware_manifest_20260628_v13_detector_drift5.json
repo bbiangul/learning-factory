@@ -1,0 +1,178 @@
+{
+  "created_at": "2026-06-28T11:38:20.671747+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "manifest_size": 5,
+  "selection_rule": "Explicit task IDs provided by the operator before generation.",
+  "selection_metadata": {
+    "selection_mode": "explicit_task_ids",
+    "requested_n": 5
+  },
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "lane_definitions": {
+    "base": "prompt only; no attachment extracts; no artifact tools",
+    "attachment_only": "prompt plus extracted attachment context; no artifact tools",
+    "attachment_artifact": "prompt plus extracted attachment context plus minimal artifact wrapper/tools",
+    "full_fileaware": "prompt plus extracted attachment context plus generic document skill plus artifact tools"
+  },
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "all lane generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "attachment_only generation",
+      "attachment_artifact generation",
+      "full_fileaware generation"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "Computer and Information Systems Managers",
+      "held_out_task_id": "a45bc83b-22f9-4def-8d89-9c5661b2b86f",
+      "held_out_prompt_hash": "0b7c75e49b8fbbf4",
+      "held_out_rubric_hash": "9a495e09c56c6e7d",
+      "reference_file_names": [
+        "reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+        "reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf"
+      ],
+      "reference_context_hash": "a38a7682629ed27e",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/9b8edc7cc58c7c301316b8cf8adca302/Current_Architecture_Summary.docx",
+          "chars_extracted": 551,
+          "sha16": "02d26107deabdaad"
+        },
+        {
+          "name": "reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/024b4aef0c191aa73a42ba213cfa7c79/Current_Architecture.pdf",
+          "chars_extracted": 81,
+          "sha16": "edf27b88a99b1a70"
+        }
+      ],
+      "requested_artifacts": [
+        "docx",
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Counter and Rental Clerks",
+      "held_out_task_id": "aa071045-bcb0-4164-bb85-97245d56287e",
+      "held_out_prompt_hash": "de111ae7b50c33a0",
+      "held_out_rubric_hash": "a16b25544cb1cf70",
+      "reference_file_names": [
+        "reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage list.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage%20list.xlsx"
+      ],
+      "reference_context_hash": "efc1c2aa4998f700",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage list.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage%20list.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/dc3d2aa5643d1f222c13b2cc132bd1a3/Damage list.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "135645c862969508"
+        }
+      ],
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Order Clerks",
+      "held_out_task_id": "1137e2bb-bdf9-4876-b572-f29b7de5e595",
+      "held_out_prompt_hash": "0c5324071ed14419",
+      "held_out_rubric_hash": "c4e7a7a4444c0d1b",
+      "reference_file_names": [
+        "reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO Data.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO%20Data.xlsx"
+      ],
+      "reference_context_hash": "d80018261abe3f97",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO Data.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO%20Data.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/ce8f43c8d80b536f0b12e1b7ed0285b1/Reference_PO Data.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "3fed0f09107ed6c5"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx",
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Mechanical Engineers",
+      "held_out_task_id": "46fc494e-a24f-45ce-b099-851d5c181fd4",
+      "held_out_prompt_hash": "3209e1ba2be27527",
+      "held_out_rubric_hash": "009f7b55c90dbc33",
+      "reference_file_names": [
+        "reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat Shield Request.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat%20Shield%20Request.pdf"
+      ],
+      "reference_context_hash": "925e11cc340f603b",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat Shield Request.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat%20Shield%20Request.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/c037d7c3ad5619ff64346a7da5c75502/Heat Shield Request.pdf",
+          "chars_extracted": 1845,
+          "sha16": "35834fe8a9ee0037"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Compliance Officers",
+      "held_out_task_id": "4c18ebae-dfaa-4b76-b10c-61fcdf26734c",
+      "held_out_prompt_hash": "f6253aaba00a8461",
+      "held_out_rubric_hash": "629cb1590d16e3d1",
+      "reference_file_names": [
+        "reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions Final.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions%20Final.xlsx"
+      ],
+      "reference_context_hash": "1dd5a93cbfccef02",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions Final.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions%20Final.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/2cde5d02ed0fe7a61037c0a1bed6dee3/Transactions Final.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "8c42f13ed087367a"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx",
+        "docx"
+      ]
+    }
+  ]
+}

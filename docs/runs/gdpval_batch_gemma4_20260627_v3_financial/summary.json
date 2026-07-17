@@ -1,0 +1,76 @@
+{
+  "manifest": "docs/runs/gdpval_batch_manifest_20260627.json",
+  "model": "google/gemma-4-E4B-it",
+  "n_cases_run": 2,
+  "lanes": [
+    "base",
+    "skill_only",
+    "adapter_only",
+    "retrieval_only",
+    "adapter_retrieval",
+    "full"
+  ],
+  "mean_structural_scores": {
+    "base": 0.062,
+    "skill_only": 0.143,
+    "adapter_only": 0.205,
+    "retrieval_only": 0.205,
+    "adapter_retrieval": 0.062,
+    "full": 0.5
+  },
+  "mean_deltas_vs_base": {
+    "skill_only": 0.081,
+    "adapter_only": 0.143,
+    "retrieval_only": 0.143,
+    "adapter_retrieval": 0.0,
+    "full": 0.438
+  },
+  "wins_vs_base": {
+    "skill_only": 1,
+    "adapter_only": 1,
+    "retrieval_only": 1,
+    "adapter_retrieval": 0,
+    "full": 1
+  },
+  "cases": [
+    {
+      "occupation": "Financial and Investment Analysts",
+      "held_out_task_id": "c7d83f01-2874-4876-b7fd-52582ec99e1a",
+      "scores": {
+        "base": 0.125,
+        "skill_only": 0.0,
+        "adapter_only": 0.125,
+        "retrieval_only": 0.125,
+        "adapter_retrieval": 0.125,
+        "full": 0.0
+      },
+      "deltas_vs_base": {
+        "skill_only": -0.125,
+        "adapter_only": 0.0,
+        "retrieval_only": 0.0,
+        "adapter_retrieval": 0.0,
+        "full": -0.125
+      }
+    },
+    {
+      "occupation": "Financial and Investment Analysts",
+      "held_out_task_id": "e21cd746-404d-4602-b9d2-01d2812c5b87",
+      "scores": {
+        "base": 0.0,
+        "skill_only": 0.286,
+        "adapter_only": 0.286,
+        "retrieval_only": 0.286,
+        "adapter_retrieval": 0.0,
+        "full": 1.0
+      },
+      "deltas_vs_base": {
+        "skill_only": 0.286,
+        "adapter_only": 0.286,
+        "retrieval_only": 0.286,
+        "adapter_retrieval": 0.0,
+        "full": 1.0
+      }
+    }
+  ],
+  "verdict": "batch_incomplete"
+}

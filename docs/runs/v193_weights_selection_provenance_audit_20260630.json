@@ -1,0 +1,1186 @@
+{
+  "checks": [
+    {
+      "caveat": "",
+      "evidence": {
+        "missing": [],
+        "runs": 9
+      },
+      "name": "raw_records_available_for_all_matrix_runs",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "mismatches": []
+      },
+      "name": "matrix_counts_recompute_from_raw_records",
+      "passed": true
+    },
+    {
+      "caveat": "Production adapter use is the small selected subset; shadow adapter selection is a counterfactual measurement across all cases.",
+      "evidence": {
+        "matrix_cases": 96,
+        "production_adapter_count": 3,
+        "routing_selected_adapter_cases_non_tool": 3,
+        "shadow_adapter_count": 96
+      },
+      "name": "production_and_shadow_adapter_counts_not_conflated",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "bad_records": [],
+        "production_adapter_records": [
+          {
+            "counterpart": "full_sql_tool",
+            "counterpart_present": true,
+            "counterpart_score": 0.963,
+            "delta_vs_counterpart": 0.037,
+            "domain": "analytics_sql_v1",
+            "is_tool_contract": false,
+            "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+            "selected_leaf": "full_with_adapter_sql_tool",
+            "selected_passed": true,
+            "selected_score": 1.0,
+            "task_id": "analytics_holdout_003_support_sla"
+          },
+          {
+            "counterpart": "full_constrained_repaired",
+            "counterpart_present": true,
+            "counterpart_score": 0.941,
+            "delta_vs_counterpart": 0.059,
+            "domain": "founder_comms_v2_augmented_style",
+            "is_tool_contract": false,
+            "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+            "selected_leaf": "full_with_adapter_constrained_repaired",
+            "selected_passed": true,
+            "selected_score": 1.0,
+            "task_id": "founder_holdout_001_churn_spike"
+          },
+          {
+            "counterpart": "full_constrained_repaired",
+            "counterpart_present": true,
+            "counterpart_score": 0.944,
+            "delta_vs_counterpart": 0.056,
+            "domain": "founder_comms_v2_augmented_style",
+            "is_tool_contract": false,
+            "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+            "selected_leaf": "full_with_adapter_constrained_repaired",
+            "selected_passed": true,
+            "selected_score": 1.0,
+            "task_id": "founder_holdout_004_hiring_tradeoff"
+          }
+        ]
+      },
+      "name": "production_adapter_records_have_same_surface_wins",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "adapter_artifact_hash_count": 9,
+        "adapter_artifact_min_model_bytes": 9115400,
+        "artifact_issues": [],
+        "required_min_model_bytes": 1000000
+      },
+      "name": "adapter_selected_records_have_replayable_artifacts",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "routing_decision": "use_weights_selectively_when_same_surface_adapter_leaf_wins",
+        "weights_global_promotion": false
+      },
+      "name": "weights_not_globally_promoted",
+      "passed": true
+    }
+  ],
+  "forbidden_claims": [
+    "All shadow adapter-selected cases were production-selected.",
+    "LoRA/weights are globally promoted.",
+    "The external learning-factory goal is complete."
+  ],
+  "goal_complete": false,
+  "passed": true,
+  "runs": [
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "f5672d48de03746667f756ce6a5f9fb78d9438d97b7151673b3274c052710a25",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "488def063a6e4ca224bf05ce8f1621dbb72fed8c35a101e2d934236b599d3a8a",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 9115400,
+          "model_exists": true,
+          "model_sha256": "cd3ffaa2b6d890d282a6734bf522ec17b336cad48b17e1d5054c76206b963ae5",
+          "path": "docs/runs/domain_architect_studio_v1_gemma4_v2_repair/adapter",
+          "peft_type": "LORA",
+          "rank": 4,
+          "target_modules": 132
+        }
+      ],
+      "domain": "architect_studio_v1",
+      "matrix_adapter_selected_from_counts": {
+        "full_with_adapter_constrained_repaired": 4
+      },
+      "matrix_selected_from_counts": {
+        "full_constrained_repaired": 4
+      },
+      "production_adapter_records": [],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "full_with_adapter_constrained_repaired": 4
+      },
+      "raw_selected_from_counts": {
+        "full_constrained_repaired": 4
+      },
+      "records": 4,
+      "records_missing": false,
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/domain_architect_studio_v1_gemma4_v2_repair/adapter",
+          "domain": "architect_studio_v1",
+          "production_leaf": "full_constrained_repaired",
+          "shadow_adapter_leaf": "full_with_adapter_constrained_repaired",
+          "task_id": "arch_holdout_001_rowhouse_annex"
+        },
+        {
+          "adapter_path": "docs/runs/domain_architect_studio_v1_gemma4_v2_repair/adapter",
+          "domain": "architect_studio_v1",
+          "production_leaf": "full_constrained_repaired",
+          "shadow_adapter_leaf": "full_with_adapter_constrained_repaired",
+          "task_id": "arch_holdout_002_micro_clinic"
+        },
+        {
+          "adapter_path": "docs/runs/domain_architect_studio_v1_gemma4_v2_repair/adapter",
+          "domain": "architect_studio_v1",
+          "production_leaf": "full_constrained_repaired",
+          "shadow_adapter_leaf": "full_with_adapter_constrained_repaired",
+          "task_id": "arch_holdout_003_warehouse_coworking"
+        },
+        {
+          "adapter_path": "docs/runs/domain_architect_studio_v1_gemma4_v2_repair/adapter",
+          "domain": "architect_studio_v1",
+          "production_leaf": "full_constrained_repaired",
+          "shadow_adapter_leaf": "full_with_adapter_constrained_repaired",
+          "task_id": "arch_holdout_004_youth_library"
+        }
+      ]
+    },
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "20411186104990a9e50e9cf9bafb141ffc3b7ca8664f8d1c510983b9741d742f",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "7298585f63f5c286894904293370c09e33f00abfab017f02cc4601b96328d83f",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 69838856,
+          "model_exists": true,
+          "model_sha256": "946ece61a1f6764c4f07294fe6be88c241c020fd384ad924b59035062774215c",
+          "path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/adapter",
+          "peft_type": "LORA",
+          "rank": 8,
+          "target_modules": 258
+        }
+      ],
+      "domain": "analytics_sql_v1",
+      "matrix_adapter_selected_from_counts": {
+        "full_with_adapter_sql_tool": 4
+      },
+      "matrix_selected_from_counts": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "production_adapter_records": [
+        {
+          "adapter_path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/adapter",
+          "domain": "analytics_sql_v1",
+          "production_leaf": "full_with_adapter_sql_tool",
+          "shadow_adapter_leaf": "full_with_adapter_sql_tool",
+          "task_id": "analytics_holdout_003_support_sla"
+        }
+      ],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "full_with_adapter_sql_tool": 4
+      },
+      "raw_selected_from_counts": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "records": 4,
+      "records_missing": false,
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/adapter",
+          "domain": "analytics_sql_v1",
+          "production_leaf": "full_sql_tool",
+          "shadow_adapter_leaf": "full_with_adapter_sql_tool",
+          "task_id": "analytics_holdout_001_activation_channel"
+        },
+        {
+          "adapter_path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/adapter",
+          "domain": "analytics_sql_v1",
+          "production_leaf": "full_sql_tool",
+          "shadow_adapter_leaf": "full_with_adapter_sql_tool",
+          "task_id": "analytics_holdout_002_revenue_plan_channel"
+        },
+        {
+          "adapter_path": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean/adapter",
+          "domain": "analytics_sql_v1",
+          "production_leaf": "full_sql_tool",
+          "shadow_adapter_leaf": "full_with_adapter_sql_tool",
+          "task_id": "analytics_holdout_004_inventory_reorder"
+        }
+      ]
+    },
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "ca9e965f3e1ffbda9aaf3062c627e40b47173097522ff921e47ee2ae147713f3",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "61f5329bd49888f65e0a463168881802aa88ed27f4ea117e39f1f5611e22b4c2",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 9115400,
+          "model_exists": true,
+          "model_sha256": "247ce79750eae0b674cd3f4814b9f2a07139eddfb2556853c92e8a143dac7ad0",
+          "path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/adapter",
+          "peft_type": "LORA",
+          "rank": 4,
+          "target_modules": 132
+        }
+      ],
+      "domain": "member_benefits_v4_noisy_manual",
+      "matrix_adapter_selected_from_counts": {
+        "full_with_adapter_extracted_decision_tool": 4
+      },
+      "matrix_selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      },
+      "production_adapter_records": [],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "full_with_adapter_extracted_decision_tool": 4
+      },
+      "raw_selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      },
+      "records": 4,
+      "records_missing": false,
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/adapter",
+          "domain": "member_benefits_v4_noisy_manual",
+          "production_leaf": "full_extracted_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_extracted_decision_tool",
+          "task_id": "benefits_holdout_001_travel_delay"
+        },
+        {
+          "adapter_path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/adapter",
+          "domain": "member_benefits_v4_noisy_manual",
+          "production_leaf": "full_extracted_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_extracted_decision_tool",
+          "task_id": "benefits_holdout_002_device_repair"
+        },
+        {
+          "adapter_path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/adapter",
+          "domain": "member_benefits_v4_noisy_manual",
+          "production_leaf": "full_extracted_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_extracted_decision_tool",
+          "task_id": "benefits_holdout_003_caregiver_backup"
+        },
+        {
+          "adapter_path": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1/adapter",
+          "domain": "member_benefits_v4_noisy_manual",
+          "production_leaf": "full_extracted_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_extracted_decision_tool",
+          "task_id": "benefits_holdout_004_learning_stipend"
+        }
+      ]
+    },
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "4411f49e2012fcd5b734b3ef340ec474bc96038e8221865e0cd8dad1243b093b",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "b167c818ae6340d290b9a1a530cc379f00028beffe4faa99efd3f6ce994ffa6e",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 9115400,
+          "model_exists": true,
+          "model_sha256": "ed96251bff834669deb20c8744847f2ab8cd8c17453a2ffab3a076a0117f75ce",
+          "path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/adapter",
+          "peft_type": "LORA",
+          "rank": 4,
+          "target_modules": 132
+        }
+      ],
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "matrix_adapter_selected_from_counts": {
+        "full_with_adapter_extracted_decision_tool": 4
+      },
+      "matrix_selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      },
+      "production_adapter_records": [],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "full_with_adapter_extracted_decision_tool": 4
+      },
+      "raw_selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      },
+      "records": 4,
+      "records_missing": false,
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/adapter",
+          "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+          "production_leaf": "full_extracted_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_extracted_decision_tool",
+          "task_id": "ops_holdout_001_cafe_launch"
+        },
+        {
+          "adapter_path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/adapter",
+          "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+          "production_leaf": "full_extracted_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_extracted_decision_tool",
+          "task_id": "ops_holdout_002_returns_recovery"
+        },
+        {
+          "adapter_path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/adapter",
+          "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+          "production_leaf": "full_extracted_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_extracted_decision_tool",
+          "task_id": "ops_holdout_003_pick_pack_surge"
+        },
+        {
+          "adapter_path": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1/adapter",
+          "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+          "production_leaf": "full_extracted_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_extracted_decision_tool",
+          "task_id": "ops_holdout_004_housekeeping_turnover"
+        }
+      ]
+    },
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "ea8aad53c60eab840f705e0b114528afc3826b7761fb3f38c5432e2c9a15c3a9",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "7dbdfa82f113567942cc6916488997c560b3a04ef5914d086957b1b8a5ed3d0c",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 18192384,
+          "model_exists": true,
+          "model_sha256": "5211bd5a9e7055fd3cc3cfec3866df8a13a3d317d8bab0d3a34ddcaa25b33239",
+          "path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/adapter",
+          "peft_type": "LORA",
+          "rank": 8,
+          "target_modules": 132
+        }
+      ],
+      "domain": "founder_comms_v2_augmented_style",
+      "matrix_adapter_selected_from_counts": {
+        "full_with_adapter_constrained_repaired": 4
+      },
+      "matrix_selected_from_counts": {
+        "full_constrained_repaired": 2,
+        "full_with_adapter_constrained_repaired": 2
+      },
+      "production_adapter_records": [
+        {
+          "adapter_path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/adapter",
+          "domain": "founder_comms_v2_augmented_style",
+          "production_leaf": "full_with_adapter_constrained_repaired",
+          "shadow_adapter_leaf": "full_with_adapter_constrained_repaired",
+          "task_id": "founder_holdout_001_churn_spike"
+        },
+        {
+          "adapter_path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/adapter",
+          "domain": "founder_comms_v2_augmented_style",
+          "production_leaf": "full_with_adapter_constrained_repaired",
+          "shadow_adapter_leaf": "full_with_adapter_constrained_repaired",
+          "task_id": "founder_holdout_004_hiring_tradeoff"
+        }
+      ],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "full_with_adapter_constrained_repaired": 4
+      },
+      "raw_selected_from_counts": {
+        "full_constrained_repaired": 2,
+        "full_with_adapter_constrained_repaired": 2
+      },
+      "records": 4,
+      "records_missing": false,
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/adapter",
+          "domain": "founder_comms_v2_augmented_style",
+          "production_leaf": "full_constrained_repaired",
+          "shadow_adapter_leaf": "full_with_adapter_constrained_repaired",
+          "task_id": "founder_holdout_002_pricing_pilot"
+        },
+        {
+          "adapter_path": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair/adapter",
+          "domain": "founder_comms_v2_augmented_style",
+          "production_leaf": "full_constrained_repaired",
+          "shadow_adapter_leaf": "full_with_adapter_constrained_repaired",
+          "task_id": "founder_holdout_003_mobile_reliability"
+        }
+      ]
+    },
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "661be6762b80ea0a9fdd60e55c8426e07157ebe4ef2f75992598272e339ff5bc",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "0f65d15f2ffd6eb41393e5c99bd402d57da43bb45c834e196cbc283dedd28c87",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 9115400,
+          "model_exists": true,
+          "model_sha256": "9851689603599248d61af978bc866cc44fa857e6b6a8973189dfa7995c8d6f68",
+          "path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/adapter",
+          "peft_type": "LORA",
+          "rank": 4,
+          "target_modules": 132
+        }
+      ],
+      "domain": "finance_recon_v1",
+      "matrix_adapter_selected_from_counts": {
+        "full_with_adapter_decision_tool": 4
+      },
+      "matrix_selected_from_counts": {
+        "full_decision_tool": 4
+      },
+      "production_adapter_records": [],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "full_with_adapter_decision_tool": 4
+      },
+      "raw_selected_from_counts": {
+        "full_decision_tool": 4
+      },
+      "records": 4,
+      "records_missing": false,
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/adapter",
+          "domain": "finance_recon_v1",
+          "production_leaf": "full_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_decision_tool",
+          "task_id": "finance_holdout_001_ap_three_way_match"
+        },
+        {
+          "adapter_path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/adapter",
+          "domain": "finance_recon_v1",
+          "production_leaf": "full_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_decision_tool",
+          "task_id": "finance_holdout_002_accrual_cutoff"
+        },
+        {
+          "adapter_path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/adapter",
+          "domain": "finance_recon_v1",
+          "production_leaf": "full_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_decision_tool",
+          "task_id": "finance_holdout_003_expense_exceptions"
+        },
+        {
+          "adapter_path": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution/adapter",
+          "domain": "finance_recon_v1",
+          "production_leaf": "full_decision_tool",
+          "shadow_adapter_leaf": "full_with_adapter_decision_tool",
+          "task_id": "finance_holdout_004_cash_application"
+        }
+      ]
+    },
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "bb37328489d98fe66a5ed5848b0040c43dde54e0d1a452a07b4d444024c27b2d",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "555249827125376702ad8489fcbfb8f2c310f3e54984ee7ce987de8fdda4de39",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 18192384,
+          "model_exists": true,
+          "model_sha256": "0575746f8ab74086c38cd67e7716e2ea1ecedd0edd91a320e33bcd6b612fae10",
+          "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "peft_type": "LORA",
+          "rank": 8,
+          "target_modules": 132
+        }
+      ],
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "matrix_adapter_selected_from_counts": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "matrix_selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "production_adapter_records": [],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "raw_selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "records": 24,
+      "records_missing": false,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_001"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_002"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_003"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_004"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_005"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_006"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_007"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_008"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_009"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_010"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_011"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_012"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_001"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_002"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_003"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_004"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_005"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_006"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_007"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_008"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_009"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_010"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_011"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_012"
+        }
+      ]
+    },
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "1679fb0bf92c1cd7c511d7e9ca252ae710f302b0dd955f7fded7cbf92c7a6dfe",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "b63faaf58ba29482b82acad323fb9709f889ac63532701b010de79bd241d1ceb",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 18192384,
+          "model_exists": true,
+          "model_sha256": "7f1c5bad499e57911dcd0c14287989bc3ac1f4ee867a784b275f5c782f0b8053",
+          "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "peft_type": "LORA",
+          "rank": 8,
+          "target_modules": 132
+        }
+      ],
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "matrix_adapter_selected_from_counts": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "matrix_selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "production_adapter_records": [],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "raw_selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "records": 24,
+      "records_missing": false,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_001"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_002"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_003"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_004"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_005"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_006"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_007"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_008"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_009"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_010"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_011"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_012"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_001"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_002"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_003"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_004"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_005"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_006"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_007"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_008"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_009"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_010"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_011"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_012"
+        }
+      ]
+    },
+    {
+      "adapter_artifacts": [
+        {
+          "artifact_identity_sha256": "a3f2707b045854c420b5c75c34d9d4e68baaa8b30b3d448aca4f81d25f1280a8",
+          "base_model_name_or_path": "google/gemma-4-E4B-it",
+          "config_exists": true,
+          "config_sha256": "feb5301977e354290027877f6e44dfdf161b2b4c15008def943b7b08d396ac1a",
+          "exists": true,
+          "meets_min_model_bytes": true,
+          "min_model_bytes": 1000000,
+          "model_bytes": 18192384,
+          "model_exists": true,
+          "model_sha256": "2f9751ebac3d2b756c979ff7a1f1064f7d90d3d8a8b05c6c4d40fa82e36fa3e6",
+          "path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "peft_type": "LORA",
+          "rank": 8,
+          "target_modules": 132
+        }
+      ],
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "matrix_adapter_selected_from_counts": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "matrix_selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "production_adapter_records": [],
+      "production_counts_match": true,
+      "raw_adapter_selected_from_counts": {
+        "adapter_source_tool_induced_guard": 24
+      },
+      "raw_selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "records": 24,
+      "records_missing": false,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+      "shadow_counts_match": true,
+      "shadow_only_adapter_records": [
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_001"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_002"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_003"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_004"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_005"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_006"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_007"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_008"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_009"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_010"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_011"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "mira_capacity_holdout_012"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_001"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_002"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_003"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_004"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_005"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_006"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_007"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_008"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_009"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_010"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_011"
+        },
+        {
+          "adapter_path": "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8/adapter",
+          "domain": "tool_call_lora_probe_v2",
+          "production_leaf": "source_tool_induced_guard",
+          "shadow_adapter_leaf": "adapter_source_tool_induced_guard",
+          "task_id": "novastock_reorder_holdout_012"
+        }
+      ]
+    }
+  ],
+  "safe_claims": [
+    "Production-selected adapter use is recomputed from raw records and is smaller than the shadow adapter-selection measurement.",
+    "Selected adapter-backed production leaves have same-surface non-adapter comparisons and replayable adapter artifacts."
+  ],
+  "status": "weights_selection_provenance_verified",
+  "summary": {
+    "adapter_artifact_hash_count": 9,
+    "adapter_artifact_identity_sha256": [
+      "1679fb0bf92c1cd7c511d7e9ca252ae710f302b0dd955f7fded7cbf92c7a6dfe",
+      "20411186104990a9e50e9cf9bafb141ffc3b7ca8664f8d1c510983b9741d742f",
+      "4411f49e2012fcd5b734b3ef340ec474bc96038e8221865e0cd8dad1243b093b",
+      "661be6762b80ea0a9fdd60e55c8426e07157ebe4ef2f75992598272e339ff5bc",
+      "a3f2707b045854c420b5c75c34d9d4e68baaa8b30b3d448aca4f81d25f1280a8",
+      "bb37328489d98fe66a5ed5848b0040c43dde54e0d1a452a07b4d444024c27b2d",
+      "ca9e965f3e1ffbda9aaf3062c627e40b47173097522ff921e47ee2ae147713f3",
+      "ea8aad53c60eab840f705e0b114528afc3826b7761fb3f38c5432e2c9a15c3a9",
+      "f5672d48de03746667f756ce6a5f9fb78d9438d97b7151673b3274c052710a25"
+    ],
+    "adapter_artifact_min_model_bytes": 9115400,
+    "artifact_issue_count": 0,
+    "cases": 96,
+    "count_mismatch_count": 0,
+    "production_adapter_count": 3,
+    "required_min_adapter_model_bytes": 1000000,
+    "runs": 9,
+    "same_surface_win_count": 3,
+    "shadow_adapter_count": 96,
+    "weights_global_promotion": false
+  }
+}

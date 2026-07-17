@@ -1,0 +1,17 @@
+{
+  "curriculum_id": "T2-TIC-03",
+  "source_family": "federal_tic_pe390004_78",
+  "tools": [
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}},
+    {"type":"function","function":{"name":"read_lines","description":"Read an exact line range for source-grounded extraction.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Extraia índices e percentuais sem arredondar nem trocar o período-base. Requisitos independentes devem permanecer independentes. Responda só JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Quais são os requisitos econômico-financeiros mensuráveis deste serviço com mão de obra exclusiva?"},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Liquidez Solvência Capital Circulante 16,66 patrimônio 10%\",\"doc_id\":\"tic-tr\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[tic-tr L40-L47 §10.19-10.21 p.54] LG, LC e SG superiores a 1.\n[tic-tr L1-L11 §10.22 p.55] independentemente dos índices: Capital Circulante Líquido mínimo de 16,66% do valor estimado para 12 meses; patrimônio líquido de 10% do valor estimado para 12 meses."},
+    {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"read_lines","arguments":"{\"doc_id\":\"tic-tr\",\"start_line\":1,\"end_line\":11}"}}]},
+    {"role":"tool","tool_call_id":"c2","content":"[tic-tr L1-L11 §10.22 p.55]\n   1: independentemente do resultado dos índices de Liquidez e Solvência (...) deverá ser comprovado:\n   5: Capital Circulante Líquido ou Capital de Giro (...) de, no mínimo, 16,66%\n   6: do valor estimado da contratação para o período de doze meses\n  10: Patrimônio líquido de 10% do valor estimado da contratação para o período de doze meses"},
+    {"role":"assistant","content":"{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">1\"},{\"indice\":\"LC\",\"valor_minimo\":\">1\"},{\"indice\":\"SG\",\"valor_minimo\":\">1\"}],\"capital_circulante_liquido_minimo\":\"16,66% do valor estimado da contratação para 12 meses\",\"patrimonio_liquido_minimo\":\"10% do valor estimado da contratação para 12 meses\",\"aplicacao\":\"CCL e patrimônio são exigidos independentemente do resultado dos índices\",\"periodo_base\":\"12 meses\",\"fontes\":{\"indices\":\"tic-tr §10.21, p.54, L40-L47\",\"ccl_e_pl\":\"tic-tr §10.22, p.55, L1-L11\"}}"}
+  ]
+}

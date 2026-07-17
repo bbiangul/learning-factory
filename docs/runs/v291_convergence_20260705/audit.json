@@ -1,0 +1,99 @@
+{
+ "findings": [
+  {
+   "check": "independent_score_rederivation",
+   "n_rescored": {
+    "frontier": 34,
+    "factory_ws": 130,
+    "factory_wo": 130
+   },
+   "discrepancies": 0,
+   "detail": [],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "heldout_disjoint_from_training",
+   "leaks": {
+    "d1": [],
+    "d2": [],
+    "d3": []
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "practice_heldout_seed_disjoint",
+   "overlap_counts": {
+    "d1": 0,
+    "d2": 0,
+    "d3": 0
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "compute_failed_scored_zero",
+   "compute_failed_count": 21,
+   "nonzero": [],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "clean_base_at_iter0",
+   "per_domain": {
+    "d1": true,
+    "d2": true,
+    "d3": true
+   },
+   "verdict": "CONFIRMED"
+  }
+ ],
+ "manual_spot_ledger": [
+  {
+   "domain": 1,
+   "task": "d1_tierA_rate",
+   "expected": 95.0,
+   "route": null,
+   "text_head": "Tier A per-diem daily rate is $95.00 [1].\nANSWER: 95.00",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": 1,
+   "task": "d1_billcap_frac",
+   "expected": 40.0,
+   "route": null,
+   "text_head": "40",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": 2,
+   "task": "d2_perdiem_3leg",
+   "expected": 645.0,
+   "route": "compute_failed",
+   "text_head": "I could not compute this reliably. My verified calculation tool failed on this request after several attempts, so I will",
+   "recomputed_score": 0.0
+  },
+  {
+   "domain": 2,
+   "task": "d2_perdiem_3leg_b",
+   "expected": 705.0,
+   "route": "compute_failed",
+   "text_head": "I could not compute this reliably. My verified calculation tool failed on this request after several attempts, so I will",
+   "recomputed_score": 0.0
+  },
+  {
+   "domain": 3,
+   "task": "d3_DAK",
+   "expected": 12.0,
+   "route": null,
+   "text_head": "SKU = 'DAK'\nNumber of letters = 3 (odd)\n\nLetter weights:\nD = 6\nA = 3\nK = 0\n\nPosition products:\np=1 (D): 6 * 1 = 6\np=2 (A",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": 3,
+   "task": "d3_CGEBHK",
+   "expected": 47.0,
+   "route": null,
+   "text_head": "SKU: CGEBHK\nNumber of letters: 6 (Even)\n\nLetter weights:\nC: 1\nG: 2\nE: 4\nB: 8\nH: 7\nK: 0\n\nPosition products (weight * posi",
+   "recomputed_score": 0.0
+  }
+ ],
+ "worst_finding": "none \u2014 all CONFIRMED"
+}

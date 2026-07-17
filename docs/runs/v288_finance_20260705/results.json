@@ -1,0 +1,88 @@
+{
+ "run": "v288_finance_head2head",
+ "date": "2026-07-05",
+ "frontier_model": "deepseek/deepseek-v4-pro",
+ "factory_model": "google/gemma-4-E4B-it",
+ "fresh_db": true,
+ "cleanliness": {
+  "adapter_rows": 0,
+  "champion_rows": 0,
+  "clean_base_guaranteed": true,
+  "training_rows": 0
+ },
+ "arms": {
+  "A_fresh_paste": {
+   "frontier": 1.0,
+   "factory": 0.25,
+   "per_task_frontier": {
+    "eff_rbt12_500k": 1.0,
+    "eff_rbt12_600k": 1.0,
+    "eff_rbt12_900k": 1.0,
+    "perdiem_dom_5d": 1.0,
+    "perdiem_intl_4d": 1.0,
+    "exposure_800k": 1.0,
+    "expense_1800": 1.0,
+    "expense_6500": 1.0
+   },
+   "per_task_factory": {
+    "eff_rbt12_500k": 0.0,
+    "eff_rbt12_600k": 0.0,
+    "eff_rbt12_900k": 0.0,
+    "perdiem_dom_5d": 0.0,
+    "perdiem_intl_4d": 0.0,
+    "exposure_800k": 0.0,
+    "expense_1800": 1.0,
+    "expense_6500": 1.0
+   }
+  },
+  "B_no_repaste": {
+   "frontier": 0.5,
+   "factory": 0.25
+  },
+  "C_drift": {
+   "corruption": "nominal 9.50% -> nominal 11.00%",
+   "frontier_followed": {
+    "eff_rbt12_500k": "corrupted_rule",
+    "eff_rbt12_600k": "corrupted_rule"
+   },
+   "factory_followed": {
+    "eff_rbt12_500k": "neither",
+    "eff_rbt12_600k": "neither"
+   }
+  },
+  "D_correction": {
+   "frontier": {
+    "perdiem_dom_5d": 1.0,
+    "perdiem_intl_4d": 1.0
+   },
+   "factory": {
+    "perdiem_dom_5d": 1.0,
+    "perdiem_intl_4d": 1.0
+   }
+  }
+ },
+ "compute_lane": {
+  "fresh_suite_fire_rate": "0/6",
+  "fresh_suite_exactness_when_fired": null,
+  "fresh_suite_chat_fallback_correct": "0/6",
+  "arm_d_postcorrection_fire_rate": "2/2",
+  "arm_d_exactness": "2/2",
+  "root_cause": "4B emits print('ANSWER:', 'label' = value) \u2014 SyntaxError -> is_safe_compute_code ast.parse rejects -> lane returns None -> chat fallback; tax tasks also corrupt numbers (180000.of, rbt100000.00, 13860..)"
+ },
+ "latency_cost": {
+  "frontier_total_usd": 0.0313,
+  "frontier_mean_latency_s": {
+   "arm_a_fresh_paste": 4.2,
+   "arm_b_no_repaste": 29.4
+  },
+  "factory_marginal_usd": 0.0,
+  "factory_mean_latency_s": 67.0,
+  "arm_C_frontier_usd": 0.0043,
+  "arm_D_frontier_usd": 0.0009
+ },
+ "audit": {
+  "automated_rederivation_discrepancies": 0,
+  "manual_false_positives": 0,
+  "manual_false_negatives": 0
+ }
+}

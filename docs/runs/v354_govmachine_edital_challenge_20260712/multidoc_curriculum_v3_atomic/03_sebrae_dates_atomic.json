@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-SEBRAE-DATES-ATOMIC",
+  "source_family": "sebrae_pe09",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Keep operational events separate. Use exactly sistema_compras_url, datas and fontes. Respond only valid JSON."},
+    {"role":"user","content":"Normalize the portal URL and the three distinct procurement timestamps."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Licitações-e início abertura disputa\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[sebrae-edital L18-L20 §1 p.1] www.licitacoes-e.com.br.\n[sebrae-edital L27-L41 §1.2 p.1] início 25/05/2026 10h; abertura 03/06/2026 09h45; disputa 03/06/2026 10h."},
+    {"role":"assistant","content":"{\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"}
+  ]
+}

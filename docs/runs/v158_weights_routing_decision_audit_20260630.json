@@ -1,0 +1,371 @@
+{
+  "checks": [
+    {
+      "caveat": "",
+      "evidence": {
+        "gdp_style_layer_coverage_status": "gdp_style_layer_coverage_verified",
+        "layer_status": "layer_isolation_verified",
+        "weights_lane_status": "weights_lane_exercised_conditional_not_globally_admitted"
+      },
+      "name": "input_audits_passed",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "gdp_style_layer_summary": {
+          "adapter_only_non_tool_mean_delta": -0.008,
+          "adapter_only_tool_contract_mean_delta": 0.151,
+          "adapter_selected_non_tool_mean_delta": -0.005,
+          "gdp_style_ready_cases": 24,
+          "matrix_cases": 96,
+          "matrix_runs": 9,
+          "non_tool_adapter_selected_cases": 3,
+          "non_tool_cases": 24,
+          "non_tool_repair_candidate_cases": 24,
+          "non_tool_repair_or_selection_selected_cases": 24,
+          "non_tool_runs": 6,
+          "non_tool_tool_selected_cases": 16,
+          "repair_non_tool_mean_delta": 0.123,
+          "repair_selection_non_tool_mean_delta": 0.291,
+          "selection_non_tool_mean_delta": 0.645,
+          "source_rag_non_tool_mean_delta": 0.241,
+          "tool_contract_cases": 72,
+          "tool_contract_runs": 3,
+          "tools_non_tool_mean_delta": 0.056,
+          "weights_global_promotion": false
+        },
+        "runs": 9,
+        "runs_with_adapter_only": 9,
+        "runs_with_adapter_tools": 9
+      },
+      "name": "adapter_lanes_measured_everywhere",
+      "passed": true
+    },
+    {
+      "caveat": "The GDP-style non-tool slice does not support global LoRA promotion.",
+      "evidence": {
+        "adapter_only_non_tool_mean_delta": -0.008,
+        "adapter_selected_non_tool_mean_delta": -0.005,
+        "weights_global_promotion": false,
+        "weights_lane_global_promotion": false
+      },
+      "name": "non_tool_weights_not_globally_promoted",
+      "passed": true
+    },
+    {
+      "caveat": "Adapter-backed outputs count only when their selected leaf beats the matching non-adapter leaf.",
+      "evidence": {
+        "bad_records": [],
+        "selected_adapter_cases_non_tool": 3,
+        "selected_adapter_records": [
+          {
+            "counterpart": "full_sql_tool",
+            "counterpart_present": true,
+            "counterpart_score": 0.963,
+            "delta_vs_counterpart": 0.037,
+            "domain": "analytics_sql_v1",
+            "is_tool_contract": false,
+            "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+            "selected_leaf": "full_with_adapter_sql_tool",
+            "selected_passed": true,
+            "selected_score": 1.0,
+            "task_id": "analytics_holdout_003_support_sla"
+          },
+          {
+            "counterpart": "full_constrained_repaired",
+            "counterpart_present": true,
+            "counterpart_score": 0.941,
+            "delta_vs_counterpart": 0.059,
+            "domain": "founder_comms_v2_augmented_style",
+            "is_tool_contract": false,
+            "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+            "selected_leaf": "full_with_adapter_constrained_repaired",
+            "selected_passed": true,
+            "selected_score": 1.0,
+            "task_id": "founder_holdout_001_churn_spike"
+          },
+          {
+            "counterpart": "full_constrained_repaired",
+            "counterpart_present": true,
+            "counterpart_score": 0.944,
+            "delta_vs_counterpart": 0.056,
+            "domain": "founder_comms_v2_augmented_style",
+            "is_tool_contract": false,
+            "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+            "selected_leaf": "full_with_adapter_constrained_repaired",
+            "selected_passed": true,
+            "selected_score": 1.0,
+            "task_id": "founder_holdout_004_hiring_tradeoff"
+          }
+        ]
+      },
+      "name": "selected_adapter_cases_are_same_surface_wins",
+      "passed": true
+    },
+    {
+      "caveat": "Tool-contract weights show behavioral movement, but final production selection still uses the stronger guarded non-adapter route.",
+      "evidence": {
+        "adapter_only_tool_contract_mean_delta": 0.151,
+        "tool_contract_adapter_records": [],
+        "tool_contract_runs": [
+          {
+            "adapter_only_vs_base": 0.24,
+            "adapter_selected_cases": 0,
+            "adapter_selected_vs_selected": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "cases": 24,
+            "domain": "tool_call_lora_probe_v2_seed2606",
+            "is_tool_contract": true,
+            "selected_from_counts": {
+              "source_tool_induced_guard": 24
+            },
+            "weights_gate_passed": false
+          },
+          {
+            "adapter_only_vs_base": 0.152,
+            "adapter_selected_cases": 0,
+            "adapter_selected_vs_selected": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "cases": 24,
+            "domain": "tool_call_lora_probe_v2_seed99",
+            "is_tool_contract": true,
+            "selected_from_counts": {
+              "source_tool_induced_guard": 24
+            },
+            "weights_gate_passed": false
+          },
+          {
+            "adapter_only_vs_base": 0.062,
+            "adapter_selected_cases": 0,
+            "adapter_selected_vs_selected": 0.0,
+            "adapter_tools_vs_tools": 0.0,
+            "cases": 24,
+            "domain": "tool_call_lora_probe_v2_seed123",
+            "is_tool_contract": true,
+            "selected_from_counts": {
+              "source_tool_induced_guard": 24
+            },
+            "weights_gate_passed": false
+          }
+        ]
+      },
+      "name": "tool_contract_weight_signal_separated_from_production_route",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "neutral_or_regressive_domains": [
+          "architect_studio_v1",
+          "field_ops_v5_adversarial_scanned_pdf_sources",
+          "finance_recon_v1",
+          "member_benefits_v4_noisy_manual"
+        ],
+        "positive_same_surface_domains": [
+          "analytics_sql_v1",
+          "founder_comms_v2_augmented_style"
+        ]
+      },
+      "name": "user_routing_explanation_has_domains",
+      "passed": true
+    }
+  ],
+  "forbidden_claims": [
+    "LoRA/weights are globally promoted for GDP-style cases.",
+    "The tool-contract seed slice is the same as the GDP-style non-tool slice.",
+    "Weights-only learning is the primary driver of the current factory lift."
+  ],
+  "goal_complete": false,
+  "non_tool_run_summaries": [
+    {
+      "adapter_only_vs_base": 0.011,
+      "adapter_selected_cases": 0,
+      "adapter_selected_vs_selected": 0.0,
+      "adapter_tools_vs_tools": -0.064,
+      "cases": 4,
+      "domain": "architect_studio_v1",
+      "is_tool_contract": false,
+      "selected_from_counts": {
+        "full_constrained_repaired": 4
+      },
+      "weights_gate_passed": false
+    },
+    {
+      "adapter_only_vs_base": -0.018,
+      "adapter_selected_cases": 1,
+      "adapter_selected_vs_selected": -0.015,
+      "adapter_tools_vs_tools": -0.047,
+      "cases": 4,
+      "domain": "analytics_sql_v1",
+      "is_tool_contract": false,
+      "selected_from_counts": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "weights_gate_passed": false
+    },
+    {
+      "adapter_only_vs_base": -0.036,
+      "adapter_selected_cases": 0,
+      "adapter_selected_vs_selected": 0.0,
+      "adapter_tools_vs_tools": 0.016,
+      "cases": 4,
+      "domain": "member_benefits_v4_noisy_manual",
+      "is_tool_contract": false,
+      "selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      },
+      "weights_gate_passed": false
+    },
+    {
+      "adapter_only_vs_base": -0.013,
+      "adapter_selected_cases": 0,
+      "adapter_selected_vs_selected": 0.0,
+      "adapter_tools_vs_tools": -0.026,
+      "cases": 4,
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "is_tool_contract": false,
+      "selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      },
+      "weights_gate_passed": false
+    },
+    {
+      "adapter_only_vs_base": 0.0,
+      "adapter_selected_cases": 2,
+      "adapter_selected_vs_selected": 0.022,
+      "adapter_tools_vs_tools": 0.057,
+      "cases": 4,
+      "domain": "founder_comms_v2_augmented_style",
+      "is_tool_contract": false,
+      "selected_from_counts": {
+        "full_constrained_repaired": 2,
+        "full_with_adapter_constrained_repaired": 2
+      },
+      "weights_gate_passed": false
+    },
+    {
+      "adapter_only_vs_base": 0.006,
+      "adapter_selected_cases": 0,
+      "adapter_selected_vs_selected": 0.0,
+      "adapter_tools_vs_tools": 0.001,
+      "cases": 4,
+      "domain": "finance_recon_v1",
+      "is_tool_contract": false,
+      "selected_from_counts": {
+        "full_decision_tool": 4
+      },
+      "weights_gate_passed": false
+    }
+  ],
+  "passed": true,
+  "safe_claim": "Weights are measured everywhere, globally rejected on the GDP-style slice, and used selectively only for GDP-style cases where the adapter-backed leaf beats the same-surface non-adapter leaf.",
+  "selected_adapter_records": [
+    {
+      "counterpart": "full_sql_tool",
+      "counterpart_present": true,
+      "counterpart_score": 0.963,
+      "delta_vs_counterpart": 0.037,
+      "domain": "analytics_sql_v1",
+      "is_tool_contract": false,
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "selected_leaf": "full_with_adapter_sql_tool",
+      "selected_passed": true,
+      "selected_score": 1.0,
+      "task_id": "analytics_holdout_003_support_sla"
+    },
+    {
+      "counterpart": "full_constrained_repaired",
+      "counterpart_present": true,
+      "counterpart_score": 0.941,
+      "delta_vs_counterpart": 0.059,
+      "domain": "founder_comms_v2_augmented_style",
+      "is_tool_contract": false,
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "selected_leaf": "full_with_adapter_constrained_repaired",
+      "selected_passed": true,
+      "selected_score": 1.0,
+      "task_id": "founder_holdout_001_churn_spike"
+    },
+    {
+      "counterpart": "full_constrained_repaired",
+      "counterpart_present": true,
+      "counterpart_score": 0.944,
+      "delta_vs_counterpart": 0.056,
+      "domain": "founder_comms_v2_augmented_style",
+      "is_tool_contract": false,
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "selected_leaf": "full_with_adapter_constrained_repaired",
+      "selected_passed": true,
+      "selected_score": 1.0,
+      "task_id": "founder_holdout_004_hiring_tradeoff"
+    }
+  ],
+  "status": "weights_routing_decision_verified",
+  "summary": {
+    "adapter_only_non_tool_mean_delta": -0.008,
+    "adapter_only_tool_contract_mean_delta": 0.151,
+    "adapter_selected_non_tool_mean_delta": -0.005,
+    "neutral_or_regressive_non_tool_domains": [
+      "architect_studio_v1",
+      "field_ops_v5_adversarial_scanned_pdf_sources",
+      "finance_recon_v1",
+      "member_benefits_v4_noisy_manual"
+    ],
+    "non_tool_cases": 24,
+    "non_tool_runs": 6,
+    "routing_decision": "use_weights_selectively_when_same_surface_adapter_leaf_wins",
+    "runs": 9,
+    "selected_adapter_cases_non_tool": 3,
+    "selected_adapter_domains": [
+      "analytics_sql_v1",
+      "founder_comms_v2_augmented_style"
+    ],
+    "selected_adapter_positive_cases": 3,
+    "tool_contract_cases": 72,
+    "tool_contract_runs": 3,
+    "weights_global_promotion": false
+  },
+  "tool_contract_run_summaries": [
+    {
+      "adapter_only_vs_base": 0.24,
+      "adapter_selected_cases": 0,
+      "adapter_selected_vs_selected": 0.0,
+      "adapter_tools_vs_tools": 0.0,
+      "cases": 24,
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "is_tool_contract": true,
+      "selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "weights_gate_passed": false
+    },
+    {
+      "adapter_only_vs_base": 0.152,
+      "adapter_selected_cases": 0,
+      "adapter_selected_vs_selected": 0.0,
+      "adapter_tools_vs_tools": 0.0,
+      "cases": 24,
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "is_tool_contract": true,
+      "selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "weights_gate_passed": false
+    },
+    {
+      "adapter_only_vs_base": 0.062,
+      "adapter_selected_cases": 0,
+      "adapter_selected_vs_selected": 0.0,
+      "adapter_tools_vs_tools": 0.0,
+      "cases": 24,
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "is_tool_contract": true,
+      "selected_from_counts": {
+        "source_tool_induced_guard": 24
+      },
+      "weights_gate_passed": false
+    }
+  ]
+}

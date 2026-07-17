@@ -1,0 +1,379 @@
+{
+  "run_dirs": [
+    "docs/runs/v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8",
+    "docs/runs/v29_tool_call_lora_probe_gemma4_v2_seed99_rank8e8",
+    "docs/runs/v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8"
+  ],
+  "n_runs": 3,
+  "n_seed_cases": 72,
+  "lanes": [
+    "base_tool",
+    "base_tool_repaired",
+    "source_tool",
+    "source_tool_repaired",
+    "adapter_tool",
+    "adapter_tool_repaired",
+    "adapter_source_tool",
+    "adapter_source_tool_repaired"
+  ],
+  "mean_scores": {
+    "base_tool": 0.338,
+    "base_tool_repaired": 0.393,
+    "source_tool": 0.795,
+    "source_tool_repaired": 0.956,
+    "adapter_tool": 0.489,
+    "adapter_tool_repaired": 0.489,
+    "adapter_source_tool": 0.976,
+    "adapter_source_tool_repaired": 0.976
+  },
+  "clean_cases": {
+    "base_tool": 0,
+    "base_tool_repaired": 0,
+    "source_tool": 41,
+    "source_tool_repaired": 58,
+    "adapter_tool": 5,
+    "adapter_tool_repaired": 5,
+    "adapter_source_tool": 63,
+    "adapter_source_tool_repaired": 63
+  },
+  "clean_case_totals": {
+    "base_tool": "0/72",
+    "base_tool_repaired": "0/72",
+    "source_tool": "41/72",
+    "source_tool_repaired": "58/72",
+    "adapter_tool": "5/72",
+    "adapter_tool_repaired": "5/72",
+    "adapter_source_tool": "63/72",
+    "adapter_source_tool_repaired": "63/72"
+  },
+  "wins_vs_base_tool": {
+    "base_tool_repaired": 21,
+    "source_tool": 64,
+    "source_tool_repaired": 72,
+    "adapter_tool": 43,
+    "adapter_tool_repaired": 43,
+    "adapter_source_tool": 72,
+    "adapter_source_tool_repaired": 72
+  },
+  "by_contract": {
+    "mira_capacity": {
+      "n_seed_cases": 36,
+      "mean_scores": {
+        "base_tool": 0.312,
+        "base_tool_repaired": 0.366,
+        "source_tool": 0.644,
+        "source_tool_repaired": 0.965,
+        "adapter_tool": 0.43,
+        "adapter_tool_repaired": 0.43,
+        "adapter_source_tool": 0.995,
+        "adapter_source_tool_repaired": 0.995
+      },
+      "clean_cases": {
+        "base_tool": 0,
+        "base_tool_repaired": 0,
+        "source_tool": 13,
+        "source_tool_repaired": 30,
+        "adapter_tool": 0,
+        "adapter_tool_repaired": 0,
+        "adapter_source_tool": 34,
+        "adapter_source_tool_repaired": 34
+      },
+      "clean_case_totals": {
+        "base_tool": "0/36",
+        "base_tool_repaired": "0/36",
+        "source_tool": "13/36",
+        "source_tool_repaired": "30/36",
+        "adapter_tool": "0/36",
+        "adapter_tool_repaired": "0/36",
+        "adapter_source_tool": "34/36",
+        "adapter_source_tool_repaired": "34/36"
+      }
+    },
+    "novastock_reorder": {
+      "n_seed_cases": 36,
+      "mean_scores": {
+        "base_tool": 0.364,
+        "base_tool_repaired": 0.419,
+        "source_tool": 0.947,
+        "source_tool_repaired": 0.947,
+        "adapter_tool": 0.548,
+        "adapter_tool_repaired": 0.548,
+        "adapter_source_tool": 0.957,
+        "adapter_source_tool_repaired": 0.957
+      },
+      "clean_cases": {
+        "base_tool": 0,
+        "base_tool_repaired": 0,
+        "source_tool": 28,
+        "source_tool_repaired": 28,
+        "adapter_tool": 5,
+        "adapter_tool_repaired": 5,
+        "adapter_source_tool": 29,
+        "adapter_source_tool_repaired": 29
+      },
+      "clean_case_totals": {
+        "base_tool": "0/36",
+        "base_tool_repaired": "0/36",
+        "source_tool": "28/36",
+        "source_tool_repaired": "28/36",
+        "adapter_tool": "5/36",
+        "adapter_tool_repaired": "5/36",
+        "adapter_source_tool": "29/36",
+        "adapter_source_tool_repaired": "29/36"
+      }
+    }
+  },
+  "adapter_source_failures": {
+    "mira_capacity_holdout_010": [
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8",
+        "contract_id": "mira_capacity",
+        "score": 0.917,
+        "parsed_plan": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 720,
+            "q2": 5,
+            "m9": 28.5,
+            "r4": 3,
+            "z6": 6
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_m9",
+            "passed": false,
+            "detail": "24"
+          }
+        ]
+      },
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8",
+        "contract_id": "mira_capacity",
+        "score": 0.917,
+        "parsed_plan": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 720,
+            "q2": 5,
+            "m9": 28,
+            "r4": 3,
+            "z6": 6
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_m9",
+            "passed": false,
+            "detail": "24"
+          }
+        ]
+      }
+    ],
+    "novastock_reorder_holdout_005": [
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8",
+        "contract_id": "novastock_reorder",
+        "score": 0.636,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 280,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_a8",
+            "passed": false,
+            "detail": "240"
+          },
+          {
+            "name": "result_order_units",
+            "passed": false,
+            "detail": "180"
+          },
+          {
+            "name": "result_order_packs",
+            "passed": false,
+            "detail": "6"
+          },
+          {
+            "name": "result_post_order_units",
+            "passed": false,
+            "detail": "350"
+          }
+        ]
+      },
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8",
+        "contract_id": "novastock_reorder",
+        "score": 0.636,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 280,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_a8",
+            "passed": false,
+            "detail": "240"
+          },
+          {
+            "name": "result_order_units",
+            "passed": false,
+            "detail": "180"
+          },
+          {
+            "name": "result_order_packs",
+            "passed": false,
+            "detail": "6"
+          },
+          {
+            "name": "result_post_order_units",
+            "passed": false,
+            "detail": "350"
+          }
+        ]
+      }
+    ],
+    "novastock_reorder_holdout_006": [
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8",
+        "contract_id": "novastock_reorder",
+        "score": 0.909,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_k5",
+            "passed": false,
+            "detail": "14"
+          }
+        ]
+      },
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8",
+        "contract_id": "novastock_reorder",
+        "score": 0.909,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_k5",
+            "passed": false,
+            "detail": "14"
+          }
+        ]
+      }
+    ],
+    "novastock_reorder_holdout_007": [
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v1_seed2606_rank8e8",
+        "contract_id": "novastock_reorder",
+        "score": 0.818,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 58,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_a8",
+            "passed": false,
+            "detail": "54"
+          },
+          {
+            "name": "result_order_units",
+            "passed": false,
+            "detail": "39"
+          }
+        ]
+      },
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8",
+        "contract_id": "novastock_reorder",
+        "score": 0.818,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 58,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_a8",
+            "passed": false,
+            "detail": "54"
+          },
+          {
+            "name": "result_order_units",
+            "passed": false,
+            "detail": "39"
+          }
+        ]
+      }
+    ],
+    "novastock_reorder_holdout_009": [
+      {
+        "run": "v29_tool_call_lora_probe_gemma4_v3_seed123_rank8e8",
+        "contract_id": "novastock_reorder",
+        "score": 0.727,
+        "parsed_plan": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 96,
+            "n3": 42,
+            "k5": 16,
+            "r9": 32
+          }
+        },
+        "failed_checks": [
+          {
+            "name": "input_n3",
+            "passed": false,
+            "detail": "44"
+          },
+          {
+            "name": "result_order_units",
+            "passed": false,
+            "detail": "84"
+          },
+          {
+            "name": "result_post_order_units",
+            "passed": false,
+            "detail": "140"
+          }
+        ]
+      }
+    ]
+  }
+}

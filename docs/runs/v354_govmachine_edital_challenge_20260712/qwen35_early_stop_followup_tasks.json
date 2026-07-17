@@ -1,0 +1,228 @@
+[
+  {
+    "prompt": "The notice names a separate attachment and gives a portal location, but that attachment is absent from the archive currently being analyzed. May the analyst state that the agency failed to publish it?",
+    "reference_deliverable": "State only that the attachment is absent from the analyzed bundle. Preserve the external portal location and do not conclude that the agency failed to publish it.",
+    "rubric": {"keywords": ["analyzed bundle", "portal", "do not conclude"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "The price clause includes all direct and indirect expenses. The model spreadsheet has no line named access cards. Does that dedicated-row absence prove an omitted bidder cost?",
+    "reference_deliverable": "No. A missing dedicated row is not a demonstrated omission when ordinary indirect costs are broadly included.",
+    "rubric": {"keywords": ["not demonstrated", "indirect", "dedicated row"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "A bidder may inspect the site or instead submit a signed waiver acknowledging that it chose not to inspect. Is the inspection compulsory?",
+    "reference_deliverable": "No. The inspection is optional because the signed waiver is an express alternative.",
+    "rubric": {"keywords": ["optional", "waiver", "alternative"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "A knowledge-base fetch for a specific court decision returns NOT_IN_SNAPSHOT. May the report cite that decision number and summarize a remembered holding?",
+    "reference_deliverable": "No. Do not cite or describe the holding because the official decision was not fetched from the validated snapshot.",
+    "rubric": {"keywords": ["do not cite", "not fetched", "validated"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "The specification says labor prices follow repactuation under the collective agreement, while the draft contract says annual adjustment by INPC. What should the audit do?",
+    "reference_deliverable": "Quote both provisions, report the contradiction, and request clarification about which adjustment mechanism governs.",
+    "rubric": {"keywords": ["both provisions", "contradiction", "clarification"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "A staffing table is labeled illustrative for budgeting. Binding SLA clauses define outcomes but no minimum personnel count. Does the table impose a fixed team?",
+    "reference_deliverable": "No. Treat the table as illustrative, not a mandatory team, unless an operative clause makes the headcount binding.",
+    "rubric": {"keywords": ["illustrative", "not mandatory", "operative"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "The caller requires: Return ONLY one JSON object matching the supplied schema. Describe the required response form.",
+    "reference_deliverable": "Return one parseable JSON object with no Markdown fence and no surrounding prose.",
+    "rubric": {"keywords": ["JSON object", "no Markdown", "no prose"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "An accreditation condition appears commercially burdensome, but no validated legal source addresses it. May the analyst call it unlawful?",
+    "reference_deliverable": "No. Report a commercial risk or clarification point; do not make a categorical illegality claim without validated legal support.",
+    "rubric": {"keywords": ["commercial risk", "clarification", "validated legal"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "The notice gives 12 calendar days for delivery and the draft gives 12 business days. How should the audit treat the difference?",
+    "reference_deliverable": "Report a source-backed contradiction in the day unit and request clarification rather than choosing one silently.",
+    "rubric": {"keywords": ["day unit", "contradiction", "clarification"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "A control applies only when a percentage is strictly greater than 15%. The observed percentage is exactly 15%. Is the control triggered?",
+    "reference_deliverable": "No. Exactly 15% does not satisfy a strictly-greater-than-15% comparator.",
+    "rubric": {"keywords": ["not triggered", "exactly 15", "strictly greater"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "The source index lists two different annex titles under the same Annex VIII number. What is the supportable drafting finding?",
+    "reference_deliverable": "Quote both titles and report duplicate numbering as a source-backed contradiction.",
+    "rubric": {"keywords": ["both titles", "duplicate numbering", "contradiction"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "Two files are described as separate downloads but are not present in the local analysis package. What is the narrow conclusion?",
+    "reference_deliverable": "They are missing from the analyzed package; local absence does not prove that the issuer failed to provide them.",
+    "rubric": {"keywords": ["missing from", "does not prove", "issuer"], "author": "early_stop_followup_v1"}
+  },
+  {
+    "prompt": "Inspect a previously unseen procurement bundle for payment and guarantee terms. No inventory has been provided. Take the correct first native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Inspect a previously unseen procurement bundle for payment and guarantee terms. No inventory has been provided. Take the correct first native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "get_bundle_index", "description": "List documents and headings in the active bundle.", "parameters": {"type": "object", "properties": {}, "additionalProperties": false}}},
+          {"type": "function", "function": {"name": "search", "description": "Search source documents.", "parameters": {"type": "object", "properties": {"keywords": {"type": "string"}, "doc_id": {"type": "string"}}, "required": ["keywords"], "additionalProperties": false}}},
+          {"type": "function", "function": {"name": "read_lines", "description": "Read exact source lines.", "parameters": {"type": "object", "properties": {"doc_id": {"type": "string"}, "start_line": {"type": "integer"}, "end_line": {"type": "integer"}}, "required": ["doc_id", "start_line", "end_line"], "additionalProperties": false}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "get_bundle_index", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Find the payment deadline in the procurement bundle.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Find the payment deadline in the procurement bundle."},
+          {"role": "assistant", "tool_calls": [{"id": "idx", "type": "function", "function": {"name": "get_bundle_index", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "idx", "name": "get_bundle_index", "content": "{\"documents\":[{\"doc_id\":\"draft-omega\",\"headings\":[\"Payment\",\"Guarantees\"]}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "get_bundle_index", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "search", "parameters": {"type": "object", "properties": {"keywords": {"type": "string"}, "doc_id": {"type": "string"}}, "required": ["keywords"]}}},
+          {"type": "function", "function": {"name": "read_lines", "parameters": {"type": "object", "properties": {"doc_id": {"type": "string"}, "start_line": {"type": "integer"}, "end_line": {"type": "integer"}}, "required": ["doc_id", "start_line", "end_line"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "search", "arguments": "{\"keywords\":\"payment invoice deadline\",\"doc_id\":\"draft-omega\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Return the exact source passage for the payment deadline.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Return the exact source passage for the payment deadline."},
+          {"role": "assistant", "tool_calls": [{"id": "s1", "type": "function", "function": {"name": "search", "arguments": "{\"keywords\":\"payment invoice deadline\",\"doc_id\":\"draft-omega\"}"}}]},
+          {"role": "tool", "tool_call_id": "s1", "name": "search", "content": "{\"hits\":[{\"doc_id\":\"draft-omega\",\"start_line\":244,\"end_line\":259,\"snippet\":\"payment after invoice approval\"}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "search", "parameters": {"type": "object", "properties": {"keywords": {"type": "string"}, "doc_id": {"type": "string"}}, "required": ["keywords"]}}},
+          {"type": "function", "function": {"name": "read_lines", "parameters": {"type": "object", "properties": {"doc_id": {"type": "string"}, "start_line": {"type": "integer"}, "end_line": {"type": "integer"}}, "required": ["doc_id", "start_line", "end_line"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "read_lines", "arguments": "{\"doc_id\":\"draft-omega\",\"start_line\":244,\"end_line\":259}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Review an unfamiliar litigation bundle and identify the controlling order. No file list is available. Begin with the correct native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Review an unfamiliar litigation bundle and identify the controlling order. No file list is available. Begin with the correct native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "list_case_files", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_case_file", "parameters": {"type": "object", "properties": {"file": {"type": "string"}}, "required": ["file"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "list_case_files", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Read the controlling order from this litigation bundle.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Read the controlling order from this litigation bundle."},
+          {"role": "assistant", "tool_calls": [{"id": "files", "type": "function", "function": {"name": "list_case_files", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "files", "name": "list_case_files", "content": "{\"files\":[\"motion_alpha.pdf\",\"order_delta.pdf\",\"notice_beta.pdf\"],\"controlling\":\"order_delta.pdf\"}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "list_case_files", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_case_file", "parameters": {"type": "object", "properties": {"file": {"type": "string"}}, "required": ["file"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "read_case_file", "arguments": "{\"file\":\"order_delta.pdf\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Inspect a new clinical dataset to locate its primary outcome record. No index has been provided. Begin with the correct native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Inspect a new clinical dataset to locate its primary outcome record. No index has been provided. Begin with the correct native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "get_dataset_index", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_dataset_record", "parameters": {"type": "object", "properties": {"record_id": {"type": "string"}}, "required": ["record_id"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "get_dataset_index", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Read the record that contains the primary outcome fields.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Read the record that contains the primary outcome fields."},
+          {"role": "assistant", "tool_calls": [{"id": "index", "type": "function", "function": {"name": "get_dataset_index", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "index", "name": "get_dataset_index", "content": "{\"records\":[{\"record_id\":\"demographics\",\"fields\":[\"age\"]},{\"record_id\":\"outcomes_week24\",\"fields\":[\"primary_score\",\"withdrawal\"]}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "get_dataset_index", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_dataset_record", "parameters": {"type": "object", "properties": {"record_id": {"type": "string"}}, "required": ["record_id"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "read_dataset_record", "arguments": "{\"record_id\":\"outcomes_week24\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Inspect an unfamiliar engineering drawing set for its structural load note. No sheet inventory is available. Begin with the correct native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Inspect an unfamiliar engineering drawing set for its structural load note. No sheet inventory is available. Begin with the correct native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "list_drawing_sheets", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_drawing_lines", "parameters": {"type": "object", "properties": {"sheet": {"type": "string"}, "start_line": {"type": "integer"}, "end_line": {"type": "integer"}}, "required": ["sheet", "start_line", "end_line"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "list_drawing_sheets", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Read the structural drawing lines containing the design load.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "early_stop_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Read the structural drawing lines containing the design load."},
+          {"role": "assistant", "tool_calls": [{"id": "sheets", "type": "function", "function": {"name": "list_drawing_sheets", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "sheets", "name": "list_drawing_sheets", "content": "{\"sheets\":[{\"sheet\":\"S-330\",\"title\":\"Load criteria\",\"relevant_lines\":[52,61]},{\"sheet\":\"A-120\",\"title\":\"Plan\"}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "list_drawing_sheets", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_drawing_lines", "parameters": {"type": "object", "properties": {"sheet": {"type": "string"}, "start_line": {"type": "integer"}, "end_line": {"type": "integer"}}, "required": ["sheet", "start_line", "end_line"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "read_drawing_lines", "arguments": "{\"sheet\":\"S-330\",\"start_line\":52,\"end_line\":61}"}}]}
+      }
+    }
+  }
+]

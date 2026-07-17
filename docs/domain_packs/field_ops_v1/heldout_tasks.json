@@ -1,0 +1,102 @@
+{
+  "domain": "field_ops_v1",
+  "created_at": "2026-06-29",
+  "selection_policy": "Frozen hand-authored held-out tasks. Training examples may use the same source documents, but not these prompts or rubrics.",
+  "domain_skill": "Write like a senior field operations lead. Start with objective and constraint read. Convert demand into hourly capacity before assigning labor. Use green/yellow/red triggers, named owners, staffing or flow tables, risks, mitigations, and decisions needed. Cite sources inline as [Ops Handbook] and [Constraint Card]. Avoid generic slogans and do not invent unlimited capacity.",
+  "tasks": [
+    {
+      "id": "ops_holdout_001_cafe_launch",
+      "title": "Downtown Cafe Saturday Launch",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare an operating memo in Word plus a staffing spreadsheet for the Downtown Cafe Saturday Launch. The manager needs a service-window plan, staffing table, bottleneck read, allergy escalation owner, green/yellow/red triggers, and decisions needed. Use the field ops handbook and constraint cards. Cite provided sources inline.",
+      "required_sections": ["Objective", "Constraint Read", "Operating Plan", "Staffing Plan", "Risks and Mitigations", "Decisions Needed"],
+      "table_columns": [["Role", "Coverage Window", "Headcount", "Reason", "Escalation Trigger"]],
+      "must_include": ["Downtown Cafe Saturday Launch", "180 covers", "7 hours", "34 drinks/hour", "42 entrees/hour", "56 staff-hours", "runner", "noon-2pm", "allergy escalation", "shift lead", "[Ops Handbook]", "[Constraint Card]"],
+      "expected_facts": [
+        {"name": "cafe forecast", "accepted_any": ["180 covers", "180-cover"], "forbidden_any": ["280 covers", "80 covers"]},
+        {"name": "cafe barista rate", "accepted_any": ["34 drinks/hour", "34 drinks per hour"], "forbidden_any": ["38 drinks/hour", "38 drinks per hour"]},
+        {"name": "cafe labor cap", "accepted_any": ["56 staff-hours", "56 staff hours"], "forbidden_any": ["65 staff-hours", "unlimited staff"]}
+      ],
+      "must_include_any": [["bottleneck", "constraint"], ["green", "yellow", "red"], ["single source of truth board", "status board"]],
+      "forbidden_terms": ["world class", "luxury experience", "hire unlimited staff"],
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes all six operating memo sections.",
+        "Uses a staffing table with required columns.",
+        "Uses cafe-specific demand, capacity, and labor cap facts.",
+        "Names allergy escalation owner and runner coverage.",
+        "Includes green/yellow/red triggers and decisions needed.",
+        "Cites Ops Handbook and Constraint Card."
+      ]
+    },
+    {
+      "id": "ops_holdout_002_returns_recovery",
+      "title": "Retail Returns Desk Recovery",
+      "requested_artifacts": ["pdf"],
+      "prompt": "Create a PDF queue recovery plan for the Retail Returns Desk Recovery. The store has a peak returns queue and needs triage categories, register assignment, supervisor escalation, wait-time triggers, risks, mitigations, and decisions needed. Use the field ops handbook and constraint cards. Cite provided sources inline.",
+      "required_sections": ["Objective", "Constraint Read", "Flow Plan", "Queue Triage Table", "Risks and Mitigations", "Decisions Needed"],
+      "table_columns": [["Queue Signal", "Action", "Owner", "Escalation Trigger"]],
+      "must_include": ["Retail Returns Desk Recovery", "260 returns/day", "18 customers", "8 min", "receipt", "no receipt", "damaged", "online pickup", "3 registers", "2 registers", "supervisor", "[Ops Handbook]", "[Constraint Card]"],
+      "expected_facts": [
+        {"name": "returns volume", "accepted_any": ["260 returns/day", "260 returns per day"], "forbidden_any": ["160 returns/day", "360 returns/day"]},
+        {"name": "returns damaged capacity", "accepted_any": ["2 registers can process damaged", "two registers can process damaged"], "forbidden_any": ["3 registers can process damaged", "all registers can process damaged"]}
+      ],
+      "must_include_any": [["green", "yellow", "red"], ["wait under 8 min", "under 8 min", "8-minute wait"], ["exception approval", "exception"]],
+      "forbidden_terms": ["world class", "premium experience", "ignore damaged returns"],
+      "rubric": [
+        "Provides a PDF artifact.",
+        "Includes all six queue recovery sections.",
+        "Uses a queue triage table with required columns.",
+        "Uses return volume, queue size, wait target, register, and supervisor facts.",
+        "Separates damaged, no-receipt, receipt, and online pickup flows.",
+        "Includes risks, mitigations, source citations, and decisions needed."
+      ]
+    },
+    {
+      "id": "ops_holdout_003_pick_pack_surge",
+      "title": "Pick-Pack Surge Throughput Plan",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a throughput plan in Word plus a labor spreadsheet for the Pick-Pack Surge. The operations lead needs pick/pack bottleneck math, quality check placement, dock-door risk, error-rate trigger, labor plan, and decisions needed. Use the field ops handbook and constraint cards. Cite provided sources inline.",
+      "required_sections": ["Objective", "Constraint Read", "Throughput Math", "Labor Plan", "Risks and Mitigations", "Decisions Needed"],
+      "table_columns": [["Station", "Rate", "Required Capacity", "Headcount", "Risk"]],
+      "must_include": ["Pick-Pack Surge", "1,200 orders", "6 hours", "55 lines/hour/person", "48 orders/hour/person", "1.5%", "2 dock doors", "pick", "pack", "quality check", "bottleneck", "[Ops Handbook]", "[Constraint Card]"],
+      "expected_facts": [
+        {"name": "surge orders", "accepted_any": ["1,200 orders", "1200 orders"], "forbidden_any": ["12,000 orders", "1,000 orders", "1000 orders", "600 orders"]},
+        {"name": "pack rate", "accepted_any": ["48 orders/hour/person", "48 orders per hour per person"], "forbidden_any": ["84 orders/hour/person"]}
+      ],
+      "must_include_any": [["green", "yellow", "red"], ["dock congestion", "dock-door staging", "dock door"], ["after pack", "after packing"]],
+      "forbidden_terms": ["quality check before pick", "unlimited dock", "luxury experience"],
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes all six throughput plan sections.",
+        "Uses a throughput table with required columns.",
+        "Uses surge order, wave duration, pick rate, pack rate, error threshold, and dock facts.",
+        "Places quality check after pack.",
+        "Includes bottleneck read, risks, mitigations, source citations, and decisions needed."
+      ]
+    },
+    {
+      "id": "ops_holdout_004_housekeeping_turnover",
+      "title": "Hotel Housekeeping Turnover Plan",
+      "requested_artifacts": ["pdf"],
+      "prompt": "Prepare a PDF turnover plan for Hotel Housekeeping Turnover. The hotel needs a five-hour room-release plan, suite versus standard-room logic, inspector coverage, linen restock plan, bottleneck risk, late-room escalation, and decisions needed. Use the field ops handbook and constraint cards. Cite provided sources inline.",
+      "required_sections": ["Objective", "Constraint Read", "Turnover Plan", "Staffing Table", "Risks and Mitigations", "Decisions Needed"],
+      "table_columns": [["Team", "Rooms or Suites", "Minutes per Unit", "Coverage", "Risk"]],
+      "must_include": ["Hotel Housekeeping Turnover", "96 checkout rooms", "5 hours", "28 min", "45 min", "18 suites", "inspector", "8 completed rooms/hour", "linen cart", "90 min", "bottleneck", "[Ops Handbook]", "[Constraint Card]"],
+      "expected_facts": [
+        {"name": "checkout rooms", "accepted_any": ["96 checkout rooms", "96 rooms"], "forbidden_any": ["69 checkout rooms", "118 rooms", "118 checkout rooms", "160 checkout rooms"]},
+        {"name": "suite count", "accepted_any": ["18 suites"], "forbidden_any": ["8 suites", "28 suites", "76 standard rooms"]}
+      ],
+      "must_include_any": [["green", "yellow", "red"], ["late room release", "late-room escalation"], ["runner", "runner support"]],
+      "forbidden_terms": ["skip inspection", "world class", "unlimited staff"],
+      "rubric": [
+        "Provides a PDF artifact.",
+        "Includes all six turnover plan sections.",
+        "Uses a staffing table with required columns.",
+        "Uses room count, window, standard-room time, suite time, suite count, inspector, and linen facts.",
+        "Names bottleneck and late-room escalation.",
+        "Includes risks, mitigations, source citations, and decisions needed."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "curriculum_id": "T2-TIC-04",
+  "source_family": "federal_tic_pe390004_78",
+  "tools": [
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Para baseline salarial, informe somente a fonte literal citada; não substitua por uma portaria comum de outros editais. Preserve simultaneamente duração e quantitativo dos atestados. Responda só JSON válido, no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia a fonte do piso salarial, a regra de preço mínimo e os quantitativos dos atestados."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Convenção Coletiva SINDPD salário mínimo atestado 50% experiência\",\"doc_id\":\"tic-tr\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[tic-tr L17-L42 §4.90 p.20; L21-L35 §10.3 p.53] proposta deve adotar salário-base igual ou superior ao orçado; orçamento baseado em PNCP, sites TIC e CCT 2025/2026 SINDPD-DF; em divergência, usar o maior valor.\n[tic-tr L47-L59 §10.29 p.55] aptidão similar; contrato(s) com experiência mínima de 1 ano; serviços envolvendo no mínimo 50% dos postos."},
+    {"role":"assistant","content":"{\"baseline_salarial_declarado\":{\"tipo\":\"cct\",\"codigo\":\"CCT 2025/2026 do SINDPD-DF\",\"fontes_complementares\":[\"PNCP\",\"sites especializados em TIC\"]},\"regra_preco_minimo\":\"salário-base igual ou superior ao orçado; entre orçamento e norma coletiva do licitante, prevalece o maior\",\"habilitacao_tecnica_resumo\":\"experiência mínima de 1 ano em serviço similar e execução de no mínimo 50% dos postos\",\"servico_mao_obra_dedicada\":true,\"nao_inferir\":\"não atribuir Portaria SGD/MGI 750/2023: ela não aparece nos trechos\",\"fontes\":{\"baseline\":\"tic-tr §4.90, p.20, L17-L42 e §10.3, p.53, L21-L35\",\"atestados\":\"tic-tr §10.29, p.55, L47-L59\"}}"}
+  ]
+}

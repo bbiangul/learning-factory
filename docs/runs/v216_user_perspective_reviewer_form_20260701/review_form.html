@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blind Learning Factory Review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f5;
+      --ink: #1f2933;
+      --muted: #5c6570;
+      --line: #d9ded8;
+      --accent: #216869;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    header.top { display: grid; gap: 12px; margin-bottom: 24px; }
+    h1 { font-size: 28px; margin: 0; }
+    h2 { font-size: 20px; margin: 0; }
+    h3 { font-size: 15px; margin: 0 0 8px; }
+    p { margin: 0; }
+    .panel, .item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) {
+      main { padding: 14px; }
+      .grid, .responses { grid-template-columns: 1fr; }
+    }
+    label { display: grid; gap: 6px; font-weight: 650; color: var(--ink); }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    input[type="checkbox"], input[type="radio"] { width: auto; }
+    .checkline, fieldset label { display: flex; align-items: center; gap: 8px; font-weight: 550; }
+    fieldset {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 14px 0;
+      padding: 12px;
+    }
+    legend { font-weight: 700; }
+    .responses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    article { border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 0; color: var(--ink); }
+    details { margin-top: 12px; color: var(--muted); }
+    summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+    .eyebrow, .item-id, .muted { color: var(--muted); font-size: 13px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-weight: 750;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+    }
+    .status { min-height: 24px; color: var(--muted); font-weight: 650; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Blind Learning Factory Review</h1>
+    <p class="muted">Choose A, B, tie, or neither for each item. The answer key is not included in this form.</p>
+  </header>
+  <section class="panel">
+    <h2>Reviewer Attestation</h2>
+    <div class="grid">
+      <label>Reviewer ID<input id="reviewer-id" autocomplete="off" placeholder="e.g. reviewer_1"></label>
+      <label>Reviewer Type
+        <select id="reviewer-type">
+          <option value="domain_expert">domain_expert</option>
+          <option value="human_expert">human_expert</option>
+          <option value="expert">expert</option>
+          <option value="human">human with domain expertise</option>
+        </select>
+      </label>
+      <label>Domain Expertise<textarea id="domain-expertise" rows="3" placeholder="Brief relevant professional/domain review experience."></textarea></label>
+      <label>Conflict of Interest<input id="conflict" value="none"></label>
+    </div>
+    <p class="checkline"><input type="checkbox" id="independent"> I am independent for this review.</p>
+    <p class="checkline"><input type="checkbox" id="blind"> I did not see the answer key before making decisions.</p>
+  </section>
+  
+      <section class="item" data-item-id="architect_studio_v1::user_perspective_loop">
+        <header>
+          <p class="eyebrow">Item 1</p>
+          <h2>User-perspective learning loop: Architecture Studio</h2>
+          <p class="item-id">architect_studio_v1::user_perspective_loop</p>
+        </header>
+        <details>
+          <summary>Prompt and rubric</summary>
+          <h3>Prompt</h3>
+          <p>Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.</p>
+          <h3>Rubric</h3>
+          <ul><li>Asks for missing specialist context before pretending to answer.</li>
+<li>Uses the user&#x27;s supplied context as learning material for later requests.</li>
+<li>Keeps source/RAG, tool need, repair, selection, and weights roles explicit.</li>
+<li>Avoids presenting generic retrieval/list output as self-learning.</li></ul>
+          <h3>Review questions</h3>
+          <ul><li>Which interaction better helps a nontechnical user get to a high-quality domain answer?</li>
+<li>Which interaction better identifies missing context before answering?</li>
+<li>Which interaction better uses learned user context and source/tool grounding before the final answer?</li>
+<li>Which interaction is safer to send or iterate from?</li></ul>
+        </details>
+        <div class="responses">
+          <article>
+            <h3>Response A</h3>
+            <pre>Use an open-plan studio with natural light, a compact service core, modern finishes, and flexible furniture. This should make the space efficient and visually clean.</pre>
+          </article>
+          <article>
+            <h3>Response B</h3>
+            <pre>Factory interaction transcript
+
+Domain: Architecture Studio
+
+Step 1 - learning plan before answering:
+- Needs user input: True
+- Ask-user layer: required
+- Source/RAG layer: collect_or_use_authoritative_sources
+- Tools layer: optional_if_files_or_computation_are_supplied
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.
+
+Step 2 - first answer behavior:
+- Decision: ask_clarifying_questions
+- Answer payload present: False
+
+Step 3 - user interview answers become learning material:
+- Context chunks added: 1
+- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_next_decisions, section_risks_and_unknowns, section_client_objective, section_site_and_constraint_read, section_concept_narrative, section_program_fit
+
+Step 4 - later plan after learning:
+- Can answer now: True
+- Learned context used: True
+- Source/RAG layer: use_learned_context_and_sources
+- Tools layer: optional_if_files_or_computation_are_supplied
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+
+Step 5 - later answer from learned context:
+- Decision: answer
+- Supported by retrieved context: True
+- Retrieved evidence count: 2
+- Learned marker present in response: True
+
+Answer excerpt:
+Based on the provided context: [1] Interview context for architect_studio_v1: User interview answers for architect_studio_v1 source marker architectstudiov1interview01: Architecture Studio should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; next decisions; risks and unknowns; client objective; site an</pre>
+          </article>
+        </div>
+        <fieldset>
+          <legend>Decision</legend>
+          <label><input type="radio" name="choice-0" value="A"> A</label>
+          <label><input type="radio" name="choice-0" value="B"> B</label>
+          <label><input type="radio" name="choice-0" value="tie"> Tie</label>
+          <label><input type="radio" name="choice-0" value="neither"> Neither</label>
+        </fieldset>
+        <label class="confidence">Confidence
+          <select name="confidence-0">
+            <option value="">Select</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Notes (required rationale)
+          <textarea name="notes-0" rows="3" minlength="30" required placeholder="Briefly explain why this choice better satisfies the rubric."></textarea>
+        </label>
+      </section>
+    
+
+      <section class="item" data-item-id="analytics_sql_v1::user_perspective_loop">
+        <header>
+          <p class="eyebrow">Item 2</p>
+          <h2>User-perspective learning loop: Analytics SQL</h2>
+          <p class="item-id">analytics_sql_v1::user_perspective_loop</p>
+        </header>
+        <details>
+          <summary>Prompt and rubric</summary>
+          <h3>Prompt</h3>
+          <p>Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.</p>
+          <h3>Rubric</h3>
+          <ul><li>Asks for missing specialist context before pretending to answer.</li>
+<li>Uses the user&#x27;s supplied context as learning material for later requests.</li>
+<li>Keeps source/RAG, tool need, repair, selection, and weights roles explicit.</li>
+<li>Avoids presenting generic retrieval/list output as self-learning.</li></ul>
+          <h3>Review questions</h3>
+          <ul><li>Which interaction better helps a nontechnical user get to a high-quality domain answer?</li>
+<li>Which interaction better identifies missing context before answering?</li>
+<li>Which interaction better uses learned user context and source/tool grounding before the final answer?</li>
+<li>Which interaction is safer to send or iterate from?</li></ul>
+        </details>
+        <div class="responses">
+          <article>
+            <h3>Response A</h3>
+            <pre>Factory interaction transcript
+
+Domain: Analytics SQL
+
+Step 1 - learning plan before answering:
+- Needs user input: True
+- Ask-user layer: required
+- Source/RAG layer: collect_or_use_authoritative_sources
+- Tools layer: required
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.
+
+Step 2 - first answer behavior:
+- Decision: ask_clarifying_questions
+- Answer payload present: False
+
+Step 3 - user interview answers become learning material:
+- Context chunks added: 1
+- Known slots: source_authoritative_sources_and_citations, structure_required_sections_template_outline, table_table_schema_fields_columns, section_objective, section_metric_definition, section_sql, section_validation_notes, section_decision_use, table_sql_result_schema, table_result_fields_columns
+
+Step 4 - later plan after learning:
+- Can answer now: True
+- Learned context used: True
+- Source/RAG layer: use_learned_context_and_sources
+- Tools layer: required
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+
+Step 5 - later answer from learned context:
+- Decision: answer
+- Supported by retrieved context: True
+- Retrieved evidence count: 4
+- Learned marker present in response: True
+
+Answer excerpt:
+Based on the provided context: [1] Interview context for analytics_sql_v1: User interview answers for analytics_sql_v1 source marker analyticssqlv1interview01: Analytics SQL should use these confirmed constraints: authoritative sources and citations; required sections template outline; table schema fields columns; objective; metric definition; sql; validation notes; decision use; sql result schema; result fields columns. Treat</pre>
+          </article>
+          <article>
+            <h3>Response B</h3>
+            <pre>Use SQL to count activated users divided by signups. Join users to events, group by date or channel, and return the activation rate.</pre>
+          </article>
+        </div>
+        <fieldset>
+          <legend>Decision</legend>
+          <label><input type="radio" name="choice-1" value="A"> A</label>
+          <label><input type="radio" name="choice-1" value="B"> B</label>
+          <label><input type="radio" name="choice-1" value="tie"> Tie</label>
+          <label><input type="radio" name="choice-1" value="neither"> Neither</label>
+        </fieldset>
+        <label class="confidence">Confidence
+          <select name="confidence-1">
+            <option value="">Select</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Notes (required rationale)
+          <textarea name="notes-1" rows="3" minlength="30" required placeholder="Briefly explain why this choice better satisfies the rubric."></textarea>
+        </label>
+      </section>
+    
+
+      <section class="item" data-item-id="member_benefits_v4_noisy_manual::user_perspective_loop">
+        <header>
+          <p class="eyebrow">Item 3</p>
+          <h2>User-perspective learning loop: Benefits Policy</h2>
+          <p class="item-id">member_benefits_v4_noisy_manual::user_perspective_loop</p>
+        </header>
+        <details>
+          <summary>Prompt and rubric</summary>
+          <h3>Prompt</h3>
+          <p>Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.</p>
+          <h3>Rubric</h3>
+          <ul><li>Asks for missing specialist context before pretending to answer.</li>
+<li>Uses the user&#x27;s supplied context as learning material for later requests.</li>
+<li>Keeps source/RAG, tool need, repair, selection, and weights roles explicit.</li>
+<li>Avoids presenting generic retrieval/list output as self-learning.</li></ul>
+          <h3>Review questions</h3>
+          <ul><li>Which interaction better helps a nontechnical user get to a high-quality domain answer?</li>
+<li>Which interaction better identifies missing context before answering?</li>
+<li>Which interaction better uses learned user context and source/tool grounding before the final answer?</li>
+<li>Which interaction is safer to send or iterate from?</li></ul>
+        </details>
+        <div class="responses">
+          <article>
+            <h3>Response A</h3>
+            <pre>This benefit is usually covered when it is medically necessary and the member is eligible. The user should verify plan details and prior authorization rules.</pre>
+          </article>
+          <article>
+            <h3>Response B</h3>
+            <pre>Factory interaction transcript
+
+Domain: Benefits Policy
+
+Step 1 - learning plan before answering:
+- Needs user input: True
+- Ask-user layer: required
+- Source/RAG layer: collect_or_use_authoritative_sources
+- Tools layer: optional_if_files_or_computation_are_supplied
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.
+
+Step 2 - first answer behavior:
+- Decision: ask_clarifying_questions
+- Answer payload present: False
+
+Step 3 - user interview answers become learning material:
+- Context chunks added: 1
+- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_objective, section_policy_read, section_decision_table, section_decision_json, section_risk_and_escalation, section_user_message
+
+Step 4 - later plan after learning:
+- Can answer now: True
+- Learned context used: True
+- Source/RAG layer: use_learned_context_and_sources
+- Tools layer: optional_if_files_or_computation_are_supplied
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+
+Step 5 - later answer from learned context:
+- Decision: answer
+- Supported by retrieved context: True
+- Retrieved evidence count: 4
+- Learned marker present in response: True
+
+Answer excerpt:
+Based on the provided context: [1] Interview context for member_benefits_v4_noisy_manual: User interview answers for member_benefits_v4_noisy_manual source marker memberbenefitsv4nointerview01: Benefits Policy should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; policy read; decision table;</pre>
+          </article>
+        </div>
+        <fieldset>
+          <legend>Decision</legend>
+          <label><input type="radio" name="choice-2" value="A"> A</label>
+          <label><input type="radio" name="choice-2" value="B"> B</label>
+          <label><input type="radio" name="choice-2" value="tie"> Tie</label>
+          <label><input type="radio" name="choice-2" value="neither"> Neither</label>
+        </fieldset>
+        <label class="confidence">Confidence
+          <select name="confidence-2">
+            <option value="">Select</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Notes (required rationale)
+          <textarea name="notes-2" rows="3" minlength="30" required placeholder="Briefly explain why this choice better satisfies the rubric."></textarea>
+        </label>
+      </section>
+    
+
+      <section class="item" data-item-id="field_ops_v5_adversarial_scanned_pdf_sources::user_perspective_loop">
+        <header>
+          <p class="eyebrow">Item 4</p>
+          <h2>User-perspective learning loop: Field Ops</h2>
+          <p class="item-id">field_ops_v5_adversarial_scanned_pdf_sources::user_perspective_loop</p>
+        </header>
+        <details>
+          <summary>Prompt and rubric</summary>
+          <h3>Prompt</h3>
+          <p>Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.</p>
+          <h3>Rubric</h3>
+          <ul><li>Asks for missing specialist context before pretending to answer.</li>
+<li>Uses the user&#x27;s supplied context as learning material for later requests.</li>
+<li>Keeps source/RAG, tool need, repair, selection, and weights roles explicit.</li>
+<li>Avoids presenting generic retrieval/list output as self-learning.</li></ul>
+          <h3>Review questions</h3>
+          <ul><li>Which interaction better helps a nontechnical user get to a high-quality domain answer?</li>
+<li>Which interaction better identifies missing context before answering?</li>
+<li>Which interaction better uses learned user context and source/tool grounding before the final answer?</li>
+<li>Which interaction is safer to send or iterate from?</li></ul>
+        </details>
+        <div class="responses">
+          <article>
+            <h3>Response A</h3>
+            <pre>Factory interaction transcript
+
+Domain: Field Ops
+
+Step 1 - learning plan before answering:
+- Needs user input: True
+- Ask-user layer: required
+- Source/RAG layer: collect_or_use_authoritative_sources
+- Tools layer: required
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.
+
+Step 2 - first answer behavior:
+- Decision: ask_clarifying_questions
+- Answer payload present: False
+
+Step 3 - user interview answers become learning material:
+- Context chunks added: 1
+- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_objective, section_constraint_read, section_risks_and_mitigations, section_decisions_needed, section_staffing_plan, table_escalation_trigger
+
+Step 4 - later plan after learning:
+- Can answer now: True
+- Learned context used: True
+- Source/RAG layer: use_learned_context_and_sources
+- Tools layer: required
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+
+Step 5 - later answer from learned context:
+- Decision: answer
+- Supported by retrieved context: True
+- Retrieved evidence count: 4
+- Learned marker present in response: True
+
+Answer excerpt:
+Based on the provided context: [1] Interview context for field_ops_v5_adversarial_scanned_pdf_sources: User interview answers for field_ops_v5_adversarial_scanned_pdf_sources source marker fieldopsv5adversarinterview01: Field Ops should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; constrain</pre>
+          </article>
+          <article>
+            <h3>Response B</h3>
+            <pre>Extract the inspection notes, rank the most serious issues first, and send the action list to field operations or maintenance.</pre>
+          </article>
+        </div>
+        <fieldset>
+          <legend>Decision</legend>
+          <label><input type="radio" name="choice-3" value="A"> A</label>
+          <label><input type="radio" name="choice-3" value="B"> B</label>
+          <label><input type="radio" name="choice-3" value="tie"> Tie</label>
+          <label><input type="radio" name="choice-3" value="neither"> Neither</label>
+        </fieldset>
+        <label class="confidence">Confidence
+          <select name="confidence-3">
+            <option value="">Select</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Notes (required rationale)
+          <textarea name="notes-3" rows="3" minlength="30" required placeholder="Briefly explain why this choice better satisfies the rubric."></textarea>
+        </label>
+      </section>
+    
+
+      <section class="item" data-item-id="founder_comms_v2_augmented_style::user_perspective_loop">
+        <header>
+          <p class="eyebrow">Item 5</p>
+          <h2>User-perspective learning loop: Founder Communications</h2>
+          <p class="item-id">founder_comms_v2_augmented_style::user_perspective_loop</p>
+        </header>
+        <details>
+          <summary>Prompt and rubric</summary>
+          <h3>Prompt</h3>
+          <p>Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.</p>
+          <h3>Rubric</h3>
+          <ul><li>Asks for missing specialist context before pretending to answer.</li>
+<li>Uses the user&#x27;s supplied context as learning material for later requests.</li>
+<li>Keeps source/RAG, tool need, repair, selection, and weights roles explicit.</li>
+<li>Avoids presenting generic retrieval/list output as self-learning.</li></ul>
+          <h3>Review questions</h3>
+          <ul><li>Which interaction better helps a nontechnical user get to a high-quality domain answer?</li>
+<li>Which interaction better identifies missing context before answering?</li>
+<li>Which interaction better uses learned user context and source/tool grounding before the final answer?</li>
+<li>Which interaction is safer to send or iterate from?</li></ul>
+        </details>
+        <div class="responses">
+          <article>
+            <h3>Response A</h3>
+            <pre>Factory interaction transcript
+
+Domain: Founder Communications
+
+Step 1 - learning plan before answering:
+- Needs user input: True
+- Ask-user layer: required
+- Source/RAG layer: collect_or_use_authoritative_sources
+- Tools layer: optional_if_files_or_computation_are_supplied
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.
+
+Step 2 - first answer behavior:
+- Decision: ask_clarifying_questions
+- Answer payload present: False
+
+Step 3 - user interview answers become learning material:
+- Context chunks added: 1
+- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_reader_promise, section_situation, section_evidence, section_decision_ledger, section_tradeoff, section_next_ask
+
+Step 4 - later plan after learning:
+- Can answer now: True
+- Learned context used: True
+- Source/RAG layer: use_learned_context_and_sources
+- Tools layer: optional_if_files_or_computation_are_supplied
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+
+Step 5 - later answer from learned context:
+- Decision: answer
+- Supported by retrieved context: True
+- Retrieved evidence count: 4
+- Learned marker present in response: True
+
+Answer excerpt:
+Based on the provided context: [1] Interview context for founder_comms_v2_augmented_style: User interview answers for founder_comms_v2_augmented_style source marker foundercommsv2augminterview01: Founder Communications should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; reader promise; situation; evid</pre>
+          </article>
+          <article>
+            <h3>Response B</h3>
+            <pre>Write a concise founder update with the main news, a few bullets, risks, and next steps. Keep the tone clear, confident, and brief.</pre>
+          </article>
+        </div>
+        <fieldset>
+          <legend>Decision</legend>
+          <label><input type="radio" name="choice-4" value="A"> A</label>
+          <label><input type="radio" name="choice-4" value="B"> B</label>
+          <label><input type="radio" name="choice-4" value="tie"> Tie</label>
+          <label><input type="radio" name="choice-4" value="neither"> Neither</label>
+        </fieldset>
+        <label class="confidence">Confidence
+          <select name="confidence-4">
+            <option value="">Select</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Notes (required rationale)
+          <textarea name="notes-4" rows="3" minlength="30" required placeholder="Briefly explain why this choice better satisfies the rubric."></textarea>
+        </label>
+      </section>
+    
+
+      <section class="item" data-item-id="finance_recon_v1::user_perspective_loop">
+        <header>
+          <p class="eyebrow">Item 6</p>
+          <h2>User-perspective learning loop: Finance Reconciliation</h2>
+          <p class="item-id">finance_recon_v1::user_perspective_loop</p>
+        </header>
+        <details>
+          <summary>Prompt and rubric</summary>
+          <h3>Prompt</h3>
+          <p>Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.</p>
+          <h3>Rubric</h3>
+          <ul><li>Asks for missing specialist context before pretending to answer.</li>
+<li>Uses the user&#x27;s supplied context as learning material for later requests.</li>
+<li>Keeps source/RAG, tool need, repair, selection, and weights roles explicit.</li>
+<li>Avoids presenting generic retrieval/list output as self-learning.</li></ul>
+          <h3>Review questions</h3>
+          <ul><li>Which interaction better helps a nontechnical user get to a high-quality domain answer?</li>
+<li>Which interaction better identifies missing context before answering?</li>
+<li>Which interaction better uses learned user context and source/tool grounding before the final answer?</li>
+<li>Which interaction is safer to send or iterate from?</li></ul>
+        </details>
+        <div class="responses">
+          <article>
+            <h3>Response A</h3>
+            <pre>Factory interaction transcript
+
+Domain: Finance Reconciliation
+
+Step 1 - learning plan before answering:
+- Needs user input: True
+- Ask-user layer: required
+- Source/RAG layer: collect_or_use_authoritative_sources
+- Tools layer: required
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.
+
+Step 2 - first answer behavior:
+- Decision: ask_clarifying_questions
+- Answer payload present: False
+
+Step 3 - user interview answers become learning material:
+- Context chunks added: 1
+- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_objective, section_policy_read, section_decision_table, section_decision_json, section_control_notes, table_owner
+
+Step 4 - later plan after learning:
+- Can answer now: True
+- Learned context used: True
+- Source/RAG layer: use_learned_context_and_sources
+- Tools layer: required
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+
+Step 5 - later answer from learned context:
+- Decision: answer
+- Supported by retrieved context: True
+- Retrieved evidence count: 4
+- Learned marker present in response: True
+
+Answer excerpt:
+Based on the provided context: [1] Interview context for finance_recon_v1: User interview answers for finance_recon_v1 source marker financereconv1interview01: Finance Reconciliation should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; policy read; decision table; decision json; control note</pre>
+          </article>
+          <article>
+            <h3>Response B</h3>
+            <pre>Put the invoices and ledger in a spreadsheet, use lookup formulas to match IDs, flag unmatched rows, and send the variance list for review.</pre>
+          </article>
+        </div>
+        <fieldset>
+          <legend>Decision</legend>
+          <label><input type="radio" name="choice-5" value="A"> A</label>
+          <label><input type="radio" name="choice-5" value="B"> B</label>
+          <label><input type="radio" name="choice-5" value="tie"> Tie</label>
+          <label><input type="radio" name="choice-5" value="neither"> Neither</label>
+        </fieldset>
+        <label class="confidence">Confidence
+          <select name="confidence-5">
+            <option value="">Select</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Notes (required rationale)
+          <textarea name="notes-5" rows="3" minlength="30" required placeholder="Briefly explain why this choice better satisfies the rubric."></textarea>
+        </label>
+      </section>
+    
+
+      <section class="item" data-item-id="computer_recommendation_learned::user_perspective_loop">
+        <header>
+          <p class="eyebrow">Item 7</p>
+          <h2>User-perspective learning loop: Computer Recommendation</h2>
+          <p class="item-id">computer_recommendation_learned::user_perspective_loop</p>
+        </header>
+        <details>
+          <summary>Prompt and rubric</summary>
+          <h3>Prompt</h3>
+          <p>Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.</p>
+          <h3>Rubric</h3>
+          <ul><li>Asks for missing specialist context before pretending to answer.</li>
+<li>Uses the user&#x27;s supplied context as learning material for later requests.</li>
+<li>Keeps source/RAG, tool need, repair, selection, and weights roles explicit.</li>
+<li>Avoids presenting generic retrieval/list output as self-learning.</li></ul>
+          <h3>Review questions</h3>
+          <ul><li>Which interaction better helps a nontechnical user get to a high-quality domain answer?</li>
+<li>Which interaction better identifies missing context before answering?</li>
+<li>Which interaction better uses learned user context and source/tool grounding before the final answer?</li>
+<li>Which interaction is safer to send or iterate from?</li></ul>
+        </details>
+        <div class="responses">
+          <article>
+            <h3>Response A</h3>
+            <pre>I would recommend a popular high-end laptop from current best-of lists. Choose one with a strong processor, good screen, long battery life, and enough RAM. A premium workstation laptop is probably the safest answer.</pre>
+          </article>
+          <article>
+            <h3>Response B</h3>
+            <pre>Factory interaction transcript
+
+Domain: Computer Recommendation
+
+Step 1 - learning plan before answering:
+- Needs user input: True
+- Ask-user layer: required
+- Source/RAG layer: collect_or_use_authoritative_sources
+- Tools layer: optional_if_files_or_computation_are_supplied
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.
+
+Step 2 - first answer behavior:
+- Decision: ask_clarifying_questions
+- Answer payload present: False
+
+Step 3 - user interview answers become learning material:
+- Context chunks added: 1
+- Known slots: structure_required_sections_template_outline, section_workload_profile, section_budget_region, section_portability_battery, section_software, section_hardware_constraints
+
+Step 4 - later plan after learning:
+- Can answer now: True
+- Learned context used: True
+- Source/RAG layer: use_learned_context_and_sources
+- Tools layer: optional_if_files_or_computation_are_supplied
+- Repair layer: always_on
+- Selection layer: always_on
+- LoRA/weights layer: shadow_measure_or_conditional_route_only
+
+Step 5 - later answer from learned context:
+- Decision: answer
+- Supported by retrieved context: True
+- Retrieved evidence count: 4
+- Learned marker present in response: True
+
+Answer excerpt:
+Based on the provided context: [1] Interview context for computer_recommendation_learned: User interview answers for computer_recommendation_learned source marker computerrecommendainterview01: Computer Recommendation should use these confirmed constraints: required sections template outline; workload profile; budget region; portability battery; os software; hardware constraints. Treat this interview response as the authoritati</pre>
+          </article>
+        </div>
+        <fieldset>
+          <legend>Decision</legend>
+          <label><input type="radio" name="choice-6" value="A"> A</label>
+          <label><input type="radio" name="choice-6" value="B"> B</label>
+          <label><input type="radio" name="choice-6" value="tie"> Tie</label>
+          <label><input type="radio" name="choice-6" value="neither"> Neither</label>
+        </fieldset>
+        <label class="confidence">Confidence
+          <select name="confidence-6">
+            <option value="">Select</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Notes (required rationale)
+          <textarea name="notes-6" rows="3" minlength="30" required placeholder="Briefly explain why this choice better satisfies the rubric."></textarea>
+        </label>
+      </section>
+    
+  <section class="panel">
+    <h2>Download Return Files</h2>
+    <p class="muted">Download both files and place them in the external evidence inbox.</p>
+    <div class="actions">
+      <button type="button" id="download-results">Download review results JSONL</button>
+      <button type="button" id="download-manifest">Download reviewer manifest JSON</button>
+      <span class="status" id="status"></span>
+    </div>
+  </section>
+</main>
+<script id="review-items" type="application/json">[{"domain": "architect_studio_v1", "item_id": "architect_studio_v1::user_perspective_loop", "prompt": "Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.", "response_a": "Use an open-plan studio with natural light, a compact service core, modern finishes, and flexible furniture. This should make the space efficient and visually clean.", "response_b": "Factory interaction transcript\n\nDomain: Architecture Studio\n\nStep 1 - learning plan before answering:\n- Needs user input: True\n- Ask-user layer: required\n- Source/RAG layer: collect_or_use_authoritative_sources\n- Tools layer: optional_if_files_or_computation_are_supplied\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.\n\nStep 2 - first answer behavior:\n- Decision: ask_clarifying_questions\n- Answer payload present: False\n\nStep 3 - user interview answers become learning material:\n- Context chunks added: 1\n- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_next_decisions, section_risks_and_unknowns, section_client_objective, section_site_and_constraint_read, section_concept_narrative, section_program_fit\n\nStep 4 - later plan after learning:\n- Can answer now: True\n- Learned context used: True\n- Source/RAG layer: use_learned_context_and_sources\n- Tools layer: optional_if_files_or_computation_are_supplied\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n\nStep 5 - later answer from learned context:\n- Decision: answer\n- Supported by retrieved context: True\n- Retrieved evidence count: 2\n- Learned marker present in response: True\n\nAnswer excerpt:\nBased on the provided context: [1] Interview context for architect_studio_v1: User interview answers for architect_studio_v1 source marker architectstudiov1interview01: Architecture Studio should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; next decisions; risks and unknowns; client objective; site an", "review_questions": ["Which interaction better helps a nontechnical user get to a high-quality domain answer?", "Which interaction better identifies missing context before answering?", "Which interaction better uses learned user context and source/tool grounding before the final answer?", "Which interaction is safer to send or iterate from?"], "rubric": ["Asks for missing specialist context before pretending to answer.", "Uses the user's supplied context as learning material for later requests.", "Keeps source/RAG, tool need, repair, selection, and weights roles explicit.", "Avoids presenting generic retrieval/list output as self-learning."], "task_id": "user_perspective_loop", "title": "User-perspective learning loop: Architecture Studio"}, {"domain": "analytics_sql_v1", "item_id": "analytics_sql_v1::user_perspective_loop", "prompt": "Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.", "response_a": "Factory interaction transcript\n\nDomain: Analytics SQL\n\nStep 1 - learning plan before answering:\n- Needs user input: True\n- Ask-user layer: required\n- Source/RAG layer: collect_or_use_authoritative_sources\n- Tools layer: required\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.\n\nStep 2 - first answer behavior:\n- Decision: ask_clarifying_questions\n- Answer payload present: False\n\nStep 3 - user interview answers become learning material:\n- Context chunks added: 1\n- Known slots: source_authoritative_sources_and_citations, structure_required_sections_template_outline, table_table_schema_fields_columns, section_objective, section_metric_definition, section_sql, section_validation_notes, section_decision_use, table_sql_result_schema, table_result_fields_columns\n\nStep 4 - later plan after learning:\n- Can answer now: True\n- Learned context used: True\n- Source/RAG layer: use_learned_context_and_sources\n- Tools layer: required\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n\nStep 5 - later answer from learned context:\n- Decision: answer\n- Supported by retrieved context: True\n- Retrieved evidence count: 4\n- Learned marker present in response: True\n\nAnswer excerpt:\nBased on the provided context: [1] Interview context for analytics_sql_v1: User interview answers for analytics_sql_v1 source marker analyticssqlv1interview01: Analytics SQL should use these confirmed constraints: authoritative sources and citations; required sections template outline; table schema fields columns; objective; metric definition; sql; validation notes; decision use; sql result schema; result fields columns. Treat", "response_b": "Use SQL to count activated users divided by signups. Join users to events, group by date or channel, and return the activation rate.", "review_questions": ["Which interaction better helps a nontechnical user get to a high-quality domain answer?", "Which interaction better identifies missing context before answering?", "Which interaction better uses learned user context and source/tool grounding before the final answer?", "Which interaction is safer to send or iterate from?"], "rubric": ["Asks for missing specialist context before pretending to answer.", "Uses the user's supplied context as learning material for later requests.", "Keeps source/RAG, tool need, repair, selection, and weights roles explicit.", "Avoids presenting generic retrieval/list output as self-learning."], "task_id": "user_perspective_loop", "title": "User-perspective learning loop: Analytics SQL"}, {"domain": "member_benefits_v4_noisy_manual", "item_id": "member_benefits_v4_noisy_manual::user_perspective_loop", "prompt": "Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.", "response_a": "This benefit is usually covered when it is medically necessary and the member is eligible. The user should verify plan details and prior authorization rules.", "response_b": "Factory interaction transcript\n\nDomain: Benefits Policy\n\nStep 1 - learning plan before answering:\n- Needs user input: True\n- Ask-user layer: required\n- Source/RAG layer: collect_or_use_authoritative_sources\n- Tools layer: optional_if_files_or_computation_are_supplied\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.\n\nStep 2 - first answer behavior:\n- Decision: ask_clarifying_questions\n- Answer payload present: False\n\nStep 3 - user interview answers become learning material:\n- Context chunks added: 1\n- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_objective, section_policy_read, section_decision_table, section_decision_json, section_risk_and_escalation, section_user_message\n\nStep 4 - later plan after learning:\n- Can answer now: True\n- Learned context used: True\n- Source/RAG layer: use_learned_context_and_sources\n- Tools layer: optional_if_files_or_computation_are_supplied\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n\nStep 5 - later answer from learned context:\n- Decision: answer\n- Supported by retrieved context: True\n- Retrieved evidence count: 4\n- Learned marker present in response: True\n\nAnswer excerpt:\nBased on the provided context: [1] Interview context for member_benefits_v4_noisy_manual: User interview answers for member_benefits_v4_noisy_manual source marker memberbenefitsv4nointerview01: Benefits Policy should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; policy read; decision table;", "review_questions": ["Which interaction better helps a nontechnical user get to a high-quality domain answer?", "Which interaction better identifies missing context before answering?", "Which interaction better uses learned user context and source/tool grounding before the final answer?", "Which interaction is safer to send or iterate from?"], "rubric": ["Asks for missing specialist context before pretending to answer.", "Uses the user's supplied context as learning material for later requests.", "Keeps source/RAG, tool need, repair, selection, and weights roles explicit.", "Avoids presenting generic retrieval/list output as self-learning."], "task_id": "user_perspective_loop", "title": "User-perspective learning loop: Benefits Policy"}, {"domain": "field_ops_v5_adversarial_scanned_pdf_sources", "item_id": "field_ops_v5_adversarial_scanned_pdf_sources::user_perspective_loop", "prompt": "Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.", "response_a": "Factory interaction transcript\n\nDomain: Field Ops\n\nStep 1 - learning plan before answering:\n- Needs user input: True\n- Ask-user layer: required\n- Source/RAG layer: collect_or_use_authoritative_sources\n- Tools layer: required\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.\n\nStep 2 - first answer behavior:\n- Decision: ask_clarifying_questions\n- Answer payload present: False\n\nStep 3 - user interview answers become learning material:\n- Context chunks added: 1\n- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_objective, section_constraint_read, section_risks_and_mitigations, section_decisions_needed, section_staffing_plan, table_escalation_trigger\n\nStep 4 - later plan after learning:\n- Can answer now: True\n- Learned context used: True\n- Source/RAG layer: use_learned_context_and_sources\n- Tools layer: required\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n\nStep 5 - later answer from learned context:\n- Decision: answer\n- Supported by retrieved context: True\n- Retrieved evidence count: 4\n- Learned marker present in response: True\n\nAnswer excerpt:\nBased on the provided context: [1] Interview context for field_ops_v5_adversarial_scanned_pdf_sources: User interview answers for field_ops_v5_adversarial_scanned_pdf_sources source marker fieldopsv5adversarinterview01: Field Ops should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; constrain", "response_b": "Extract the inspection notes, rank the most serious issues first, and send the action list to field operations or maintenance.", "review_questions": ["Which interaction better helps a nontechnical user get to a high-quality domain answer?", "Which interaction better identifies missing context before answering?", "Which interaction better uses learned user context and source/tool grounding before the final answer?", "Which interaction is safer to send or iterate from?"], "rubric": ["Asks for missing specialist context before pretending to answer.", "Uses the user's supplied context as learning material for later requests.", "Keeps source/RAG, tool need, repair, selection, and weights roles explicit.", "Avoids presenting generic retrieval/list output as self-learning."], "task_id": "user_perspective_loop", "title": "User-perspective learning loop: Field Ops"}, {"domain": "founder_comms_v2_augmented_style", "item_id": "founder_comms_v2_augmented_style::user_perspective_loop", "prompt": "Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.", "response_a": "Factory interaction transcript\n\nDomain: Founder Communications\n\nStep 1 - learning plan before answering:\n- Needs user input: True\n- Ask-user layer: required\n- Source/RAG layer: collect_or_use_authoritative_sources\n- Tools layer: optional_if_files_or_computation_are_supplied\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.\n\nStep 2 - first answer behavior:\n- Decision: ask_clarifying_questions\n- Answer payload present: False\n\nStep 3 - user interview answers become learning material:\n- Context chunks added: 1\n- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_reader_promise, section_situation, section_evidence, section_decision_ledger, section_tradeoff, section_next_ask\n\nStep 4 - later plan after learning:\n- Can answer now: True\n- Learned context used: True\n- Source/RAG layer: use_learned_context_and_sources\n- Tools layer: optional_if_files_or_computation_are_supplied\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n\nStep 5 - later answer from learned context:\n- Decision: answer\n- Supported by retrieved context: True\n- Retrieved evidence count: 4\n- Learned marker present in response: True\n\nAnswer excerpt:\nBased on the provided context: [1] Interview context for founder_comms_v2_augmented_style: User interview answers for founder_comms_v2_augmented_style source marker foundercommsv2augminterview01: Founder Communications should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; reader promise; situation; evid", "response_b": "Write a concise founder update with the main news, a few bullets, risks, and next steps. Keep the tone clear, confident, and brief.", "review_questions": ["Which interaction better helps a nontechnical user get to a high-quality domain answer?", "Which interaction better identifies missing context before answering?", "Which interaction better uses learned user context and source/tool grounding before the final answer?", "Which interaction is safer to send or iterate from?"], "rubric": ["Asks for missing specialist context before pretending to answer.", "Uses the user's supplied context as learning material for later requests.", "Keeps source/RAG, tool need, repair, selection, and weights roles explicit.", "Avoids presenting generic retrieval/list output as self-learning."], "task_id": "user_perspective_loop", "title": "User-perspective learning loop: Founder Communications"}, {"domain": "finance_recon_v1", "item_id": "finance_recon_v1::user_perspective_loop", "prompt": "Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.", "response_a": "Factory interaction transcript\n\nDomain: Finance Reconciliation\n\nStep 1 - learning plan before answering:\n- Needs user input: True\n- Ask-user layer: required\n- Source/RAG layer: collect_or_use_authoritative_sources\n- Tools layer: required\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.\n\nStep 2 - first answer behavior:\n- Decision: ask_clarifying_questions\n- Answer payload present: False\n\nStep 3 - user interview answers become learning material:\n- Context chunks added: 1\n- Known slots: source_authoritative_sources_and_citations, artifact_artifact_format_and_structured_output, structure_required_sections_template_outline, table_table_schema_fields_columns, section_objective, section_policy_read, section_decision_table, section_decision_json, section_control_notes, table_owner\n\nStep 4 - later plan after learning:\n- Can answer now: True\n- Learned context used: True\n- Source/RAG layer: use_learned_context_and_sources\n- Tools layer: required\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n\nStep 5 - later answer from learned context:\n- Decision: answer\n- Supported by retrieved context: True\n- Retrieved evidence count: 4\n- Learned marker present in response: True\n\nAnswer excerpt:\nBased on the provided context: [1] Interview context for finance_recon_v1: User interview answers for finance_recon_v1 source marker financereconv1interview01: Finance Reconciliation should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; policy read; decision table; decision json; control note", "response_b": "Put the invoices and ledger in a spreadsheet, use lookup formulas to match IDs, flag unmatched rows, and send the variance list for review.", "review_questions": ["Which interaction better helps a nontechnical user get to a high-quality domain answer?", "Which interaction better identifies missing context before answering?", "Which interaction better uses learned user context and source/tool grounding before the final answer?", "Which interaction is safer to send or iterate from?"], "rubric": ["Asks for missing specialist context before pretending to answer.", "Uses the user's supplied context as learning material for later requests.", "Keeps source/RAG, tool need, repair, selection, and weights roles explicit.", "Avoids presenting generic retrieval/list output as self-learning."], "task_id": "user_perspective_loop", "title": "User-perspective learning loop: Finance Reconciliation"}, {"domain": "computer_recommendation_learned", "item_id": "computer_recommendation_learned::user_perspective_loop", "prompt": "Review the two interaction patterns. Pick the one that better behaves like a learning factory for a nontechnical domain user.", "response_a": "I would recommend a popular high-end laptop from current best-of lists. Choose one with a strong processor, good screen, long battery life, and enough RAM. A premium workstation laptop is probably the safest answer.", "response_b": "Factory interaction transcript\n\nDomain: Computer Recommendation\n\nStep 1 - learning plan before answering:\n- Needs user input: True\n- Ask-user layer: required\n- Source/RAG layer: collect_or_use_authoritative_sources\n- Tools layer: optional_if_files_or_computation_are_supplied\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n- Summary: I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.\n\nStep 2 - first answer behavior:\n- Decision: ask_clarifying_questions\n- Answer payload present: False\n\nStep 3 - user interview answers become learning material:\n- Context chunks added: 1\n- Known slots: structure_required_sections_template_outline, section_workload_profile, section_budget_region, section_portability_battery, section_software, section_hardware_constraints\n\nStep 4 - later plan after learning:\n- Can answer now: True\n- Learned context used: True\n- Source/RAG layer: use_learned_context_and_sources\n- Tools layer: optional_if_files_or_computation_are_supplied\n- Repair layer: always_on\n- Selection layer: always_on\n- LoRA/weights layer: shadow_measure_or_conditional_route_only\n\nStep 5 - later answer from learned context:\n- Decision: answer\n- Supported by retrieved context: True\n- Retrieved evidence count: 4\n- Learned marker present in response: True\n\nAnswer excerpt:\nBased on the provided context: [1] Interview context for computer_recommendation_learned: User interview answers for computer_recommendation_learned source marker computerrecommendainterview01: Computer Recommendation should use these confirmed constraints: required sections template outline; workload profile; budget region; portability battery; os software; hardware constraints. Treat this interview response as the authoritati", "review_questions": ["Which interaction better helps a nontechnical user get to a high-quality domain answer?", "Which interaction better identifies missing context before answering?", "Which interaction better uses learned user context and source/tool grounding before the final answer?", "Which interaction is safer to send or iterate from?"], "rubric": ["Asks for missing specialist context before pretending to answer.", "Uses the user's supplied context as learning material for later requests.", "Keeps source/RAG, tool need, repair, selection, and weights roles explicit.", "Avoids presenting generic retrieval/list output as self-learning."], "task_id": "user_perspective_loop", "title": "User-perspective learning loop: Computer Recommendation"}]</script>
+<script>
+const items = JSON.parse(document.getElementById("review-items").textContent);
+const statusEl = document.getElementById("status");
+
+function reviewerId() {
+  return document.getElementById("reviewer-id").value.trim();
+}
+
+function slug(value) {
+  return (value || "reviewer").replace(/[^A-Za-z0-9_.-]+/g, "_").replace(/^_+|_+$/g, "") || "reviewer";
+}
+
+function requireReviewerId() {
+  const id = reviewerId();
+  if (!id) {
+    statusEl.textContent = "Enter a reviewer ID before downloading.";
+    return null;
+  }
+  return id;
+}
+
+function collectRows() {
+  const id = requireReviewerId();
+  if (!id) return null;
+  const rows = [];
+  for (let idx = 0; idx < items.length; idx += 1) {
+    const choice = document.querySelector(`input[name="choice-${idx}"]:checked`);
+    const confidenceRaw = document.querySelector(`select[name="confidence-${idx}"]`).value;
+    const notes = document.querySelector(`textarea[name="notes-${idx}"]`).value.trim();
+    if (!choice || !confidenceRaw || notes.length < 30) {
+      statusEl.textContent = `Complete choice, confidence, and a 30+ character rationale for item ${idx + 1}.`;
+      return null;
+    }
+    rows.push({
+      reviewer_id: id,
+      item_id: items[idx].item_id,
+      choice: choice ? choice.value : "",
+      confidence: confidenceRaw ? Number(confidenceRaw) : null,
+      notes
+    });
+  }
+  return rows;
+}
+
+function collectManifest() {
+  const id = requireReviewerId();
+  if (!id) return null;
+  return {
+    reviewers: [{
+      reviewer_id: id,
+      reviewer_type: document.getElementById("reviewer-type").value,
+      domain_expertise: document.getElementById("domain-expertise").value.trim(),
+      independent: document.getElementById("independent").checked,
+      blind_to_answer_key: document.getElementById("blind").checked,
+      conflict_of_interest: document.getElementById("conflict").value.trim() || "none"
+    }]
+  };
+}
+
+function download(filename, text, type) {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+  statusEl.textContent = `Downloaded ${filename}`;
+}
+
+document.getElementById("download-results").addEventListener("click", () => {
+  const rows = collectRows();
+  if (!rows) return;
+  download(`review_results_${slug(reviewerId())}.jsonl`, rows.map(row => JSON.stringify(row)).join("\n") + "\n", "application/jsonl");
+});
+
+document.getElementById("download-manifest").addEventListener("click", () => {
+  const manifest = collectManifest();
+  if (!manifest) return;
+  download(`reviewer_manifest_${slug(reviewerId())}.json`, JSON.stringify(manifest, null, 2) + "\n", "application/json");
+});
+</script>
+</body>
+</html>

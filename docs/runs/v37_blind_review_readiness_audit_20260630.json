@@ -1,0 +1,117 @@
+{
+  "status": "blind_review_ready",
+  "passed": true,
+  "packet_dir": "docs/runs/v27_blind_review_packet_architect_founder_20260630",
+  "public_bundle": {
+    "source_packet_dir": "docs/runs/v27_blind_review_packet_architect_founder_20260630",
+    "public_files": [
+      "REVIEWER_INSTRUCTIONS.md",
+      "review_items.jsonl",
+      "review_packet.md",
+      "review_results_template.jsonl",
+      "reviewer_manifest_template.json"
+    ],
+    "private_files_excluded": [
+      "answer_key.json"
+    ],
+    "checksums": {
+      "REVIEWER_INSTRUCTIONS.md": "aa63c5005fb1c8fcaf28bd034773abb0c791be40945f76df1bdd5061ab190b59",
+      "review_items.jsonl": "a3131b27d68fcdd6e8f6ab18af346391fd9affc5dfe465645a87289c05c5d240",
+      "review_packet.md": "772fd1c7fb3321c70d1432383ee27ae0478e8f7a52a39fde7661d2201564ce2c",
+      "review_results_template.jsonl": "5778c0121c1c8928719a73f3dbf07f1cf99311884824a3357391548254876d7c",
+      "reviewer_manifest_template.json": "dbe0b06458b4747845e58968462b57fb69393c64cdd4ec052a4663e2a6c39d89"
+    }
+  },
+  "reviewer_action_required": "Collect completed review_results_template.jsonl from external human/expert reviewers.",
+  "score_command": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_blind_review_score.py --answer-key docs/runs/v27_blind_review_packet_architect_founder_20260630/answer_key.json --review-results <filled_review_results.jsonl> --out-json <review_score.json> --out-md <review_score.md>",
+  "consensus_command": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_blind_review_consensus_audit.py --answer-key docs/runs/v27_blind_review_packet_architect_founder_20260630/answer_key.json --review-results <filled_review_results.jsonl> --reviewer-manifest <filled_reviewer_manifest.json> --out <review_consensus.json>",
+  "checks": [
+    {
+      "name": "required_files_present",
+      "passed": true,
+      "evidence": {
+        "review_packet.md": true,
+        "review_items.jsonl": true,
+        "review_results_template.jsonl": true,
+        "answer_key.json": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "coverage_ready",
+      "passed": true,
+      "evidence": {
+        "items": 8,
+        "domains": [
+          "architect_studio_v1",
+          "founder_comms_v2_augmented_style"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "item_template_key_alignment",
+      "passed": true,
+      "evidence": {
+        "items": 8,
+        "template": 8,
+        "answer_key": 8,
+        "duplicate_item_ids": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "template_blank_and_scoreable",
+      "passed": true,
+      "evidence": {
+        "template_rows": 8
+      },
+      "caveat": ""
+    },
+    {
+      "name": "public_packet_hides_answer_key_fields",
+      "passed": true,
+      "evidence": {
+        "leaked_markers": [],
+        "public_item_keys": [
+          "domain",
+          "item_id",
+          "prompt",
+          "response_a",
+          "response_b",
+          "review_questions",
+          "rubric",
+          "task_id",
+          "title"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "response_order_has_both_positions",
+      "passed": true,
+      "evidence": {
+        "B": 3,
+        "A": 5
+      },
+      "caveat": ""
+    },
+    {
+      "name": "public_bundle_excludes_answer_key",
+      "passed": true,
+      "evidence": {
+        "public_dir": "docs/runs/v37_blind_review_public_bundle_architect_founder_20260630",
+        "public_files": [
+          "PUBLIC_MANIFEST.json",
+          "REVIEWER_INSTRUCTIONS.md",
+          "review_items.jsonl",
+          "review_packet.md",
+          "review_results_template.jsonl",
+          "reviewer_manifest_template.json"
+        ]
+      },
+      "caveat": ""
+    }
+  ],
+  "caveat": "Readiness does not equal completed human/expert review."
+}

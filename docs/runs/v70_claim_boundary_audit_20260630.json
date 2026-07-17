@@ -1,0 +1,126 @@
+{
+  "status": "claim_boundary_verified",
+  "passed": true,
+  "product_position": "system_learning_with_weights_optional_experimental",
+  "closed_requirement": "weights_positive_result_or_explicit_product_claim_that_weights_are_not_required",
+  "remaining_open_requirements": [
+    "real_or_anonymized_user_domain_material",
+    "blind_human_or_expert_review_for_open_ended_quality"
+  ],
+  "allowed_claims": [
+    "Synthetic system-level learning proof: the weak local base model is materially improved by the factory-selected route across the current held-out GDP-style synthetic matrix.",
+    "Layer attribution proof: source/RAG, structured tools/execution, repair, selection, and LoRA/weights were separately exercised and measured.",
+    "Weights are optional and experimental for the current product proof: the selected production route does not require LoRA promotion."
+  ],
+  "forbidden_claims": [
+    "The current proof uses real/anonymized user material.",
+    "The current proof is blind human/expert-reviewed.",
+    "LoRA/weights are globally promoted.",
+    "The base model weights alone reliably learned the domains."
+  ],
+  "checks": [
+    {
+      "name": "synthetic_system_claim_supported",
+      "passed": true,
+      "evidence": {
+        "proof_status": "synthetic_system_proof_verified",
+        "layer_status": "layer_isolation_verified",
+        "wins": 96,
+        "cases": 96,
+        "production_clean_cases": 96
+      },
+      "caveat": "Synthetic local validators are not human/expert certification."
+    },
+    {
+      "name": "layer_attribution_claim_supported",
+      "passed": true,
+      "evidence": {
+        "source_rag": {
+          "present_cases": 96,
+          "positive_cases": 88,
+          "negative_cases": 4,
+          "zeroish_cases": 4,
+          "mean_delta": 0.403
+        },
+        "tools_or_structured_execution": {
+          "present_cases": 96,
+          "positive_cases": 84,
+          "negative_cases": 2,
+          "zeroish_cases": 10,
+          "mean_delta": 0.51
+        },
+        "repair_selection": {
+          "present_cases": 96,
+          "positive_cases": 38,
+          "negative_cases": 0,
+          "zeroish_cases": 58,
+          "mean_delta": 0.106
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "weights_optional_product_claim_supported",
+      "passed": true,
+      "evidence": {
+        "weights_promoted_runs": 0,
+        "adapter_tools_vs_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        },
+        "selected_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 96,
+          "negative_cases": 0,
+          "zeroish_cases": 0,
+          "mean_delta": 0.658
+        }
+      },
+      "caveat": "This supports a product claim that weights are optional/experimental here; it is not a weights-positive result."
+    },
+    {
+      "name": "weights_positive_claim_forbidden",
+      "passed": true,
+      "evidence": {
+        "weights_promoted_runs": 0,
+        "adapter_tools_vs_tools_mean_delta": -0.003,
+        "adapter_selected_vs_selected_mean_delta": -0.001
+      },
+      "caveat": ""
+    },
+    {
+      "name": "real_user_claim_forbidden",
+      "passed": true,
+      "evidence": {
+        "open_requirements": [
+          "real_or_anonymized_user_domain_material",
+          "blind_human_or_expert_review_for_open_ended_quality",
+          "weights_positive_result_or_explicit_product_claim_that_weights_are_not_required"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "human_expert_claim_forbidden",
+      "passed": true,
+      "evidence": {
+        "open_requirements": [
+          "real_or_anonymized_user_domain_material",
+          "blind_human_or_expert_review_for_open_ended_quality",
+          "weights_positive_result_or_explicit_product_claim_that_weights_are_not_required"
+        ]
+      },
+      "caveat": ""
+    }
+  ]
+}

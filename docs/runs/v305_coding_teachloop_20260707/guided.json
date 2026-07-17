@@ -1,0 +1,258 @@
+{
+ "teach": {
+  "label": "teach/guided",
+  "pass_at_1": 0.65,
+  "passed": 13,
+  "n": 20,
+  "rows": [
+   {
+    "task_id": "HumanEval/89",
+    "pass": true,
+    "latency_s": 11.2,
+    "completion": "```python\ndef encrypt(s):\n    res = \"\"\n    for char in s:\n        if 'a' <= char <= 'z':\n            a_ord = ord('a')\n            new_ord = (ord(char) - a_ord + 4) % 26 + a_ord\n            res += chr(new_ord)\n        elif 'A' <= char <= 'Z':\n            a_ord = ord('A')\n            new_ord = (ord(char) - a_ord + 4) % 26 + a_ord\n            res += chr(new_ord)\n        else:\n            res += char\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/140",
+    "pass": false,
+    "latency_s": 8.2,
+    "completion": "```python\ndef fix_spaces(text):\n    if not text:\n        return \"\"\n    \n    result = []\n    space_count = 0\n    \n    for char in text:\n        if char == ' ':\n            space_count += 1\n        else:\n            if space_count == 1:\n                result.append('_')\n            elif space_count > 1:\n                result.append('-')\n            space_count = 0\n            result.append(char)\n            \n    if space_count == 1:\n        result.append('_')\n    elif space_count > 1:\n        result.append('-')\n        \n    return \"\".join(result)\n```"
+   },
+   {
+    "task_id": "HumanEval/91",
+    "pass": false,
+    "latency_s": 6.0,
+    "completion": "```python\ndef is_bored(S):\n    s = []\n    for sentence in S.split('. '):\n        if sentence.endswith('?') or sentence.endswith('!'):\n            s.append(sentence)\n        elif sentence:\n            s.append(sentence)\n    \n    count = 0\n    for s_ in s:\n        s_ = s_.strip()\n        if s_.startswith(\"I\"):\n            count += 1\n    return count\n```"
+   },
+   {
+    "task_id": "HumanEval/102",
+    "pass": true,
+    "latency_s": 3.9,
+    "completion": "```python\ndef choose_num(x, y):\n    if x > y:\n        return -1\n    \n    start = y if y % 2 == 0 else y - 1\n    \n    if start < x:\n        return -1\n    else:\n        return start\n```"
+   },
+   {
+    "task_id": "HumanEval/5",
+    "pass": true,
+    "latency_s": 4.7,
+    "completion": "```python\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    if not numbers:\n        return []\n    res = [numbers[0]]\n    for i in range(1, len(numbers)):\n        res.append(delimeter)\n        res.append(numbers[i])\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/144",
+    "pass": true,
+    "latency_s": 5.8,
+    "completion": "```python\ndef simplify(x, n):\n    a, b = map(int, x.split('/'))\n    c, d = map(int, n.split('/'))\n    \n    num = a * c\n    den = b * d\n    \n    import math\n    \n    g = math.gcd(num, den)\n    \n    simplified_num = num // g\n    simplified_den = den // g\n    \n    return simplified_den == 1\n```"
+   },
+   {
+    "task_id": "HumanEval/12",
+    "pass": true,
+    "latency_s": 4.2,
+    "completion": "```python\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    if not strings:\n        return None\n    \n    res = strings[0]\n    for s in strings[1:]:\n        if len(s) > len(res):\n            res = s\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/108",
+    "pass": false,
+    "latency_s": 6.1,
+    "completion": "```python\ndef count_nums(arr):\n    c = 0\n    for n in arr:\n        s = 0\n        s_n = abs(n)\n        s_s = str(s_n)\n        if n < 0:\n            s_s = \"-\" + s_t\n        \n        for char in s_str:\n            if char.isdigit():\n                s += int(char)\n        \n        if s > 0:\n            c += 1\n    return c\n```"
+   },
+   {
+    "task_id": "HumanEval/82",
+    "pass": true,
+    "latency_s": 4.0,
+    "completion": "```python\ndef prime_length(string):\n    n = len(string)\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```"
+   },
+   {
+    "task_id": "HumanEval/142",
+    "pass": true,
+    "latency_s": 4.3,
+    "completion": "```python\ndef sum_squares(lst):\n    s = 0\n    for i, x in enumerate(lst):\n        if i % 3 == 0:\n            x = x * x\n        elif i % 4 == 0:\n            x = x * x * x\n        s += x\n    return s\n```"
+   },
+   {
+    "task_id": "HumanEval/135",
+    "pass": false,
+    "latency_s": 3.8,
+    "completion": "```python\ndef can_arrange(arr):\n    n = len(arr)\n    if n < 2:\n        return -1\n    for i in range(1, n):\n        if arr[i] < arr[i-1]:\n            return i\n    return -1\n```"
+   },
+   {
+    "task_id": "HumanEval/138",
+    "pass": true,
+    "latency_s": 2.6,
+    "completion": "```python\ndef is_equal_to_sum_even(n):\n    if n < 8 or n % 2 != 0:\n        return False\n    return True\n```"
+   },
+   {
+    "task_id": "HumanEval/114",
+    "pass": false,
+    "latency_s": 7.1,
+    "completion": "```python\ndef minSubArraySum(nums):\n    if not nums:\n        return 0  # Or raise an error, but based on examples, assume non-empty or handle gracefully\n    \n    min_so_far = nums[0]\n    current_min = nums[[0]\n    \n    for i in range(1, len(nums)):\n        n = nums[i]\n        current_min = min(n, current_min + n)\n        min_so_far = min(min_so_far, current_min)\n        \n    return min_so_far\n```"
+   },
+   {
+    "task_id": "HumanEval/55",
+    "pass": true,
+    "latency_s": 4.4,
+    "completion": "```python\ndef fib(n: int):\n    if n <= 0:\n        return 0\n    if n == 1:\n        return 1\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n```"
+   },
+   {
+    "task_id": "HumanEval/150",
+    "pass": true,
+    "latency_s": 3.9,
+    "completion": "```python\ndef x_or_y(n, x, y):\n    if n < 2:\n        return y\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return y\n    return x\n```"
+   },
+   {
+    "task_id": "HumanEval/105",
+    "pass": true,
+    "latency_s": 7.3,
+    "completion": "```python\ndef by_length(arr):\n    s = [\"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\"]\n    \n    filtered = [x for x in arr if 1 <= x <= 9]\n    \n    if not filtered:\n        return []\n    \n    filtered.sort()\n    \n    reversed_arr = filtered[::-1]\n    \n    res = [s[x - 1] for x in reversed_arr]\n    \n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/29",
+    "pass": true,
+    "latency_s": 2.9,
+    "completion": "```python\nfrom typing import List\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    return [s for s in strings if s.startswith(prefix)]\n```"
+   },
+   {
+    "task_id": "HumanEval/40",
+    "pass": false,
+    "latency_s": 6.4,
+    "completion": "```python\ndef triples_sum_to_zero(l: list):\n    n = len(l)\n    if n < 3:\n        return False\n    \n    s = sorted(list(set(l)))\n    m = len(s)\n    \n    for i in range(m):\n        for j in range(i + 1, m):\n            c = -s[i] - s[j]\n            if c in s[j+1:]:\n                return True\n    return False\n```"
+   },
+   {
+    "task_id": "HumanEval/62",
+    "pass": false,
+    "latency_s": 3.8,
+    "completion": "```python\ndef derivative(xs: list):\n    if len(xs) <= 1:\n        return []\n    res = []\n    for i in range(len(xs) - 1):\n        res.append(xs[i] * (i + 1))\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/36",
+    "pass": true,
+    "latency_s": 4.7,
+    "completion": "```python\ndef fizz_buzz(n: int):\n    c = 0\n    for i in range(1, n):\n        if i % 11 == 0 or i % 13 == 0:\n            s = str(i)\n            for char in s:\n                if char == '7':\n                    c += 1\n    return c\n```"
+   }
+  ]
+ },
+ "held": {
+  "label": "held/guided",
+  "pass_at_1": 0.75,
+  "passed": 15,
+  "n": 20,
+  "rows": [
+   {
+    "task_id": "HumanEval/6",
+    "pass": true,
+    "latency_s": 7.5,
+    "completion": "```python\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    groups = paren_string.split(' ')\n    res = []\n    for s in groups:\n        if not s:\n            continue\n        max_depth = 0\n        current_depth = 0\n        for char in s:\n            if char == '(':\n                current_depth += 1\n                max_depth = max(max_depth, current_depth)\n            elif char == ')':\n                current_depth -= 1\n        res.append(max_depth)\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/95",
+    "pass": true,
+    "latency_s": 5.9,
+    "completion": "```python\ndef check_dict_case(dict):\n    if not dict:\n        return False\n    \n    keys = list(dict.keys())\n    \n    if not all(isinstance(k, str) for k in keys):\n        return False\n    \n    all_lower = all(k.islower() for k in keys)\n    all_upper = all(k.isupper() for k in keys)\n    \n    return all_lower or all_upper\n```"
+   },
+   {
+    "task_id": "HumanEval/129",
+    "pass": true,
+    "latency_s": 22.8,
+    "completion": "```python\ndef minPath(grid, k):\n    n = len(grid)\n    min_path = None\n\n    def get_neighbors(r, c):\n        moves = [(0, 1), (0, -1), (1, 0), (-1, 0)]\n        neighbors = []\n        for dr, dc in moves:\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < n and 0 <= nc < n:\n                neighbors.append((nr, nc))\n        return neighbors\n\n    def find_min_path_recursive(current_path, current_r, current_c):\n        nonlocal min_path\n\n        if len(current_path) == k:\n            if min_path is None or current_path < min_path:\n                min_path = list(current_path)\n            return\n\n        if min_path is not None and current_path >= min_path[:len(current_path)]:\n            return\n\n        next_cells = get_neighbors(current_r, current_c)\n        \n        # Sort neighbors based on the value in the grid to prioritize lexicographically smaller paths\n        sorted_neighbors = sorted(next_cells, key=lambda pos: grid[pos[0]][pos[1]])\n\n        for nr, nc in sorted_neighbors:\n            new_path = current_path + [grid[nr][nc]]\n            find_min_path_recursive(new_path, nr, nc)\n\n    for r in range(n):\n        for c in range(n):\n            start_val = grid[r][c]\n            initial_path = [start_val]\n            find_min_path_recursive(initial_path, r, c)\n\n    return min_path\n```"
+   },
+   {
+    "task_id": "HumanEval/132",
+    "pass": false,
+    "latency_s": 9.6,
+    "completion": "```python\ndef is_nested(string):\n    stack = []\n    for char in string:\n        if char == '[':\n            stack.append(char)\n        elif char == ']':\n            if not stack:\n                return False\n            stack.pop()\n    \n    if stack:\n        return False\n\n    has_nested = False\n    count = 0\n    for char in string:\n        if char == '['':\n            count += 1\n        elif char == ']':\n            count -= 1\n            if count < 0:\n                return False\n            if count > 0 and string[string.index(char) - 1] == '[':\n                has_nested = True\n    \n    return has_nested\n```"
+   },
+   {
+    "task_id": "HumanEval/34",
+    "pass": true,
+    "latency_s": 1.9,
+    "completion": "```python\ndef unique(l: list):\n    return sorted(list(set(l)))\n```"
+   },
+   {
+    "task_id": "HumanEval/59",
+    "pass": true,
+    "latency_s": 5.5,
+    "completion": "```python\ndef largest_prime_factor(n: int):\n    d = 2\n    res = 1\n    temp = n\n    while d * d <= temp:\n        if temp % d == 0:\n            res = d\n            while temp % d == 0:\n                temp //= d\n        d += 1\n    if temp > 1:\n        res = temp\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/98",
+    "pass": true,
+    "latency_s": 4.1,
+    "completion": "```python\ndef count_upper(s):\n    c = 0\n    for i in range(0, len(s), 2):\n        if i < len(s) and s[i].isupper() and s[i].lower() in 'aeiou':\n            c += 1\n    return c\n```"
+   },
+   {
+    "task_id": "HumanEval/87",
+    "pass": true,
+    "latency_s": 5.4,
+    "completion": "```python\ndef get_row(lst, x):\n    coords = []\n    for r in range(len(lst)):\n        row = lst[r]\n        for c in range(len(row)):\n            if row[c] == x:\n                coords.append((r, c))\n\n    coords.sort(key=lambda item: (item[0], -item[1]))\n    return coords\n```"
+   },
+   {
+    "task_id": "HumanEval/0",
+    "pass": true,
+    "latency_s": 5.1,
+    "completion": "```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    if len(numbers) < 2:\n        return False\n    numbers.sort()\n    for i in range(len(numbers) - 1):\n        if numbers[i+1] - numbers[i] < threshold:\n            return True\n    return False\n```"
+   },
+   {
+    "task_id": "HumanEval/104",
+    "pass": true,
+    "latency_s": 5.6,
+    "completion": "```python\ndef unique_digits(x):\n    res = []\n    for n in x:\n        s = str(n)\n        has_even = False\n        for digit in s:\n            d = int(digit)\n            if d % 2 == 0:\n                has_even = True\n                break\n        if not has_even:\n            res.append(n)\n    return sorted(res)\n```"
+   },
+   {
+    "task_id": "HumanEval/24",
+    "pass": true,
+    "latency_s": 4.1,
+    "completion": "```python\ndef largest_divisor(n: int) -> int:\n    if n <= 1:\n        return 0\n    for i in range(n // 2, 0, -1):\n        if n % i == 0:\n            return i\n    return 1\n```"
+   },
+   {
+    "task_id": "HumanEval/160",
+    "pass": false,
+    "latency_s": 8.2,
+    "completion": "```python\ndef do_algebra(operator, operand):\n    if not operand:\n        return None\n    \n    res = operand[0]\n    \n    for i in range(len(operator)):\n        op = operator[i]\n        val = operand[i+1]\n        \n        if op == '+'::\n            res = res + val\n        elif op == '-'::\n            res = res - val\n        elif op == '*':':\n            res = res * val\n        elif op == '//':\n            res = res // val\n        elif op == '**':\n            res = res ** val\n            \n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/153",
+    "pass": true,
+    "latency_s": 8.3,
+    "completion": "```python\ndef Strongest_Extension(class_name, extensions):\n    if not extensions:\n        return \"\"\n    \n    best_strength = -float('inf')\n    best_ext = \"\"\n    \n    for ext in extensions:\n        cap = sum(1 for char in ext if 'A' <= char <= 'Z')\n        sm = sum(1 for char in ext if 'a' <= char <= 'z')\n        strength = cap - sm\n        \n        if strength > best_strength:\n            best_strength = strength\n            best_ext = ext\n            \n    return f\"{class_name}.{best_ext}\"\n```"
+   },
+   {
+    "task_id": "HumanEval/54",
+    "pass": false,
+    "latency_s": 2.8,
+    "completion": "```python\ndef same_chars(s0: str, s1: str):\n    return sorted(list(s0)) == sorted(list(s1))\n```"
+   },
+   {
+    "task_id": "HumanEval/123",
+    "pass": true,
+    "latency_s": 6.8,
+    "completion": "```python\ndef get_odd_collatz(n):\n    if n <= 0:\n        return []\n    \n    s = set()\n    c = n\n    while True:\n        if c % 2 != 0:\n            s.add(c)\n        if c == 1:\n            break\n        if c % 2 == 0:\n            c = c // 2\n        else:\n            c = 3 * c + 1\n            \n    return sorted(list(s))\n```"
+   },
+   {
+    "task_id": "HumanEval/163",
+    "pass": false,
+    "latency_s": 4.3,
+    "completion": "```python\ndef generate_integers(a, b):\n    if a > b:\n        a, b = b, a\n    \n    res = []\n    for i in range(a, b + 1):\n        if i % 2 == 0:\n            res.append(i)\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/23",
+    "pass": true,
+    "latency_s": 1.9,
+    "completion": "```python\ndef strlen(string: str) -> int:\n    return len(string)\n```"
+   },
+   {
+    "task_id": "HumanEval/11",
+    "pass": true,
+    "latency_s": 5.2,
+    "completion": "```python\nfrom typing import List\n\ndef string_xor(a: str, b: str) -> str:\n    res = \"\"\n    n = min(len(a), len(b))\n    for i in range(n):\n        if a[i] != b[i]:\n            res += '1'\n        else:\n            res += '0'\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/27",
+    "pass": true,
+    "latency_s": 4.6,
+    "completion": "```python\ndef flip_case(string: str) -> str:\n    res = \"\"\n    for char in string:\n        if 'a' <= char <= 'z':\n            res += char.upper()\n        elif 'A' <= char <= 'Z':\n            res += char.lower()\n        else:\n            res += char\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/162",
+    "pass": false,
+    "latency_s": 5.0,
+    "completion": "```python\nimport hashlib\nimport hashlib.md5\nimport hashlib.sha1\nimport hashlib_ripemd\nimport hashlib_sha256\n\ndef string_to_md5(text):\n    if not text:\n        return None\n    h = hashlib.md5.new(text.encode('utf-8'), signed=False)\n    return h.hexdigest()\n```"
+   }
+  ]
+ }
+}

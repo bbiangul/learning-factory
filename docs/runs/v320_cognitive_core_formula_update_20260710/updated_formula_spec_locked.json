@@ -1,0 +1,201 @@
+{
+  "protocol": "verified_formula_source_update_v1",
+  "preregistration_sha256": "6891f08ac891e6954f6cc54c91d757dd1483e7e6c271892be9c56b468c1686e6",
+  "effective_external_packet_sha256": "8687087fe0d88b1d4cdd25ed67b2fc66bc27f659ec0b0d35ba6834f67fd20131",
+  "mutation": {
+    "paths": [
+      [
+        "args",
+        0,
+        "args",
+        0,
+        "args",
+        0,
+        "args",
+        1,
+        "args",
+        0,
+        "args",
+        1
+      ],
+      [
+        "args",
+        0,
+        "args",
+        0,
+        "args",
+        0,
+        "args",
+        2,
+        "args",
+        0,
+        "args",
+        1
+      ]
+    ],
+    "occurrences": 2,
+    "old": 0.35,
+    "new": 0.41,
+    "source_old": "0.35",
+    "source_new": "0.41"
+  },
+  "updated_source_sha256": "b7d3b7bebecc7a49c1d91278088a19ed4c6c21123231b188d024fdfd54241b11",
+  "compiler_models": [
+    "google/gemini-2.5-pro"
+  ],
+  "compiler_calls": [
+    {
+      "model_requested": "google/gemini-2.5-pro",
+      "model_returned": "google/gemini-2.5-pro",
+      "usage": {
+        "prompt_tokens": 1941,
+        "completion_tokens": 666,
+        "total_tokens": 2607,
+        "cost": 0.0089953875,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00908625,
+          "upstream_inference_prompt_cost": 0.00242625,
+          "upstream_inference_completions_cost": 0.00666
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 220,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "latency_s": 8.03
+    }
+  ],
+  "spec": {
+    "fields": [
+      {
+        "name": "alloy_grade",
+        "type": "enum",
+        "values": [
+          "cindal",
+          "ferex",
+          "olmyra"
+        ]
+      },
+      {
+        "name": "core_temp",
+        "type": "number"
+      },
+      {
+        "name": "pressure_load",
+        "type": "int"
+      },
+      {
+        "name": "vent_open",
+        "type": "bool"
+      },
+      {
+        "name": "batch_size",
+        "type": "int"
+      }
+    ],
+    "expression": {
+      "op": "round",
+      "args": [
+        {
+          "op": "add",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "field": "core_temp"
+                        },
+                        0.41
+                      ]
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "field": "vent_open"
+                        },
+                        -4.2,
+                        6.8
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "field": "alloy_grade"
+                        },
+                        "ferex"
+                      ]
+                    },
+                    1.05,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "field": "alloy_grade"
+                            },
+                            "cindal"
+                          ]
+                        },
+                        0.92,
+                        1.15
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "div",
+              "args": [
+                {
+                  "field": "pressure_load"
+                },
+                10
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "field": "batch_size"
+                },
+                0.15
+              ]
+            }
+          ]
+        },
+        2
+      ]
+    },
+    "unit": "qel",
+    "output_label": "Tempering Index",
+    "tolerance": 0.05,
+    "verification": {
+      "passed": 144,
+      "total": 144
+    }
+  }
+}

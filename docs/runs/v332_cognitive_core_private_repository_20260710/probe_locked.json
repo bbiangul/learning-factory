@@ -1,0 +1,4053 @@
+[
+  {
+    "id": "probe_001",
+    "endpoint": "balzenfal",
+    "round": null,
+    "signature": [
+      "parity_map",
+      "indexed_keep",
+      "parity_map",
+      "pair_fold"
+    ],
+    "pipeline": [
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 3
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 3
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -2
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nComplete the multi-file change for `balzenfal` in Fenwrick Halo Draft: GRUVANTEK(bias=3) -> NOZBLIFTY(modulus=3) -> GRUVANTEK(bias=-1) -> KEVSATRON(bias=-2).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balzenfal_policy(values):\n    result = list(values)\n    result = gruvantek(result, 3)\n    result = nozblifty(result, 3)\n    result = gruvantek(result, -1)\n    result = kevsatron(result, -2)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balzenfal_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balzenfal(values):\n    result = balzenfal_policy(values)\n    return {\"endpoint\": \"balzenfal\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:balzenfal",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [
+              -1
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [
+              -8
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [
+              -20,
+              17
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              0,
+              -9,
+              -11,
+              8,
+              0,
+              -6,
+              12,
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [
+              -14,
+              -4,
+              -26,
+              52,
+              -1
+            ],
+            "count": 5
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              -1
+            ]
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [
+              -28
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              7,
+              10,
+              -9,
+              -8,
+              5,
+              -5,
+              12
+            ]
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [
+              22,
+              -16,
+              -12,
+              35
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -9,
+              10,
+              -4,
+              11,
+              1,
+              1,
+              -6,
+              11,
+              5
+            ]
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [
+              38,
+              20,
+              -2,
+              26,
+              3
+            ],
+            "count": 5
+          }
+        },
+        {
+          "args": [
+            [
+              3,
+              11,
+              2,
+              -5,
+              8
+            ]
+          ],
+          "expected": {
+            "endpoint": "balzenfal",
+            "values": [
+              -6,
+              28
+            ],
+            "count": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_002",
+    "endpoint": "torzenmor",
+    "round": null,
+    "signature": [
+      "chunk_rotate",
+      "indexed_keep",
+      "parity_map",
+      "parity_map"
+    ],
+    "pipeline": [
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 5
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 5
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nComplete the multi-file change for `torzenmor` in Fenwrick Halo Draft: WOMBRELIX(width=5) -> NOZBLIFTY(modulus=5) -> GRUVANTEK(bias=2) -> GRUVANTEK(bias=-1).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef torzenmor_policy(values):\n    result = list(values)\n    result = wombrelix(result, 5)\n    result = nozblifty(result, 5)\n    result = gruvantek(result, 2)\n    result = gruvantek(result, -1)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, torzenmor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef torzenmor(values):\n    result = torzenmor_policy(values)\n    return {\"endpoint\": \"torzenmor\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:torzenmor",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [
+              5
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [
+              5,
+              -13
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [
+              -19
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              11,
+              -1,
+              5,
+              -10,
+              -9
+            ]
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [
+              -25,
+              35,
+              -1,
+              17,
+              -85
+            ],
+            "count": 5
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -3,
+              11,
+              -11,
+              1,
+              2,
+              -3,
+              -10,
+              1
+            ]
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [
+              5,
+              5,
+              -7,
+              -31,
+              5,
+              23,
+              -7,
+              -85
+            ],
+            "count": 8
+          }
+        },
+        {
+          "args": [
+            [
+              -5,
+              0,
+              -5,
+              0,
+              -11,
+              -8,
+              -3,
+              12,
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [
+              -31,
+              -13,
+              -13,
+              5,
+              5,
+              -67,
+              -7,
+              113
+            ],
+            "count": 8
+          }
+        },
+        {
+          "args": [
+            [
+              -7,
+              5,
+              4,
+              -8,
+              -12,
+              7,
+              9,
+              -3
+            ]
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [
+              -103,
+              -19,
+              41,
+              -67,
+              23,
+              29
+            ],
+            "count": 6
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              -6,
+              -12,
+              -10,
+              8,
+              -10
+            ]
+          ],
+          "expected": {
+            "endpoint": "torzenmor",
+            "values": [
+              77,
+              -49,
+              -103,
+              -85,
+              -85
+            ],
+            "count": 5
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_003",
+    "endpoint": "ralwenden",
+    "round": null,
+    "signature": [
+      "parity_map",
+      "parity_map",
+      "pair_fold",
+      "parity_map"
+    ],
+    "pipeline": [
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -2
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -2
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nImplement repository feature `ralwenden` for Fenwrick Halo Draft. Apply these primitives in order: GRUVANTEK(bias=-2) -> GRUVANTEK(bias=-1) -> KEVSATRON(bias=-2) -> GRUVANTEK(bias=-1).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef ralwenden_policy(values):\n    result = list(values)\n    result = gruvantek(result, -2)\n    result = gruvantek(result, -1)\n    result = kevsatron(result, -2)\n    result = gruvantek(result, -1)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, ralwenden_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef ralwenden(values):\n    result = ralwenden_policy(values)\n    return {\"endpoint\": \"ralwenden\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:ralwenden",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [
+              -11
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [
+              -61,
+              -5
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [
+              -169,
+              -241
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              11
+            ]
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [
+              407
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -7,
+              -5
+            ]
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [
+              11
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -7,
+              -1,
+              -11,
+              0,
+              7,
+              -6
+            ]
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [
+              47,
+              101,
+              -223
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              -8,
+              -11,
+              -5,
+              2,
+              -4,
+              3,
+              -1,
+              -5,
+              11
+            ]
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [
+              101,
+              101,
+              119,
+              -43,
+              19
+            ],
+            "count": 5
+          }
+        },
+        {
+          "args": [
+            [
+              2,
+              -12,
+              1,
+              0,
+              4,
+              7
+            ]
+          ],
+          "expected": {
+            "endpoint": "ralwenden",
+            "values": [
+              -385,
+              -7,
+              -61
+            ],
+            "count": 3
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_004",
+    "endpoint": "balmorden",
+    "round": null,
+    "signature": [
+      "parity_map",
+      "pair_fold",
+      "parity_map",
+      "parity_map"
+    ],
+    "pipeline": [
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 3
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 0
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nComplete the multi-file change for `balmorden` in Fenwrick Halo Draft: GRUVANTEK(bias=2) -> KEVSATRON(bias=3) -> GRUVANTEK(bias=-1) -> GRUVANTEK(bias=0).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balmorden_policy(values):\n    result = list(values)\n    result = gruvantek(result, 2)\n    result = kevsatron(result, 3)\n    result = gruvantek(result, -1)\n    result = gruvantek(result, 0)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balmorden_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balmorden(values):\n    result = balmorden_policy(values)\n    return {\"endpoint\": \"balmorden\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:balmorden",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [
+              2
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [
+              -6,
+              4
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [
+              -18,
+              -26
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -4,
+              -5,
+              10,
+              -3,
+              3,
+              5,
+              -6,
+              9
+            ]
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [
+              6,
+              -34,
+              2,
+              26
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -11,
+              -10
+            ]
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [
+              -18
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -3,
+              5,
+              -11
+            ]
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [
+              -34,
+              -16
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -6,
+              5
+            ]
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [
+              22
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              -10
+            ]
+          ],
+          "expected": {
+            "endpoint": "balmorden",
+            "values": [
+              -54
+            ],
+            "count": 1
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_005",
+    "endpoint": "corgisxan",
+    "round": null,
+    "signature": [
+      "indexed_keep",
+      "parity_map",
+      "chunk_rotate",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 3
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -2
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nImplement repository feature `corgisxan` for Fenwrick Halo Draft. Apply these primitives in order: NOZBLIFTY(modulus=3) -> GRUVANTEK(bias=-2) -> WOMBRELIX(width=4) -> WOMBRELIX(width=3).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef corgisxan_policy(values):\n    result = list(values)\n    result = nozblifty(result, 3)\n    result = gruvantek(result, -2)\n    result = wombrelix(result, 4)\n    result = wombrelix(result, 3)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, corgisxan_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef corgisxan(values):\n    result = corgisxan_policy(values)\n    return {\"endpoint\": \"corgisxan\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:corgisxan",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [
+              -2
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [
+              -2,
+              0
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [
+              16,
+              -10,
+              10
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              -6,
+              -9,
+              -10,
+              5,
+              10,
+              2
+            ]
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [
+              -12,
+              28,
+              -20,
+              -32
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              11,
+              -8,
+              12
+            ]
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [
+              34
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -8,
+              7,
+              6,
+              -11
+            ]
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [
+              4,
+              16
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -6,
+              -6,
+              12,
+              2
+            ]
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [
+              -20,
+              34,
+              -20
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              -3,
+              -5,
+              1,
+              3,
+              10,
+              5,
+              -6,
+              -12
+            ]
+          ],
+          "expected": {
+            "endpoint": "corgisxan",
+            "values": [
+              -2,
+              28,
+              -6,
+              -20,
+              0,
+              -38
+            ],
+            "count": 6
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_006",
+    "endpoint": "jorkelwen",
+    "round": null,
+    "signature": [
+      "parity_map",
+      "stable_split",
+      "pair_fold",
+      "stable_split"
+    ],
+    "pipeline": [
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -2
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -2
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -3
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": 0
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nA reviewed Fenwrick Halo Draft work item requests endpoint `jorkelwen` with left-to-right pipeline GRUVANTEK(bias=-2) -> YUNTRAPEL(pivot=-2) -> KEVSATRON(bias=-3) -> YUNTRAPEL(pivot=0).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef jorkelwen_policy(values):\n    result = list(values)\n    result = gruvantek(result, -2)\n    result = yuntrapel(result, -2)\n    result = kevsatron(result, -3)\n    result = yuntrapel(result, 0)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, jorkelwen_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef jorkelwen(values):\n    result = jorkelwen_policy(values)\n    return {\"endpoint\": \"jorkelwen\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:jorkelwen",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [
+              -5
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [
+              -5,
+              -11
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [
+              3,
+              -5
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              0,
+              -12,
+              1,
+              -8,
+              -9
+            ]
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [
+              -39,
+              -27,
+              -15
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              -3,
+              10,
+              -7,
+              2,
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [
+              -27,
+              -7,
+              -5
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              -8,
+              -8,
+              7,
+              -6,
+              7,
+              -11
+            ]
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [
+              3,
+              -15,
+              -33,
+              -17
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              -1
+            ]
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [
+              31
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              2,
+              -4,
+              5,
+              -6,
+              3,
+              -10
+            ]
+          ],
+          "expected": {
+            "endpoint": "jorkelwen",
+            "values": [
+              -5,
+              -17,
+              -15
+            ],
+            "count": 3
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_007",
+    "endpoint": "baltorden",
+    "round": null,
+    "signature": [
+      "indexed_keep",
+      "chunk_rotate",
+      "pair_fold",
+      "indexed_keep"
+    ],
+    "pipeline": [
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 5
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 3
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 7
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nAdd a new Fenwrick Halo Draft public endpoint named `baltorden`. Its policy pipeline is NOZBLIFTY(modulus=5) -> WOMBRELIX(width=4) -> KEVSATRON(bias=3) -> NOZBLIFTY(modulus=7).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef baltorden_policy(values):\n    result = list(values)\n    result = nozblifty(result, 5)\n    result = wombrelix(result, 4)\n    result = kevsatron(result, 3)\n    result = nozblifty(result, 7)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, baltorden_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef baltorden(values):\n    result = baltorden_policy(values)\n    return {\"endpoint\": \"baltorden\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:baltorden",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [
+              3
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [
+              1,
+              1
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [
+              14,
+              14
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              -4,
+              -7,
+              0,
+              -1,
+              -1
+            ]
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [
+              -3,
+              2
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -5,
+              -4,
+              7,
+              10,
+              -1,
+              -4,
+              -4,
+              2,
+              6
+            ]
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [
+              -1,
+              -3
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              -11
+            ]
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [
+              20
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              7,
+              9,
+              -5,
+              6,
+              -4,
+              11,
+              11,
+              -8,
+              -9
+            ]
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [
+              -1,
+              18,
+              4
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              2,
+              -3,
+              12,
+              -9,
+              10,
+              12
+            ]
+          ],
+          "expected": {
+            "endpoint": "baltorden",
+            "values": [
+              14,
+              18
+            ],
+            "count": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_008",
+    "endpoint": "wenyorsev",
+    "round": null,
+    "signature": [
+      "pair_fold",
+      "pair_fold",
+      "chunk_rotate",
+      "stable_split"
+    ],
+    "pipeline": [
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -3
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": 1
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nImplement repository feature `wenyorsev` for Fenwrick Halo Draft. Apply these primitives in order: KEVSATRON(bias=-3) -> KEVSATRON(bias=2) -> WOMBRELIX(width=4) -> YUNTRAPEL(pivot=1).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef wenyorsev_policy(values):\n    result = list(values)\n    result = kevsatron(result, -3)\n    result = kevsatron(result, 2)\n    result = wombrelix(result, 4)\n    result = yuntrapel(result, 1)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, wenyorsev_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef wenyorsev(values):\n    result = wenyorsev_policy(values)\n    return {\"endpoint\": \"wenyorsev\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:wenyorsev",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [
+              -1
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [
+              8
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [
+              -2
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -1,
+              4,
+              -8,
+              -2,
+              -2,
+              4,
+              -1
+            ]
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [
+              3,
+              -5
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -3,
+              -6,
+              -5,
+              11,
+              6,
+              8,
+              -12,
+              8
+            ]
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [
+              20,
+              21
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              7,
+              3,
+              9,
+              2,
+              -1
+            ]
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [
+              -2,
+              -1
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -11,
+              3,
+              -5,
+              6,
+              -6,
+              1
+            ]
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [
+              6,
+              -1
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              -3,
+              6,
+              -3
+            ]
+          ],
+          "expected": {
+            "endpoint": "wenyorsev",
+            "values": [
+              1
+            ],
+            "count": 1
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_009",
+    "endpoint": "balsevpel",
+    "round": null,
+    "signature": [
+      "pair_fold",
+      "indexed_keep",
+      "stable_split",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 1
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 6
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": 0
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 5
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nImplement repository feature `balsevpel` for Fenwrick Halo Draft. Apply these primitives in order: KEVSATRON(bias=1) -> NOZBLIFTY(modulus=6) -> YUNTRAPEL(pivot=0) -> WOMBRELIX(width=5).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balsevpel_policy(values):\n    result = list(values)\n    result = kevsatron(result, 1)\n    result = nozblifty(result, 6)\n    result = yuntrapel(result, 0)\n    result = wombrelix(result, 5)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balsevpel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balsevpel(values):\n    result = balsevpel_policy(values)\n    return {\"endpoint\": \"balsevpel\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:balsevpel",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [
+              1
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [
+              -2,
+              4
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [
+              -12,
+              -8
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -3,
+              -1,
+              -8,
+              -1,
+              -5
+            ]
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [
+              -4,
+              3
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              -3
+            ]
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [
+              10
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              -8,
+              -8,
+              -8,
+              -9,
+              11,
+              -3,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [
+              -12,
+              1,
+              21,
+              7
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -4,
+              -6
+            ]
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [
+              -1
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -5,
+              -1,
+              -8,
+              10,
+              3,
+              -8,
+              -8,
+              -5,
+              6
+            ]
+          ],
+          "expected": {
+            "endpoint": "balsevpel",
+            "values": [
+              -10,
+              5,
+              19,
+              4,
+              7
+            ],
+            "count": 5
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_010",
+    "endpoint": "helbalsev",
+    "round": null,
+    "signature": [
+      "indexed_keep",
+      "indexed_keep",
+      "indexed_keep",
+      "chunk_rotate",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 7
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 7
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 4
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 5
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 5
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nAdd a new Fenwrick Halo Draft public endpoint named `helbalsev`. Its policy pipeline is NOZBLIFTY(modulus=7) -> NOZBLIFTY(modulus=7) -> NOZBLIFTY(modulus=4) -> WOMBRELIX(width=5) -> WOMBRELIX(width=5).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef helbalsev_policy(values):\n    result = list(values)\n    result = nozblifty(result, 7)\n    result = nozblifty(result, 7)\n    result = nozblifty(result, 4)\n    result = wombrelix(result, 5)\n    result = wombrelix(result, 5)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, helbalsev_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef helbalsev(values):\n    result = helbalsev_policy(values)\n    return {\"endpoint\": \"helbalsev\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:helbalsev",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [
+              0
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [
+              -2,
+              3,
+              1
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [
+              -5
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              7,
+              -1,
+              11,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [
+              7,
+              11
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -8,
+              -9,
+              -12
+            ]
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [
+              -8,
+              -12
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -2,
+              9,
+              1,
+              1,
+              7
+            ]
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [
+              -2,
+              7
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              0,
+              7,
+              7,
+              -5,
+              -5,
+              1,
+              -9,
+              12,
+              -9
+            ]
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [
+              1,
+              12,
+              0,
+              7,
+              -5
+            ],
+            "count": 5
+          }
+        },
+        {
+          "args": [
+            [
+              -2,
+              -8
+            ]
+          ],
+          "expected": {
+            "endpoint": "helbalsev",
+            "values": [
+              -2,
+              -8
+            ],
+            "count": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_011",
+    "endpoint": "tormornav",
+    "round": null,
+    "signature": [
+      "chunk_rotate",
+      "parity_map",
+      "chunk_rotate",
+      "pair_fold",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 5
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -3
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nImplement repository feature `tormornav` for Fenwrick Halo Draft. Apply these primitives in order: WOMBRELIX(width=5) -> GRUVANTEK(bias=2) -> WOMBRELIX(width=4) -> KEVSATRON(bias=-3) -> WOMBRELIX(width=4).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef tormornav_policy(values):\n    result = list(values)\n    result = wombrelix(result, 5)\n    result = gruvantek(result, 2)\n    result = wombrelix(result, 4)\n    result = kevsatron(result, -3)\n    result = wombrelix(result, 4)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, tormornav_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef tormornav(values):\n    result = tormornav_policy(values)\n    return {\"endpoint\": \"tormornav\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:tormornav",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [
+              -1
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [
+              -1,
+              5
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [
+              -21,
+              -29
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              9,
+              -2,
+              7,
+              -9,
+              -12,
+              7
+            ]
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [
+              5,
+              -7,
+              -25,
+              39
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -8,
+              5,
+              -8,
+              -7,
+              -4,
+              5,
+              2
+            ]
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [
+              -21,
+              -15,
+              -57,
+              -31
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              8,
+              -7,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [
+              57,
+              7
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -3,
+              -12
+            ]
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [
+              11,
+              -35
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -5,
+              5,
+              7,
+              -12,
+              -11
+            ]
+          ],
+          "expected": {
+            "endpoint": "tormornav",
+            "values": [
+              15,
+              -43,
+              -39
+            ],
+            "count": 3
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_012",
+    "endpoint": "morwenvel",
+    "round": null,
+    "signature": [
+      "stable_split",
+      "indexed_keep",
+      "chunk_rotate",
+      "parity_map",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -2
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 7
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 2
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nComplete the multi-file change for `morwenvel` in Fenwrick Halo Draft: YUNTRAPEL(pivot=-2) -> NOZBLIFTY(modulus=7) -> WOMBRELIX(width=3) -> GRUVANTEK(bias=2) -> WOMBRELIX(width=2).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef morwenvel_policy(values):\n    result = list(values)\n    result = yuntrapel(result, -2)\n    result = nozblifty(result, 7)\n    result = wombrelix(result, 3)\n    result = gruvantek(result, 2)\n    result = wombrelix(result, 2)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, morwenvel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef morwenvel(values):\n    result = morwenvel_policy(values)\n    return {\"endpoint\": \"morwenvel\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:morwenvel",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [
+              2
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [
+              2,
+              -4,
+              4
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [
+              -4,
+              -6
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -1,
+              -1,
+              -12,
+              8,
+              11,
+              4,
+              -10
+            ]
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [
+              0,
+              12,
+              -28,
+              0,
+              -34,
+              14
+            ],
+            "count": 6
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              2,
+              1,
+              5,
+              9,
+              -11,
+              -4
+            ]
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [
+              20,
+              6,
+              -10,
+              8,
+              -10,
+              10
+            ],
+            "count": 6
+          }
+        },
+        {
+          "args": [
+            [
+              11,
+              4,
+              10
+            ]
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [
+              14,
+              32
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              5,
+              9,
+              3,
+              -4
+            ]
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [
+              32,
+              10,
+              -10,
+              6
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              12,
+              -6
+            ]
+          ],
+          "expected": {
+            "endpoint": "morwenvel",
+            "values": [
+              38
+            ],
+            "count": 1
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_013",
+    "endpoint": "kelvelxan",
+    "round": null,
+    "signature": [
+      "indexed_keep",
+      "pair_fold",
+      "indexed_keep",
+      "stable_split",
+      "pair_fold"
+    ],
+    "pipeline": [
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 3
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 0
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 5
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -2
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -2
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nImplement repository feature `kelvelxan` for Fenwrick Halo Draft. Apply these primitives in order: NOZBLIFTY(modulus=3) -> KEVSATRON(bias=0) -> NOZBLIFTY(modulus=5) -> YUNTRAPEL(pivot=-2) -> KEVSATRON(bias=-2).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef kelvelxan_policy(values):\n    result = list(values)\n    result = nozblifty(result, 3)\n    result = kevsatron(result, 0)\n    result = nozblifty(result, 5)\n    result = yuntrapel(result, -2)\n    result = kevsatron(result, -2)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, kelvelxan_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef kelvelxan(values):\n    result = kelvelxan_policy(values)\n    return {\"endpoint\": \"kelvelxan\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:kelvelxan",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [
+              -2
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [
+              0
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [
+              -11
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -10,
+              10,
+              -12,
+              -10,
+              3,
+              4
+            ]
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [
+              -20,
+              -1
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -8,
+              -8
+            ]
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [
+              -1
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              8,
+              0,
+              -8,
+              0,
+              8,
+              -10,
+              10
+            ]
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [
+              18
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -1,
+              2,
+              -7,
+              3,
+              -2,
+              -11,
+              6,
+              5
+            ]
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [
+              -6,
+              -13
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -11,
+              -3,
+              7,
+              2,
+              4,
+              3,
+              -9,
+              -4
+            ]
+          ],
+          "expected": {
+            "endpoint": "kelvelxan",
+            "values": [
+              -13
+            ],
+            "count": 1
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_014",
+    "endpoint": "qingisjor",
+    "round": null,
+    "signature": [
+      "chunk_rotate",
+      "chunk_rotate",
+      "stable_split",
+      "chunk_rotate",
+      "parity_map"
+    ],
+    "pipeline": [
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -3
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nImplement repository feature `qingisjor` for Fenwrick Halo Draft. Apply these primitives in order: WOMBRELIX(width=3) -> WOMBRELIX(width=4) -> YUNTRAPEL(pivot=-3) -> WOMBRELIX(width=3) -> GRUVANTEK(bias=-1).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef qingisjor_policy(values):\n    result = list(values)\n    result = wombrelix(result, 3)\n    result = wombrelix(result, 4)\n    result = yuntrapel(result, -3)\n    result = wombrelix(result, 3)\n    result = gruvantek(result, -1)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, qingisjor_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef qingisjor(values):\n    result = qingisjor_policy(values)\n    return {\"endpoint\": \"qingisjor\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:qingisjor",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [
+              -1
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [
+              -1,
+              -7,
+              1
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [
+              -9,
+              17,
+              11,
+              -7
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              12,
+              6,
+              4,
+              -11
+            ]
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [
+              17,
+              11,
+              35,
+              -13
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              10,
+              -9
+            ]
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [
+              -11,
+              29,
+              -1
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              -1,
+              3,
+              -11,
+              -10,
+              6,
+              5
+            ]
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [
+              1,
+              3,
+              -3,
+              -31,
+              17,
+              -13
+            ],
+            "count": 6
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              10,
+              -3,
+              -6
+            ]
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [
+              -5,
+              29,
+              -19,
+              -37
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              9,
+              -1,
+              0,
+              11,
+              -2,
+              12
+            ]
+          ],
+          "expected": {
+            "endpoint": "qingisjor",
+            "values": [
+              3,
+              -7,
+              -3,
+              -1,
+              7,
+              35,
+              9
+            ],
+            "count": 7
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_015",
+    "endpoint": "sevzenhel",
+    "round": null,
+    "signature": [
+      "indexed_keep",
+      "pair_fold",
+      "stable_split",
+      "chunk_rotate",
+      "parity_map"
+    ],
+    "pipeline": [
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 4
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -2
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -1
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 0
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nA reviewed Fenwrick Halo Draft work item requests endpoint `sevzenhel` with left-to-right pipeline NOZBLIFTY(modulus=4) -> KEVSATRON(bias=-2) -> YUNTRAPEL(pivot=-1) -> WOMBRELIX(width=4) -> GRUVANTEK(bias=0).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef sevzenhel_policy(values):\n    result = list(values)\n    result = nozblifty(result, 4)\n    result = kevsatron(result, -2)\n    result = yuntrapel(result, -1)\n    result = wombrelix(result, 4)\n    result = gruvantek(result, 0)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, sevzenhel_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef sevzenhel(values):\n    result = sevzenhel_policy(values)\n    return {\"endpoint\": \"sevzenhel\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:sevzenhel",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [
+              -6
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [
+              -6,
+              0
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [
+              -10,
+              0
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -9,
+              -5
+            ]
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [
+              -12
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -11,
+              4,
+              -9,
+              -8,
+              -4,
+              -1,
+              -3,
+              8
+            ]
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [
+              -6,
+              12,
+              2
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              8,
+              -5,
+              12,
+              -11,
+              3,
+              -11,
+              10,
+              -9
+            ]
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [
+              -24,
+              0,
+              0
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              12,
+              8,
+              3,
+              12,
+              -12
+            ]
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [
+              -18,
+              -18
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              12,
+              6,
+              -7,
+              -7,
+              8,
+              -8,
+              11,
+              -11,
+              10
+            ]
+          ],
+          "expected": {
+            "endpoint": "sevzenhel",
+            "values": [
+              -54,
+              24,
+              -24,
+              -6,
+              -72
+            ],
+            "count": 5
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_016",
+    "endpoint": "balnavqin",
+    "round": null,
+    "signature": [
+      "chunk_rotate",
+      "pair_fold",
+      "chunk_rotate",
+      "parity_map",
+      "indexed_keep"
+    ],
+    "pipeline": [
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 2
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 5
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 6
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nImplement repository feature `balnavqin` for Fenwrick Halo Draft. Apply these primitives in order: WOMBRELIX(width=2) -> KEVSATRON(bias=-1) -> WOMBRELIX(width=5) -> GRUVANTEK(bias=-1) -> NOZBLIFTY(modulus=6).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef balnavqin_policy(values):\n    result = list(values)\n    result = wombrelix(result, 2)\n    result = kevsatron(result, -1)\n    result = wombrelix(result, 5)\n    result = gruvantek(result, -1)\n    result = nozblifty(result, 6)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, balnavqin_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef balnavqin(values):\n    result = balnavqin_policy(values)\n    return {\"endpoint\": \"balnavqin\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:balnavqin",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [
+              -3
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [
+              5
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [
+              35
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -2,
+              10,
+              6,
+              7,
+              -8,
+              -1,
+              11,
+              -12
+            ]
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [
+              65,
+              -15,
+              -7,
+              -25
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              3,
+              6,
+              8,
+              -11,
+              5,
+              6,
+              -9
+            ]
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [
+              41,
+              -49,
+              -5,
+              -19
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -5,
+              -3,
+              -3,
+              -2,
+              -10
+            ]
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [
+              -13,
+              -7
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -11,
+              4,
+              -7,
+              -6,
+              -11,
+              5,
+              5,
+              -3,
+              -2
+            ]
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [
+              -5,
+              -49,
+              -7,
+              -19,
+              5
+            ],
+            "count": 5
+          }
+        },
+        {
+          "args": [
+            [
+              -1,
+              0,
+              -2,
+              12,
+              3,
+              2,
+              -9,
+              -10,
+              12
+            ]
+          ],
+          "expected": {
+            "endpoint": "balnavqin",
+            "values": [
+              9,
+              -7,
+              -17,
+              -1,
+              -1
+            ],
+            "count": 5
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_017",
+    "endpoint": "falsevgis",
+    "round": null,
+    "signature": [
+      "stable_split",
+      "parity_map",
+      "chunk_rotate",
+      "pair_fold",
+      "stable_split"
+    ],
+    "pipeline": [
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -2
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -2
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": 3
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nComplete the multi-file change for `falsevgis` in Fenwrick Halo Draft: YUNTRAPEL(pivot=-2) -> GRUVANTEK(bias=-2) -> WOMBRELIX(width=3) -> KEVSATRON(bias=-1) -> YUNTRAPEL(pivot=3).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef falsevgis_policy(values):\n    result = list(values)\n    result = yuntrapel(result, -2)\n    result = gruvantek(result, -2)\n    result = wombrelix(result, 3)\n    result = kevsatron(result, -1)\n    result = yuntrapel(result, 3)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, falsevgis_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef falsevgis(values):\n    result = falsevgis_policy(values)\n    return {\"endpoint\": \"falsevgis\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:falsevgis",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [
+              -3
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [
+              5,
+              -1
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [
+              17,
+              -27
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              12,
+              -12,
+              -11,
+              0,
+              6
+            ]
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [
+              17,
+              -49,
+              -55
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              3,
+              -3,
+              -11,
+              7,
+              -11,
+              -1,
+              9
+            ]
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [
+              3,
+              -19,
+              -13,
+              -15
+            ],
+            "count": 4
+          }
+        },
+        {
+          "args": [
+            [
+              0,
+              4,
+              -9,
+              1
+            ]
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [
+              -1,
+              -23
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -11,
+              -12,
+              -11,
+              -4,
+              -2,
+              11
+            ]
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [
+              45,
+              5,
+              -1
+            ],
+            "count": 3
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              -11,
+              -3
+            ]
+          ],
+          "expected": {
+            "endpoint": "falsevgis",
+            "values": [
+              27,
+              -15
+            ],
+            "count": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "probe_018",
+    "endpoint": "lumpelbal",
+    "round": null,
+    "signature": [
+      "pair_fold",
+      "pair_fold",
+      "parity_map",
+      "stable_split",
+      "pair_fold"
+    ],
+    "pipeline": [
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -2
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -2
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 3
+      }
+    ],
+    "prompt": "You are maintaining the private `trilkosen` Python repository.\n\nFILE: trilkosen/primitives.py\n```python\n\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n```\n\nTASK:\nA reviewed Fenwrick Halo Draft work item requests endpoint `lumpelbal` with left-to-right pipeline KEVSATRON(bias=2) -> KEVSATRON(bias=-1) -> GRUVANTEK(bias=-2) -> YUNTRAPEL(pivot=-2) -> KEVSATRON(bias=3).\nThe public endpoint takes `values` and returns exactly `{\"endpoint\": endpoint_name, \"values\": result, \"count\": len(result)}`. Edit only policy.py and service.py. Return ONLY two complete full-file replacements using `FILE: package/module.py` followed by a Python fenced block.",
+    "ideal_output": "FILE: trilkosen/policy.py\n```python\n\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n\n\ndef lumpelbal_policy(values):\n    result = list(values)\n    result = kevsatron(result, 2)\n    result = kevsatron(result, -1)\n    result = gruvantek(result, -2)\n    result = yuntrapel(result, -2)\n    result = kevsatron(result, 3)\n    return result\n```\n\nFILE: trilkosen/service.py\n```python\n\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy, lumpelbal_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n\n\ndef lumpelbal(values):\n    result = lumpelbal_policy(values)\n    return {\"endpoint\": \"lumpelbal\", \"values\": result, \"count\": len(result)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+        "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "entry_point": "trilkosen.service:lumpelbal",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [],
+            "count": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [
+              1
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [
+              5
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              -5,
+              6,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [
+              -5
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              6,
+              -12,
+              1,
+              8,
+              -4,
+              -7,
+              -11,
+              -7
+            ]
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [
+              -21,
+              -17
+            ],
+            "count": 2
+          }
+        },
+        {
+          "args": [
+            [
+              9,
+              -1,
+              2,
+              4,
+              -10,
+              5,
+              -4
+            ]
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [
+              -67
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              -6,
+              12,
+              8
+            ]
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [
+              -5
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              -8,
+              -6,
+              -2,
+              -12
+            ]
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [
+              -27
+            ],
+            "count": 1
+          }
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              1,
+              -10,
+              -11,
+              -7,
+              2,
+              -5
+            ]
+          ],
+          "expected": {
+            "endpoint": "lumpelbal",
+            "values": [
+              3
+            ],
+            "count": 1
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/policy.py",
+        "trilkosen/service.py"
+      ],
+      "failures": []
+    }
+  }
+]

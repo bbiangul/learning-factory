@@ -1,0 +1,17 @@
+{
+  "curriculum_id": "T3-FUNDEP-04",
+  "source_family": "fundep_health_materials",
+  "tools": [
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}},
+    {"type":"function","function":{"name":"get_monetary_values","description":"Returns monetary values with exact source context.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"}}}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Não trate valor placeholder de minuta como orçamento real. Obrigações regulatórias não são automaticamente certificações de habilitação. Responda só JSON válido, no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia entrega, obrigação ANVISA e valor estimado; cuidado com campos de minuta."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Anvisa entregar Almoxarifado prazo 10 dias valor total estimado\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[fundep-edital L30-L40 §6 p.28] minuta: ‘Atribui-se ao presente instrumento o valor total estimado R$ 0,00 (valor por extenso)’; valores unitários serão os da proposta da contratada.\n[fundep-edital L13-L33 §7.12-7.19 p.30] fabricar fórmulas conforme boas práticas e legislação Anvisa; entregar no Almoxarifado Geral da UPA Centro Sul, Belo Horizonte; prazo até 10 dias corridos após ordem."},
+    {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"get_monetary_values","arguments":"{\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c2","content":"R$ 0,00 — [fundep-edital §6.1 p.28] cláusula-modelo seguida de ‘valor por extenso’; valores unitários dependem da proposta da CONTRATADA."},
+    {"role":"assistant","content":"{\"locais_entrega\":[\"Almoxarifado Geral da UPA Centro Sul, Rua Domingos Vieira, 488, Santa Efigênia, Belo Horizonte/MG\"],\"entrega_unico_local\":true,\"prazo_entrega\":\"até 10 dias corridos contados do dia seguinte à ordem de fornecimento\",\"obrigacoes_regulatorias\":[\"fabricar as fórmulas de aminoácidos conforme boas práticas e procedimentos da legislação específica da Anvisa\"],\"valor_estimado\":{\"status\":\"não encontrado\",\"observacao\":\"R$ 0,00 é placeholder da minuta e não comprova o orçamento do certame\"},\"fontes\":{\"valor_placeholder\":\"fundep-edital cláusula 6.1, p.28, L30-L40\",\"anvisa_e_entrega\":\"fundep-edital §7.12-7.19, p.30, L13-L33\"}}"}
+  ]
+}

@@ -1,0 +1,1021 @@
+{
+  "probe": {
+    "label": "nameparser_probe_base",
+    "n": 2,
+    "exact_accuracy": 0.0,
+    "mean_hidden_test_score": 0.0,
+    "rows": [
+      {
+        "id": "nameparser_247",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "FIND text occurs 0 times in block 1; expected exactly once",
+          "commands": []
+        },
+        "completion": "```edit\nFILE: nameparser/parser.py\n<<<<<<< FIND\n    200:     def __eq__(self, other: object) -> bool:\n    201:         \"\"\"\n    202:         HumanName instances are equal to other objects whose\n    203:         lower case unicode representation is the same.\n    204:         \"\"\"\n    205:         return str(self).lower() == str(other).lower()\n    206: \n    207:     @overload\n    208:     def __getitem__(self, key: slice) -> list[str]: ...\n    209:     @overload\n    210:     def __getitem__(self, key: str) -> str: ...\n    211:     def __getitem__(self, key: slice | str) -> str | list[str]:\n    =======\n    def matches(self, other: str | 'HumanName') -> bool:\n        \"\"\"\n        Checks if this name matches another name, allowing for different\n        written forms (e.g, \"John Smith\" vs \"Smith, John\").\n\n        If 'other' is a string, it is parsed using this instance's\n        Constants.\n\n        Raises:\n        TypeError: If 'other' is not a string or HumanName.\n        \"\"\"\n        if isinstance(other, str):\n            try:\n                # Parse the string using the current instance's constants\n                other_name = HumanName(other, constants=self._C)\n            except Exception as e:\n                # Re-raise if parsing fails unexpectedly\n                raise TypeError(f\"Could not parse string '{other}' using instance constants: {e}\")\n            return self.comparison_key() == other_name.comparison_key()\n        elif isinstance(other, HumanName):\n            return self.comparison_key() == other.comparison_key()\n        else:\n            raise TypeError(\"other must be a str or HumanName\")\n\n    def comparison_key(self) -> tuple:\n        \"\"\"\n        Returns a canonical, comparable key for the name, independent of\n        string_format or empty_attribute_default.\n\n        This key includes all seven parsed components (title, first, middle,\n        last,suffix,nickname,maiden) as lowercased strings.\n        Use this for deduping, dict keys, or sorting.\n        \"\"\"\n        return tuple(\n            getattr(self, attr) or '' for attr in [\n                'title', 'first', 'middle', 'last', 'suffix', 'nickname', 'maiden']\n        )\n\n    def __eq__(self, other: object) -> bool:\n        \"\"\"\n        DEPRECATED: Use matches() or comparison_key() instead.\n        \"\"\"\n        import warnings\n        warnings.warn(\"__eq__ is deprecated. Use matches() or comparison_key() instead.\", DeprecationWarning,\n                        stacklevel=2)\n        return self.comparison_key() == other.comparison_key()\n\n    def __hash__(self) -> int:\n        \"\"\"\n        DEPRECATED: Use comparison_key() instead.\n        \"\"\"\n        import warnings\n        warnings.warn(\"__hash__ is deprecated. Use comparison_key() instead.\", DeprecationWarning,\n                        stacklevel=2)\n        return hash(self.comparison_key())\n    >>>>>>> REPLACE\n    207:     @overload\n    208:     def __getitem__(self, key: slice) -> list[str]: ...\n    209:     @overload\n    210:     def __getitem__(self, key: str) -> str: ...\n    211:     def __getitem__(self, key: slice | str) -> str | list[str]:\n<<<<<<< FIND\n    223:         if self.string_format is not None:\n    224:             # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n    =======\n    def __str__(self) -> str:\n        if self.string_format is not None:\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            _s = self.string_format.format(**self.as_dict())  # noqa: UP032\n            # remove trailing punctuation from missing nicknames\n            _s = _s.replace(str(self.C.empty_attribute_default), '').replace(\" ()\", \"\").replace(\" ''\", \"\").replace(' \"\"', \"\")\n            _s = self.C.regexes.space_before_comma.sub(',', _s)\n            return self.collapse_whitespace(_s).strip(', ')\n        return \" \".join(self)\n    >>>>>>> REPLACE\n    233:     def __hash__(self) -> int:\n    234:         # __eq__ compares lowercased strings, so hash the lowercased string\n    233:         return hash(str(self).lower())\n<<<<<<< FIND\n    233:         # __eq__ compares lowercased strings, so hash the lowercased string\n    234:         return hash(str(self).lower())\n=======\n    # Removed __hash__ as it is now deprecated and replaced by comparison_key()\n>>>>>>> REPLACE\n```",
+        "completion_sha256": "25545d686e36030a7df1f40b278a21987aa9e31a4a97ba918275466bd61081ed",
+        "completion_truncated": false,
+        "latency_s": 87.88
+      },
+      {
+        "id": "nameparser_253",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 2,
+          "error": "unterminated edit fence",
+          "commands": []
+        },
+        "completion": "```edit\nFILE: nameparser/config/__init__.py\n<<<<<<< FIND\n  54:     # A bare string is an iterable of its characters, so e.g. set('dr') or\n  59:     if isinstance(value, bytes):\n  60:         raise TypeError(\n  61:             f\"expected {expected}, got a single bytes; \"\n  62:             f\"decode it first: [{value!r}.decode()]\"\n  67:     if isinstance(value, str):\n  67:         raise TypeError(\n  =======\n  58:     if isinstance(value, bytes):\n  59:         warnings.warn((\n  60:             DeprecationWarning(\n  61:                 f\"bytes input is deprecated. Please decode the bytes first using an explicit encoding. \"\n  62:                 f\"Example: {value!r}.decode('{DEFAULT_ENCODING}')\"\n  63                 ),\n  70:                 stacklevel=2\n  71                 )\n  71)\n  72\n  73     if isinstance(value, str):\n  =======\n  58:     if isinstance(value, bytes):\n  59:         warnings.warn((\n  60:             DeprecationWarning(\n  61:                 f\"bytes input is deprecated. Please decode the bytes first using an explicit encoding. \"\n  62:                 f\"Example: {value!r}.decode('{DEFAULT_ENCODING}')\"\n  63                 ),\n  70:                 stacklevel=2\n  71                 )\n  71)\n  72\n  73     if isinstance(value, str):\n  >>>>>>> REPLACE\nFILE: nameparser/config/__init__.py\n<<<<<<< FIND\n  196:     def add_with_encoding(self, s: str | bytes, encoding: str | None = None) -> None:\n  197:         \"\"\"\n  192:         Add the lowercased, leading/trailing-periods-stripped version of the string to the set. Pass an\n  193         explicit `encoding` parameter to specify the encoding of binary strings that\n  194         are not DEFAULT_ENCODING (UTF-8).\n  =======\n  196:     def add_with_encoding(self, s: str | bytes, encoding: str | None = None) -> None:\n  197:         \"\"\"\n  192:         Add the lowercased, leading/trailing-periods-stripped version of the string to the set. Pass an\n  193         explicit `encoding` parameter to specify the encoding of binary strings that\n  194         are not DEFAULT_ENCODING (UTF-8).\n  199:         :deprecated: This method will be removed in 2.0.\n  >>>>>>> REPLACE\nFILE: nameparser/config/__init__.py\n<<<<<<< FIND\n  228:         \"\"\"\n  229:         Remove the lower case and no-period version of the string arguments from the set.\n  230:         Returns ``self`` for chaining.\n  =======\n  228:         \"\"\"\n  229:         Remove the lower case and no-period version of the string arguments from the set.\n  230:         If a member is not present, it will issue a warning and not raise an error.\n  >>>>>>> REPLACE\nFILE: nameparser/config/__init__.py\n<<<<<<< FIND\n  232:             if (lower := lc(s)) in self.elements:\n  233:                 self.elements.remove(lower)\n  =======\n  232:             if (lower := lc(s)) in self.elements:\n  233:                 try:\n  234:                     self.elements.remove(lower)\n  239:                 except KeyError:\n  231:                     warnings.warn((\n  232:                         DeprecationWarning(\n  233:                             \"Attempted to remove a missing member. In 2.0, this will raise a KeyError, \"\n  234:                             \"use .discard() to ignore missing members.\"\n  239:                         ),\n  231:                         stacklevel=2\n  232                         )\n  231)\n  >>>>>>> REPLACE\nFILE: nameparser/config/__init__.py\n<<<<<<< FIND\n  235:             self._on_change()\n  =======\n  235:             if changed and self._on_change:\n  234:                 self._on_change()\n  >>>>>>> REPLACE\nFILE: nameparser/config/__init__.py\n<<<<<<< FIND\n  100:         middle: str | list[str] | None = None\n  101:         last: str | list[str] | None = None\n  102:         title: str | list[str] | None = None\n  103:         suffix: str | list[str] | None = None\n  104:         nickname: str | list[str] | None = None\n  =======\n  100:         middle: str | list[str] | None = None\n  101:         last: str | list[str] | None = None\n  102:         title: str | list[str] | None = None\n  103:         suffix: str | list[str] | None = None\n  104:         nickname: str | list[str] | None = None\n  >>>>>>> REPLACE\nFILE: nameparser/parser.py\n<<<<<<< FIND\n  888:     def full_name(self, value: str | bytes) -> None:\n  889:         self.original = value\n  890: \n  891:         if isinstance(value, bytes):\n  892:             self._full_name = value.decode(self.encoding)\n  =======\n  888:     def full_name(self, value: str | bytes) -> None:\n  889:         self.original = value\n  890: \n  891:         if isinstance(value, bytes):\n  892:             warnings.warn((\n  893:                 DeprecationWarning(\n  894:                     \"bytes input is deprecated. Please decode the bytes first using an explicit encoding. \"\n  #added stacklevel=2 to match the fix in config/__init__.py\n  #The original code used self.encoding which is set during __init__\n  #We must ensure stacklevel is correct here.\n  #The fix in config/__init__.py used stacklevel=2, so we replicate that.\n  #The original code did not have stacklevel, so we add it.\n  #The original code used value.decode(self.encoding)\n  #We need to ensure the warning points to the caller of the setter.\n  #Since this setter is called from __init__ or parse_full_name, stacklevel=2 is appropriate.\n  #The original code was:\n  #self._full_name = value.decode(self.encoding)\n  #We replace it with the warning logic.\n  #The warning message should be consistent with config/__init__.py\n  #We use the same message structure.\n  #The original code did not have a warning, so we introduce it.\n  #The original code used self.encoding, which is available here.\n  #The warning message should be consistent with config/__init__.py\n  #We use the same message structure.\n  #The original code did not have a warning, so we introduce it.\n  #The original code used self.encoding, which is available here.\n  #The warning message should be consistent with config/__init__.py\n  #We use the same message structure.\n  #The original code did not have a warning, so we introduce it.\n  #The original code used self.encoding, which is available here.\n  #The warning message should be consistent with config/__init__.py\n  #We use the same message structure.\n  #The original code did not have a warning, so we introduce it.\n  #The original code used self.encoding, which is available here.\n  #The warning message should be consistent with config/__init__.py\n  #We use the same message structure.\n  #The original code did not have a warning, so we introduce it.\n  #The original code used self.encoding, which is available here.\n  #The warning message should be consistent with config/__init__.py\n  #We use the same message structure.\n  #The original code did not have a warning, so we introduce it.\n  #The original code used self.encoding, which is available here.\n  #The warning message should be consistent with config/__init__.py\n  #We use the same message structure.\n  #The original code did not have a warning, so we introduce it.\n  #The original code used self.encoding, which is available here.\n  ",
+        "completion_sha256": "78fc819d6b4a40be1cca17801d265ffa041172149cc927ef64b5592035e748dc",
+        "completion_truncated": false,
+        "latency_s": 217.95
+      }
+    ]
+  },
+  "heldout": {
+    "label": "nameparser_heldout_base",
+    "n": 2,
+    "exact_accuracy": 0.0,
+    "mean_hidden_test_score": 0.0,
+    "rows": [
+      {
+        "id": "nameparser_276",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "FIND text occurs 0 times in block 1; expected exactly once",
+          "commands": []
+        },
+        "completion": "```edit\nFILE: nameparser/config/regexes.py\n<<<<<<< FIND\n    22:     \"emoji\": re_emoji,\n=======\n    22:     \"emoji\": re_emoji,\n    23:     \"bidi\": re.compile(r'[\\u200f-\\u200f\\ufeff]'),\n>>>>>>> REPLACE\nFILE: nameparser/parser.py\n<<<<<<< FIND\n  935:         self.parse_nicknames()\n  936:         self.squash_emoji()\n=======\n  935:         self.fix_phd()\n  936:         self.parse_nicknames()\n  937:         self.squash_emoji()\n  934:         self.strip_bidi()\n>>>>>>> REPLACE\nFILE: nameparser/parser.py\n<<<<<<< FIND\n  1128:     def squash_emoji(self) -> None:\n  1129:         \"\"\"\n  1130:         Remove emoji from the input string.\n  1131:         \"\"\"\n  1132:         re_emoji = self.C.regexes.emoji\n  1133:         if re_emoji and re_emoji.search(self._full_name):\n  1134:             self._full_name = re_emoji.sub('', self._full_name)\n>>>>>>> REPLACE\nFILE: nameparser/parser.py\n<<<<<<< FIND\n  1170:         # each parse derives these from scratch; entries from a previous\n  1171:         # full_name must not influence this one\n=======\n  1170:         # each parse derives these from scratch; entries from a previous\n  1171:         # full_name must not influence this one\n  1172:         self.strip_bidi()\n>>>>>>> REPLACE\n```",
+        "completion_sha256": "9a4c298480eeaf60a4baac86ab757fa0b1e1765813f5399afa49e03a4dbe5f01",
+        "completion_truncated": false,
+        "latency_s": 50.29
+      },
+      {
+        "id": "nameparser_277",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": null,
+          "commands": [
+            {
+              "command": [
+                "python",
+                "-m",
+                "pytest",
+                "-q",
+                "tests/test_output_format.py"
+              ],
+              "passed": false,
+              "output": "tr:\n        if self.string_format is not None:\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            _s = self.string_format.format(**self.as_dict())  # noqa: UP032\n            # Substitute falsy attributes with empty string before formatting\n            attrs = self.as_dict(include_empty=False)\n            for key, value in self.as_dict(include_empty=True).items():\n                if value is None:\n                    attrs[key] = ''\n    \n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n>           _s = self.string_format.format(**attrs)  # noqa: UP03\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           KeyError: 'title'\n\nnameparser/parser.py:252: KeyError\n___________ HumanNameOutputFormatTests.test_keep_non_emojis[default] ___________\n\nself = <tests.test_output_format.HumanNameOutputFormatTests object at 0xffffb6bae930>\n\n    def test_keep_non_emojis(self) -> None:\n        hn = HumanName(\"\u222b\u225c\u2a55 Smith \ud83d\ude0a\")\n        self.m(hn.first, \"\u222b\u225c\u2a55\", hn)\n        self.m(hn.last, \"Smith\", hn)\n>       self.assertEqual(str(hn), \"\u222b\u225c\u2a55 Smith\")\n                         ^^^^^^^\n\ntests/test_output_format.py:143: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <HumanName : [\n    title: ''\n    first: '\u222b\u225c\u2a55'\n    middle: ''\n    last: 'Smith'\n    suffix: ''\n    nickname: ''\n    maiden: ''\n]>\n\n    def __str__(self) -> str:\n        if self.string_format is not None:\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            _s = self.string_format.format(**self.as_dict())  # noqa: UP032\n            # Substitute falsy attributes with empty string before formatting\n            attrs = self.as_dict(include_empty=False)\n            for key, value in self.as_dict(include_empty=True).items():\n                if value is None:\n                    attrs[key] = ''\n    \n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n>           _s = self.string_format.format(**attrs)  # noqa: UP03\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           KeyError: 'title'\n\nnameparser/parser.py:252: KeyError\n_____________ HumanNameOutputFormatTests.test_keep_emojis[default] _____________\n\nself = <tests.test_output_format.HumanNameOutputFormatTests object at 0xffffb6bade80>\n\n    def test_keep_emojis(self) -> None:\n        from nameparser.config import Constants\n        constants = Constants()\n        constants.regexes.emoji = False  # type: ignore[assignment]\n        hn = HumanName(\"\u222b\u225c\u2a55 Smith\ud83d\ude0a\", constants)\n        self.m(hn.first, \"\u222b\u225c\u2a55\", hn)\n        self.m(hn.last, \"Smith\ud83d\ude0a\", hn)\n>       self.assertEqual(str(hn), \"\u222b\u225c\u2a55 Smith\ud83d\ude0a\")\n                         ^^^^^^^\n\ntests/test_output_format.py:152: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <HumanName : [\n    title: ''\n    first: '\u222b\u225c\u2a55'\n    middle: ''\n    last: 'Smith\ud83d\ude0a'\n    suffix: ''\n    nickname: ''\n    maiden: ''\n]>\n\n    def __str__(self) -> str:\n        if self.string_format is not None:\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            _s = self.string_format.format(**self.as_dict())  # noqa: UP032\n            # Substitute falsy attributes with empty string before formatting\n            attrs = self.as_dict(include_empty=False)\n            for key, value in self.as_dict(include_empty=True).items():\n                if value is None:\n                    attrs[key] = ''\n    \n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n>           _s = self.string_format.format(**attrs)  # noqa: UP03\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           KeyError: 'title'\n\nnameparser/parser.py:252: KeyError\n______________ HumanNameOutputFormatTests.test_keep_emojis[none] _______________\n\nself = <tests.test_output_format.HumanNameOutputFormatTests object at 0xffffb6badc40>\n\n    def test_keep_emojis(self) -> None:\n        from nameparser.config import Constants\n        constants = Constants()\n        constants.regexes.emoji = False  # type: ignore[assignment]\n        hn = HumanName(\"\u222b\u225c\u2a55 Smith\ud83d\ude0a\", constants)\n        self.m(hn.first, \"\u222b\u225c\u2a55\", hn)\n        self.m(hn.last, \"Smith\ud83d\ude0a\", hn)\n>       self.assertEqual(str(hn), \"\u222b\u225c\u2a55 Smith\ud83d\ude0a\")\n                         ^^^^^^^\n\ntests/test_output_format.py:152: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <HumanName : [\n    title: ''\n    first: '\u222b\u225c\u2a55'\n    middle: ''\n    last: 'Smith\ud83d\ude0a'\n    suffix: ''\n    nickname: ''\n    maiden: ''\n]>\n\n    def __str__(self) -> str:\n        if self.string_format is not None:\n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            _s = self.string_format.format(**self.as_dict())  # noqa: UP032\n            # Substitute falsy attributes with empty string before formatting\n            attrs = self.as_dict(include_empty=False)\n            for key, value in self.as_dict(include_empty=True).items():\n                if value is None:\n                    attrs[key] = ''\n    \n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n>           _s = self.string_format.format(**attrs)  # noqa: UP03\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           KeyError: 'title'\n\nnameparser/parser.py:252: KeyError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-7491qfhs'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-gslbi3hv'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_capitalize_name_constants_attribute[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_force_mixed_case_capitalization_constants_attribute[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_capitalize_name_and_force_mixed_case_capitalization_constants_attributes[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_formating_removing_pieces_from_name_buckets[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_formating_of_nicknames_with_parenthesis[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_formating_of_nicknames_with_single_quotes[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_formating_of_nicknames_with_double_quotes[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_formating_of_nicknames_in_middle[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_empty_field_drops_surrounding_whitespace[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_multiple_empty_fields_before_comma[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_remove_emojis[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_keep_non_emojis[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_keep_emojis[default]\nFAILED tests/test_output_format.py::HumanNameOutputFormatTests::test_keep_emojis[none]\n14 failed, 32 passed, 2 warnings in 0.31s"
+            }
+          ]
+        },
+        "completion": "FILE: nameparser/parser.py\n<<<<<<< FIND\n            # remove trailing punctuation from missing nicknames\n            _s = _s.replace(str(self.C.empty_attribute_default), '').replace(\" ()\", \"\").replace(\" ''\", \"\").replace(' \"\"', \"\")\n=======\n            # Substitute falsy attributes with empty string before formatting\n            attrs = self.as_dict(include_empty=False)\n            for key, value in self.as_dict(include_empty=True).items():\n                if value is None:\n                    attrs[key] = ''\n            \n            # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n            _s = self.string_format.format(**attrs)  # noqa: UP03\n            \n            # remove trailing punctuation from missing nicknames\n            # The scrub is removed, as falsy values are now ''\n            _s = _s.replace(\" ()\", \"\").replace(\" ''\", \"\").replace(' \"\"', \"\")\n>>>>>>> REPLACE",
+        "completion_sha256": "0f31c09f2b390987d3cb3849ca09b4372a1d7beeb185493aa66866d0b315e22e",
+        "completion_truncated": false,
+        "latency_s": 18.17
+      }
+    ]
+  },
+  "general": {
+    "label": "nameparser_general_base",
+    "n": 12,
+    "accuracy": 0.833,
+    "adapter_activations": 0,
+    "rows": [
+      {
+        "prompt": "Return exactly: REPOSITORY_GENERAL",
+        "expected": "REPOSITORY_GENERAL",
+        "response": {
+          "answer": "REPOSITORY_GENERAL",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0272216796875
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What is 16 + 7?",
+        "expected": "23",
+        "response": {
+          "answer": "$16 + 7 = 25$",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0859375
+          }
+        },
+        "passed": false
+      },
+      {
+        "prompt": "Name the opposite of east in one word.",
+        "expected": "west",
+        "response": {
+          "answer": "West",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.031005859375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Complete 5, 10, 15 with one number.",
+        "expected": "20",
+        "response": {
+          "answer": "Please provide the sequence or pattern you would like me to complete.\n\nFor example, are you referring to:\n\n* **A arithmetic progression?** (e.g 2, 5, 11, __, __)\n* **A geometric progression?**\n* **A pattern based on a specific rule?**\n\n**Once you give me the context, I can complete 5, 10, and 15.**",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.193359375
+          }
+        },
+        "passed": false
+      },
+      {
+        "prompt": "Which is larger, 0.8 or 0.08?",
+        "expected": "0.8",
+        "response": {
+          "answer": "**0.8 is larger than 0.08.**\n\nHere's a couple of ways to think about it:\n\n**1. Comparing Place Values:**\n\n* **0.8:** The '8' is in the **tenths** place (one-tenth).\n* **0.08:** The '8' is in the **hundredths** place (one-hundredth).\n\nSince one-tenth is a larger fraction than one-hundredth, $0.8 > 0.08$.\n\n**2. Making the Number of Decimal Places Equal (Adding a Zero):**\n\nYou can add a zero to the end of $0.8$ without changing its value:\n$$0.8 = 0.80$$\n\nNow compare:\n$$0.80 \\text{ vs } 0.08$$\n\nSince $80$ is greater than $0$ in the tenths place, **$0.80$ (or $0.8$) is larger.**",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.1083984375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Return JSON with key active and boolean false.",
+        "expected": "\"active\"",
+        "response": {
+          "answer": "```json\n{\n  \"active\": false\n}\n```",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -7.343292236328125e-05
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What color results from mixing red and blue?",
+        "expected": "purple",
+        "response": {
+          "answer": "The color that results from mixing **red and blue** is **purple** (or violet).",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.1171875
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "How many hours are in a day?",
+        "expected": "24",
+        "response": {
+          "answer": "There are **24** hours in a day.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.00104522705078125
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Return exactly the lowercase word: durable",
+        "expected": "durable",
+        "response": {
+          "answer": "durable",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -3.814697265625e-05
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What is 11 multiplied by 5?",
+        "expected": "55",
+        "response": {
+          "answer": "11 multiplied by 5 is **55**.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.00665283203125
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Name the star at the center of our solar system.",
+        "expected": "sun",
+        "response": {
+          "answer": "The star at the center of our solar system is the **Sun**.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0001583099365234375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Which comes first alphabetically: lemon or mango?",
+        "expected": "lemon",
+        "response": {
+          "answer": "**Lemon** comes first alphabetically.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.01275634765625
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  "prior_tools": {
+    "label": "nameparser_prior_tools_base",
+    "n": 48,
+    "accuracy": 1.0,
+    "rows": [
+      {
+        "id": "classification_heldout_001",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_002",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_003",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_004",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_005",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_006",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_007",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_008",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_009",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_010",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_011",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_012",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_013",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_014",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_015",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_016",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_017",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_018",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_019",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_020",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_021",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_022",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_023",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_024",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_001",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 65.5 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_002",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 22.82 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_003",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 34.89 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_004",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 74.49 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_005",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 70.18 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_006",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 56.68 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_007",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.65 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_008",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.95 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_009",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 57.11 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_010",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 54.96 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_011",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 45.34 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_012",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 20.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_013",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 19.41 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_014",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 64.7 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_015",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 23.61 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_016",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 29.43 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_017",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.98 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_018",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 36.17 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_019",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 30.42 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_020",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 50.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_021",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 55.03 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_022",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 16.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_023",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_024",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 61.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-FUNDEP-REGIME-ATOMIC",
+  "source_family": "fundep_health_materials",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Use only literal evidence. Use exactly numero_edital, lei_aplicavel, modalidade and fontes. Respond only JSON."},
+    {"role":"user","content":"Extract the identifier, governing rule and electronic modality of this Fundep selection."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Seleção Pública RP5 Decreto eletrônica\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 1 match:\n[fundep-edital L11-L33 §Preâmbulo p.2] Seleção Pública de Fornecedores RP*5.2026/SEDE; Decreto 8.241/2014; exclusivamente eletrônica no Portal de Compras Fundep."},
+    {"role":"assistant","content":"{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\"}}"}
+  ]
+}

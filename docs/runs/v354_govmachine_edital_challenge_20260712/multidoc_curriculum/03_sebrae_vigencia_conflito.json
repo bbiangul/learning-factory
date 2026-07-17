@@ -1,0 +1,17 @@
+{
+  "curriculum_id": "T1-SEBRAE-03",
+  "source_family": "sebrae_pe09",
+  "tools": [
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}},
+    {"type":"function","function":{"name":"read_lines","description":"Read an exact line range for source-grounded extraction.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Quando anexos divergem, preserve cada valor com sua fonte e marque conflito; não escolha silenciosamente. Responda somente JSON válido, com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia as vigências da ata e do contrato. Se houver divergência no bundle, mostre-a."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"vigência contrato meses assinatura\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[sebrae-edital L46-L55 §15 p.14] Ata de Registro de Preços: 12 meses; contrato inicial: 24 meses, renovável até 120 meses.\n[sebrae-tr L33-L38 §12 p.17] O presente contrato terá vigência de 12 meses da assinatura e poderá ser prorrogado."},
+    {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"read_lines","arguments":"{\"doc_id\":\"sebrae-edital\",\"start_line\":46,\"end_line\":55}"}}]},
+    {"role":"tool","tool_call_id":"c2","content":"[sebrae-edital L46-L55 §15 p.14]\n  46: A Ata de Registro de Preços vigorará pelo prazo de 12 (doze) meses\n  53: O contrato inicial, proveniente da ata de registro de preços, vigorará pelo prazo de 24 (vinte e quatro) meses\n  54: podendo ser renovado até o limite máximo de 120 (cento e vinte) meses"},
+    {"role":"assistant","content":"{\"is_srp\":true,\"vigencia_ata\":\"12 meses, com prorrogação até o limite do art. 48, §3º do regulamento\",\"vigencia_contrato\":{\"status\":\"conflito_documental\",\"edital\":\"24 meses, renovável até 120 meses\",\"termo_referencia\":\"12 meses, prorrogável\"},\"conflitos\":[\"Edital §15.8 e TR §12.1 atribuem vigências iniciais diferentes ao contrato\"],\"acao_recomendada\":\"pedir esclarecimento; não consolidar uma vigência única\",\"fontes\":{\"ata_e_edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"}
+  ]
+}

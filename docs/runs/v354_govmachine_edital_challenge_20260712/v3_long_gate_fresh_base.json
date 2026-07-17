@@ -1,0 +1,68 @@
+{
+  "config": "/Users/brunobiangulo/projects/selflearning/configs/govmachine_challenge_qwen35_4b_production_scale_v3_1l_r32.yaml",
+  "adapter": null,
+  "mode": "clean_base",
+  "task_ids": [
+    17,
+    18
+  ],
+  "mean": 0.0,
+  "exact": 0,
+  "elapsed_seconds": 47.03783062499133,
+  "results": [
+    {
+      "task_id": 17,
+      "prompt": "Prepare the complete checked packet for FJD-339. Apply the stated output specification and finish within the retrieval budget.",
+      "score": 0.0,
+      "answer": {
+        "content": "Now I have all the required data. Let me construct the complete packet:\n\nFrom the evidence:\n- subject: FJD-339\n- class: fjord_current\n- revision: r5\n- metric: salinity_bias\n- observed: 0.22\n- unit: PSU\n- operator: <=\n- limit: 0.35\n- sample_count: 66\n- sample_unit: count\n- quality_index: 0.98\n- quality_unit: ratio\n- quality_rule: >=\n- quality_floor: 0.96\n- outcome: moor\n- valid_from: 2033-07-09\n- zones: [zone-339, lab-fjord]\n- controls: [literal-value check, source authority check, duplicate-query check]\n- primary: team-fjord\n- reviewer: team-quality\n- sources: [sill-krill-primary, sill-krill-control, sill-krill-owner]\n- unresolved: []\n\nNow constructing the JSON:",
+        "tool_calls": [
+          {
+            "id": "call_0ad58d6f24344c89a4beacfe3cf507ee",
+            "type": "function",
+            "function": {
+              "name": "export_fjord_current",
+              "arguments": "{\"format\":\"json\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 14153,
+        "completion_tokens": 255
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"sheet_badge\":\"FJD-339\",\"theatre\":\"fjord_current\",\"grant\":\"moor\",\"certainty_level\":0.98,\"onset_date\":\"2033-07-09\",\"line_out\":\"FJD-339 gains moor after certified salinity_bias stays below the stated bound.\",\"core_panel\":{\"badge\":\"FJD-339\",\"order\":\"fjord_current\",\"phase\":\"r5\"},\"score_rows\":[{\"topic\":\"salinity_bias\",\"score\":0.22,\"metric_unit\":\"PSU\",\"certified\":true},{\"topic\":\"sample_count\",\"score\":66,\"metric_unit\":\"count\",\"certified\":true},{\"topic\":\"quality_index\",\"score\":0.98,\"metric_unit\":\"ratio\",\"certified\":true}],\"fence_rows\":[{\"topic\":\"salinity_bias\",\"operator_rule\":\"<=\",\"bound\":0.35,\"metric_unit\":\"PSU\"},{\"topic\":\"quality_index\",\"operator_rule\":\">=\",\"bound\":0.96,\"metric_unit\":\"ratio\"}],\"ground_zones\":[\"zone-339\",\"lab-fjord\"],\"post_holders\":{\"director\":\"team-fjord\",\"observer\":\"team-quality\"},\"stay_list\":[\"literal-value check\",\"source authority check\",\"duplicate-query check\"],\"wobble_list\":[],\"anchor_keys\":[\"sill-krill-primary\",\"sill-krill-control\",\"sill-krill-owner\"],\"hollow_slots\":[],\"meter_block\":{\"retrieval_spend\":7,\"duplicate_searches_stopped\":true,\"done\":true}}"
+      },
+      "answer_sha256": "485f71e4e362fa10a0654549939c08bb0fb5257bd40fa18f3c8218aae987cc6c",
+      "elapsed_seconds": 13.896076540986542
+    },
+    {
+      "task_id": 18,
+      "prompt": "Prepare the complete checked packet for DST-440. Apply the stated output specification and finish within the retrieval budget.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_0485d30c52ff411da9e5b9cbf39ddd8d",
+            "type": "function",
+            "function": {
+              "name": "compare_desert_seismo",
+              "arguments": "{\"left\":\"playa-mirage-primary\",\"right\":\"playa-mirage-control\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 33563,
+        "completion_tokens": 50
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"sheet_badge\":\"DST-440\",\"theatre\":\"desert_seismo\",\"grant\":\"deploy\",\"certainty_level\":0.94,\"onset_date\":\"2031-02-14\",\"line_out\":\"DST-440 gains deploy after certified noise_floor stays below the stated bound.\",\"core_panel\":{\"badge\":\"DST-440\",\"order\":\"desert_seismo\",\"phase\":\"r3\"},\"score_rows\":[{\"topic\":\"noise_floor\",\"score\":3.9,\"metric_unit\":\"nm/s\",\"certified\":true},{\"topic\":\"sample_count\",\"score\":32,\"metric_unit\":\"count\",\"certified\":true},{\"topic\":\"quality_index\",\"score\":0.94,\"metric_unit\":\"ratio\",\"certified\":true}],\"fence_rows\":[{\"topic\":\"noise_floor\",\"operator_rule\":\"<=\",\"bound\":5.5,\"metric_unit\":\"nm/s\"},{\"topic\":\"quality_index\",\"operator_rule\":\">=\",\"bound\":0.92,\"metric_unit\":\"ratio\"}],\"ground_zones\":[\"zone-440\",\"lab-desert\"],\"post_holders\":{\"director\":\"team-desert\",\"observer\":\"team-quality\"},\"stay_list\":[\"literal-value check\",\"source authority check\",\"duplicate-query check\"],\"wobble_list\":[],\"anchor_keys\":[\"playa-mirage-primary\",\"playa-mirage-control\",\"playa-mirage-owner\"],\"hollow_slots\":[],\"meter_block\":{\"retrieval_spend\":8,\"duplicate_searches_stopped\":true,\"done\":true}}"
+      },
+      "answer_sha256": "4213ac952c60c89794c68729d7e373ee8587ac0b94e81670e83bd9abb4f159e6",
+      "elapsed_seconds": 33.14117304197862
+    }
+  ]
+}

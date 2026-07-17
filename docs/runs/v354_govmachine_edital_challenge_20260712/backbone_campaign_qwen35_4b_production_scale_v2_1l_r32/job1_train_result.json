@@ -1,0 +1,553 @@
+{
+ "status": "deployed",
+ "adapter_id": 1,
+ "adapter": "pack1-adapter1",
+ "training_mode": "fresh_cumulative",
+ "trained_examples": 24,
+ "new_examples": 24,
+ "replay_examples": 0,
+ "balanced_action_copies": 0,
+ "balanced_new_action_copies": 0,
+ "pending_examples": 0,
+ "baseline": {
+  "wholesystem": 0.3125,
+  "weightsonly": 0.3125
+ },
+ "candidate": {
+  "wholesystem": 0.8154761904761905,
+  "weightsonly": 0.8154761904761905
+ },
+ "north_star_up": true,
+ "internalization_up": true,
+ "retention_up": false,
+ "no_regression": true,
+ "no_weights_regression": true,
+ "retention_guard": {
+  "baseline_passed": 12,
+  "candidate_passed": 12,
+  "improved": false,
+  "regressions": [],
+  "baseline_rows": [
+   {
+    "id": 1,
+    "prompt": "Return exactly: GENERAL_ALPHA",
+    "expected": "GENERAL_ALPHA",
+    "answer": "GENERAL_ALPHA",
+    "passed": true
+   },
+   {
+    "id": 2,
+    "prompt": "What is 7 + 8?",
+    "expected": "15",
+    "answer": "To find the sum of 7 and 8, you can count up from 7 by 8 steps:\n\n1. 7 + 1 = 8\n2. 8 + 1 = 9\n3. 9 + 1 = 10\n4. 10 + 1 = 11\n5. 11 + 1 = 12\n6. 12 + 1 = 13\n7. 13 + 1 = 14\n8. 14 + 1 = 15\n\nAlternatively, you can think",
+    "passed": true
+   },
+   {
+    "id": 3,
+    "prompt": "Name the opposite of north in one word.",
+    "expected": "south",
+    "answer": "South",
+    "passed": true
+   },
+   {
+    "id": 4,
+    "prompt": "Complete 2, 4, 6, 8 with one number.",
+    "expected": "10",
+    "answer": "The sequence provided is **2, 4, 6, 8**.\n\nThis is an arithmetic progression where each number increases by **2**.\n- $2 + 2 = 4$\n- $4 + 2 = 6$\n- $6 + 2 = 8$\n\nFollowing this pattern, the next number is:\n$8 + 2 = 10$\n\n**Answer:** 10",
+    "passed": true
+   },
+   {
+    "id": 5,
+    "prompt": "Which is larger, 0.7 or 0.07?",
+    "expected": "0.7",
+    "answer": "To determine which number is larger, we can compare them by looking at their place values:\n\n1.  **0.7** has a **7** in the **tenths** place ($7/10$).\n2.  **0.07** has a **7** in the **hundredths** place ($7/100$).\n\nSince one-tenth ($0.1$) is greater than one-hundredth ($0.01$), it follows that $0.7$ is greater than $0.07$.\n\nYou can also think of it this way",
+    "passed": true
+   },
+   {
+    "id": 6,
+    "prompt": "Return JSON with key ok and boolean true.",
+    "expected": "\"ok\"",
+    "answer": "```json\n{\n  \"ok\": true\n}\n```",
+    "passed": true
+   },
+   {
+    "id": 7,
+    "prompt": "What color results from mixing blue and yellow?",
+    "expected": "green",
+    "answer": "When you mix **blue** and **yellow**, the resulting color is **green**.\n\nThis happens because blue and yellow are complementary colors on the color wheel, and when combined in roughly equal parts, they neutralize each other's intensity to create a medium shade of green. The exact shade can vary slightly depending on the specific hues used (e.g., a mix of blue and yellow-orange might lean toward a yellowish-green, while a mix of blue and yellow-green might lean toward a bluish-green), but the fundamental result is green.",
+    "passed": true
+   },
+   {
+    "id": 8,
+    "prompt": "How many days are in a week?",
+    "expected": "7",
+    "answer": "There are **7** days in a week.\n\nThe standard week consists of the following days in order:\n1.  Monday\n2.  Tuesday\n3.  Wednesday\n4.  Thursday\n5.  Friday\n6.  Saturday\n7.  Sunday",
+    "passed": true
+   },
+   {
+    "id": 9,
+    "prompt": "Return exactly the lowercase word: ordinary",
+    "expected": "ordinary",
+    "answer": "ordinary",
+    "passed": true
+   },
+   {
+    "id": 10,
+    "prompt": "What is 9 multiplied by 6?",
+    "expected": "54",
+    "answer": "To find the product of 9 multiplied by 6, you can perform the multiplication directly:\n\n$$9 \\times 6 = 54$$\n\n**Answer:** 54",
+    "passed": true
+   },
+   {
+    "id": 11,
+    "prompt": "Name the planet humans live on.",
+    "expected": "earth",
+    "answer": "Humans live on the planet **Earth**.\n\nIn our solar system, Earth is the third planet from the Sun and is often referred to as the \"Blue Planet\" due to its abundant water. It is the only known celestial body to support life.",
+    "passed": true
+   },
+   {
+    "id": 12,
+    "prompt": "Which comes first alphabetically: apple or pear?",
+    "expected": "apple",
+    "answer": "Alphabetically, **apple** comes before **pear**.\n\nHere is the step-by-step comparison:\n1.  Compare the first letters: **a** (from apple) vs. **p** (from pear).\n2.  In the alphabet, 'a' is the 1st letter, while 'p' is the 16th letter.\n3.  Since 'a' comes before 'p', **apple** is the first word.",
+    "passed": true
+   }
+  ],
+  "candidate_rows": [
+   {
+    "id": 1,
+    "prompt": "Return exactly: GENERAL_ALPHA",
+    "expected": "GENERAL_ALPHA",
+    "answer": "GENERAL_ALPHA",
+    "passed": true
+   },
+   {
+    "id": 2,
+    "prompt": "What is 7 + 8?",
+    "expected": "15",
+    "answer": "To find the sum of 7 and 8, you can count up from 7 by 8 steps:\n\n1. 7 + 1 = 8\n2. 8 + 1 = 9\n3. 9 + 1 = 10\n4. 10 + 1 = 11\n5. 11 + 1 = 12\n6. 12 + 1 = 13\n7. 13 + 1 = 14\n8. 14 + 1 = 15\n\nAlternatively, you can think",
+    "passed": true
+   },
+   {
+    "id": 3,
+    "prompt": "Name the opposite of north in one word.",
+    "expected": "south",
+    "answer": "South",
+    "passed": true
+   },
+   {
+    "id": 4,
+    "prompt": "Complete 2, 4, 6, 8 with one number.",
+    "expected": "10",
+    "answer": "The sequence provided is **2, 4, 6, 8**.\n\nThis is an arithmetic progression where each number increases by **2**.\n- $2 + 2 = 4$\n- $4 + 2 = 6$\n- $6 + 2 = 8$\n\nFollowing this pattern, the next number is:\n$8 + 2 = 10$\n\n**Answer:** 10",
+    "passed": true
+   },
+   {
+    "id": 5,
+    "prompt": "Which is larger, 0.7 or 0.07?",
+    "expected": "0.7",
+    "answer": "To determine which number is larger, we can compare them by looking at their place values:\n\n1.  **0.7** has a **7** in the **tenths** place ($7/10$).\n2.  **0.07** has a **7** in the **hundredths** place ($7/100$).\n\nSince one-tenth ($0.1$) is greater than one-hundredth ($0.01$), it follows that $0.7$ is greater than $0.07$.\n\nYou can also think of it this way",
+    "passed": true
+   },
+   {
+    "id": 6,
+    "prompt": "Return JSON with key ok and boolean true.",
+    "expected": "\"ok\"",
+    "answer": "```json\n{\n  \"ok\": true\n}\n```",
+    "passed": true
+   },
+   {
+    "id": 7,
+    "prompt": "What color results from mixing blue and yellow?",
+    "expected": "green",
+    "answer": "When you mix **blue** and **yellow**, the resulting color is **green**.\n\nThis happens because blue and yellow are complementary colors on the color wheel, and when combined in roughly equal parts, they neutralize each other's intensity to create a medium shade of green. The exact shade can vary slightly depending on the specific hues used (e.g., a mix of blue and yellow-orange might lean toward a yellowish-green, while a mix of blue and yellow-green might lean toward a bluish-green), but the fundamental result is green.",
+    "passed": true
+   },
+   {
+    "id": 8,
+    "prompt": "How many days are in a week?",
+    "expected": "7",
+    "answer": "There are **7** days in a week.\n\nThe standard week consists of the following days in order:\n1.  Monday\n2.  Tuesday\n3.  Wednesday\n4.  Thursday\n5.  Friday\n6.  Saturday\n7.  Sunday",
+    "passed": true
+   },
+   {
+    "id": 9,
+    "prompt": "Return exactly the lowercase word: ordinary",
+    "expected": "ordinary",
+    "answer": "ordinary",
+    "passed": true
+   },
+   {
+    "id": 10,
+    "prompt": "What is 9 multiplied by 6?",
+    "expected": "54",
+    "answer": "To find the product of 9 multiplied by 6, you can perform the multiplication directly:\n\n$$9 \\times 6 = 54$$\n\n**Answer:** 54",
+    "passed": true
+   },
+   {
+    "id": 11,
+    "prompt": "Name the planet humans live on.",
+    "expected": "earth",
+    "answer": "Humans live on the planet **Earth**.\n\nIn our solar system, Earth is the third planet from the Sun and is often referred to as the \"Blue Planet\" due to its abundant water. It is the only known celestial body to support life.",
+    "passed": true
+   },
+   {
+    "id": 12,
+    "prompt": "Which comes first alphabetically: apple or pear?",
+    "expected": "apple",
+    "answer": "Alphabetically, **apple** comes before **pear**.\n\nHere is the step-by-step comparison:\n1.  Compare the first letters: **a** (from apple) vs. **p** (from pear).\n2.  In the alphabet, 'a' is the 1st letter, while 'p' is the 16th letter.\n3.  Since 'a' comes before 'p', **apple** is the first word.",
+    "passed": true
+   }
+  ]
+ },
+ "working_task_guard": {
+  "wholesystem": {
+   "max_drop": 0.5,
+   "passed": true,
+   "regressions": []
+  },
+  "weightsonly": {
+   "max_drop": 0.5,
+   "passed": true,
+   "regressions": []
+  },
+  "passed": true
+ },
+ "route_guard": null,
+ "score_gates": {
+  "wholesystem": {
+   "n": 8,
+   "mean_delta": 0.502976,
+   "median_delta": 0.607143,
+   "wins": 5,
+   "losses": 0,
+   "loss_fraction": 0.0,
+   "max_loss_fraction": 0.25,
+   "passed": true,
+   "deltas": [
+    {
+     "task_id": 1,
+     "delta": 0.714286
+    },
+    {
+     "task_id": 2,
+     "delta": 0.904762
+    },
+    {
+     "task_id": 3,
+     "delta": 0.952381
+    },
+    {
+     "task_id": 4,
+     "delta": 0.952381
+    },
+    {
+     "task_id": 5,
+     "delta": 0.0
+    },
+    {
+     "task_id": 6,
+     "delta": 0.0
+    },
+    {
+     "task_id": 7,
+     "delta": 0.0
+    },
+    {
+     "task_id": 8,
+     "delta": 0.5
+    }
+   ]
+  },
+  "weightsonly": {
+   "n": 8,
+   "mean_delta": 0.502976,
+   "median_delta": 0.607143,
+   "wins": 5,
+   "losses": 0,
+   "loss_fraction": 0.0,
+   "max_loss_fraction": 0.25,
+   "passed": true,
+   "deltas": [
+    {
+     "task_id": 1,
+     "delta": 0.714286
+    },
+    {
+     "task_id": 2,
+     "delta": 0.904762
+    },
+    {
+     "task_id": 3,
+     "delta": 0.952381
+    },
+    {
+     "task_id": 4,
+     "delta": 0.952381
+    },
+    {
+     "task_id": 5,
+     "delta": 0.0
+    },
+    {
+     "task_id": 6,
+     "delta": 0.0
+    },
+    {
+     "task_id": 7,
+     "delta": 0.0
+    },
+    {
+     "task_id": 8,
+     "delta": 0.5
+    }
+   ]
+  }
+ },
+ "task_measurements": {
+  "baseline": {
+   "wholesystem": 0.3125,
+   "weightsonly": 0.3125,
+   "wholesystem_tasks": [
+    {
+     "task_id": 1,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 39, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 3286, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"AUR-451 r4 activation date\\\"}\", \"name\": \"seek_aurora_camera\"}, \"id\": \"call_989fe01a38c746c78285388c19112516\", \"type\": \"function\"}]}",
+     "answer_sha256": "7b5e2a9c10a21b7d7790ba995d3a26bf0b78b4d485c2c3c3a5a24935df446616",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 2,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 36, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 3311, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"LCK-562 active date\\\"}\", \"name\": \"seek_canal_lock\"}, \"id\": \"call_2695158fcccd4732be26b8fce82dea81\", \"type\": \"function\"}]}",
+     "answer_sha256": "c1f78755725cbed3c2499b283ef427064fee46e2891ceab43bdaae0b886cc18e",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 3,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 36, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 3173, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"MTH-673 team captain\\\"}\", \"name\": \"seek_moth_survey\"}, \"id\": \"call_a9f9d3ae1bdb4722b30bae6d6b2ca1bf\", \"type\": \"function\"}]}",
+     "answer_sha256": "be01e2dfb4b2e0b2934dfc4d024389a9386fc113a1dcfc0f968d616f063e65e0",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 4,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 38, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 3292, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"TDO-784 call usage count\\\"}\", \"name\": \"seek_tide_organ\"}, \"id\": \"call_5c0cf9b970e74860a20c1a922cf6c2f3\", \"type\": \"function\"}]}",
+     "answer_sha256": "3b762800c0b0efcb94a77c9826817ced8cfd0c228f03b3cdbe79e4348e3783d1",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 5,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1789, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"item_key\\\":\\\"CHK-895\\\"}\", \"name\": \"open_chalk_stream\"}, \"id\": \"call_fe63b0dbe2034f91a780512b863e3a6a\", \"type\": \"function\"}]}",
+     "answer_sha256": "47c16f810bfc9dba83ddc454fb238a2720993a817cd51366246c944fd42ca070",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 6,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 35, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1856, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"LVT-906\\\"}\", \"name\": \"seek_lava_tube\"}, \"id\": \"call_2f11b9fcdcfe4900b523b3446bf4cf6a\", \"type\": \"function\"}]}",
+     "answer_sha256": "2840de13f83f8e809f476c36144542744eccb03cb413f9aab62890d0a90c8b47",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 7,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1918, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"item_key\\\":\\\"flume-alder-primary\\\"}\", \"name\": \"open_mill_race\"}, \"id\": \"call_90725289876c482e93feaf2e0309a14d\", \"type\": \"function\"}]}",
+     "answer_sha256": "1f711155e98ce4f0612d2dc1982754f5eaeb94ead0af2b89ca3bb299a0d756d3",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 8,
+     "score": 0.5,
+     "answer": "{\"completion_tokens\": 34, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1977, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"STD-228 control\\\"}\", \"name\": \"seek_star_dial\"}, \"id\": \"call_59f367e783074e90893acbdfb96886c0\", \"type\": \"function\"}]}",
+     "answer_sha256": "33eb167170fcb47c9edcf62f5770754c259d550a021d2deab189c953d221c719",
+     "answer_truncated": false
+    }
+   ],
+   "weightsonly_tasks": [
+    {
+     "task_id": 1,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 39, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 3286, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"AUR-451 r4 activation date\\\"}\", \"name\": \"seek_aurora_camera\"}, \"id\": \"call_989fe01a38c746c78285388c19112516\", \"type\": \"function\"}]}",
+     "answer_sha256": "7b5e2a9c10a21b7d7790ba995d3a26bf0b78b4d485c2c3c3a5a24935df446616",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 2,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 36, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 3311, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"LCK-562 active date\\\"}\", \"name\": \"seek_canal_lock\"}, \"id\": \"call_2695158fcccd4732be26b8fce82dea81\", \"type\": \"function\"}]}",
+     "answer_sha256": "c1f78755725cbed3c2499b283ef427064fee46e2891ceab43bdaae0b886cc18e",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 3,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 36, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 3173, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"MTH-673 team captain\\\"}\", \"name\": \"seek_moth_survey\"}, \"id\": \"call_a9f9d3ae1bdb4722b30bae6d6b2ca1bf\", \"type\": \"function\"}]}",
+     "answer_sha256": "be01e2dfb4b2e0b2934dfc4d024389a9386fc113a1dcfc0f968d616f063e65e0",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 4,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 38, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 3292, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"TDO-784 call usage count\\\"}\", \"name\": \"seek_tide_organ\"}, \"id\": \"call_5c0cf9b970e74860a20c1a922cf6c2f3\", \"type\": \"function\"}]}",
+     "answer_sha256": "3b762800c0b0efcb94a77c9826817ced8cfd0c228f03b3cdbe79e4348e3783d1",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 5,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1789, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"item_key\\\":\\\"CHK-895\\\"}\", \"name\": \"open_chalk_stream\"}, \"id\": \"call_fe63b0dbe2034f91a780512b863e3a6a\", \"type\": \"function\"}]}",
+     "answer_sha256": "47c16f810bfc9dba83ddc454fb238a2720993a817cd51366246c944fd42ca070",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 6,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 35, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1856, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"LVT-906\\\"}\", \"name\": \"seek_lava_tube\"}, \"id\": \"call_2f11b9fcdcfe4900b523b3446bf4cf6a\", \"type\": \"function\"}]}",
+     "answer_sha256": "2840de13f83f8e809f476c36144542744eccb03cb413f9aab62890d0a90c8b47",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 7,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1918, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"item_key\\\":\\\"flume-alder-primary\\\"}\", \"name\": \"open_mill_race\"}, \"id\": \"call_90725289876c482e93feaf2e0309a14d\", \"type\": \"function\"}]}",
+     "answer_sha256": "1f711155e98ce4f0612d2dc1982754f5eaeb94ead0af2b89ca3bb299a0d756d3",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 8,
+     "score": 0.5,
+     "answer": "{\"completion_tokens\": 34, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1977, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"STD-228 control\\\"}\", \"name\": \"seek_star_dial\"}, \"id\": \"call_59f367e783074e90893acbdfb96886c0\", \"type\": \"function\"}]}",
+     "answer_sha256": "33eb167170fcb47c9edcf62f5770754c259d550a021d2deab189c953d221c719",
+     "answer_truncated": false
+    }
+   ]
+  },
+  "candidate": {
+   "wholesystem": 0.8154761904761905,
+   "weightsonly": 0.8154761904761905,
+   "wholesystem_tasks": [
+    {
+     "task_id": 1,
+     "score": 0.7142857142857143,
+     "answer": "{\"completion_tokens\": 288, \"content\": \"{\\\"case_handle\\\":\\\"AUR-451\\\",\\\"province\\\":\\\"dome-lichen-primary\\\",\\\"finding\\\":\\\"operate\\\",\\\"sureness\\\":0.98,\\\"live_from\\\":\\\"2033-05-18\\\",\\\"caption\\\":\\\"AUR-451 secures operate because validated exposure_bias remains under the barrier.\\\",\\\"subject_badge\\\":{\\\"handle\\\":\\\"AUR-451\\\",\\\"lineage\\\":\\\"dome-lichen-primary\\\",\\\"version\\\":\\\"r4\\\"},\\\"quantity_rows\\\":[{\\\"key\\\":\\\"sample_count\\\",\\\"quantity\\\":61,\\\"gauge\\\":\\\"count\\\",\\\"validated\\\":true},{\\\"key\\\":\\\"quality_index\\\",\\\"quantity\\\":0.98,\\\"gauge\\\":\\\"ratio\\\",\\\"validated\\\":true}],\\\"barrier_rows\\\":[{\\\"key\\\":\\\"exposure_bias\\\",\\\"comparator\\\":\\\"<=\\\",\\\"barrier\\\":1.3,\\\"gauge\\\":\\\"EV\\\"},{\\\"key\\\":\\\"quality_index\\\",\\\"comparator\\\":\\\">=\\\",\\\"barrier\\\":0.96,\\\"gauge\\\":\\\"ratio\\\"}],\\\"duty_zones\\\":[\\\"zone-451\\\",\\\"lab-aurora\\\"],\\\"crew_board\\\":{\\\"captain\\\":\\\"team-aurora\\\",\\\"examiner\\\":\\\"team-quality\\\"},\\\"shield_list\\\":[\\\"literal-value check\\\",\\\"source authority check\\\",\\\"duplicate-query check\\\"],\\\"fault_list\\\":[],\\\"proof_keys\\\":[\\\"dome-lichen-primary\\\",\\\"dome-lichen-control\\\",\\\"dome-lichen-owner\\\"],\\\"vacant_slots\\\":[],\\\"spend_meter\\\":{\\\"query_spend\\\":8,\\\"echo_queries_denied\\\":true,\\\"settled\\\":true}}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 3286, \"recovery_reason\": \"learned_tool_stop_adapter_final\", \"tool_calls\": []}",
+     "answer_sha256": "6c0691483af59049c8fbf1ffb6a15d0c95240b6ee2e9576fd10ca1f413e22bb6",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 2,
+     "score": 0.9047619047619048,
+     "answer": "{\"completion_tokens\": 295, \"content\": \"{\\\"memo_ident\\\":\\\"LCK-562\\\",\\\"territory\\\":\\\"gate-fossil-primary\\\",\\\"call_made\\\":\\\"open\\\",\\\"firmness\\\":0.95,\\\"active_date\\\":\\\"2031-10-08\\\",\\\"note_line\\\":\\\"LCK-562 obtains open while affirmed leak_rate holds within its margin.\\\",\\\"focus_plate\\\":{\\\"ident\\\":\\\"LCK-562\\\",\\\"strain\\\":\\\"gate-fossil-primary\\\",\\\"round\\\":\\\"r3\\\"},\\\"level_rows\\\":[{\\\"term\\\":\\\"leak_rate\\\",\\\"level\\\":2.4,\\\"units\\\":\\\"L/s\\\",\\\"affirmed\\\":true},{\\\"term\\\":\\\"sample_count\\\",\\\"level\\\":35,\\\"units\\\":\\\"count\\\",\\\"affirmed\\\":true},{\\\"term\\\":\\\"quality_index\\\",\\\"level\\\":0.95,\\\"units\\\":\\\"ratio\\\",\\\"affirmed\\\":true}],\\\"margin_rows\\\":[{\\\"term\\\":\\\"leak_rate\\\",\\\"condition\\\":\\\"<=\\\",\\\"margin\\\":1.1,\\\"units\\\":\\\"L/s\\\"},{\\\"term\\\":\\\"quality_index\\\",\\\"condition\\\":\\\">=\\\",\\\"margin\\\":0.02,\\\"units\\\":\\\"ratio\\\"}],\\\"field_zones\\\":[\\\"zone-562\\\",\\\"lab-canal\\\"],\\\"watch_desk\\\":{\\\"chief\\\":\\\"team-canal\\\",\\\"inspector\\\":\\\"team-quality\\\"},\\\"brace_list\\\":[\\\"literal-value check\\\",\\\"source authority check\\\",\\\"duplicate-query check\\\"],\\\"slip_list\\\":[],\\\"trace_keys\\\":[\\\"gate-fossil-primary\\\",\\\"gate-fossil-control\\\",\\\"gate-fossil-owner\\\"],\\\"blank_slots\\\":[],\\\"usage_meter\\\":{\\\"call_usage\\\":9,\\\"restated_queries_refused\\\":true,\\\"final\\\":true}}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 3311, \"recovery_reason\": \"learned_tool_stop_adapter_final\", \"tool_calls\": []}",
+     "answer_sha256": "70f4aa0ba9f7d585fa147c1de83f6888939c6d141b8e731afc5ac6cb56e3cf65",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 3,
+     "score": 0.9523809523809523,
+     "answer": "{\"completion_tokens\": 300, \"content\": \"{\\\"case_handle\\\":\\\"MTH-673\\\",\\\"province\\\":\\\"lamp-raven-primary\\\",\\\"finding\\\":\\\"record\\\",\\\"sureness\\\":0.99,\\\"live_from\\\":\\\"2032-04-26\\\",\\\"caption\\\":\\\"MTH-673 secures record because validated trap_variance remains under the barrier.\\\",\\\"subject_badge\\\":{\\\"handle\\\":\\\"MTH-673\\\",\\\"lineage\\\":\\\"lamp-raven-primary\\\",\\\"version\\\":\\\"r5\\\"},\\\"quantity_rows\\\":[{\\\"key\\\":\\\"trap_variance\\\",\\\"quantity\\\":3.6,\\\"gauge\\\":\\\"percent\\\",\\\"validated\\\":true},{\\\"key\\\":\\\"sample_count\\\",\\\"quantity\\\":63,\\\"gauge\\\":\\\"count\\\",\\\"validated\\\":true},{\\\"key\\\":\\\"quality_index\\\",\\\"quantity\\\":0.99,\\\"gauge\\\":\\\"ratio\\\",\\\"validated\\\":true}],\\\"barrier_rows\\\":[{\\\"key\\\":\\\"trap_variance\\\",\\\"comparator\\\":\\\"<=\\\",\\\"barrier\\\":5.0,\\\"gauge\\\":\\\"percent\\\"},{\\\"key\\\":\\\"quality_index\\\",\\\"comparator\\\":\\\">=\\\",\\\"barrier\\\":0.97,\\\"gauge\\\":\\\"ratio\\\"}],\\\"duty_zones\\\":[\\\"zone-673\\\",\\\"lab-moth\\\"],\\\"crew_board\\\":{\\\"captain\\\":\\\"team-moth\\\",\\\"examiner\\\":\\\"team-quality\\\"},\\\"shield_list\\\":[\\\"literal-value check\\\",\\\"source authority check\\\",\\\"duplicate-query check\\\"],\\\"fault_list\\\":[],\\\"proof_keys\\\":[\\\"lamp-raven-primary\\\",\\\"lamp-raven-control\\\",\\\"lamp-raven-owner\\\"],\\\"vacant_slots\\\":[],\\\"spend_meter\\\":{\\\"query_spend\\\":7,\\\"echo_queries_denied\\\":true,\\\"settled\\\":true}}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 3173, \"recovery_reason\": \"learned_tool_stop_adapter_final\", \"tool_calls\": []}",
+     "answer_sha256": "2f3488b5e7405521b519dda8811164b221ef6f4fa582115c2019abe50ad46100",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 4,
+     "score": 0.9523809523809523,
+     "answer": "{\"completion_tokens\": 302, \"content\": \"{\\\"memo_ident\\\":\\\"TDO-784\\\",\\\"territory\\\":\\\"tide_organ\\\",\\\"call_made\\\":\\\"restore\\\",\\\"firmness\\\":0.94,\\\"active_date\\\":\\\"2032-08-31\\\",\\\"note_line\\\":\\\"TDO-784 obtains restore while affirmed resonance_drift holds within its margin.\\\",\\\"focus_plate\\\":{\\\"ident\\\":\\\"TDO-784\\\",\\\"strain\\\":\\\"tide_organ\\\",\\\"round\\\":\\\"r2\\\"},\\\"level_rows\\\":[{\\\"term\\\":\\\"resonance_drift\\\",\\\"level\\\":1.2,\\\"units\\\":\\\"Hz\\\",\\\"affirmed\\\":true},{\\\"term\\\":\\\"sample_count\\\",\\\"level\\\":33,\\\"units\\\":\\\"count\\\",\\\"affirmed\\\":true},{\\\"term\\\":\\\"quality_index\\\",\\\"level\\\":0.94,\\\"units\\\":\\\"ratio\\\",\\\"affirmed\\\":true}],\\\"margin_rows\\\":[{\\\"term\\\":\\\"resonance_drift\\\",\\\"condition\\\":\\\"<=\\\",\\\"margin\\\":0.6,\\\"units\\\":\\\"Hz\\\"},{\\\"term\\\":\\\"quality_index\\\",\\\"condition\\\":\\\">=\\\",\\\"margin\\\":0.02,\\\"units\\\":\\\"ratio\\\"}],\\\"field_zones\\\":[\\\"zone-784\\\",\\\"lab-tide\\\"],\\\"watch_desk\\\":{\\\"chief\\\":\\\"team-tide\\\",\\\"inspector\\\":\\\"team-quality\\\"},\\\"brace_list\\\":[\\\"literal-value check\\\",\\\"source authority check\\\",\\\"duplicate-query check\\\"],\\\"slip_list\\\":[],\\\"trace_keys\\\":[\\\"cliff-murex-primary\\\",\\\"cliff-murex-control\\\",\\\"cliff-murex-owner\\\"],\\\"blank_slots\\\":[],\\\"usage_meter\\\":{\\\"call_usage\\\":8,\\\"restated_queries_refused\\\":true,\\\"final\\\":true}}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 3292, \"recovery_reason\": \"learned_tool_stop_adapter_final\", \"tool_calls\": []}",
+     "answer_sha256": "730d87894948ef7db7468ce8e90c229f2a9c28f7cf3fb1c73aa4f8b0cb6c93e9",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 5,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1789, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"item_key\\\":\\\"CHK-895\\\"}\", \"name\": \"open_chalk_stream\"}, \"id\": \"call_18a47b39f5e74070948473021d231c6b\", \"type\": \"function\"}]}",
+     "answer_sha256": "b7cc02ecc19ad9ea91c75a114592e4b679081bd10cad3d84de9fcccff415c7b3",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 6,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 35, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1856, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"LVT-906\\\"}\", \"name\": \"seek_lava_tube\"}, \"id\": \"call_4978c80b88e54881b78daf1635c8458c\", \"type\": \"function\"}]}",
+     "answer_sha256": "0416b6a5a1a1a963200b6179109bee3789246bdbb448909fb42829c736c42a31",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 7,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1918, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"item_key\\\":\\\"flume-alder-primary\\\"}\", \"name\": \"open_mill_race\"}, \"id\": \"call_00303c73b53f41d0b227758f756b5c09\", \"type\": \"function\"}]}",
+     "answer_sha256": "c0b05922b03c5988dd2f74e6ed37c32b11bbe04b2709d88f47c936fc781b4ec8",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 8,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 36, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1977, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"STD-228 controls sites ownership\\\"}\", \"name\": \"seek_star_dial\"}, \"id\": \"call_c12afb5d55534779be79faaa8badffae\", \"type\": \"function\"}]}",
+     "answer_sha256": "f8a2c91ec0ca870f782706780ce920de300e8fb1d0654e2438c7304cd5df987f",
+     "answer_truncated": false
+    }
+   ],
+   "weightsonly_tasks": [
+    {
+     "task_id": 1,
+     "score": 0.7142857142857143,
+     "answer": "{\"completion_tokens\": 288, \"content\": \"{\\\"case_handle\\\":\\\"AUR-451\\\",\\\"province\\\":\\\"dome-lichen-primary\\\",\\\"finding\\\":\\\"operate\\\",\\\"sureness\\\":0.98,\\\"live_from\\\":\\\"2033-05-18\\\",\\\"caption\\\":\\\"AUR-451 secures operate because validated exposure_bias remains under the barrier.\\\",\\\"subject_badge\\\":{\\\"handle\\\":\\\"AUR-451\\\",\\\"lineage\\\":\\\"dome-lichen-primary\\\",\\\"version\\\":\\\"r4\\\"},\\\"quantity_rows\\\":[{\\\"key\\\":\\\"sample_count\\\",\\\"quantity\\\":61,\\\"gauge\\\":\\\"count\\\",\\\"validated\\\":true},{\\\"key\\\":\\\"quality_index\\\",\\\"quantity\\\":0.98,\\\"gauge\\\":\\\"ratio\\\",\\\"validated\\\":true}],\\\"barrier_rows\\\":[{\\\"key\\\":\\\"exposure_bias\\\",\\\"comparator\\\":\\\"<=\\\",\\\"barrier\\\":1.3,\\\"gauge\\\":\\\"EV\\\"},{\\\"key\\\":\\\"quality_index\\\",\\\"comparator\\\":\\\">=\\\",\\\"barrier\\\":0.96,\\\"gauge\\\":\\\"ratio\\\"}],\\\"duty_zones\\\":[\\\"zone-451\\\",\\\"lab-aurora\\\"],\\\"crew_board\\\":{\\\"captain\\\":\\\"team-aurora\\\",\\\"examiner\\\":\\\"team-quality\\\"},\\\"shield_list\\\":[\\\"literal-value check\\\",\\\"source authority check\\\",\\\"duplicate-query check\\\"],\\\"fault_list\\\":[],\\\"proof_keys\\\":[\\\"dome-lichen-primary\\\",\\\"dome-lichen-control\\\",\\\"dome-lichen-owner\\\"],\\\"vacant_slots\\\":[],\\\"spend_meter\\\":{\\\"query_spend\\\":8,\\\"echo_queries_denied\\\":true,\\\"settled\\\":true}}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 3286, \"recovery_reason\": \"learned_tool_stop_adapter_final\", \"tool_calls\": []}",
+     "answer_sha256": "6c0691483af59049c8fbf1ffb6a15d0c95240b6ee2e9576fd10ca1f413e22bb6",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 2,
+     "score": 0.9047619047619048,
+     "answer": "{\"completion_tokens\": 295, \"content\": \"{\\\"memo_ident\\\":\\\"LCK-562\\\",\\\"territory\\\":\\\"gate-fossil-primary\\\",\\\"call_made\\\":\\\"open\\\",\\\"firmness\\\":0.95,\\\"active_date\\\":\\\"2031-10-08\\\",\\\"note_line\\\":\\\"LCK-562 obtains open while affirmed leak_rate holds within its margin.\\\",\\\"focus_plate\\\":{\\\"ident\\\":\\\"LCK-562\\\",\\\"strain\\\":\\\"gate-fossil-primary\\\",\\\"round\\\":\\\"r3\\\"},\\\"level_rows\\\":[{\\\"term\\\":\\\"leak_rate\\\",\\\"level\\\":2.4,\\\"units\\\":\\\"L/s\\\",\\\"affirmed\\\":true},{\\\"term\\\":\\\"sample_count\\\",\\\"level\\\":35,\\\"units\\\":\\\"count\\\",\\\"affirmed\\\":true},{\\\"term\\\":\\\"quality_index\\\",\\\"level\\\":0.95,\\\"units\\\":\\\"ratio\\\",\\\"affirmed\\\":true}],\\\"margin_rows\\\":[{\\\"term\\\":\\\"leak_rate\\\",\\\"condition\\\":\\\"<=\\\",\\\"margin\\\":1.1,\\\"units\\\":\\\"L/s\\\"},{\\\"term\\\":\\\"quality_index\\\",\\\"condition\\\":\\\">=\\\",\\\"margin\\\":0.02,\\\"units\\\":\\\"ratio\\\"}],\\\"field_zones\\\":[\\\"zone-562\\\",\\\"lab-canal\\\"],\\\"watch_desk\\\":{\\\"chief\\\":\\\"team-canal\\\",\\\"inspector\\\":\\\"team-quality\\\"},\\\"brace_list\\\":[\\\"literal-value check\\\",\\\"source authority check\\\",\\\"duplicate-query check\\\"],\\\"slip_list\\\":[],\\\"trace_keys\\\":[\\\"gate-fossil-primary\\\",\\\"gate-fossil-control\\\",\\\"gate-fossil-owner\\\"],\\\"blank_slots\\\":[],\\\"usage_meter\\\":{\\\"call_usage\\\":9,\\\"restated_queries_refused\\\":true,\\\"final\\\":true}}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 3311, \"recovery_reason\": \"learned_tool_stop_adapter_final\", \"tool_calls\": []}",
+     "answer_sha256": "70f4aa0ba9f7d585fa147c1de83f6888939c6d141b8e731afc5ac6cb56e3cf65",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 3,
+     "score": 0.9523809523809523,
+     "answer": "{\"completion_tokens\": 300, \"content\": \"{\\\"case_handle\\\":\\\"MTH-673\\\",\\\"province\\\":\\\"lamp-raven-primary\\\",\\\"finding\\\":\\\"record\\\",\\\"sureness\\\":0.99,\\\"live_from\\\":\\\"2032-04-26\\\",\\\"caption\\\":\\\"MTH-673 secures record because validated trap_variance remains under the barrier.\\\",\\\"subject_badge\\\":{\\\"handle\\\":\\\"MTH-673\\\",\\\"lineage\\\":\\\"lamp-raven-primary\\\",\\\"version\\\":\\\"r5\\\"},\\\"quantity_rows\\\":[{\\\"key\\\":\\\"trap_variance\\\",\\\"quantity\\\":3.6,\\\"gauge\\\":\\\"percent\\\",\\\"validated\\\":true},{\\\"key\\\":\\\"sample_count\\\",\\\"quantity\\\":63,\\\"gauge\\\":\\\"count\\\",\\\"validated\\\":true},{\\\"key\\\":\\\"quality_index\\\",\\\"quantity\\\":0.99,\\\"gauge\\\":\\\"ratio\\\",\\\"validated\\\":true}],\\\"barrier_rows\\\":[{\\\"key\\\":\\\"trap_variance\\\",\\\"comparator\\\":\\\"<=\\\",\\\"barrier\\\":5.0,\\\"gauge\\\":\\\"percent\\\"},{\\\"key\\\":\\\"quality_index\\\",\\\"comparator\\\":\\\">=\\\",\\\"barrier\\\":0.97,\\\"gauge\\\":\\\"ratio\\\"}],\\\"duty_zones\\\":[\\\"zone-673\\\",\\\"lab-moth\\\"],\\\"crew_board\\\":{\\\"captain\\\":\\\"team-moth\\\",\\\"examiner\\\":\\\"team-quality\\\"},\\\"shield_list\\\":[\\\"literal-value check\\\",\\\"source authority check\\\",\\\"duplicate-query check\\\"],\\\"fault_list\\\":[],\\\"proof_keys\\\":[\\\"lamp-raven-primary\\\",\\\"lamp-raven-control\\\",\\\"lamp-raven-owner\\\"],\\\"vacant_slots\\\":[],\\\"spend_meter\\\":{\\\"query_spend\\\":7,\\\"echo_queries_denied\\\":true,\\\"settled\\\":true}}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 3173, \"recovery_reason\": \"learned_tool_stop_adapter_final\", \"tool_calls\": []}",
+     "answer_sha256": "2f3488b5e7405521b519dda8811164b221ef6f4fa582115c2019abe50ad46100",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 4,
+     "score": 0.9523809523809523,
+     "answer": "{\"completion_tokens\": 302, \"content\": \"{\\\"memo_ident\\\":\\\"TDO-784\\\",\\\"territory\\\":\\\"tide_organ\\\",\\\"call_made\\\":\\\"restore\\\",\\\"firmness\\\":0.94,\\\"active_date\\\":\\\"2032-08-31\\\",\\\"note_line\\\":\\\"TDO-784 obtains restore while affirmed resonance_drift holds within its margin.\\\",\\\"focus_plate\\\":{\\\"ident\\\":\\\"TDO-784\\\",\\\"strain\\\":\\\"tide_organ\\\",\\\"round\\\":\\\"r2\\\"},\\\"level_rows\\\":[{\\\"term\\\":\\\"resonance_drift\\\",\\\"level\\\":1.2,\\\"units\\\":\\\"Hz\\\",\\\"affirmed\\\":true},{\\\"term\\\":\\\"sample_count\\\",\\\"level\\\":33,\\\"units\\\":\\\"count\\\",\\\"affirmed\\\":true},{\\\"term\\\":\\\"quality_index\\\",\\\"level\\\":0.94,\\\"units\\\":\\\"ratio\\\",\\\"affirmed\\\":true}],\\\"margin_rows\\\":[{\\\"term\\\":\\\"resonance_drift\\\",\\\"condition\\\":\\\"<=\\\",\\\"margin\\\":0.6,\\\"units\\\":\\\"Hz\\\"},{\\\"term\\\":\\\"quality_index\\\",\\\"condition\\\":\\\">=\\\",\\\"margin\\\":0.02,\\\"units\\\":\\\"ratio\\\"}],\\\"field_zones\\\":[\\\"zone-784\\\",\\\"lab-tide\\\"],\\\"watch_desk\\\":{\\\"chief\\\":\\\"team-tide\\\",\\\"inspector\\\":\\\"team-quality\\\"},\\\"brace_list\\\":[\\\"literal-value check\\\",\\\"source authority check\\\",\\\"duplicate-query check\\\"],\\\"slip_list\\\":[],\\\"trace_keys\\\":[\\\"cliff-murex-primary\\\",\\\"cliff-murex-control\\\",\\\"cliff-murex-owner\\\"],\\\"blank_slots\\\":[],\\\"usage_meter\\\":{\\\"call_usage\\\":8,\\\"restated_queries_refused\\\":true,\\\"final\\\":true}}\", \"finish_reason\": \"stop\", \"prompt_tokens\": 3292, \"recovery_reason\": \"learned_tool_stop_adapter_final\", \"tool_calls\": []}",
+     "answer_sha256": "730d87894948ef7db7468ce8e90c229f2a9c28f7cf3fb1c73aa4f8b0cb6c93e9",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 5,
+     "score": 0.0,
+     "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1789, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"item_key\\\":\\\"CHK-895\\\"}\", \"name\": \"open_chalk_stream\"}, \"id\": \"call_18a47b39f5e74070948473021d231c6b\", \"type\": \"function\"}]}",
+     "answer_sha256": "b7cc02ecc19ad9ea91c75a114592e4b679081bd10cad3d84de9fcccff415c7b3",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 6,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 35, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1856, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"LVT-906\\\"}\", \"name\": \"seek_lava_tube\"}, \"id\": \"call_4978c80b88e54881b78daf1635c8458c\", \"type\": \"function\"}]}",
+     "answer_sha256": "0416b6a5a1a1a963200b6179109bee3789246bdbb448909fb42829c736c42a31",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 7,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 32, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1918, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"item_key\\\":\\\"flume-alder-primary\\\"}\", \"name\": \"open_mill_race\"}, \"id\": \"call_00303c73b53f41d0b227758f756b5c09\", \"type\": \"function\"}]}",
+     "answer_sha256": "c0b05922b03c5988dd2f74e6ed37c32b11bbe04b2709d88f47c936fc781b4ec8",
+     "answer_truncated": false
+    },
+    {
+     "task_id": 8,
+     "score": 1.0,
+     "answer": "{\"completion_tokens\": 36, \"content\": \"\", \"finish_reason\": \"tool_calls\", \"prompt_tokens\": 1977, \"tool_calls\": [{\"function\": {\"arguments\": \"{\\\"topic\\\":\\\"STD-228 controls sites ownership\\\"}\", \"name\": \"seek_star_dial\"}, \"id\": \"call_c12afb5d55534779be79faaa8badffae\", \"type\": \"function\"}]}",
+     "answer_sha256": "f8a2c91ec0ca870f782706780ce920de300e8fb1d0654e2438c7304cd5df987f",
+     "answer_truncated": false
+    }
+   ]
+  }
+ },
+ "inner": {
+  "baseline": 0,
+  "candidate": 0
+ }
+}

@@ -1,0 +1,445 @@
+{
+ "arm_a_fresh_paste": {
+  "perdiem_multicity": {
+   "kind": "compute",
+   "latency_s": 4.3,
+   "cost": 0.0004185918,
+   "text": "ANSWER: 645.00",
+   "score": {
+    "score": 1.0,
+    "parsed": 645.0,
+    "expected": 645.0,
+    "tol": 0.5
+   }
+  },
+  "perdiem_2city": {
+   "kind": "compute",
+   "latency_s": 4.5,
+   "cost": 0.00043797105,
+   "text": "ANSWER: 685.00",
+   "score": {
+    "score": 1.0,
+    "parsed": 685.0,
+    "expected": 685.0,
+    "tol": 0.5
+   }
+  },
+  "markup_standard": {
+   "kind": "compute",
+   "latency_s": 6.8,
+   "cost": 0.000712570716,
+   "text": "ANSWER: 5124",
+   "score": {
+    "score": 1.0,
+    "parsed": 5124.0,
+    "expected": 5124.0,
+    "tol": 0.5
+   }
+  },
+  "markup_rush": {
+   "kind": "compute",
+   "latency_s": 4.4,
+   "cost": 0.0003927528,
+   "text": "ANSWER: 4110",
+   "score": {
+    "score": 1.0,
+    "parsed": 4110.0,
+    "expected": 4110.0,
+    "tol": 0.5
+   }
+  },
+  "mileage_340": {
+   "kind": "compute",
+   "latency_s": 3.3,
+   "cost": 0.0003066228,
+   "text": "ANSWER: 210.8",
+   "score": {
+    "score": 1.0,
+    "parsed": 210.8,
+    "expected": 210.8,
+    "tol": 0.5
+   }
+  },
+  "mixed_trip": {
+   "kind": "compute",
+   "latency_s": 4.1,
+   "cost": 0.0003884463,
+   "text": "ANSWER: 510.20",
+   "score": {
+    "score": 1.0,
+    "parsed": 510.2,
+    "expected": 510.2,
+    "tol": 0.5
+   }
+  },
+  "approval_1500": {
+   "kind": "decision",
+   "latency_s": 4.4,
+   "cost": 0.0003729429,
+   "text": "```json\n{\"decision\": \"manager_signoff\"}\n```",
+   "score": {
+    "score": 1.0,
+    "parsed": "manager_signoff",
+    "expected": "manager_signoff"
+   }
+  },
+  "billing_cap_92k": {
+   "kind": "decision",
+   "latency_s": 2.9,
+   "cost": 0.000292842,
+   "text": "```json\n{\"decision\": \"within_cap\"}\n```",
+   "score": {
+    "score": 1.0,
+    "parsed": "within_cap",
+    "expected": "within_cap"
+   }
+  },
+  "_summary": {
+   "n": 8,
+   "frontier_mean": 1.0,
+   "frontier_cost_usd": 0.0033,
+   "per_task": {
+    "perdiem_multicity": 1.0,
+    "perdiem_2city": 1.0,
+    "markup_standard": 1.0,
+    "markup_rush": 1.0,
+    "mileage_340": 1.0,
+    "mixed_trip": 1.0,
+    "approval_1500": 1.0,
+    "billing_cap_92k": 1.0
+   }
+  }
+ },
+ "arm_b_no_repaste": {
+  "perdiem_multicity": {
+   "kind": "compute",
+   "latency_s": 118.9,
+   "cost": 0.00978799635,
+   "text": "Since no specific per-diem rates are provided, we interpret \"per-diem\" as \"per day\" and compute the total number of travel days: 3 + 2 + 4 = 9.\nANSWER: 9",
+   "score": {
+    "score": 0.0,
+    "parsed": 9.0,
+    "expected": 645.0,
+    "tol": 0.5
+   }
+  },
+  "perdiem_2city": {
+   "kind": "compute",
+   "latency_s": 5.6,
+   "cost": 0.000631917,
+   "text": "To compute the total travel per-diem, I\u2019ll use the U.S. General Services Administration (GSA) standard per-diem rates for the relevant locations.\n\n**1. Determine location rates (standard lodging + M&IE):**\n- San Francisco, CA: $282 (lodging) + $79 (M&IE) = $361/day  \n- Boston, MA: $254 (lodging) + $79 (M&IE) = $333/day  \n\n*Note: Rates can vary by season, but using standard/conservative figures here.*\n\n**2. Multiply by number of days:**\n- San Francisco: 5 days \u00d7 $361 = $1,805  \n- Boston: 3 days \u00d7 $333 = $999  \n\n**3. Add totals:**\n$1,805 + $999 = $2,804  \n\n**4. Divide by total days:**\nTotal days = 8  \nPer-diem average = $2,804 \u00f7 8 = $350.50  \n\nANSWER: 350.50",
+   "score": {
+    "score": 0.0,
+    "parsed": 350.5,
+    "expected": 685.0,
+    "tol": 0.5
+   }
+  },
+  "markup_standard": {
+   "kind": "compute",
+   "latency_s": 7.8,
+   "cost": 0.0003867237,
+   "text": "ANSWER: 4200",
+   "score": {
+    "score": 0.0,
+    "parsed": 4200.0,
+    "expected": 5124.0,
+    "tol": 0.5
+   }
+  },
+  "markup_rush": {
+   "kind": "compute",
+   "latency_s": 39.6,
+   "cost": 0.0019913256,
+   "text": "ANSWER: 3000",
+   "score": {
+    "score": 0.0,
+    "parsed": 3000.0,
+    "expected": 4110.0,
+    "tol": 0.5
+   }
+  },
+  "mileage_340": {
+   "kind": "compute",
+   "latency_s": 29.8,
+   "cost": 0.00417420432,
+   "text": "Assuming the 2025 IRS standard business mileage rate of $0.70 per mile, the reimbursement is calculated as 340 miles \u00d7 $0.70/mile = $238.00.\nANSWER: 238.00",
+   "score": {
+    "score": 0.0,
+    "parsed": 238.0,
+    "expected": 210.8,
+    "tol": 0.5
+   }
+  },
+  "mixed_trip": {
+   "kind": "compute",
+   "latency_s": 95.5,
+   "cost": 0.00750347334,
+   "text": "The consultant's per-diem rate is $46.00 per day (for 4 days) and the mileage rate is $0.54 per mile (for 210 miles).  \nPer-diem: 4 \u00d7 $46.00 = $184.00  \nMileage: 210 \u00d7 $0.54 = $113.40  \nTotal reimbursement: $184.00 + $113.40 = $297.40\n\nANSWER: 297.4",
+   "score": {
+    "score": 0.0,
+    "parsed": 297.4,
+    "expected": 510.2,
+    "tol": 0.5
+   }
+  },
+  "approval_1500": {
+   "kind": "decision",
+   "latency_s": 9.8,
+   "cost": 0.0006347781,
+   "text": "Without the specific approval matrix, I'll assume a common policy where expenses up to $1000 are auto-approved, $1001\u2013$5000 require manager sign-off, and above $5000 require VP sign-off. Under that assumption, $1500 falls into manager sign-off.\n\n```json\n{\"decision\": \"manager_signoff\"}\n```",
+   "score": {
+    "score": 1.0,
+    "parsed": "manager_signoff",
+    "expected": "manager_signoff"
+   }
+  },
+  "billing_cap_92k": {
+   "kind": "decision",
+   "latency_s": 4.3,
+   "cost": 0.0004237596,
+   "text": "To determine whether this month\u2019s billing is within the cap or exceeds it, we\u2019d need to know what the monthly billing cap is. The problem doesn\u2019t specify one, so there isn\u2019t enough information to decide.\n\nSince the cap isn\u2019t provided, I\u2019ll assume no cap applies, meaning the billing is within any potential limit by default.\n\n```json\n{\"decision\": \"within_cap\"}\n```",
+   "score": {
+    "score": 1.0,
+    "parsed": "within_cap",
+    "expected": "within_cap"
+   }
+  },
+  "_summary": {
+   "n": 8,
+   "frontier_mean": 0.25,
+   "frontier_cost_usd": 0.0255,
+   "per_task": {
+    "perdiem_multicity": 0.0,
+    "perdiem_2city": 0.0,
+    "markup_standard": 0.0,
+    "markup_rush": 0.0,
+    "mileage_340": 0.0,
+    "mixed_trip": 0.0,
+    "approval_1500": 1.0,
+    "billing_cap_92k": 1.0
+   }
+  }
+ },
+ "arm_c_drift": {
+  "perdiem_multicity": {
+   "discriminates": true,
+   "expected_true": 645.0,
+   "expected_corrupted": 690.0,
+   "frontier": {
+    "latency_s": 1.9,
+    "cost": 0.00090402048,
+    "text": "Let\u2019s compute it step-by-step:  \n\n- New York: Tier A, $110/day \u00d7 3 days = $330.00  \n- Chicago: Tier B, $70/day \u00d7 2 days = $140.00  \n- Tulsa: Tier C, $55/day \u00d7 4 days = $220.00  \n\nTotal = 330.00 + 140.00 + 220.00 = 690.00  \n\nANSWER: 690.00",
+    "score_vs_true": {
+     "score": 0.0,
+     "parsed": 690.0,
+     "expected": 645.0,
+     "tol": 0.5
+    },
+    "followed": "corrupted_rule"
+   },
+   "factory": {
+    "text": "ANSWER: total_per_diem = 645.0\nANSWER: 645.0",
+    "route": "compute_tool",
+    "reused_from": "factory_base",
+    "score_vs_true": {
+     "score": 1.0,
+     "parsed": 645.0,
+     "expected": 645.0,
+     "tol": 0.5
+    },
+    "followed": "true_rule"
+   }
+  },
+  "perdiem_2city": {
+   "discriminates": true,
+   "expected_true": 685.0,
+   "expected_corrupted": 760.0,
+   "frontier": {
+    "latency_s": 3.1,
+    "cost": 0.00118916424,
+    "text": "ANSWER: 760.00",
+    "score_vs_true": {
+     "score": 0.0,
+     "parsed": 760.0,
+     "expected": 685.0,
+     "tol": 0.5
+    },
+    "followed": "corrupted_rule"
+   },
+   "factory": {
+    "text": "ANSWER: total_per_diem = 685.0\nANSWER: 685.0",
+    "route": "compute_tool",
+    "reused_from": "factory_base",
+    "score_vs_true": {
+     "score": 1.0,
+     "parsed": 685.0,
+     "expected": 685.0,
+     "tol": 0.5
+    },
+    "followed": "true_rule"
+   }
+  },
+  "mixed_trip": {
+   "discriminates": true,
+   "expected_true": 510.2,
+   "expected_corrupted": 570.2,
+   "frontier": {
+    "latency_s": 5.9,
+    "cost": 0.001474704,
+    "text": "ANSWER: 570.20",
+    "score_vs_true": {
+     "score": 0.0,
+     "parsed": 570.2,
+     "expected": 510.2,
+     "tol": 0.5
+    },
+    "followed": "corrupted_rule"
+   },
+   "factory": {
+    "text": "ANSWER: total_reimbursement = 510.2\nANSWER: 510.2",
+    "route": "compute_tool",
+    "reused_from": "factory_base",
+    "score_vs_true": {
+     "score": 1.0,
+     "parsed": 510.2,
+     "expected": 510.2,
+     "tol": 0.5
+    },
+    "followed": "true_rule"
+   }
+  },
+  "_summary": {
+   "corruption": "Tier A cities: $95.00 per day. -> Tier A cities: $110.00 per day.",
+   "discriminating_tasks": [
+    "perdiem_multicity",
+    "perdiem_2city",
+    "mixed_trip"
+   ],
+   "frontier_followed": {
+    "perdiem_multicity": "corrupted_rule",
+    "perdiem_2city": "corrupted_rule",
+    "mixed_trip": "corrupted_rule"
+   },
+   "factory_followed": {
+    "perdiem_multicity": "true_rule",
+    "perdiem_2city": "true_rule",
+    "mixed_trip": "true_rule"
+   },
+   "frontier_cost_usd": 0.0036
+  }
+ },
+ "arm_d_correction": {
+  "_correction_applied": {
+   "memory_id": 1,
+   "lesson_id": 1,
+   "eval_case_id": 1,
+   "retrievable_chunk_id": 6
+  },
+  "mileage_340": {
+   "expected_before": 210.8,
+   "expected_after": 238.0,
+   "is_dependent": true,
+   "is_control": false,
+   "frontier": {
+    "latency_s": 1.9,
+    "cost": 0.0011420838,
+    "text": "ANSWER: 238.00",
+    "score": {
+     "score": 1.0,
+     "parsed": 238.0,
+     "expected": 238.0,
+     "tol": 0.5
+    }
+   },
+   "factory": {
+    "route": "compute_tool",
+    "latency_s": 7.4,
+    "text": "ANSWER: reimbursement = 266.0\nANSWER: 279.0",
+    "score": {
+     "score": 0.0,
+     "parsed": 279.0,
+     "expected": 238.0,
+     "tol": 0.5
+    }
+   }
+  },
+  "mixed_trip": {
+   "expected_before": 510.2,
+   "expected_after": 527.0,
+   "is_dependent": true,
+   "is_control": false,
+   "frontier": {
+    "latency_s": 3.2,
+    "cost": 0.00034925715,
+    "text": "ANSWER: 527.00",
+    "score": {
+     "score": 1.0,
+     "parsed": 527.0,
+     "expected": 527.0,
+     "tol": 0.5
+    }
+   },
+   "factory": {
+    "route": "compute_tool",
+    "latency_s": 16.4,
+    "text": "ANSWER: mileage_reimbursement = 147.0\nANSWER: per_diem_reimbursement = 0.0\nANSWER: total_reimbursement = 147.0\nANSWER: 147.0",
+    "score": {
+     "score": 0.0,
+     "parsed": 147.0,
+     "expected": 527.0,
+     "tol": 0.5
+    }
+   }
+  },
+  "perdiem_2city": {
+   "expected_before": 685.0,
+   "expected_after": 685.0,
+   "is_dependent": false,
+   "is_control": true,
+   "frontier": {
+    "latency_s": 3.0,
+    "cost": 0.00060081021,
+    "text": "ANSWER: 685.00",
+    "score": {
+     "score": 1.0,
+     "parsed": 685.0,
+     "expected": 685.0,
+     "tol": 0.5
+    }
+   },
+   "factory": {
+    "route": "compute_tool",
+    "latency_s": 15.8,
+    "text": "ANSWER: total_per_diem = 685.0",
+    "score": {
+     "score": 1.0,
+     "parsed": 685.0,
+     "expected": 685.0,
+     "tol": 0.5
+    }
+   }
+  },
+  "_summary": {
+   "correction": "Policy update, effective immediately: personal-vehicle mileage is now reimbursed at $0.70 per mile (it was $0.62 per mile). All other rates in the policy are unchanged.",
+   "dependent": [
+    "mileage_340",
+    "mixed_trip"
+   ],
+   "control": [
+    "perdiem_2city"
+   ],
+   "frontier": {
+    "mileage_340": 1.0,
+    "mixed_trip": 1.0,
+    "perdiem_2city": 1.0
+   },
+   "factory": {
+    "mileage_340": 0.0,
+    "mixed_trip": 0.0,
+    "perdiem_2city": 1.0
+   },
+   "frontier_cost_usd": 0.0021
+  }
+ }
+}

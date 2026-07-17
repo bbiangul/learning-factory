@@ -1,0 +1,12 @@
+{
+  "holdout_id":"H1-05",
+  "eval_only":true,
+  "tools":[{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages":[
+    {"role":"system","content":"Diferencie vigência de ata e contrato. Preserve percentual, base e prazos da garantia. Responda apenas JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia SRP, vigências, garantia e subcontratação."},
+    {"role":"assistant","tool_calls":[{"id":"h1c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"vigência ata contrato garantia 5% 30 dias 90 dias subcontratação\",\"doc_id\":\"h1-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"h1c1","content":"Found 3 matches:\n[h1-edital L2666-L2680 §7 p.51] garantia 5% do valor total do contrato; até 30 dias após assinatura; seguro-garantia um mês da homologação e antes da assinatura, válido ao menos 90 dias após a vigência.\n[h1-edital L2784-L2787 §8 p.53] vedada subcontratação total ou parcial.\n[h1-edital L4220-L4253 §17 p.80-81; L4320-L4343 §18 p.82] ARP 1 ano, prorrogável por igual período sob condições; contrato 12 meses da assinatura, prorrogável até 10 anos."},
+    {"role":"assistant","content":"{\"is_srp\":true,\"vigencia_ata\":\"1 ano do primeiro dia útil após divulgação no PNCP, prorrogável por igual período sob condições\",\"vigencia_contrato\":\"12 meses da assinatura, prorrogável por até 10 anos\",\"garantia_contratual\":\"5% do valor total do contrato; até 30 dias após assinatura; seguro-garantia antes da assinatura e válido por >=90 dias após a vigência\",\"subcontratacao_permitida\":false,\"fontes\":{\"garantia\":\"h1-edital §7.1-7.2, p.51, L2666-L2680\",\"subcontratacao\":\"§8.1, p.53, L2784-L2787\",\"vigencias\":\"§17-18, p.80-82, L4220-L4343\"}}"}
+  ]
+}

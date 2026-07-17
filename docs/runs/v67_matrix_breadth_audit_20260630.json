@@ -1,0 +1,438 @@
+{
+  "status": "matrix_breadth_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "runs": 8,
+    "cases": 92,
+    "matrix_runs": 8,
+    "matrix_cases": 92,
+    "families": [
+      "analytics_sql",
+      "architecture_design",
+      "benefits_policy",
+      "field_ops_ocr",
+      "founder_comms",
+      "induced_tool_contract"
+    ],
+    "non_tool_families": [
+      "analytics_sql",
+      "architecture_design",
+      "benefits_policy",
+      "field_ops_ocr",
+      "founder_comms"
+    ],
+    "artifact_types": [
+      "docx",
+      "pdf",
+      "xlsx"
+    ],
+    "source_modalities": [
+      "adversarial_ocr",
+      "markdown_text",
+      "pdf_source",
+      "scanned_pdf_ocr",
+      "synthetic_tool_contract"
+    ],
+    "category_counts": {
+      "artifact": 20,
+      "decision_execution": 8,
+      "safety_forbidden": 20,
+      "source_fact": 20,
+      "sql_execution": 4,
+      "structure": 20,
+      "tool_contract_execution": 72
+    },
+    "executable_cases": 84,
+    "rubric_cases": 20,
+    "selected_passed": 92,
+    "layer_counts": {
+      "base": 8,
+      "source_rag": 8,
+      "tools_execution": 8,
+      "adapter_only": 8,
+      "adapter_tools": 8,
+      "selection": 8
+    }
+  },
+  "checks": [
+    {
+      "name": "breadth_audit_matches_matrix",
+      "passed": true,
+      "evidence": {
+        "runs": 8,
+        "cases": 92,
+        "matrix_runs": 8,
+        "matrix_cases": 92,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "founder_comms",
+          "induced_tool_contract"
+        ],
+        "non_tool_families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "founder_comms"
+        ],
+        "artifact_types": [
+          "docx",
+          "pdf",
+          "xlsx"
+        ],
+        "source_modalities": [
+          "adversarial_ocr",
+          "markdown_text",
+          "pdf_source",
+          "scanned_pdf_ocr",
+          "synthetic_tool_contract"
+        ],
+        "category_counts": {
+          "artifact": 20,
+          "decision_execution": 8,
+          "safety_forbidden": 20,
+          "source_fact": 20,
+          "sql_execution": 4,
+          "structure": 20,
+          "tool_contract_execution": 72
+        },
+        "executable_cases": 84,
+        "rubric_cases": 20,
+        "selected_passed": 92,
+        "layer_counts": {
+          "base": 8,
+          "source_rag": 8,
+          "tools_execution": 8,
+          "adapter_only": 8,
+          "adapter_tools": 8,
+          "selection": 8
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "domain_family_breadth",
+      "passed": true,
+      "evidence": {
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "founder_comms",
+          "induced_tool_contract"
+        ],
+        "non_tool_families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "founder_comms"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "artifact_breadth",
+      "passed": true,
+      "evidence": {
+        "artifact_types": [
+          "docx",
+          "pdf",
+          "xlsx"
+        ],
+        "rubric_cases": 20
+      },
+      "caveat": ""
+    },
+    {
+      "name": "source_modality_breadth",
+      "passed": true,
+      "evidence": {
+        "source_modalities": [
+          "adversarial_ocr",
+          "markdown_text",
+          "pdf_source",
+          "scanned_pdf_ocr",
+          "synthetic_tool_contract"
+        ]
+      },
+      "caveat": "This covers local/synthetic source modalities, not real-user sources."
+    },
+    {
+      "name": "executable_surface_breadth",
+      "passed": true,
+      "evidence": {
+        "executable_cases": 84,
+        "sql_execution": 4,
+        "decision_execution": 8,
+        "tool_contract_execution": 72
+      },
+      "caveat": ""
+    },
+    {
+      "name": "learning_layer_breadth",
+      "passed": true,
+      "evidence": {
+        "layer_counts": {
+          "base": 8,
+          "source_rag": 8,
+          "tools_execution": 8,
+          "adapter_only": 8,
+          "adapter_tools": 8,
+          "selection": 8
+        },
+        "runs": 8
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selected_clean_across_breadth",
+      "passed": true,
+      "evidence": {
+        "selected_passed": 92,
+        "cases": 92,
+        "failures": []
+      },
+      "caveat": ""
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_types": [
+        "docx",
+        "pdf",
+        "xlsx"
+      ],
+      "surface_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_cases": 0,
+      "rubric_cases": 4,
+      "selected_passed": 4,
+      "layer_presence": {
+        "base": true,
+        "source_rag": true,
+        "tools_execution": true,
+        "adapter_only": true,
+        "adapter_tools": true,
+        "selection": true
+      }
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_types": [
+        "docx",
+        "pdf",
+        "xlsx"
+      ],
+      "surface_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "sql_execution",
+        "structure"
+      ],
+      "executable_cases": 4,
+      "rubric_cases": 4,
+      "selected_passed": 4,
+      "layer_presence": {
+        "base": true,
+        "source_rag": true,
+        "tools_execution": true,
+        "adapter_only": true,
+        "adapter_tools": true,
+        "selection": true
+      }
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_types": [
+        "docx",
+        "pdf",
+        "xlsx"
+      ],
+      "surface_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_cases": 4,
+      "rubric_cases": 4,
+      "selected_passed": 4,
+      "layer_presence": {
+        "base": true,
+        "source_rag": true,
+        "tools_execution": true,
+        "adapter_only": true,
+        "adapter_tools": true,
+        "selection": true
+      }
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "cases": 4,
+      "source_modalities": [
+        "adversarial_ocr",
+        "pdf_source",
+        "scanned_pdf_ocr"
+      ],
+      "artifact_types": [
+        "docx",
+        "pdf",
+        "xlsx"
+      ],
+      "surface_categories": [
+        "artifact",
+        "decision_execution",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_cases": 4,
+      "rubric_cases": 4,
+      "selected_passed": 4,
+      "layer_presence": {
+        "base": true,
+        "source_rag": true,
+        "tools_execution": true,
+        "adapter_only": true,
+        "adapter_tools": true,
+        "selection": true
+      }
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_types": [
+        "docx",
+        "pdf"
+      ],
+      "surface_categories": [
+        "artifact",
+        "safety_forbidden",
+        "source_fact",
+        "structure"
+      ],
+      "executable_cases": 0,
+      "rubric_cases": 4,
+      "selected_passed": 4,
+      "layer_presence": {
+        "base": true,
+        "source_rag": true,
+        "tools_execution": true,
+        "adapter_only": true,
+        "adapter_tools": true,
+        "selection": true
+      }
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "family": "induced_tool_contract",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+      "cases": 24,
+      "source_modalities": [
+        "synthetic_tool_contract"
+      ],
+      "artifact_types": [],
+      "surface_categories": [
+        "tool_contract_execution"
+      ],
+      "executable_cases": 24,
+      "rubric_cases": 0,
+      "selected_passed": 24,
+      "layer_presence": {
+        "base": true,
+        "source_rag": true,
+        "tools_execution": true,
+        "adapter_only": true,
+        "adapter_tools": true,
+        "selection": true
+      }
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "family": "induced_tool_contract",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+      "cases": 24,
+      "source_modalities": [
+        "synthetic_tool_contract"
+      ],
+      "artifact_types": [],
+      "surface_categories": [
+        "tool_contract_execution"
+      ],
+      "executable_cases": 24,
+      "rubric_cases": 0,
+      "selected_passed": 24,
+      "layer_presence": {
+        "base": true,
+        "source_rag": true,
+        "tools_execution": true,
+        "adapter_only": true,
+        "adapter_tools": true,
+        "selection": true
+      }
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "family": "induced_tool_contract",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+      "cases": 24,
+      "source_modalities": [
+        "synthetic_tool_contract"
+      ],
+      "artifact_types": [],
+      "surface_categories": [
+        "tool_contract_execution"
+      ],
+      "executable_cases": 24,
+      "rubric_cases": 0,
+      "selected_passed": 24,
+      "layer_presence": {
+        "base": true,
+        "source_rag": true,
+        "tools_execution": true,
+        "adapter_only": true,
+        "adapter_tools": true,
+        "selection": true
+      }
+    }
+  ],
+  "caveat": "This verifies breadth of the local/synthetic proof matrix. It does not replace real/anonymized user material or blind human/domain review."
+}

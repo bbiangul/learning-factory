@@ -1,0 +1,757 @@
+[   0.00m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 939/2076 [00:00<00:00, 9349.42it/s]Loading weights:  90%|█████████ | 1874/2076 [00:00<00:00, 8468.70it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 8844.77it/s]
+[   0.37m] boot           engine up on mps
+[   0.37m] phase          P0 baseline
+[   6.83m] heldout        baseline: heldout ws=0.397 wo=0.412 bench ws=0.233 wo=0.217
+[   6.83m] phase          P1 owner uploads playbook + exemplars -> learn()
+[  15.28m] learn          routing decisions
+[  15.28m] learn          applied
+[  15.28m] learn          gate
+[  15.28m] expectation    E1_docs_reach_retrieval: PASS
+[  15.28m] expectation    E2_weights_examples_staged: PASS
+[  15.28m] expectation    E3_adapter_trained_and_gated: PASS
+[  15.28m] expectation    E4_playbook_learned: PASS
+[  20.21m] heldout        after_docs: heldout ws=0.73 wo=0.283 bench ws=0.833 wo=0.283
+[  20.21m] phase          P2 underspecified request -> interview -> context
+[  20.21m] interview      first request decision=ask_clarifying_questions
+[  20.21m] interview      owner answers persisted
+[  20.66m] interview      second request decision=answer
+[  20.66m] expectation    E5_ask_then_answer_from_learned_context: PASS
+[  20.66m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 974/2076 [00:00<00:00, 9721.44it/s]Loading weights:  94%|█████████▍| 1947/2076 [00:00<00:00, 8501.70it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 8811.59it/s]
+[  20.95m] boot           engine up on mps
+[  20.95m] phase          P3 playground round 1 + lessons
+[  21.45m] playground     round1 practice_term_5y: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  21.67m] playground     round1 practice_clean_2y: ['compliant_match', 'violations_match']
+[  22.07m] playground     round1 practice_noncompete: VERIFIED
+[  22.48m] playground     round1 practice_missing_carveout: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  22.64m] playground     round1 practice_ny_law: ['violations_match']
+[  22.94m] playground     round1 practice_damages_5x: VERIFIED
+[  22.94m] playground     round1: 2/6 verified, 2 staged
+[  26.95m] experiential   lessons mined=4
+[  26.95m] expectation    E9_lessons_mined_from_failures: PASS
+[  26.95m] phase          P4 train_and_gate on accumulated examples
+[  30.15m] weights        gate decision: rolled_back
+[  35.42m] heldout        after_practice_train: heldout ws=0.707 wo=0.397 bench ws=0.667 wo=0.133
+[  35.42m] phase          P5 interaction block (round 2)
+[  35.52m] owner_ask      playbook question
+[  35.66m] playground     round2 practice_term_5y: ['compliant_match', 'violations_match']
+[  35.83m] playground     round2 practice_clean_2y: VERIFIED
+[  36.03m] playground     round2 practice_noncompete: VERIFIED
+[  36.16m] playground     round2 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  36.26m] playground     round2 practice_ny_law: ['compliant_match', 'violations_match']
+[  36.42m] playground     round2 practice_damages_5x: VERIFIED
+[  36.42m] playground     round2: 3/6 verified, 3 staged
+[  36.42m] phase          P5 interaction block (round 3)
+[  36.51m] owner_ask      playbook question
+[  36.61m] playground     round3 practice_term_5y: ['compliant_match', 'violations_match']
+[  36.80m] playground     round3 practice_clean_2y: VERIFIED
+[  36.96m] playground     round3 practice_noncompete: VERIFIED
+[  37.14m] playground     round3 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  37.26m] playground     round3 practice_ny_law: ['compliant_match', 'violations_match']
+[  37.39m] playground     round3 practice_damages_5x: ['compliant_match', 'violations_match']
+[  37.39m] playground     round3: 2/6 verified, 2 staged
+[  37.39m] phase          P5 interaction block (round 4)
+[  37.48m] owner_ask      playbook question
+[  37.66m] playground     round4 practice_term_5y: ['compliant_match', 'violations_match']
+[  37.82m] playground     round4 practice_clean_2y: VERIFIED
+[  38.00m] playground     round4 practice_noncompete: VERIFIED
+[  38.12m] playground     round4 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  38.23m] playground     round4 practice_ny_law: ['compliant_match', 'violations_match']
+[  38.36m] playground     round4 practice_damages_5x: VERIFIED
+[  38.36m] playground     round4: 3/6 verified, 3 staged
+[  38.36m] phase          P5 interaction block (round 5)
+[  38.46m] owner_ask      playbook question
+[  38.59m] playground     round5 practice_term_5y: ['compliant_match', 'violations_match']
+[  38.73m] playground     round5 practice_clean_2y: VERIFIED
+[  38.91m] playground     round5 practice_noncompete: VERIFIED
+[  39.03m] playground     round5 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  39.14m] playground     round5 practice_ny_law: ['compliant_match', 'violations_match']
+[  39.26m] playground     round5 practice_damages_5x: VERIFIED
+[  39.26m] playground     round5: 3/6 verified, 3 staged
+[  39.26m] phase          P5 interaction block (round 6)
+[  39.31m] owner_ask      playbook question
+[  39.42m] playground     round6 practice_term_5y: ['compliant_match', 'violations_match']
+[  39.61m] playground     round6 practice_clean_2y: VERIFIED
+[  40.09m] playground     round6 practice_noncompete: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  40.26m] playground     round6 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  40.39m] playground     round6 practice_ny_law: ['compliant_match', 'violations_match']
+[  40.52m] playground     round6 practice_damages_5x: VERIFIED
+[  40.52m] playground     round6: 2/6 verified, 2 staged
+[  40.52m] phase          P5 interaction block (round 7)
+[  40.58m] owner_ask      playbook question
+[  40.68m] playground     round7 practice_term_5y: ['compliant_match', 'violations_match']
+[  40.86m] playground     round7 practice_clean_2y: VERIFIED
+[  41.03m] playground     round7 practice_noncompete: VERIFIED
+[  41.17m] playground     round7 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  41.27m] playground     round7 practice_ny_law: ['compliant_match', 'violations_match']
+[  41.47m] playground     round7 practice_damages_5x: VERIFIED
+[  41.47m] playground     round7: 3/6 verified, 3 staged
+[  41.47m] phase          P5 interaction block (round 8)
+[  41.55m] owner_ask      playbook question
+[  41.70m] playground     round8 practice_term_5y: ['compliant_match', 'violations_match']
+[  41.87m] playground     round8 practice_clean_2y: VERIFIED
+[  42.04m] playground     round8 practice_noncompete: VERIFIED
+[  42.18m] playground     round8 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  42.30m] playground     round8 practice_ny_law: ['compliant_match', 'violations_match']
+[  42.45m] playground     round8 practice_damages_5x: VERIFIED
+[  42.45m] playground     round8: 3/6 verified, 3 staged
+[  42.45m] phase          P5 interaction block (round 9)
+[  42.53m] owner_ask      playbook question
+[  42.69m] playground     round9 practice_term_5y: ['compliant_match', 'violations_match']
+[  42.83m] playground     round9 practice_clean_2y: VERIFIED
+[  43.00m] playground     round9 practice_noncompete: VERIFIED
+[  43.14m] playground     round9 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  43.25m] playground     round9 practice_ny_law: ['compliant_match', 'violations_match']
+[  43.37m] playground     round9 practice_damages_5x: VERIFIED
+[  43.37m] playground     round9: 3/6 verified, 3 staged
+[  43.37m] phase          P5 interaction block (round 10)
+[  43.44m] owner_ask      playbook question
+[  43.75m] playground     round10 practice_term_5y: ['compliant_match', 'violations_match']
+[  44.21m] playground     round10 practice_clean_2y: VERIFIED
+[  44.51m] playground     round10 practice_noncompete: VERIFIED
+[  44.76m] playground     round10 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  45.02m] playground     round10 practice_ny_law: ['compliant_match', 'violations_match']
+[  45.32m] playground     round10 practice_damages_5x: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  45.32m] playground     round10: 2/6 verified, 2 staged
+[  45.32m] phase          P5 interaction block (round 11)
+[  45.40m] owner_ask      playbook question
+[  45.65m] playground     round11 practice_term_5y: ['compliant_match', 'violations_match']
+[  45.99m] playground     round11 practice_clean_2y: VERIFIED
+[  46.21m] playground     round11 practice_noncompete: VERIFIED
+[  46.37m] playground     round11 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  46.54m] playground     round11 practice_ny_law: ['compliant_match', 'violations_match']
+[  46.67m] playground     round11 practice_damages_5x: ['compliant_match', 'violations_match']
+[  46.67m] playground     round11: 2/6 verified, 2 staged
+[  46.67m] phase          P5 interaction block (round 12)
+[  46.75m] owner_ask      playbook question
+[  46.90m] playground     round12 practice_term_5y: ['compliant_match', 'violations_match']
+[  47.04m] playground     round12 practice_clean_2y: VERIFIED
+[  47.16m] playground     round12 practice_noncompete: VERIFIED
+[  47.32m] playground     round12 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  47.43m] playground     round12 practice_ny_law: ['compliant_match', 'violations_match']
+[  47.55m] playground     round12 practice_damages_5x: VERIFIED
+[  47.55m] playground     round12: 3/6 verified, 3 staged
+[  47.55m] phase          P5 interaction block (round 13)
+[  47.64m] owner_ask      playbook question
+[  47.80m] playground     round13 practice_term_5y: ['compliant_match', 'violations_match']
+[  48.00m] playground     round13 practice_clean_2y: VERIFIED
+[  48.21m] playground     round13 practice_noncompete: VERIFIED
+[  48.36m] playground     round13 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  48.44m] playground     round13 practice_ny_law: ['compliant_match', 'violations_match']
+[  48.59m] playground     round13 practice_damages_5x: VERIFIED
+[  48.59m] playground     round13: 3/6 verified, 3 staged
+[  48.59m] phase          P5 interaction block (round 14)
+[  48.67m] owner_ask      playbook question
+[  48.84m] playground     round14 practice_term_5y: ['compliant_match', 'violations_match']
+[  49.01m] playground     round14 practice_clean_2y: VERIFIED
+[  49.12m] playground     round14 practice_noncompete: VERIFIED
+[  49.25m] playground     round14 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  49.37m] playground     round14 practice_ny_law: ['compliant_match', 'violations_match']
+[  49.52m] playground     round14 practice_damages_5x: VERIFIED
+[  49.52m] playground     round14: 3/6 verified, 3 staged
+[  49.52m] phase          P5 interaction block (round 15)
+[  49.62m] owner_ask      playbook question
+[  49.78m] playground     round15 practice_term_5y: ['compliant_match', 'violations_match']
+[  49.93m] playground     round15 practice_clean_2y: VERIFIED
+[  50.04m] playground     round15 practice_noncompete: VERIFIED
+[  50.22m] playground     round15 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  50.31m] playground     round15 practice_ny_law: ['compliant_match', 'violations_match']
+[  50.48m] playground     round15 practice_damages_5x: VERIFIED
+[  50.48m] playground     round15: 3/6 verified, 3 staged
+[  50.48m] phase          P5 interaction block (round 16)
+[  50.54m] owner_ask      playbook question
+[  50.67m] playground     round16 practice_term_5y: ['compliant_match', 'violations_match']
+[  50.86m] playground     round16 practice_clean_2y: VERIFIED
+[  51.03m] playground     round16 practice_noncompete: VERIFIED
+[  51.22m] playground     round16 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  51.33m] playground     round16 practice_ny_law: ['compliant_match', 'violations_match']
+[  51.46m] playground     round16 practice_damages_5x: VERIFIED
+[  51.46m] playground     round16: 3/6 verified, 3 staged
+[  51.46m] phase          P5 interaction block (round 17)
+[  51.51m] owner_ask      playbook question
+[  51.65m] playground     round17 practice_term_5y: ['compliant_match', 'violations_match']
+[  51.79m] playground     round17 practice_clean_2y: VERIFIED
+[  52.05m] playground     round17 practice_noncompete: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  52.20m] playground     round17 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  52.34m] playground     round17 practice_ny_law: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  52.50m] playground     round17 practice_damages_5x: ['compliant_match', 'violations_match']
+[  52.50m] playground     round17: 1/6 verified, 1 staged
+[  52.50m] phase          P5 interaction block (round 18)
+[  52.54m] owner_ask      playbook question
+[  52.69m] playground     round18 practice_term_5y: ['compliant_match', 'violations_match']
+[  52.90m] playground     round18 practice_clean_2y: VERIFIED
+[  53.05m] playground     round18 practice_noncompete: VERIFIED
+[  53.23m] playground     round18 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  53.34m] playground     round18 practice_ny_law: ['compliant_match', 'violations_match']
+[  53.47m] playground     round18 practice_damages_5x: VERIFIED
+[  53.47m] playground     round18: 3/6 verified, 3 staged
+[  53.47m] phase          P5 interaction block (round 19)
+[  53.54m] owner_ask      playbook question
+[  53.68m] playground     round19 practice_term_5y: ['compliant_match', 'violations_match']
+[  53.87m] playground     round19 practice_clean_2y: VERIFIED
+[  53.97m] playground     round19 practice_noncompete: VERIFIED
+[  54.09m] playground     round19 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  54.19m] playground     round19 practice_ny_law: ['compliant_match', 'violations_match']
+[  54.35m] playground     round19 practice_damages_5x: VERIFIED
+[  54.35m] playground     round19: 3/6 verified, 3 staged
+[  54.35m] phase          P5 interaction block (round 20)
+[  54.40m] owner_ask      playbook question
+[  54.54m] playground     round20 practice_term_5y: ['compliant_match', 'violations_match']
+[  54.73m] playground     round20 practice_clean_2y: VERIFIED
+[  54.86m] playground     round20 practice_noncompete: VERIFIED
+[  55.01m] playground     round20 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  55.14m] playground     round20 practice_ny_law: ['compliant_match', 'violations_match']
+[  55.28m] playground     round20 practice_damages_5x: VERIFIED
+[  55.28m] playground     round20: 3/6 verified, 3 staged
+[  55.28m] phase          P5 interaction block (round 21)
+[  55.33m] owner_ask      playbook question
+[  55.45m] playground     round21 practice_term_5y: ['compliant_match', 'violations_match']
+[  55.62m] playground     round21 practice_clean_2y: VERIFIED
+[  55.79m] playground     round21 practice_noncompete: VERIFIED
+[  55.97m] playground     round21 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  56.04m] playground     round21 practice_ny_law: ['compliant_match', 'violations_match']
+[  56.18m] playground     round21 practice_damages_5x: VERIFIED
+[  56.18m] playground     round21: 3/6 verified, 3 staged
+[  56.18m] phase          P5 interaction block (round 22)
+[  56.22m] owner_ask      playbook question
+[  56.31m] playground     round22 practice_term_5y: ['compliant_match', 'violations_match']
+[  56.46m] playground     round22 practice_clean_2y: VERIFIED
+[  56.63m] playground     round22 practice_noncompete: VERIFIED
+[  56.81m] playground     round22 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  56.89m] playground     round22 practice_ny_law: ['compliant_match', 'violations_match']
+[  57.01m] playground     round22 practice_damages_5x: VERIFIED
+[  57.01m] playground     round22: 3/6 verified, 3 staged
+[  57.01m] phase          P5 interaction block (round 23)
+[  57.05m] owner_ask      playbook question
+[  57.17m] playground     round23 practice_term_5y: ['compliant_match', 'violations_match']
+[  57.34m] playground     round23 practice_clean_2y: VERIFIED
+[  57.49m] playground     round23 practice_noncompete: VERIFIED
+[  57.61m] playground     round23 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  57.75m] playground     round23 practice_ny_law: ['compliant_match', 'violations_match']
+[  57.95m] playground     round23 practice_damages_5x: VERIFIED
+[  57.95m] playground     round23: 3/6 verified, 3 staged
+[  57.95m] phase          P5 interaction block (round 24)
+[  58.00m] owner_ask      playbook question
+[  58.11m] playground     round24 practice_term_5y: ['compliant_match', 'violations_match']
+[  58.26m] playground     round24 practice_clean_2y: VERIFIED
+[  58.42m] playground     round24 practice_noncompete: VERIFIED
+[  58.56m] playground     round24 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  58.68m] playground     round24 practice_ny_law: ['compliant_match', 'violations_match']
+[  58.84m] playground     round24 practice_damages_5x: VERIFIED
+[  58.84m] playground     round24: 3/6 verified, 3 staged
+[  58.84m] phase          P5 interaction block (round 25)
+[  58.89m] owner_ask      playbook question
+[  59.03m] playground     round25 practice_term_5y: ['compliant_match', 'violations_match']
+[  59.16m] playground     round25 practice_clean_2y: VERIFIED
+[  59.31m] playground     round25 practice_noncompete: VERIFIED
+[  59.47m] playground     round25 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  59.56m] playground     round25 practice_ny_law: ['compliant_match', 'violations_match']
+[  59.69m] playground     round25 practice_damages_5x: VERIFIED
+[  59.69m] playground     round25: 3/6 verified, 3 staged
+[  59.69m] phase          P5 interaction block (round 26)
+[  59.77m] owner_ask      playbook question
+[  59.89m] playground     round26 practice_term_5y: ['compliant_match', 'violations_match']
+[  60.05m] playground     round26 practice_clean_2y: VERIFIED
+[  60.21m] playground     round26 practice_noncompete: VERIFIED
+[  60.35m] playground     round26 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  60.43m] playground     round26 practice_ny_law: ['compliant_match', 'violations_match']
+[  60.54m] playground     round26 practice_damages_5x: VERIFIED
+[  60.54m] playground     round26: 3/6 verified, 3 staged
+[  60.54m] phase          P5 interaction block (round 27)
+[  60.62m] owner_ask      playbook question
+[  60.70m] playground     round27 practice_term_5y: ['compliant_match', 'violations_match']
+[  60.84m] playground     round27 practice_clean_2y: VERIFIED
+[  60.94m] playground     round27 practice_noncompete: VERIFIED
+[  61.11m] playground     round27 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  61.21m] playground     round27 practice_ny_law: ['compliant_match', 'violations_match']
+[  61.42m] playground     round27 practice_damages_5x: VERIFIED
+[  61.42m] playground     round27: 3/6 verified, 3 staged
+[  61.42m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  51%|█████     | 1054/2076 [00:00<00:00, 10482.75it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10275.69it/s]
+[  61.77m] boot           engine up on mps
+[  61.77m] phase          P5 interaction block (round 28)
+[  61.83m] owner_ask      playbook question
+[  61.95m] playground     round28 practice_term_5y: ['compliant_match', 'violations_match']
+[  62.12m] playground     round28 practice_clean_2y: VERIFIED
+[  62.25m] playground     round28 practice_noncompete: VERIFIED
+[  62.39m] playground     round28 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  62.50m] playground     round28 practice_ny_law: ['compliant_match', 'violations_match']
+[  62.60m] playground     round28 practice_damages_5x: VERIFIED
+[  62.60m] playground     round28: 3/6 verified, 3 staged
+[  62.60m] phase          P5 interaction block (round 29)
+[  62.65m] owner_ask      playbook question
+[  62.76m] playground     round29 practice_term_5y: ['compliant_match', 'violations_match']
+[  62.92m] playground     round29 practice_clean_2y: VERIFIED
+[  63.07m] playground     round29 practice_noncompete: VERIFIED
+[  63.22m] playground     round29 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  63.31m] playground     round29 practice_ny_law: ['compliant_match', 'violations_match']
+[  63.44m] playground     round29 practice_damages_5x: VERIFIED
+[  63.44m] playground     round29: 3/6 verified, 3 staged
+[  63.44m] phase          P5 interaction block (round 30)
+[  63.51m] owner_ask      playbook question
+[  63.60m] playground     round30 practice_term_5y: ['compliant_match', 'violations_match']
+[  63.74m] playground     round30 practice_clean_2y: VERIFIED
+[  63.86m] playground     round30 practice_noncompete: VERIFIED
+[  63.97m] playground     round30 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  64.05m] playground     round30 practice_ny_law: ['compliant_match', 'violations_match']
+[  64.19m] playground     round30 practice_damages_5x: VERIFIED
+[  64.19m] playground     round30: 3/6 verified, 3 staged
+[  64.19m] phase          P5 interaction block (round 31)
+[  64.27m] owner_ask      playbook question
+[  64.40m] playground     round31 practice_term_5y: ['compliant_match', 'violations_match']
+[  64.56m] playground     round31 practice_clean_2y: VERIFIED
+[  64.68m] playground     round31 practice_noncompete: VERIFIED
+[  64.85m] playground     round31 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  64.92m] playground     round31 practice_ny_law: ['compliant_match', 'violations_match']
+[  65.10m] playground     round31 practice_damages_5x: VERIFIED
+[  65.10m] playground     round31: 3/6 verified, 3 staged
+[  65.10m] phase          P5 interaction block (round 32)
+[  65.15m] owner_ask      playbook question
+[  65.27m] playground     round32 practice_term_5y: ['compliant_match', 'violations_match']
+[  65.41m] playground     round32 practice_clean_2y: VERIFIED
+[  65.76m] playground     round32 practice_noncompete: ['compliant_match', 'violations_match']
+[  65.90m] playground     round32 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  66.00m] playground     round32 practice_ny_law: ['compliant_match', 'violations_match']
+[  66.16m] playground     round32 practice_damages_5x: VERIFIED
+[  66.16m] playground     round32: 2/6 verified, 2 staged
+[  66.16m] phase          P5 interaction block (round 33)
+[  66.24m] owner_ask      playbook question
+[  66.39m] playground     round33 practice_term_5y: ['compliant_match', 'violations_match']
+[  66.55m] playground     round33 practice_clean_2y: VERIFIED
+[  66.68m] playground     round33 practice_noncompete: VERIFIED
+[  66.84m] playground     round33 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  66.94m] playground     round33 practice_ny_law: ['compliant_match', 'violations_match']
+[  67.06m] playground     round33 practice_damages_5x: VERIFIED
+[  67.06m] playground     round33: 3/6 verified, 3 staged
+[  67.06m] phase          P5 interaction block (round 34)
+[  67.14m] owner_ask      playbook question
+[  67.26m] playground     round34 practice_term_5y: ['compliant_match', 'violations_match']
+[  67.41m] playground     round34 practice_clean_2y: VERIFIED
+[  67.58m] playground     round34 practice_noncompete: VERIFIED
+[  67.71m] playground     round34 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  67.84m] playground     round34 practice_ny_law: ['compliant_match', 'violations_match']
+[  67.95m] playground     round34 practice_damages_5x: VERIFIED
+[  67.95m] playground     round34: 3/6 verified, 3 staged
+[  67.95m] phase          P5 interaction block (round 35)
+[  68.03m] owner_ask      playbook question
+[  68.13m] playground     round35 practice_term_5y: ['compliant_match', 'violations_match']
+[  68.25m] playground     round35 practice_clean_2y: VERIFIED
+[  68.40m] playground     round35 practice_noncompete: VERIFIED
+[  68.55m] playground     round35 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  68.69m] playground     round35 practice_ny_law: ['compliant_match', 'violations_match']
+[  68.83m] playground     round35 practice_damages_5x: VERIFIED
+[  68.83m] playground     round35: 3/6 verified, 3 staged
+[  68.83m] phase          P5 interaction block (round 36)
+[  68.89m] owner_ask      playbook question
+[  69.02m] playground     round36 practice_term_5y: ['compliant_match', 'violations_match']
+[  69.19m] playground     round36 practice_clean_2y: VERIFIED
+[  69.33m] playground     round36 practice_noncompete: VERIFIED
+[  69.44m] playground     round36 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  69.57m] playground     round36 practice_ny_law: ['compliant_match', 'violations_match']
+[  69.72m] playground     round36 practice_damages_5x: VERIFIED
+[  69.72m] playground     round36: 3/6 verified, 3 staged
+[  69.72m] phase          P5 interaction block (round 37)
+[  69.79m] owner_ask      playbook question
+[  69.89m] playground     round37 practice_term_5y: ['compliant_match', 'violations_match']
+[  70.01m] playground     round37 practice_clean_2y: VERIFIED
+[  70.16m] playground     round37 practice_noncompete: VERIFIED
+[  70.28m] playground     round37 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  70.41m] playground     round37 practice_ny_law: ['compliant_match', 'violations_match']
+[  70.53m] playground     round37 practice_damages_5x: VERIFIED
+[  70.53m] playground     round37: 3/6 verified, 3 staged
+[  70.53m] phase          P5 interaction block (round 38)
+[  70.57m] owner_ask      playbook question
+[  70.68m] playground     round38 practice_term_5y: ['compliant_match', 'violations_match']
+[  70.83m] playground     round38 practice_clean_2y: VERIFIED
+[  70.92m] playground     round38 practice_noncompete: VERIFIED
+[  71.06m] playground     round38 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  71.17m] playground     round38 practice_ny_law: ['compliant_match', 'violations_match']
+[  71.26m] playground     round38 practice_damages_5x: ['compliant_match', 'violations_match']
+[  71.26m] playground     round38: 2/6 verified, 2 staged
+[  71.26m] phase          P5 interaction block (round 39)
+[  71.35m] owner_ask      playbook question
+[  71.45m] playground     round39 practice_term_5y: ['compliant_match', 'violations_match']
+[  71.58m] playground     round39 practice_clean_2y: VERIFIED
+[  71.67m] playground     round39 practice_noncompete: VERIFIED
+[  71.78m] playground     round39 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  71.89m] playground     round39 practice_ny_law: ['compliant_match', 'violations_match']
+[  72.07m] playground     round39 practice_damages_5x: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  72.07m] playground     round39: 2/6 verified, 2 staged
+[  72.07m] phase          P5 interaction block (round 40)
+[  72.14m] owner_ask      playbook question
+[  72.23m] playground     round40 practice_term_5y: ['compliant_match', 'violations_match']
+[  72.39m] playground     round40 practice_clean_2y: VERIFIED
+[  72.51m] playground     round40 practice_noncompete: VERIFIED
+[  72.63m] playground     round40 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  72.75m] playground     round40 practice_ny_law: ['compliant_match', 'violations_match']
+[  72.88m] playground     round40 practice_damages_5x: ['compliant_match']
+[  72.88m] playground     round40: 2/6 verified, 2 staged
+[  72.88m] phase          P5 interaction block (round 41)
+[  72.95m] owner_ask      playbook question
+[  73.09m] playground     round41 practice_term_5y: ['compliant_match', 'violations_match']
+[  73.23m] playground     round41 practice_clean_2y: VERIFIED
+[  73.38m] playground     round41 practice_noncompete: VERIFIED
+[  73.53m] playground     round41 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  73.64m] playground     round41 practice_ny_law: ['compliant_match', 'violations_match']
+[  73.78m] playground     round41 practice_damages_5x: VERIFIED
+[  73.78m] playground     round41: 3/6 verified, 3 staged
+[  73.78m] phase          P5 interaction block (round 42)
+[  73.85m] owner_ask      playbook question
+[  73.97m] playground     round42 practice_term_5y: ['compliant_match', 'violations_match']
+[  74.10m] playground     round42 practice_clean_2y: VERIFIED
+[  74.25m] playground     round42 practice_noncompete: VERIFIED
+[  74.35m] playground     round42 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  74.49m] playground     round42 practice_ny_law: ['compliant_match', 'violations_match']
+[  74.60m] playground     round42 practice_damages_5x: VERIFIED
+[  74.60m] playground     round42: 3/6 verified, 3 staged
+[  74.60m] phase          P5 interaction block (round 43)
+[  74.63m] owner_ask      playbook question
+[  74.75m] playground     round43 practice_term_5y: ['compliant_match', 'violations_match']
+[  74.90m] playground     round43 practice_clean_2y: VERIFIED
+[  75.04m] playground     round43 practice_noncompete: VERIFIED
+[  75.20m] playground     round43 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  75.29m] playground     round43 practice_ny_law: ['compliant_match', 'violations_match']
+[  75.40m] playground     round43 practice_damages_5x: VERIFIED
+[  75.40m] playground     round43: 3/6 verified, 3 staged
+[  75.40m] phase          P5 interaction block (round 44)
+[  75.49m] owner_ask      playbook question
+[  75.62m] playground     round44 practice_term_5y: ['compliant_match', 'violations_match']
+[  75.75m] playground     round44 practice_clean_2y: VERIFIED
+[  75.85m] playground     round44 practice_noncompete: VERIFIED
+[  75.98m] playground     round44 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  76.07m] playground     round44 practice_ny_law: ['compliant_match', 'violations_match']
+[  76.20m] playground     round44 practice_damages_5x: ['compliant_match', 'violations_match']
+[  76.20m] playground     round44: 2/6 verified, 2 staged
+[  76.20m] phase          P5 interaction block (round 45)
+[  76.25m] owner_ask      playbook question
+[  76.36m] playground     round45 practice_term_5y: ['compliant_match', 'violations_match']
+[  76.49m] playground     round45 practice_clean_2y: VERIFIED
+[  76.61m] playground     round45 practice_noncompete: VERIFIED
+[  76.73m] playground     round45 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  76.87m] playground     round45 practice_ny_law: ['compliant_match', 'violations_match']
+[  76.94m] playground     round45 practice_damages_5x: VERIFIED
+[  76.94m] playground     round45: 3/6 verified, 3 staged
+[  76.94m] phase          P5 interaction block (round 46)
+[  77.02m] owner_ask      playbook question
+[  77.14m] playground     round46 practice_term_5y: ['compliant_match', 'violations_match']
+[  77.31m] playground     round46 practice_clean_2y: VERIFIED
+[  77.46m] playground     round46 practice_noncompete: VERIFIED
+[  77.55m] playground     round46 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  77.66m] playground     round46 practice_ny_law: ['compliant_match', 'violations_match']
+[  77.83m] playground     round46 practice_damages_5x: VERIFIED
+[  77.83m] playground     round46: 3/6 verified, 3 staged
+[  77.83m] phase          P5 interaction block (round 47)
+[  77.90m] owner_ask      playbook question
+[  78.02m] playground     round47 practice_term_5y: ['compliant_match', 'violations_match']
+[  78.15m] playground     round47 practice_clean_2y: VERIFIED
+[  78.30m] playground     round47 practice_noncompete: VERIFIED
+[  78.43m] playground     round47 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  78.56m] playground     round47 practice_ny_law: ['compliant_match', 'violations_match']
+[  78.70m] playground     round47 practice_damages_5x: VERIFIED
+[  78.70m] playground     round47: 3/6 verified, 3 staged
+[  78.70m] phase          P5 interaction block (round 48)
+[  78.75m] owner_ask      playbook question
+[  78.86m] playground     round48 practice_term_5y: ['compliant_match', 'violations_match']
+[  79.00m] playground     round48 practice_clean_2y: VERIFIED
+[  79.09m] playground     round48 practice_noncompete: VERIFIED
+[  79.22m] playground     round48 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  79.35m] playground     round48 practice_ny_law: ['compliant_match', 'violations_match']
+[  79.46m] playground     round48 practice_damages_5x: VERIFIED
+[  79.46m] playground     round48: 3/6 verified, 3 staged
+[  79.46m] phase          P5 interaction block (round 49)
+[  79.54m] owner_ask      playbook question
+[  79.66m] playground     round49 practice_term_5y: ['compliant_match', 'violations_match']
+[  79.81m] playground     round49 practice_clean_2y: VERIFIED
+[  79.91m] playground     round49 practice_noncompete: VERIFIED
+[  80.02m] playground     round49 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  80.12m] playground     round49 practice_ny_law: ['compliant_match', 'violations_match']
+[  80.24m] playground     round49 practice_damages_5x: VERIFIED
+[  80.24m] playground     round49: 3/6 verified, 3 staged
+[  80.24m] phase          P5 interaction block (round 50)
+[  80.31m] owner_ask      playbook question
+[  80.43m] playground     round50 practice_term_5y: ['compliant_match', 'violations_match']
+[  80.55m] playground     round50 practice_clean_2y: VERIFIED
+[  80.98m] playground     round50 practice_noncompete: ['compliant_match', 'violations_match']
+[  81.12m] playground     round50 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  81.22m] playground     round50 practice_ny_law: ['compliant_match', 'violations_match']
+[  81.36m] playground     round50 practice_damages_5x: VERIFIED
+[  81.36m] playground     round50: 2/6 verified, 2 staged
+[  81.36m] phase          P5 interaction block (round 51)
+[  81.44m] owner_ask      playbook question
+[  81.51m] playground     round51 practice_term_5y: ['compliant_match', 'violations_match']
+[  81.65m] playground     round51 practice_clean_2y: VERIFIED
+[  81.76m] playground     round51 practice_noncompete: VERIFIED
+[  81.91m] playground     round51 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  82.02m] playground     round51 practice_ny_law: ['compliant_match', 'violations_match']
+[  82.14m] playground     round51 practice_damages_5x: VERIFIED
+[  82.14m] playground     round51: 3/6 verified, 3 staged
+[  82.14m] phase          P5 interaction block (round 52)
+[  82.22m] owner_ask      playbook question
+[  82.34m] playground     round52 practice_term_5y: ['compliant_match', 'violations_match']
+[  82.48m] playground     round52 practice_clean_2y: VERIFIED
+[  82.57m] playground     round52 practice_noncompete: VERIFIED
+[  82.69m] playground     round52 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  82.82m] playground     round52 practice_ny_law: ['compliant_match', 'violations_match']
+[  82.93m] playground     round52 practice_damages_5x: VERIFIED
+[  82.93m] playground     round52: 3/6 verified, 3 staged
+[  82.93m] phase          P5 interaction block (round 53)
+[  83.00m] owner_ask      playbook question
+[  83.11m] playground     round53 practice_term_5y: ['compliant_match', 'violations_match']
+[  83.25m] playground     round53 practice_clean_2y: VERIFIED
+[  83.36m] playground     round53 practice_noncompete: VERIFIED
+[  83.52m] playground     round53 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  83.62m] playground     round53 practice_ny_law: ['compliant_match', 'violations_match']
+[  83.74m] playground     round53 practice_damages_5x: ['compliant_match', 'violations_match']
+[  83.74m] playground     round53: 2/6 verified, 2 staged
+[  83.74m] phase          P5 interaction block (round 54)
+[  83.78m] owner_ask      playbook question
+[  83.90m] playground     round54 practice_term_5y: ['compliant_match', 'violations_match']
+[  84.07m] playground     round54 practice_clean_2y: VERIFIED
+[  84.20m] playground     round54 practice_noncompete: VERIFIED
+[  84.35m] playground     round54 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  84.44m] playground     round54 practice_ny_law: ['compliant_match', 'violations_match']
+[  84.53m] playground     round54 practice_damages_5x: VERIFIED
+[  84.53m] playground     round54: 3/6 verified, 3 staged
+[  84.53m] phase          P5 interaction block (round 55)
+[  84.60m] owner_ask      playbook question
+[  84.72m] playground     round55 practice_term_5y: ['compliant_match', 'violations_match']
+[  84.96m] playground     round55 practice_clean_2y: VERIFIED
+[  85.14m] playground     round55 practice_noncompete: ['has_json_verdict', 'compliant_match', 'violations_match']
+[  85.29m] playground     round55 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  85.36m] playground     round55 practice_ny_law: ['compliant_match', 'violations_match']
+[  85.50m] playground     round55 practice_damages_5x: VERIFIED
+[  85.50m] playground     round55: 2/6 verified, 2 staged
+[  85.50m] phase          P5 interaction block (round 56)
+[  85.57m] owner_ask      playbook question
+[  85.65m] playground     round56 practice_term_5y: ['compliant_match', 'violations_match']
+[  85.82m] playground     round56 practice_clean_2y: VERIFIED
+[  86.22m] playground     round56 practice_noncompete: ['compliant_match', 'violations_match']
+[  86.39m] playground     round56 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  86.49m] playground     round56 practice_ny_law: ['compliant_match', 'violations_match']
+[  86.57m] playground     round56 practice_damages_5x: VERIFIED
+[  86.57m] playground     round56: 2/6 verified, 2 staged
+[  86.57m] phase          P5 interaction block (round 57)
+[  86.60m] owner_ask      playbook question
+[  86.75m] playground     round57 practice_term_5y: ['compliant_match', 'violations_match']
+[  86.89m] playground     round57 practice_clean_2y: VERIFIED
+[  86.99m] playground     round57 practice_noncompete: VERIFIED
+[  87.08m] playground     round57 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  87.19m] playground     round57 practice_ny_law: ['compliant_match', 'violations_match']
+[  87.31m] playground     round57 practice_damages_5x: VERIFIED
+[  87.31m] playground     round57: 3/6 verified, 3 staged
+[  87.31m] phase          P5 interaction block (round 58)
+[  87.39m] owner_ask      playbook question
+[  87.50m] playground     round58 practice_term_5y: ['compliant_match', 'violations_match']
+[  87.64m] playground     round58 practice_clean_2y: VERIFIED
+[  87.81m] playground     round58 practice_noncompete: VERIFIED
+[  87.94m] playground     round58 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  88.09m] playground     round58 practice_ny_law: ['compliant_match', 'violations_match']
+[  88.19m] playground     round58 practice_damages_5x: VERIFIED
+[  88.19m] playground     round58: 3/6 verified, 3 staged
+[  88.19m] phase          P5 interaction block (round 59)
+[  88.24m] owner_ask      playbook question
+[  88.36m] playground     round59 practice_term_5y: ['compliant_match', 'violations_match']
+[  88.51m] playground     round59 practice_clean_2y: VERIFIED
+[  88.69m] playground     round59 practice_noncompete: VERIFIED
+[  88.82m] playground     round59 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  88.86m] playground     round59 practice_ny_law: ['compliant_match', 'violations_match']
+[  88.98m] playground     round59 practice_damages_5x: VERIFIED
+[  88.98m] playground     round59: 3/6 verified, 3 staged
+[  88.98m] phase          P5 interaction block (round 60)
+[  89.01m] owner_ask      playbook question
+[  89.13m] playground     round60 practice_term_5y: ['compliant_match', 'violations_match']
+[  89.27m] playground     round60 practice_clean_2y: VERIFIED
+[  89.41m] playground     round60 practice_noncompete: VERIFIED
+[  89.53m] playground     round60 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  89.62m] playground     round60 practice_ny_law: ['compliant_match', 'violations_match']
+[  89.80m] playground     round60 practice_damages_5x: VERIFIED
+[  89.80m] playground     round60: 3/6 verified, 3 staged
+[  89.80m] phase          P5 interaction block (round 61)
+[  89.88m] owner_ask      playbook question
+[  90.00m] playground     round61 practice_term_5y: ['compliant_match', 'violations_match']
+[  90.14m] playground     round61 practice_clean_2y: VERIFIED
+[  90.24m] playground     round61 practice_noncompete: VERIFIED
+[  90.38m] playground     round61 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  90.47m] playground     round61 practice_ny_law: ['compliant_match', 'violations_match']
+[  90.61m] playground     round61 practice_damages_5x: VERIFIED
+[  90.61m] playground     round61: 3/6 verified, 3 staged
+[  90.61m] phase          P5 interaction block (round 62)
+[  90.69m] owner_ask      playbook question
+[  90.82m] playground     round62 practice_term_5y: ['compliant_match', 'violations_match']
+[  90.94m] playground     round62 practice_clean_2y: VERIFIED
+[  91.06m] playground     round62 practice_noncompete: VERIFIED
+[  91.22m] playground     round62 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  91.31m] playground     round62 practice_ny_law: ['compliant_match', 'violations_match']
+[  91.43m] playground     round62 practice_damages_5x: VERIFIED
+[  91.43m] playground     round62: 3/6 verified, 3 staged
+[  91.43m] phase          P5 interaction block (round 63)
+[  91.49m] owner_ask      playbook question
+[  91.59m] playground     round63 practice_term_5y: ['compliant_match', 'violations_match']
+[  91.76m] playground     round63 practice_clean_2y: VERIFIED
+[  91.92m] playground     round63 practice_noncompete: VERIFIED
+[  92.03m] playground     round63 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  92.14m] playground     round63 practice_ny_law: ['compliant_match', 'violations_match']
+[  92.31m] playground     round63 practice_damages_5x: VERIFIED
+[  92.31m] playground     round63: 3/6 verified, 3 staged
+[  92.31m] phase          P5 interaction block (round 64)
+[  92.38m] owner_ask      playbook question
+[  92.47m] playground     round64 practice_term_5y: ['compliant_match', 'violations_match']
+[  92.61m] playground     round64 practice_clean_2y: VERIFIED
+[  92.76m] playground     round64 practice_noncompete: VERIFIED
+[  92.91m] playground     round64 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  93.02m] playground     round64 practice_ny_law: ['compliant_match', 'violations_match']
+[  93.13m] playground     round64 practice_damages_5x: VERIFIED
+[  93.13m] playground     round64: 3/6 verified, 3 staged
+[  93.13m] phase          P5 interaction block (round 65)
+[  93.19m] owner_ask      playbook question
+[  93.31m] playground     round65 practice_term_5y: ['compliant_match', 'violations_match']
+[  93.46m] playground     round65 practice_clean_2y: VERIFIED
+[  93.56m] playground     round65 practice_noncompete: VERIFIED
+[  93.73m] playground     round65 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  93.85m] playground     round65 practice_ny_law: ['compliant_match', 'violations_match']
+[  93.96m] playground     round65 practice_damages_5x: ['compliant_match', 'violations_match']
+[  93.96m] playground     round65: 2/6 verified, 2 staged
+[  93.96m] phase          P5 interaction block (round 66)
+[  94.03m] owner_ask      playbook question
+[  94.15m] playground     round66 practice_term_5y: ['compliant_match', 'violations_match']
+[  94.30m] playground     round66 practice_clean_2y: VERIFIED
+[  94.47m] playground     round66 practice_noncompete: VERIFIED
+[  94.60m] playground     round66 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  94.67m] playground     round66 practice_ny_law: ['compliant_match', 'violations_match']
+[  94.81m] playground     round66 practice_damages_5x: VERIFIED
+[  94.81m] playground     round66: 3/6 verified, 3 staged
+[  94.81m] phase          P5 interaction block (round 67)
+[  94.88m] owner_ask      playbook question
+[  95.00m] playground     round67 practice_term_5y: ['compliant_match', 'violations_match']
+[  95.15m] playground     round67 practice_clean_2y: VERIFIED
+[  95.29m] playground     round67 practice_noncompete: VERIFIED
+[  95.42m] playground     round67 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  95.54m] playground     round67 practice_ny_law: ['compliant_match', 'violations_match']
+[  95.64m] playground     round67 practice_damages_5x: ['compliant_match', 'violations_match']
+[  95.64m] playground     round67: 2/6 verified, 2 staged
+[  95.64m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 998/2076 [00:00<00:00, 9978.72it/s]Loading weights:  96%|█████████▌| 1996/2076 [00:00<00:00, 9099.39it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9318.44it/s]
+[  95.97m] boot           engine up on mps
+[  95.97m] phase          P5 interaction block (round 68)
+[  96.07m] owner_ask      playbook question
+[  96.18m] playground     round68 practice_term_5y: ['compliant_match', 'violations_match']
+[  96.32m] playground     round68 practice_clean_2y: VERIFIED
+[  96.45m] playground     round68 practice_noncompete: VERIFIED
+[  96.59m] playground     round68 practice_missing_carveout: ['compliant_match', 'violations_match']
+[  96.71m] playground     round68 practice_ny_law: ['compliant_match', 'violations_match']
+[  96.86m] playground     round68 practice_damages_5x: VERIFIED
+[  96.86m] playground     round68: 3/6 verified, 3 staged
+[  96.86m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 1192/2076 [00:00<00:00, 11906.67it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10973.96it/s]
+[  97.15m] boot           engine up on mps
+[ 102.99m] weights        gate decision (final): rolled_back
+[ 107.66m] heldout        late_session: heldout ws=0.492 wo=0.392 bench ws=0.500 wo=0.217
+[ 107.66m] phase          P6 restart persistence
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 829/2076 [00:00<00:00, 8222.98it/s]Loading weights:  80%|███████▉  | 1652/2076 [00:00<00:00, 7874.00it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 8638.48it/s]
+Traceback (most recent call last):
+  File "/Users/brunobiangulo/projects/selflearning/scripts/simulate_owner_session_legal.py", line 522, in <module>
+    main()
+  File "/Users/brunobiangulo/projects/selflearning/scripts/simulate_owner_session_legal.py", line 436, in main
+    ask3 = eng.answer_with_knowledge_gap_guard("Please review the NDA we received.")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/engine.py", line 281, in answer_with_knowledge_gap_guard
+    answer = self.ask(answer_task, k=k)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/engine.py", line 136, in ask
+    res = generate_cited_answer(self.db, self.llm, self.embedder, question, k=k)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/learning/answering.py", line 21, in generate_cited_answer
+    answer = llm.generate(prompt)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/llm/gateway.py", line 165, in generate
+    out = self.model.generate(**inputs, **gen_kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2584, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2839, in _sample
+    next_tokens = torch.multinomial(probs, num_samples=1).squeeze(1)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: probability tensor contains either `inf`, `nan` or element < 0
+[ 107.66m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1195/2076 [00:00<00:00, 11905.96it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10947.29it/s]
+[ 107.94m] boot           engine up on mps
+[ 111.45m] weights        gate decision (final): rolled_back
+[ 116.86m] heldout        late_session: heldout ws=0.727 wo=0.525 bench ws=0.667 wo=0.133
+[ 116.86m] phase          P6 restart persistence
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 992/2076 [00:00<00:00, 9875.06it/s]Loading weights:  95%|█████████▌| 1980/2076 [00:00<00:00, 9281.15it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9509.11it/s]
+[ 117.85m] expectation    E6_context_survives_restart: PASS
+[ 117.85m] expectation    E4b_champion_state_persisted: PASS
+[ 122.15m] heldout        final: heldout ws=0.732 wo=0.397 bench ws=0.667 wo=0.067
+[ 122.15m] expectation    E8_heldout_not_worse_than_baseline: PASS
+[ 122.15m] expectation    E0_session_length_2h: PASS
+[ 122.15m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=d
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 1165/2076 [00:00<00:00, 11542.41it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10691.77it/s]
+[ 122.44m] boot           engine up on mps
+[ 122.44m] phase          P7 frontier comparison: Sonnet 5 via OpenRouter
+[ 123.24m] frontier       heldout_two_violations: ours=0.333 sonnet=1.0 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y
+[ 123.96m] frontier       heldout_compliant_reworded: ours=1.0 sonnet=0.333 sonnet+src=1.0 pair_vs_s1=tie pair_vs_s2=y
+[ 125.09m] frontier       heldout_noncompete_damages: ours=1.0 sonnet=0.667 sonnet+src=0.667 pair_vs_s1=y pair_vs_s2=y
+[ 126.39m] frontier       heldout_review_memo: ours=0.8 sonnet=0.7 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y
+[ 128.09m] frontier       heldout_limitations_memo: ours=0.5 sonnet=0.25 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y
+[ 128.09m] frontier       validator means {'ours': 0.727, 's1': 0.59, 's2': 0.933}; pairwise {'pair_vs_s1': {'ours': 0, 'sonnet': 4, 'tie': 1}, 'pair_vs_s2': {'ours': 0, 'sonnet': 5, 'tie': 0}}
+[ 128.09m] done           wrote docs/runs/v245_owner_session_legal_20260702/session_report.md
+[ 128.09m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=e
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 1016/2076 [00:00<00:00, 10118.92it/s]Loading weights:  98%|█████████▊| 2028/2076 [00:00<00:00, 9589.46it/s] Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9734.87it/s]
+[ 128.48m] boot           engine up on mps
+[ 128.48m] phase          P8 production-path rematch vs cached Sonnet lanes
+[ 129.24m] production     heldout_two_violations: 0.0 route=repaired decision=answer
+[ 129.83m] production     heldout_compliant_reworded: 0.0 route=repaired decision=answer
+[ 130.73m] production     heldout_noncompete_damages: 0.0 route=repaired decision=answer
+[ 131.69m] production     heldout_review_memo: 0.9 route=draft decision=answer
+[ 132.84m] production     heldout_limitations_memo: 0.75 route=draft decision=answer
+[ 132.84m] production     REMATCH means: {"ours_production_path": 0.33, "ours_chat_surface": 0.727, "sonnet5_prompt_only": 0.59, "sonnet5_plus_sources": 0.933}
+[ 132.84m] done           production rematch written
+[ 128.09m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=e
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 999/2076 [00:00<00:00, 9949.40it/s]Loading weights:  96%|█████████▌| 1994/2076 [00:00<00:00, 9183.08it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9399.11it/s]
+[ 128.42m] boot           engine up on mps
+[ 128.42m] phase          P8 production-path rematch vs cached Sonnet lanes
+[ 128.69m] production     heldout_two_violations: 0.333 route=repaired decision=answer
+[ 128.85m] production     heldout_compliant_reworded: 1.0 route=draft decision=answer
+[ 129.25m] production     heldout_noncompete_damages: 1.0 route=repaired decision=answer
+[ 130.15m] production     heldout_review_memo: 0.9 route=draft decision=answer
+[ 131.01m] production     heldout_limitations_memo: 0.75 route=draft decision=answer
+[ 131.01m] production     REMATCH means: {"ours_production_path": 0.797, "ours_chat_surface": 0.727, "sonnet5_prompt_only": 0.59, "sonnet5_plus_sources": 0.933}
+[ 131.01m] done           production rematch written
+[ 128.09m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=e
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  55%|█████▍    | 1140/2076 [00:00<00:00, 11395.99it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10279.16it/s]
+[ 128.39m] boot           engine up on mps
+[ 128.39m] phase          P8 production-path rematch vs cached Sonnet lanes
+[ 128.57m] production     heldout_two_violations: 0.333 route=draft decision=answer
+[ 128.79m] production     heldout_compliant_reworded: 1.0 route=draft decision=answer
+[ 129.18m] production     heldout_noncompete_damages: 1.0 route=draft decision=answer
+[ 129.93m] production     heldout_review_memo: 1.0 route=draft decision=answer
+[ 130.83m] production     heldout_limitations_memo: 0.75 route=draft decision=answer
+[ 130.83m] production     REMATCH means: {"ours_production_path": 0.817, "ours_chat_surface": 0.727, "sonnet5_prompt_only": 0.59, "sonnet5_plus_sources": 0.933}
+[ 130.83m] done           production rematch written
+[ 128.09m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=e
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 1123/2076 [00:00<00:00, 11170.01it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9684.00it/s] 
+[ 128.39m] boot           engine up on mps
+[ 128.39m] phase          P8 production-path rematch vs cached Sonnet lanes
+[ 129.00m] production     heldout_two_violations: 1.0 route=draft decision=answer
+[ 129.63m] production     heldout_compliant_reworded: 1.0 route=draft decision=answer
+[ 130.78m] production     heldout_noncompete_damages: 1.0 route=repaired decision=answer
+[ 132.37m] production     heldout_review_memo: 1.0 route=repaired decision=answer
+[ 132.93m] production     heldout_limitations_memo: 1.0 route=draft decision=answer
+[ 132.93m] production     REMATCH means: {"ours_production_path": 1.0, "ours_chat_surface": 0.727, "sonnet5_prompt_only": 0.59, "sonnet5_plus_sources": 0.933}
+[ 132.93m] done           production rematch written

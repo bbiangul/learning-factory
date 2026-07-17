@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "caveat": "",
+      "evidence": {
+        "status": "selection_integrity_verified"
+      },
+      "name": "selection_integrity_already_passed",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "matrix_cases": 96,
+        "missing": [],
+        "records": 96
+      },
+      "name": "all_matrix_records_checked",
+      "passed": true
+    },
+    {
+      "caveat": "Materialized selection aliases must equal the best candidate under strict-pass, clean, then score rank. Optional aliases may be absent when the fixed top-level lane order falls back to an earlier materialized lane.",
+      "evidence": {
+        "alias_counts": {
+          "full_selected": 24,
+          "full_with_adapter_selected": 24,
+          "production_selected": 24,
+          "tool_user_lane_order": 72,
+          "user_lane_order": 24
+        },
+        "issue_counts": {},
+        "optional_missing_alias_counts": {
+          "production_selected": 8
+        }
+      },
+      "name": "selection_aliases_match_policy",
+      "passed": true
+    },
+    {
+      "caveat": "Top-level selection must follow fixed lane order after aliases are materialized.",
+      "evidence": {
+        "issue_counts": {},
+        "selected_counts": {
+          "full_selected::full_constrained_repaired": 8,
+          "full_selected::full_decision_tool": 4,
+          "full_selected::full_extracted_decision_tool": 8,
+          "full_selected::full_sql_tool": 4,
+          "full_with_adapter_selected::full_with_adapter_constrained_repaired": 8,
+          "full_with_adapter_selected::full_with_adapter_decision_tool": 4,
+          "full_with_adapter_selected::full_with_adapter_extracted_decision_tool": 8,
+          "full_with_adapter_selected::full_with_adapter_sql_tool": 4,
+          "production_selected::None": 8,
+          "production_selected::full_selected": 13,
+          "production_selected::full_with_adapter_selected": 3,
+          "tool_user_lane_order::source_tool_induced_guard": 72,
+          "user_lane_order::full_selected": 8,
+          "user_lane_order::production_selected": 16
+        }
+      },
+      "name": "top_level_lane_order_is_bounded",
+      "passed": true
+    }
+  ],
+  "forbidden_claims": [
+    "Selection proves the base model itself learned all capabilities.",
+    "Selection can choose arbitrary hidden candidates.",
+    "A selected output is admitted without strict validation and artifact/execution cleanliness."
+  ],
+  "goal_complete": false,
+  "passed": true,
+  "records_with_issues": [],
+  "safe_claim": "Production selection is a bounded policy over predeclared candidate lanes, not an unconstrained oracle over arbitrary outputs.",
+  "status": "selection_policy_verified",
+  "summary": {
+    "alias_counts": {
+      "full_selected": 24,
+      "full_with_adapter_selected": 24,
+      "production_selected": 24,
+      "tool_user_lane_order": 72,
+      "user_lane_order": 24
+    },
+    "issue_counts": {},
+    "matrix_cases": 96,
+    "optional_missing_alias_counts": {
+      "production_selected": 8
+    },
+    "records": 96,
+    "runs": 9,
+    "selected_counts": {
+      "full_selected::full_constrained_repaired": 8,
+      "full_selected::full_decision_tool": 4,
+      "full_selected::full_extracted_decision_tool": 8,
+      "full_selected::full_sql_tool": 4,
+      "full_with_adapter_selected::full_with_adapter_constrained_repaired": 8,
+      "full_with_adapter_selected::full_with_adapter_decision_tool": 4,
+      "full_with_adapter_selected::full_with_adapter_extracted_decision_tool": 8,
+      "full_with_adapter_selected::full_with_adapter_sql_tool": 4,
+      "production_selected::None": 8,
+      "production_selected::full_selected": 13,
+      "production_selected::full_with_adapter_selected": 3,
+      "tool_user_lane_order::source_tool_induced_guard": 72,
+      "user_lane_order::full_selected": 8,
+      "user_lane_order::production_selected": 16
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "status": "external_evidence_collection_ready",
+  "passed": true,
+  "goal_complete": false,
+  "checks": [
+    {
+      "name": "blind_review_public_bundle_key_free_and_checksum_clean",
+      "passed": true,
+      "evidence": {
+        "files": [
+          "PUBLIC_MANIFEST.json",
+          "REVIEWER_INSTRUCTIONS.md",
+          "artifact_manifest.json",
+          "review_artifacts",
+          "review_items.jsonl",
+          "review_packet.md",
+          "review_results_template.jsonl",
+          "reviewer_manifest_template.json"
+        ],
+        "required_missing": [],
+        "forbidden_present": [],
+        "manifest_private_excluded": [
+          "answer_key.json"
+        ],
+        "manifest_checksum_self_present": false,
+        "checksum_results": {
+          "REVIEWER_INSTRUCTIONS.md": true,
+          "artifact_manifest.json": true,
+          "review_artifacts/item_001/response_A/pdf.pdf": true,
+          "review_artifacts/item_002/response_A/docx.docx": true,
+          "review_artifacts/item_002/response_A/xlsx.xlsx": true,
+          "review_artifacts/item_003/response_A/docx.docx": true,
+          "review_artifacts/item_004/response_B/pdf.pdf": true,
+          "review_artifacts/item_005/response_B/docx.docx": true,
+          "review_artifacts/item_006/response_B/docx.docx": true,
+          "review_artifacts/item_006/response_B/xlsx.xlsx": true,
+          "review_artifacts/item_007/response_B/pdf.pdf": true,
+          "review_artifacts/item_008/response_B/docx.docx": true,
+          "review_artifacts/item_008/response_B/xlsx.xlsx": true,
+          "review_artifacts/item_009/response_B/docx.docx": true,
+          "review_artifacts/item_009/response_B/xlsx.xlsx": true,
+          "review_artifacts/item_010/response_B/pdf.pdf": true,
+          "review_artifacts/item_011/response_A/docx.docx": true,
+          "review_artifacts/item_011/response_A/xlsx.xlsx": true,
+          "review_artifacts/item_012/response_A/pdf.pdf": true,
+          "review_artifacts/item_013/response_B/docx.docx": true,
+          "review_artifacts/item_013/response_B/xlsx.xlsx": true,
+          "review_artifacts/item_014/response_B/pdf.pdf": true,
+          "review_artifacts/item_015/response_B/docx.docx": true,
+          "review_artifacts/item_015/response_B/xlsx.xlsx": true,
+          "review_artifacts/item_016/response_A/pdf.pdf": true,
+          "review_artifacts/item_017/response_A/docx.docx": true,
+          "review_artifacts/item_018/response_B/pdf.pdf": true,
+          "review_artifacts/item_019/response_A/docx.docx": true,
+          "review_artifacts/item_020/response_A/docx.docx": true,
+          "review_artifacts/item_021/response_B/docx.docx": true,
+          "review_artifacts/item_021/response_B/xlsx.xlsx": true,
+          "review_artifacts/item_022/response_B/docx.docx": true,
+          "review_artifacts/item_022/response_B/xlsx.xlsx": true,
+          "review_artifacts/item_023/response_B/docx.docx": true,
+          "review_artifacts/item_023/response_B/xlsx.xlsx": true,
+          "review_artifacts/item_024/response_A/docx.docx": true,
+          "review_artifacts/item_024/response_A/xlsx.xlsx": true,
+          "review_items.jsonl": true,
+          "review_packet.md": true,
+          "review_results_template.jsonl": true,
+          "reviewer_manifest_template.json": true
+        },
+        "public_keys": [
+          "artifacts_a",
+          "artifacts_b",
+          "domain",
+          "item_id",
+          "prompt",
+          "response_a",
+          "response_b",
+          "review_questions",
+          "rubric",
+          "task_id",
+          "title"
+        ],
+        "forbidden_public_keys": [],
+        "template_rows": 24,
+        "template_blank": true,
+        "reviewer_manifest_fields": [
+          "blind_to_answer_key",
+          "conflict_of_interest",
+          "domain_expertise",
+          "independent",
+          "reviewer_id",
+          "reviewer_type"
+        ],
+        "instructions_mentions_answer_key_excluded": true
+      },
+      "caveat": "The public bundle can be sent to reviewers; the answer key stays private."
+    },
+    {
+      "name": "blind_review_templates_actionable",
+      "passed": true,
+      "evidence": {
+        "blind_readiness_status": "blind_review_ready",
+        "blind_readiness_passed": true,
+        "forbidden_public_keys": [],
+        "template_rows": 24,
+        "template_blank": true,
+        "reviewer_manifest_fields": [
+          "blind_to_answer_key",
+          "conflict_of_interest",
+          "domain_expertise",
+          "independent",
+          "reviewer_id",
+          "reviewer_type"
+        ],
+        "instructions_mentions_answer_key_excluded": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "real_user_template_is_intake_ready_scaffold",
+      "passed": true,
+      "evidence": {
+        "files": [
+          "README.md",
+          "heldout_tasks.json",
+          "source/README.md",
+          "training_examples.jsonl",
+          "user_domain_manifest.json"
+        ],
+        "required_missing": [],
+        "material_status": "real_anonymized",
+        "anonymization_attested": false,
+        "eval_consent": false,
+        "has_placeholders": true,
+        "readme_mentions_minimums": true,
+        "readme_mentions_audit_command": true
+      },
+      "caveat": "The template must remain a scaffold; it is not admitted evidence until replaced with real/anonymized material."
+    },
+    {
+      "name": "real_user_pipeline_next_commands_present",
+      "passed": true,
+      "evidence": {
+        "status": "real_user_pipeline_not_ready",
+        "goal_complete": false,
+        "pack_dir": "docs/domain_packs/_templates/real_user_pack",
+        "command_names": [
+          "build_matrix",
+          "make_manifest",
+          "pipeline_artifact",
+          "proof_audit",
+          "rerun_pipeline_with_artifacts",
+          "run_trial"
+        ],
+        "missing_commands": [],
+        "child_statuses": {
+          "pack_intake": {
+            "status": "real_user_pack_not_ready",
+            "passed": false,
+            "goal_requirement_satisfied": false
+          },
+          "proof_admission": {
+            "status": "real_user_proof_not_ready",
+            "passed": false,
+            "goal_requirement_satisfied": false
+          },
+          "external_validity": {
+            "status": "external_validity_open",
+            "goal_complete": false,
+            "open_requirements": [
+              "blind_human_or_expert_review",
+              "real_or_anonymized_user_domain_material"
+            ]
+          }
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "external_dossier_open_and_consistent",
+      "passed": true,
+      "evidence": {
+        "status": "core_proof_ready_external_admission_open",
+        "passed": true,
+        "goal_complete": false,
+        "external_complete": false,
+        "open_requirements": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material"
+        ],
+        "expected_open_requirements_present": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material"
+        ]
+      },
+      "caveat": "The evidence kit must not claim final proof before the external gates pass."
+    },
+    {
+      "name": "completion_audit_core_ready_external_open",
+      "passed": true,
+      "evidence": {
+        "status": "core_synthetic_objective_verified_external_open",
+        "passed": true,
+        "goal_complete": false,
+        "core_synthetic_objective_complete": true,
+        "external_admission_complete": false,
+        "core_requirements_satisfied": 11,
+        "core_requirements": 11,
+        "external_requirements_satisfied": 0,
+        "external_requirements": 2,
+        "external_open_requirements": [
+          "real_or_anonymized_user_domain_material",
+          "blind_human_or_domain_expert_review"
+        ]
+      },
+      "caveat": "The handoff starts from the current completion audit: core synthetic proof is complete, external admission is still open."
+    }
+  ],
+  "kit_inputs": {
+    "reviewer_bundle_dir": "docs/runs/v81_blind_review_public_bundle_six_domains_previewed_20260630",
+    "blind_readiness": "docs/runs/v81_blind_review_readiness_audit_20260630.json",
+    "real_user_template_dir": "docs/domain_packs/_templates/real_user_pack",
+    "real_user_pipeline": "docs/runs/v138_real_user_external_pipeline_gdp_style_intake_20260630/real_user_external_pipeline.json",
+    "external_proof_dossier": "docs/runs/v142_external_return_pipeline_real_user_gdp_style_intake_20260630/inbox_run/intake_run/external_proof_dossier.json",
+    "completion_audit": "docs/runs/v142_external_return_pipeline_real_user_gdp_style_intake_20260630/completion/learning_factory_completion_audit.json"
+  },
+  "handoff_summary": {
+    "reviewer_items": 24,
+    "reviewer_bundle": "docs/runs/v81_blind_review_public_bundle_six_domains_previewed_20260630",
+    "real_user_template": "docs/domain_packs/_templates/real_user_pack",
+    "pipeline_status": "real_user_pipeline_not_ready",
+    "dossier_status": "core_proof_ready_external_admission_open",
+    "completion_status": "core_synthetic_objective_verified_external_open",
+    "core_synthetic_objective_complete": true,
+    "external_admission_complete": false,
+    "open_requirements": [
+      "blind_human_or_expert_review",
+      "real_or_anonymized_user_domain_material"
+    ]
+  },
+  "next_action": "Send the public reviewer bundle to independent human/domain reviewers and replace the real-user template with an authorized anonymized domain pack; then rerun the current external return pipeline and this kit.",
+  "forbidden_claims": [
+    "This kit is completed external proof.",
+    "The template pack is real/anonymized evidence.",
+    "A reviewer bundle without completed reviewer rows satisfies human review."
+  ]
+}

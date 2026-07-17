@@ -1,0 +1,34 @@
+db_path: docs/runs/v354_govmachine_edital_challenge_20260712/adapter8_eval.db
+
+model:
+  runtime: mlx
+  name: mlx-community/gemma-4-e4b-it-4bit
+  device: mps
+  quantization: 4bit
+  context_window: 32768
+  temperature: 0.0
+  max_new_tokens: 2048
+
+adapter:
+  enabled: true
+  registry_dir: docs/runs/v354_govmachine_edital_challenge_20260712/adapters
+  train_epochs: 2
+  train_lr: 0.0000075
+  lora_r: 16
+  max_train_length: 16384
+  min_train_examples: 0
+  replay_anchors: 0
+  ortho_lambda: 0.0
+  completion_only_loss: true
+
+embedding:
+  runtime: stub
+  name: nomic-ai/nomic-embed-text-v1.5
+  dim: 768
+
+grader:
+  runtime: stub
+  judge_model: google/gemma-4-E4B-it
+
+inference_preempts_training: true
+adapter_train_threshold_n: 20

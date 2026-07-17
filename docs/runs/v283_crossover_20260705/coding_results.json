@@ -1,0 +1,721 @@
+{
+ "parse_duration": {
+  "id": "parse_duration",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "import re\nfrom typing import Union\n\ndef parse_duration(s: str) -> int:\n    \"\"\"Parse a duration string like '2h45m10s', '90m', '2h5s' into total seconds.\n    \n    Raises ValueError if the string is empty, contains unknown characters,\n    has units out of order, repeats a unit, or has a unit without preceding digits.\n    \"\"\"\n    if not s:\n        raise ValueError(\"empty string\")\n\n    # Pattern: optional hours, optional minutes, optional seconds, in that order.\n    pattern = r'^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$'\n    match = re.fullmatch(pattern, s)\n    if match is None:\n        raise ValueError(f\"invalid duration format: {s!r}\")\n\n    hours = match.group(1)\n    minutes = match.group(2)\n    seconds = match.group(3)\n\n    # At least one unit must be present.\n    if hours is None and minutes is None and seconds is None:\n        raise ValueError(f\"at least one unit required: {s!r}\")\n\n    total = 0\n    if hours is not None:\n        total += int(hours) * 3600\n    if minutes is not None:\n        total += int(minutes) * 60\n    if seconds is not None:\n        total += int(seconds)\n\n    return total",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 37.6,
+     "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 1735,
+      "total_tokens": 1884,
+      "cost": 0.00591335415,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.005973085,
+       "upstream_inference_prompt_cost": 0.00024585,
+       "upstream_inference_completions_cost": 0.005727235
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1430,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "```python\nimport re\n\ndef parse_duration(s: str) -> int:\n    \"\"\"\n    Parses a duration string made of integer components with units 'h', 'm', 's', \n    appearing in that order, each unit optional but at least one required.\n    Returns the total number of seconds.\n    Raises ValueError for invalid formats.\n    \"\"\"\n    if not s:\n        raise ValueError(\"Input string cannot be empty.\")\n    \n    # Regex to capture (number, unit) pairs in the order h, m, s.\n    # It looks for:\n    # 1: Optional hours: (\\d+)?h\n    # 2: Optional minutes: (\\d+)?m\n    # 3: Optional seconds: (\\d+)?s\n    # The entire string must match this pattern from start (^) to end ($).\n    pattern = r\"^(?:(\\d+)?h)?(?:(\\d+)?m)?(?:(\\d+)?s)?$\"\n    match = re.fullmatch(pattern, s)\n    \n    if not match:\n        raise ValueError(\"Invalid duration format or unknown characters.\")\n        \n    h_str, m_str, s_str = match.groups()\n    \n    # Check for at least one component present\n    if not (h_str or m_str or s_str):\n        raise ValueError(\"At least one duration component (h, m, or s) must be provided.\")\n        \n    # Check for repeated units (this is implicitly handled by the strict structure of the regex, \n    # but we check for empty strings where a number was expected before a unit)\n    \n    components = []\n    if h_str is not None:\n        components.append(('h', h_str))\n    if m_str is not None:\n        components.append(('m', m_str))\n    if s_str is not None:\n        components.append(('s', s_str))\n        \n    # Check for units out of order or repeated units (if the regex allowed it, which it doesn't, \n    # but we check for the 'no digits before unit' case explicitly)\n    \n    for unit, value_str in components:\n        if value_str is None:\n            # This case should ideally be caught by the regex if the structure is strictly enforced,\n            # but if a unit appears without a preceding number (e. h, 'h12'), the regex might pass \n            # if the number part is optional, but the problem states \"a unit with no digits before it\" is an error.\n            # Since the regex uses (\\d+)?, if the unit is present, the group is either None or a string of digits.\n            # If the group is a string, it must contain digits because of \\d+. If it's None, the unit wasn'tpresent.\n            # The only way a unit appears without digits is if the group matched an empty string, which \\d+ prevents.\n            # We rely on the structure: if a unit is present, its corresponding group is either None (unit absent) \n            # or a string of digits (unit present with value).\n            pass\n        \n        # Check for the specific error: \"a unit with no digits before it\"\n        # This means the unit appeared, but the corresponding capture group was empty.\n        # Since we used \\d+, the captured string will either be None (unit absent) or non-empty (unit present with value).\n        # If the input was 'h', the match would be ('', None, None) if we allowed empty strings, but \\d+",
+     "tests": {
+      "passed": 0,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/t0.py\", line 1, in <module>\n    import sol\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/sol.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax"
+       },
+       {
+        "test": 1,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/t1.py\", line 1, in <module>\n    import sol\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/sol.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax"
+       },
+       {
+        "test": 2,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/t2.py\", line 1, in <module>\n    import sol\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/sol.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax"
+       },
+       {
+        "test": 3,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/t3.py\", line 1, in <module>\n    import sol\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/sol.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax"
+       },
+       {
+        "test": 4,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/t4.py\", line 1, in <module>\n    import sol\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp5s8y460s/sol.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax"
+       }
+      ]
+     },
+     "latency_s": 55.3,
+     "usage": null
+    },
+    {
+     "code": "The provided traceback indicates a `SyntaxError` when running the tests, which is likely due to how the testing environment is executing the code, not necessarily a logical error in the function itself, assuming the function definition was placed correctly in `sol.py`.\n\nHowever, analyzing the logic against the requirements reveals a critical flaw in the regex and subsequent validation regarding the \"unit with no digits before it\" and the strict ordering/uniqueness of units.\n\nThe requirement states: \"each unit optional but at least one required\".\nThe regex `r\"^(?:(\\d+)?h)?(?:(\\d+)?m)?(?:(\\d+)?s)?$\"` allows for cases like `\"\"` (empty string) if we don'tcheck for the presence of at least one group, and it allows for units to be present without digits if we interpret `(\\d+)?` as allowing an empty string match for the number part when the unit is present (though `\\d+` requires at least one digit).\n\nThe main issue is that the regex allows for *all* groups to be `None`, which is caught by the check `if not (h_str or m_str or s_str):`.\n\nThe requirement \"a unit with no digits before it\" means inputs like `'h'` or `'m'` or `'s'` should fail.\n\nIf the input is `'h'`, the regex matches: `match.groups()` will be `(None, None, None)` because `(\\d+)?` requires at least one digit if the unit is present, but since the unit is present, the group must capture digits. Wait, if the input is `'h'`, the pattern `(?:(\\d+)?h)?` matches, but `(\\d+)?` matches an empty string if we allow it, which `\\d+` does not.\n\nLet's refine the regex to enforce that if a unit is present, the preceding number *must* be present.\n\nWe should change `(\\d+)?` to `(\\d+)` inside the optional non-capturing group, and then make the whole unit block optional.\n\nRevised structure:\n1. Optional Hours block: `(?:(\\d+)h)?`\n2. Optional Minutes block: `(?:(\\d+)m)?`\n3. Optional Seconds block: `(?:(\\d+)s)?`\n\nIf we use `(\\d+)`, then if the unit is present, the group *must* contain digits, satisfying the \"no digits before it\" rule.\n\nLet's trace `'h'` with `r\"^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$\"`:\n1. `(?:(\\d+)h)?`: Tries to match `h`. `(\\d+)` fails to match anything before `h`. The whole optional group fails to match.\n2. The regex engine backtracks. Since the whole string is just `'h'`, and the pattern requires the string to end (`$`), the match fails. This correctly rejects `'h'`.\n\nLet's trace `'1h'` with the revised regex:\n1. `(?:(\\d+)h)?`: Matches `1h`. Group 1 captures `'1'`.\n2. `(?:(\\d+)m)?`: Does not match. Group 2 is `None`.\n3. `(?:(\\d+)s)?`: Does not match. Group 3 is `None`.\nMatch succeeds. Groups: `('1', None, None)`.\n\nThis revised regex seems to handle the \"no digits before it\" requirement implicitly by using `\\d+` instead of `\\d+?`.\n\nWe also need to ensure that if a unit *is* present, the corresponding group is not `None`. Since we use `(\\d+)`, if the",
+     "tests": {
+      "passed": 0,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": false,
+        "err": "nce of at least one group, and it allows for units to be present without digits if we interpret `(\\d+)?` as allowing an empty string match for the number part when the unit is present (though `\\d+` requires at least one digit).\n                                                                                                             ^\nSyntaxError: unterminated string literal (detected at line 6)"
+       },
+       {
+        "test": 1,
+        "passed": false,
+        "err": "nce of at least one group, and it allows for units to be present without digits if we interpret `(\\d+)?` as allowing an empty string match for the number part when the unit is present (though `\\d+` requires at least one digit).\n                                                                                                             ^\nSyntaxError: unterminated string literal (detected at line 6)"
+       },
+       {
+        "test": 2,
+        "passed": false,
+        "err": "nce of at least one group, and it allows for units to be present without digits if we interpret `(\\d+)?` as allowing an empty string match for the number part when the unit is present (though `\\d+` requires at least one digit).\n                                                                                                             ^\nSyntaxError: unterminated string literal (detected at line 6)"
+       },
+       {
+        "test": 3,
+        "passed": false,
+        "err": "nce of at least one group, and it allows for units to be present without digits if we interpret `(\\d+)?` as allowing an empty string match for the number part when the unit is present (though `\\d+` requires at least one digit).\n                                                                                                             ^\nSyntaxError: unterminated string literal (detected at line 6)"
+       },
+       {
+        "test": 4,
+        "passed": false,
+        "err": "nce of at least one group, and it allows for units to be present without digits if we interpret `(\\d+)?` as allowing an empty string match for the number part when the unit is present (though `\\d+` requires at least one digit).\n                                                                                                             ^\nSyntaxError: unterminated string literal (detected at line 6)"
+       }
+      ]
+     },
+     "latency_s": 277.6,
+     "usage": null
+    }
+   ],
+   "final_passed": 0,
+   "final_total": 5,
+   "task_pass": false
+  }
+ },
+ "merge_intervals": {
+  "id": "merge_intervals",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def merge_intervals(intervals):\n    \"\"\"\n    Merges a list of closed integer intervals [start, end] that overlap or touch\n    at an endpoint. Does not mutate the input list.\n\n    Args:\n        intervals: list of lists or tuples, each containing [start, end] with start <= end.\n\n    Returns:\n        A new list of merged intervals as lists [start, end], sorted by start.\n    \"\"\"\n    if not intervals:\n        return []\n\n    # Sort by start time (creates a new list, leaving original unchanged)\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n\n    merged = [list(sorted_intervals[0])]\n    for start, end in sorted_intervals[1:]:\n        last_start, last_end = merged[-1]\n        if start <= last_end:  # overlap or touch\n            merged[-1][1] = max(last_end, end)\n        else:\n            merged.append([start, end])\n\n    return merged",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 8.1,
+     "usage": {
+      "prompt_tokens": 123,
+      "completion_tokens": 623,
+      "total_tokens": 746,
+      "cost": 0.001030713255,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.0010411245,
+       "upstream_inference_prompt_cost": 9.35415e-05,
+       "upstream_inference_completions_cost": 0.000947583
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 408,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def merge_intervals(intervals):\n    \"\"\"\n    Merges overlapping or touching intervals in a list.\n    \n    Args:\n        intervals: A list of closed integer intervals [start, end].\n        \n    Returns:\n        A list of merged intervals, sorted by start.\n    \"\"\"\n    if not intervals:\n        return []\n    \n    # Sort the intervals based on their start time\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    \n    merged = []\n    current_start, current_end = sorted_intervals[0]\n    \n    for next_start, next_end in sorted_intervals[1:]:\n        # Check for overlap or touching: next_start <= current_end + 1\n        # The requirement is: \"[1,3] and [3,5] merge into [1,5]\" (touching at endpoint)\n        # And: \"[1,2] and [3,4] do NOT merge\" (gap of 1)\n        # This means they merge if next_start <= current_end\n        if next_start <= current_end:\n            # Merge: extend the end time\n            current_end = max(current_end, next_end)\n        else:\n            # No overlap/touching, finalize the current merged interval\n            merged.append([current_start, current_end])\n            # Start a new interval\n            current_start, current_end = next_start, next_end\n            \n    # Add the last processed interval\n    merged.append([current_start, current_end])\n    \n    return merged",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 25.1,
+     "usage": null
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  }
+ },
+ "interval_gaps": {
+  "id": "interval_gaps",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def interval_gaps(busy, lo, hi):\n    \"\"\"\n    Return maximal half-open sub-intervals of [lo, hi) NOT covered by busy.\n\n    Args:\n        busy: List of half-open intervals [start, end). May be unsorted,\n              overlapping, empty, or extend beyond [lo, hi).\n        lo: Lower bound (inclusive).\n        hi: Upper bound (exclusive). lo < hi.\n\n    Returns:\n        List of gaps as [start, end) half-open intervals sorted ascending.\n        Returns [] if [lo, hi) is fully covered.\n        Returns [[lo, hi]] if no busy intervals overlap [lo, hi).\n    \"\"\"\n    # Step 1: Clip intervals to [lo, hi) and discard empty ones\n    clipped = []\n    for start, end in busy:\n        if start >= end:\n            continue\n        start = max(start, lo)\n        end = min(end, hi)\n        if start < end:\n            clipped.append([start, end])\n\n    # If nothing overlaps [lo, hi)\n    if not clipped:\n        return [[lo, hi]]\n\n    # Step 2: Sort by start time\n    clipped.sort(key=lambda x: x[0])\n\n    # Step 3: Merge overlapping or touching intervals\n    merged = []\n    cur_start, cur_end = clipped[0]\n    for start, end in clipped[1:]:\n        if start <= cur_end:       # overlaps or touches\n            if end > cur_end:\n                cur_end = end\n        else:\n            merged.append([cur_start, cur_end])\n            cur_start, cur_end = start, end\n    merged.append([cur_start, cur_end])\n\n    # Step 4: Collect gaps between merged intervals\n    gaps = []\n    pos = lo\n    for start, end in merged:\n        if start > pos:\n            gaps.append([pos, start])\n        pos = end\n    if pos < hi:\n        gaps.append([pos, hi])\n\n    return gaps",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 26.0,
+     "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 1954,
+      "total_tokens": 2103,
+      "cost": 0.00174714705,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.001764795,
+       "upstream_inference_prompt_cost": 6.4815e-05,
+       "upstream_inference_completions_cost": 0.00169998
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1531,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def interval_gaps(busy, lo, hi) -> list:\n    \"\"\"\n    Calculates the maximal uncovered sub-intervals of [lo, hi) given a list of busy intervals.\n    \"\"\"\n    \n    # 1. Clip and filter busy intervals to the range [lo, hi)\n    clipped_intervals = []\n    for start, end in busy:\n        # Clip start and end to the target range\n        new_start = max(start, lo)\n        new_end = min(end, hi)\n        \n        # Only keep non-empty intervals within the range\n        if new_start < new_end:\n            clipped_intervals.append((new_start, new_end))\n            \n    if not clipped_intervals:\n        return [[lo, hi]]\n\n    # 2. Sort the clipped intervals by start time\n    clipped_intervals.sort()\n    \n    # 3. Merge overlapping intervals\n    merged = []\n    current_start, current_end = clipped_intervals[0]\n    \n    for next_start, next_end in clipped_intervals[1:]:\n        if next_start <= current_end:\n            # Overlap or adjacent, merge by extending the end\n            current_end = max(current_end, next_end)\n        else:\n            # Gap found, finalize the current merged interval\n            merged.append((current_start, current_end))\n            current_start, current_end = next_start, next_end\n            \n    # Add the last interval\n    merged.append((current_start, current_end))\n    \n    # 4. Determine the gaps between the merged busy intervals\n    gaps = []\n    current_position = lo\n    \n    for start, end in merged:\n        if start > current_position:\n            # Found a gap between the last covered point and the start of this busy interval\n            gap_start = current_position\n            gap_end = start\n            if gap_start < gap_end:\n                gaps.append([gap_start, gap_end])\n        \n        # Move the current position past the end of this busy interval\n        current_position = max(current_position, end)\n        \n    # Check for a final gap between the last busy interval and the overall upper bound 'hi'\n    if current_position < hi:\n        gaps.append([current_position, hi])\n        \n    return gaps",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 36.6,
+     "usage": null
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  }
+ },
+ "add_business_days": {
+  "id": "add_business_days",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "import datetime\n\ndef add_business_days(date_str: str, n: int) -> str:\n    \"\"\"\n    Return the date that is n business days after date_str.\n    Business days are Monday through Friday. Each step advances\n    to the next business day. The start date is never counted.\n    If n == 0, return date_str unchanged even if it falls on a weekend.\n    \"\"\"\n    # Parse the input date\n    current_date = datetime.date.fromisoformat(date_str)\n    \n    # If no business days to add, return the original string\n    if n == 0:\n        return date_str\n    \n    days_added = 0\n    # Advance one day at a time, counting only weekdays\n    while days_added < n:\n        current_date += datetime.timedelta(days=1)\n        if current_date.weekday() < 5:  # Monday=0, ..., Friday=4\n            days_added += 1\n            \n    return current_date.isoformat()",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 17.2,
+     "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 840,
+      "total_tokens": 982,
+      "cost": 0.0030469824,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.00307776,
+       "upstream_inference_prompt_cost": 0.00023856,
+       "upstream_inference_completions_cost": 0.0028392
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 623,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "import datetime\n\ndef add_business_days(date_str: str, n: int) -> str:\n    \"\"\"\n    Calculates the date that is n business days after date_str.\n    Business days are Monday through Friday.\n    The start date itself is never counted.\n    If n == 0, return date_str unchanged.\n    \"\"\"\n    if n == 0:\n        return date_str\n\n    start_date = datetime.datetime.strptime(date_str, '%Y-%m-%d').date()\n    current_date = start_date\n    days_to_add = n\n    \n    while days_to_add > 0:\n        current_date += datetime.timedelta(days=1)\n        \n        # Monday=1, Sunday=7\n        weekday = current_date.weekday()\n        \n        # Check if it's a business day (0=Monday to 4=Friday)\n        if weekday < 5:\n            days_to_add -= 1\n            \n    return current_date.strftime('%Y-%m-%d')",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 16.7,
+     "usage": null
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  }
+ },
+ "split_csv_line": {
+  "id": "split_csv_line",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def split_csv_line(line: str) -> list:\n    \"\"\"\n    Splits a single CSV record into fields according to RFC 4180 rules.\n    Handles quoted fields, escaped double quotes, and empty fields.\n    Assumes the input is well-formed.\n    \"\"\"\n    if not line:\n        return []\n\n    fields = []\n    current_field = []\n    in_quotes = False\n    i = 0\n    n = len(line)\n\n    while i < n:\n        c = line[i]\n\n        if in_quotes:\n            if c == '\"':\n                # Check for escaped double quote (two consecutive double quotes)\n                if i + 1 < n and line[i + 1] == '\"':\n                    current_field.append('\"')\n                    i += 2  # skip the next quote\n                    continue\n                else:\n                    # Closing quote\n                    in_quotes = False\n                    i += 1\n                    continue\n            else:\n                current_field.append(c)\n                i += 1\n        else:\n            if c == ',':\n                # End of field\n                fields.append(''.join(current_field))\n                current_field = []\n                i += 1\n            elif c == '\"':\n                # Start of a quoted field\n                in_quotes = True\n                i += 1\n            else:\n                current_field.append(c)\n                i += 1\n\n    # Append the last field (even if empty)\n    fields.append(''.join(current_field))\n    return fields",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 65.5,
+     "usage": {
+      "prompt_tokens": 129,
+      "completion_tokens": 3282,
+      "total_tokens": 3411,
+      "cost": 0.004957625574,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.0050077026,
+       "upstream_inference_prompt_cost": 9.65178e-05,
+       "upstream_inference_completions_cost": 0.0049111848
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 2964,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def split_csv_line(line: str) -> list:\n    \"\"\"\n    Splits one CSV record according to standard rules:\n    - Fields are separated by commas.\n    - A field may be enclosed in double quotes.\n    - Inside quoted fields, a doubled double-quote '\"\"'' means one literal double-quote.\n    - The enclosing quotes are removed.\n    - Unquoted fields are taken verbatim (no whitespace trimming).\n    \"\"\"\n    fields = []\n    current_field = []\n    in_quotes = False\n    i = 0\n    n = len(line)\n\n    while i < n:\n        char = line[i]\n\n        if in_quotes:\n            if char == '\"':\n                if i + 1 < n and line[i+1] == '\"':\n                    # Escaped quote: \"\" -> \"\n                    current_field.append('\"')\n                    i += 2\n                    continue\n                else:\n                    # Closing quote\n                    in_quotes = False\n                    i += 1\n                    continue\n            else:\n                # Regular character inside quotes\n                current_field.append(char)\n                i += 1\n                continue\n        else:\n            # Not in quotes\n            if char == ',':\n                fields.append(\"\".join(current_field))\n                current_field = []\n                i += 1\n                continue\n            elif char == '\"':\n                # Starting quote\n                in_quotes = True\n                # The opening quote itself is discarded\n                i += 1\n                continue\n            else:\n                # Regular character outside quotes\n                current_field.append(char)\n                i += 1\n\n    # Append the last field\n    fields.append(\"\".join(current_field))\n    return fields",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 26.5,
+     "usage": null
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  }
+ },
+ "run_turnstile": {
+  "id": "run_turnstile",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def run_turnstile(events):\n    state = 'locked'\n    passes = 0\n    blocked = 0\n    wasted = 0\n    \n    for event in events:\n        if event not in ('coin', 'push'):\n            raise ValueError(f\"Invalid event: {event}\")\n        \n        if state == 'locked':\n            if event == 'coin':\n                state = 'unlocked'\n            elif event == 'push':\n                blocked += 1\n        elif state == 'unlocked':\n            if event == 'coin':\n                wasted += 1\n            elif event == 'push':\n                passes += 1\n                state = 'locked'\n    \n    return {\n        'state': state,\n        'passes': passes,\n        'blocked': blocked,\n        'wasted': wasted\n    }",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 3.0,
+     "usage": {
+      "prompt_tokens": 170,
+      "completion_tokens": 174,
+      "total_tokens": 344,
+      "cost": 0.00071384544,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.000721056,
+       "upstream_inference_prompt_cost": 0.00023664,
+       "upstream_inference_completions_cost": 0.000484416
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def run_turnstile(events: list[str]) -> dict:\n    \"\"\"\n    Simulates a coin turnstile state machine.\n    States: 'locked' (initial) and 'unlocked'.\n    Events: 'coin' and 'push'.\n    \"\"\"\n    state = 'locked'\n    results = {\n        'passes': 0,\n        'blocked': 0,\n        'wasted': 0\n    }\n\n    for event in events:\n        if state == 'locked':\n            if event == 'coin':\n                state = 'unlocked'\n            elif event == 'push':\n                results['blocked'] += 1\n            else:\n                raise ValueError(f\"Unknown event: {event}\")\n        elif state == 'unlocked':\n            if event == 'coin':\n                results['wasted'] += 1\n            elif event == 'push':\n                results['passes'] += 1\n                state = 'locked'\n            else:\n                raise ValueError(f\"Unknown event: {event}\")\n\n    return {'state': state, 'passes': results['passes'], 'blocked': results['blocked'], 'wasted': results['wasted']}",
+     "tests": {
+      "passed": 5,
+      "total": 5,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 4,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 17.8,
+     "usage": null
+    }
+   ],
+   "final_passed": 5,
+   "final_total": 5,
+   "task_pass": true
+  }
+ },
+ "_summary": {
+  "frontier_model": "deepseek/deepseek-v4-pro",
+  "n": 6,
+  "frontier": {
+   "tasks_passed": 6,
+   "first_try_tests": 30,
+   "unit_tests_passed": 30,
+   "unit_tests_total": 30
+  },
+  "factory": {
+   "tasks_passed": 5,
+   "first_try_tests": 25,
+   "unit_tests_passed": 25,
+   "unit_tests_total": 30
+  },
+  "frontier_cost_usd": 0.0174
+ }
+}

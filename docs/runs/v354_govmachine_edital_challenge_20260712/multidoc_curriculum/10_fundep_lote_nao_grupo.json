@@ -1,0 +1,17 @@
+{
+  "curriculum_id": "T3-FUNDEP-02",
+  "source_family": "fundep_health_materials",
+  "tools": [
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}},
+    {"type":"function","function":{"name":"read_lines","description":"Read an exact line range for source-grounded extraction.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"A palavra LOTE na interface de um portal não prova adjudicação por lote. Decida pelo critério e pela obrigação de cotação literais; não invente grupos nem itens ausentes do recorte. Responda só JSON válido, no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"O LOTE 509806 é um grupo indivisível? Extraia a estrutura de disputa sem inferir itens."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"LOTE 509806 menor preço por item cotar itens interesse\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 3 matches:\n[fundep-edital L25-L31 §2.1 p.3] Portal: COMPRAS DISPONÍVEIS - LOTE nº 509806.\n[fundep-edital L58-L64 §6.1 p.5] modo fechado e MENOR PREÇO POR ITEM; inserir o valor do item.\n[fundep-edital L11-L15 §6.3-6.4 p.6] Cotar itens selecionados; valor unitário para os itens de seu interesse OU para todos os itens do Lote."},
+    {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"read_lines","arguments":"{\"doc_id\":\"fundep-edital\",\"start_line\":11,\"end_line\":15}"}}]},
+    {"role":"tool","tool_call_id":"c2","content":"[fundep-edital L11-L15 §6.3-6.4 p.6]\n  11: As empresas deverão acessar o Portal de Compras da Fundep\n  12: Opção Compras Disponíveis ‘LOTE (nº conforme Edital)’. Cotar itens selecionados.\n  14: inserir (...) valor unitário para o(s) item(s) de seu interesse OU para todos os itens que compõem o Lote."},
+    {"role":"assistant","content":"{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"‘LOTE 509806’ é o contêiner do portal; a empresa pode cotar itens selecionados e informa valor unitário por item\",\"grupo_indivisivel\":false,\"lotes\":\"não extraídos: o recorte não lista os números dos itens\",\"nao_inferir\":\"não converter o rótulo LOTE do portal em obrigação de cotar o conjunto inteiro\",\"fontes\":{\"rotulo_portal\":\"fundep-edital §2.1, p.3, L25-L31\",\"julgamento\":\"fundep-edital §6.1, p.5, L58-L64\",\"cotacao\":\"fundep-edital §6.3-6.4, p.6, L11-L15\"}}"}
+  ]
+}

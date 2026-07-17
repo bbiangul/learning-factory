@@ -1,0 +1,17 @@
+{
+  "curriculum_id": "T1-SEBRAE-02",
+  "source_family": "sebrae_pe09",
+  "tools": [
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}},
+    {"type":"function","function":{"name":"read_lines","description":"Read an exact line range for source-grounded extraction.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Extraia apenas requisitos literais do edital. Não converta percentuais nem transforme certificação alternativa em cumulativa. Responda só JSON válido, no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Resuma a habilitação técnica, financeira e a regra de consórcio deste certame."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"CMMI MPS Docker Kubernetes índices patrimônio consórcio\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 3 matches:\n[sebrae-edital L5-L20 §6.3 p.5] atestados de integração por micro serviços e APIs; Docker e Kubernetes; certificação CMMI nível 3 ou superior OU MPS.Br nível C ou superior, ou equivalente.\n[sebrae-edital L21-L45 §6.5 p.6] LG, SG e LC maiores ou iguais a 1; patrimônio líquido de 10% do valor estimado de gastos anual.\n[sebrae-edital L12-L16 §4.4 p.3] Não será permitida a participação sob a forma de consórcio."},
+    {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"read_lines","arguments":"{\"doc_id\":\"sebrae-edital\",\"start_line\":5,\"end_line\":20}"}}]},
+    {"role":"tool","tool_call_id":"c2","content":"[sebrae-edital L5-L20 §6.3 p.5]\n   5: Atestados que comprove experiência em desenvolvimento de projetos de integração de sistemas, incluindo arquitetura baseada em micro serviços, em utilização de APIs\n   9: experiência na utilização de tecnologias de containerização e orquestração, tais como Docker e Kubernetes\n  14: Certificação de maturidade em processos de desenvolvimento de software, sendo exigido no mínimo:\n  17: CMMI nível 3 ou superior. ou\n  18: MPS.Br nível C ou superior, ou certificação equivalente"},
+    {"role":"assistant","content":"{\"certificacoes_exigidas\":[\"CMMI nível 3 ou superior OU MPS.Br nível C ou superior OU certificação equivalente\"],\"habilitacao_tecnica_resumo\":\"Atestados de integração com microserviços/APIs e experiência com Docker/Kubernetes\",\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"patrimonio_liquido_minimo\":\"10% do valor estimado de gastos anual\",\"consorcio_permitido\":false,\"fontes\":{\"tecnica\":\"sebrae-edital §6.3, p.5, L5-L20\",\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\",\"consorcio\":\"sebrae-edital §4.4, p.3, L12-L16\"}}"}
+  ]
+}

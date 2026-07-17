@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {"role": "system", "content": "Follow the public SIMPLE extraction contract. Use exactly numero_edital, orgao_licitante, modalidade, lei_aplicavel and fontes. Treat Decreto 8.241/2014 as outro, not Lei 14.133. Return only valid JSON."},
+    {"role": "user", "content": "Extract the identity and principal regime of this Fundep selection."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "search", "arguments": "{\"keywords\":\"Seleção Pública Fundep Decreto eletrônico\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role": "tool", "tool_call_id": "c1", "content": "[fundep-edital preâmbulo p.2 L11-L33] SELEÇÃO PÚBLICA DE FORNECEDORES Nº RP*5.2026/SEDE; ENTIDADE COMPROMITENTE: Fundação de Desenvolvimento da Pesquisa - Fundep; Decreto 8.241, de 21 de maio de 2014; processada exclusivamente por meio eletrônico."},
+    {"role": "assistant", "content": "{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"orgao_licitante\":\"Fundação de Desenvolvimento da Pesquisa - Fundep\",\"modalidade\":\"seleção pública eletrônica de fornecedores\",\"lei_aplicavel\":\"outro\",\"fontes\":{\"numero_edital\":\"fundep-edital preâmbulo p.2 L11-L33: SELEÇÃO PÚBLICA DE FORNECEDORES Nº RP*5.2026/SEDE\",\"orgao_licitante\":\"fundep-edital p.2 L11-L17: Fundação de Desenvolvimento da Pesquisa - Fundep\",\"modalidade\":\"fundep-edital preâmbulo p.2 L11-L33: processada exclusivamente por meio eletrônico\",\"lei_aplicavel\":\"fundep-edital preâmbulo p.2 L11-L33: Decreto 8.241, de 21 de maio de 2014\"}}"}
+  ],
+  "tools": [{"type": "function", "function": {"name": "search", "description": "Full-text keyword search across documents with line context.", "parameters": {"type": "object", "properties": {"keywords": {"type": "string"}, "doc_id": {"type": "string"}}, "required": ["keywords"]}}}]
+}

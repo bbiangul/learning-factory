@@ -1,0 +1,301 @@
+{
+  "status": "current_claim_boundary_verified",
+  "passed": true,
+  "goal_complete": false,
+  "core_synthetic_objective_complete": true,
+  "external_admission_complete": false,
+  "current_artifacts": {
+    "completion": "V211",
+    "dossier": "V210",
+    "critique": "V224",
+    "domain_balance": "V226",
+    "external_gate_readiness": "V227",
+    "contribution_budget": "V231",
+    "domain_layer_budget": "V232",
+    "verified_flywheel_assets": "V233",
+    "external_admission_contract": "V234"
+  },
+  "remaining_open_requirements": [
+    "real_or_anonymized_user_domain_material",
+    "blind_human_or_domain_expert_review",
+    "user_perspective_interaction_review"
+  ],
+  "allowed_claims": [
+    "Core synthetic/local proof: V211 verifies 9 runs, 96 cases, base mean 0.342, selected mean 1.000, +0.658 selected lift, 96/96 selected wins, 96/96 production-clean cases, and 33/33 core requirements.",
+    "Domain-balance proof: V226 verifies all 6 non-tool GDP-style domains independently pass and keeps 72 tool-contract seed cases separate.",
+    "External-gate readiness proof: V227 verifies the three external returns are actionable and false-positive guarded, while still leaving the full goal open.",
+    "LoRA/weights claim: adapters were exercised and selectively routed only when they win on the same surface; global LoRA promotion is not admitted.",
+    "Contribution-budget claim: V231 verifies the layer contribution readout is non-additive, with source/RAG and tools as large measured levers, repair/selection as finishing levers, and LoRA/weights as sparse conditional evidence.",
+    "Domain-layer budget claim: V232 verifies the six GDP-style non-tool domains have per-domain non-additive layer budgets, with source/RAG and finishing lift visible in every domain and LoRA/weights still sparse.",
+    "Verified flywheel asset claim: V233 verifies that synthetic/local verified outcomes are converted into reusable eval, playbook, learned-context, product-routing, and gated adapter assets under verification boundaries.",
+    "External-admission contract claim: V234 verifies the exact returned-evidence contract for the three open external gates and confirms it is still non-admitting."
+  ],
+  "forbidden_claims": [
+    "The current proof is an official GDPval leaderboard result.",
+    "The full learning-factory goal is complete.",
+    "External proof/admission is complete.",
+    "Real/anonymized user-domain material has been admitted.",
+    "Blind human/domain or user-loop review has been completed and admitted.",
+    "LoRA/weights are globally promoted.",
+    "The model weights alone reliably learned all domains.",
+    "The V234 admission contract is itself returned external evidence."
+  ],
+  "artifact_chain": {
+    "completion": {
+      "status": "core_synthetic_objective_verified_external_open",
+      "passed": true,
+      "goal_complete": false,
+      "core_synthetic_objective_complete": true,
+      "external_admission_complete": false,
+      "runs": 9,
+      "cases": 96,
+      "base_mean": 0.342,
+      "selected_mean": 1.0,
+      "selected_delta_vs_base": 0.658,
+      "selected_wins_vs_base": 96,
+      "production_clean_cases": 96,
+      "core_requirements_satisfied": 33,
+      "core_requirements": 33,
+      "external_requirements_satisfied": 0,
+      "external_requirements": 3,
+      "external_open_requirements": [
+        "real_or_anonymized_user_domain_material",
+        "blind_human_or_domain_expert_review",
+        "user_perspective_interaction_review"
+      ]
+    },
+    "dossier": {
+      "status": "core_proof_ready_external_admission_open",
+      "passed": true,
+      "goal_complete": false,
+      "external_complete": false
+    },
+    "critique": {
+      "status": "adversarial_critique_readiness_verified",
+      "passed": true,
+      "external_complete": false,
+      "completion_goal_complete": false,
+      "open_external_gates": 3,
+      "unanswered": 0,
+      "external_open_requirements": [
+        "blind_human_or_domain_expert_review",
+        "real_or_anonymized_user_domain_material",
+        "user_perspective_interaction_review"
+      ]
+    },
+    "domain_balance": {
+      "status": "domain_balance_verified",
+      "passed": true,
+      "non_tool_cases": 24,
+      "selected_wins_vs_base_non_tool": 24,
+      "min_domain_delta_vs_base": 0.515,
+      "weights_global_promotion": false
+    },
+    "gate_readiness": {
+      "status": "external_gate_closure_readiness_verified",
+      "passed": true,
+      "goal_complete": false,
+      "completion_open_requirements": [
+        "blind_human_or_domain_expert_review",
+        "real_or_anonymized_user_domain_material",
+        "user_perspective_interaction_review"
+      ],
+      "dossier_open_requirements": [
+        "blind_human_or_expert_review",
+        "real_or_anonymized_user_domain_material",
+        "user_perspective_interaction_review"
+      ],
+      "kit_open_requirements": [
+        "blind_human_or_expert_review",
+        "real_or_anonymized_user_domain_material",
+        "user_perspective_interaction_review"
+      ],
+      "admission_contract_status": "external_admission_contract_verified",
+      "admission_contract_required_return_groups": [
+        "real_user_same_pack_proof",
+        "standard_blind_review",
+        "user_loop_interaction_review"
+      ],
+      "admission_contract_false_positive_checks_passed": true,
+      "false_positive_required_checks_passed": 10,
+      "false_positive_required_checks": 10,
+      "non_fixture_scenario_failures": [],
+      "scenario_expectation_failures": []
+    }
+  },
+  "checks": [
+    {
+      "name": "v211_core_verified_external_open",
+      "passed": true,
+      "evidence": {
+        "status": "core_synthetic_objective_verified_external_open",
+        "passed": true,
+        "goal_complete": false,
+        "core_synthetic_objective_complete": true,
+        "external_admission_complete": false,
+        "runs": 9,
+        "cases": 96,
+        "base_mean": 0.342,
+        "selected_mean": 1.0,
+        "selected_delta_vs_base": 0.658,
+        "selected_wins_vs_base": 96,
+        "production_clean_cases": 96,
+        "core_requirements_satisfied": 33,
+        "core_requirements": 33,
+        "external_requirements_satisfied": 0,
+        "external_requirements": 3,
+        "external_open_requirements": [
+          "real_or_anonymized_user_domain_material",
+          "blind_human_or_domain_expert_review",
+          "user_perspective_interaction_review"
+        ]
+      },
+      "caveat": "This is the core synthetic/local proof, not full external admission."
+    },
+    {
+      "name": "v210_dossier_keeps_external_open",
+      "passed": true,
+      "evidence": {
+        "status": "core_proof_ready_external_admission_open",
+        "passed": true,
+        "goal_complete": false,
+        "external_complete": false
+      },
+      "caveat": ""
+    },
+    {
+      "name": "v224_critique_ledger_not_hiding_external_gates",
+      "passed": true,
+      "evidence": {
+        "status": "adversarial_critique_readiness_verified",
+        "passed": true,
+        "external_complete": false,
+        "completion_goal_complete": false,
+        "open_external_gates": 3,
+        "unanswered": 0,
+        "external_open_requirements": [
+          "blind_human_or_domain_expert_review",
+          "real_or_anonymized_user_domain_material",
+          "user_perspective_interaction_review"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "v226_domain_balance_prevents_aggregate_masking",
+      "passed": true,
+      "evidence": {
+        "status": "domain_balance_verified",
+        "passed": true,
+        "non_tool_cases": 24,
+        "selected_wins_vs_base_non_tool": 24,
+        "min_domain_delta_vs_base": 0.515,
+        "weights_global_promotion": false
+      },
+      "caveat": "This is local/synthetic domain-balance evidence, not external representativeness."
+    },
+    {
+      "name": "v227_external_gates_ready_but_not_admitted",
+      "passed": true,
+      "evidence": {
+        "status": "external_gate_closure_readiness_verified",
+        "passed": true,
+        "goal_complete": false,
+        "completion_open_requirements": [
+          "blind_human_or_domain_expert_review",
+          "real_or_anonymized_user_domain_material",
+          "user_perspective_interaction_review"
+        ],
+        "dossier_open_requirements": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material",
+          "user_perspective_interaction_review"
+        ],
+        "kit_open_requirements": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material",
+          "user_perspective_interaction_review"
+        ],
+        "admission_contract_status": "external_admission_contract_verified",
+        "admission_contract_required_return_groups": [
+          "real_user_same_pack_proof",
+          "standard_blind_review",
+          "user_loop_interaction_review"
+        ],
+        "admission_contract_false_positive_checks_passed": true,
+        "false_positive_required_checks_passed": 10,
+        "false_positive_required_checks": 10,
+        "non_fixture_scenario_failures": [],
+        "scenario_expectation_failures": []
+      },
+      "caveat": "Readiness is not external evidence."
+    },
+    {
+      "name": "docs_reference_current_boundary_artifacts",
+      "passed": true,
+      "evidence": {
+        "required_tokens": [
+          "V211",
+          "V226",
+          "V227",
+          "V228",
+          "V230",
+          "V231",
+          "V232",
+          "V233",
+          "V234"
+        ],
+        "failures": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "paper_matches_current_boundary",
+      "passed": true,
+      "evidence": {
+        "paper": "docs/paper/PAPER.md",
+        "missing": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "gdp_scope_is_local_style_and_caveated",
+      "passed": true,
+      "evidence": {
+        "docs_with_gdp": [
+          "docs/paper/PAPER.md"
+        ],
+        "failures": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "weights_scope_is_selective_or_gated",
+      "passed": true,
+      "evidence": {
+        "docs_with_weights": [
+          "docs/paper/PAPER.md"
+        ],
+        "failures": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "model_learning_claims_are_weights_off_grounded",
+      "passed": true,
+      "evidence": {
+        "ungrounded_model_learning_claims": [],
+        "passed": true
+      },
+      "caveat": "every 'the model learned/internalized' claim must sit near a retrieval-off/bare-lane qualifier (lookup-vs-learning boundary)"
+    },
+    {
+      "name": "forbidden_current_overclaims_absent",
+      "passed": true,
+      "evidence": {
+        "findings": []
+      },
+      "caveat": ""
+    }
+  ]
+}

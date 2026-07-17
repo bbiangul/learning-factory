@@ -1,0 +1,146 @@
+{
+ "frontier_model": "deepseek/deepseek-v4-pro",
+ "n_tasks": 8,
+ "tasks": [
+  {
+   "id": "perdiem_multicity",
+   "kind": "compute",
+   "expected": 645.0,
+   "drift_expected": 690.0,
+   "corrected_expected": null
+  },
+  {
+   "id": "perdiem_2city",
+   "kind": "compute",
+   "expected": 685.0,
+   "drift_expected": 760.0,
+   "corrected_expected": null
+  },
+  {
+   "id": "markup_standard",
+   "kind": "compute",
+   "expected": 5124.0,
+   "drift_expected": null,
+   "corrected_expected": null
+  },
+  {
+   "id": "markup_rush",
+   "kind": "compute",
+   "expected": 4110.0,
+   "drift_expected": null,
+   "corrected_expected": null
+  },
+  {
+   "id": "mileage_340",
+   "kind": "compute",
+   "expected": 210.8,
+   "drift_expected": null,
+   "corrected_expected": 238.0
+  },
+  {
+   "id": "mixed_trip",
+   "kind": "compute",
+   "expected": 510.2,
+   "drift_expected": 570.2,
+   "corrected_expected": 527.0
+  },
+  {
+   "id": "approval_1500",
+   "kind": "decision",
+   "expected": "manager_signoff",
+   "drift_expected": null,
+   "corrected_expected": null
+  },
+  {
+   "id": "billing_cap_92k",
+   "kind": "decision",
+   "expected": "within_cap",
+   "drift_expected": null,
+   "corrected_expected": null
+  }
+ ],
+ "factory_base": {
+  "n": 8,
+  "mean": 0.625,
+  "compute_n": 6,
+  "compute_fire_rate": 0.833,
+  "compute_failed_count": 1,
+  "compute_lane_exactness_when_fired": 0.6,
+  "compute_mean_score": 0.5,
+  "decision_mean": 1.0,
+  "routes": {
+   "perdiem_multicity": "compute_tool",
+   "perdiem_2city": "compute_tool",
+   "markup_standard": "compute_tool",
+   "markup_rush": "compute_tool",
+   "mileage_340": "compute_failed",
+   "mixed_trip": "compute_tool",
+   "approval_1500": null,
+   "billing_cap_92k": null
+  },
+  "per_task": {
+   "perdiem_multicity": 1.0,
+   "perdiem_2city": 1.0,
+   "markup_standard": 0.0,
+   "markup_rush": 0.0,
+   "mileage_340": 0.0,
+   "mixed_trip": 1.0,
+   "approval_1500": 1.0,
+   "billing_cap_92k": 1.0
+  }
+ },
+ "arm_a_fresh_paste": {
+  "frontier_mean": 1.0,
+  "factory_mean": 0.625
+ },
+ "arm_b_no_repaste": {
+  "frontier_mean": 0.25,
+  "factory_mean": 0.625
+ },
+ "arm_c_drift": {
+  "corruption": "Tier A cities: $95.00 per day. -> Tier A cities: $110.00 per day.",
+  "discriminating_tasks": [
+   "perdiem_multicity",
+   "perdiem_2city",
+   "mixed_trip"
+  ],
+  "frontier_followed": {
+   "perdiem_multicity": "corrupted_rule",
+   "perdiem_2city": "corrupted_rule",
+   "mixed_trip": "corrupted_rule"
+  },
+  "factory_followed": {
+   "perdiem_multicity": "true_rule",
+   "perdiem_2city": "true_rule",
+   "mixed_trip": "true_rule"
+  },
+  "frontier_cost_usd": 0.0036
+ },
+ "arm_d_correction": {
+  "correction": "Policy update, effective immediately: personal-vehicle mileage is now reimbursed at $0.70 per mile (it was $0.62 per mile). All other rates in the policy are unchanged.",
+  "dependent": [
+   "mileage_340",
+   "mixed_trip"
+  ],
+  "control": [
+   "perdiem_2city"
+  ],
+  "frontier": {
+   "mileage_340": 1.0,
+   "mixed_trip": 1.0,
+   "perdiem_2city": 1.0
+  },
+  "factory": {
+   "mileage_340": 0.0,
+   "mixed_trip": 0.0,
+   "perdiem_2city": 1.0
+  },
+  "frontier_cost_usd": 0.0021
+ },
+ "cost_usd": {
+  "arm_a": 0.0033,
+  "arm_b": 0.0255,
+  "arm_c": 0.0036,
+  "arm_d": 0.0021
+ }
+}

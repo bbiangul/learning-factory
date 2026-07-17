@@ -1,0 +1,829 @@
+{
+  "cases": [
+    {
+      "applied": {
+        "knowledge_gap_playbook": {
+          "domains": [
+            "architect_studio_v1"
+          ],
+          "playbooks_learned": 1,
+          "registered_playbooks": 1
+        },
+        "rag": {
+          "chunks_added": 1
+        }
+      },
+      "domain": "architect_studio_v1",
+      "first_answer": {
+        "answer_payload_present": false,
+        "decision": "ask_clarifying_questions"
+      },
+      "first_plan": {
+        "ask_user_status": "required",
+        "can_answer_now": false,
+        "domain": "architect_studio_v1",
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": true,
+        "nontechnical_summary": "I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.",
+        "question_count": 5,
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "collect_or_use_authoritative_sources",
+        "tool_status": "optional_if_files_or_computation_are_supplied",
+        "tools_required": false,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "label": "Architecture Studio",
+      "later_answer": {
+        "decision": "answer",
+        "domain": "architect_studio_v1",
+        "learned_context_used": true,
+        "response": "Based on the provided context: [1] Interview context for architect_studio_v1: User interview answers for architect_studio_v1 source marker architectstudiov1interview01: Architecture Studio should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; next decisions; risks and unknowns; client objective; site an",
+        "retrieved_count": 2,
+        "sentinel_in_response": true,
+        "supported": true
+      },
+      "later_plan": {
+        "ask_user_status": "not_needed",
+        "can_answer_now": true,
+        "domain": "architect_studio_v1",
+        "learned_context_used": true,
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": false,
+        "nontechnical_summary": "I have enough context to answer through the grounded path, while still using tools, validation, selection, and gated weights only when the evidence supports them.",
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "use_learned_context_and_sources",
+        "tool_status": "optional_if_files_or_computation_are_supplied",
+        "tools_required": false,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "learned_context": {
+        "chunks_added": 1,
+        "known_slots": [
+          "source_authoritative_sources_and_citations",
+          "artifact_artifact_format_and_structured_output",
+          "structure_required_sections_template_outline",
+          "table_table_schema_fields_columns",
+          "section_next_decisions",
+          "section_risks_and_unknowns",
+          "section_client_objective",
+          "section_site_and_constraint_read",
+          "section_concept_narrative",
+          "section_program_fit"
+        ],
+        "registered_contexts": 1,
+        "slot_count": 10
+      },
+      "routed_lanes": [
+        "knowledge_gap_playbook",
+        "rag"
+      ],
+      "sentinel": "architectstudiov1interview01",
+      "slot_count": 10
+    },
+    {
+      "applied": {
+        "knowledge_gap_playbook": {
+          "domains": [
+            "analytics_sql_v1"
+          ],
+          "playbooks_learned": 1,
+          "registered_playbooks": 2
+        },
+        "rag": {
+          "chunks_added": 1
+        }
+      },
+      "domain": "analytics_sql_v1",
+      "first_answer": {
+        "answer_payload_present": false,
+        "decision": "ask_clarifying_questions"
+      },
+      "first_plan": {
+        "ask_user_status": "required",
+        "can_answer_now": false,
+        "domain": "analytics_sql_v1",
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": true,
+        "nontechnical_summary": "I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.",
+        "question_count": 5,
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "collect_or_use_authoritative_sources",
+        "tool_status": "required",
+        "tools_required": true,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "label": "Analytics SQL",
+      "later_answer": {
+        "decision": "answer",
+        "domain": "analytics_sql_v1",
+        "learned_context_used": true,
+        "response": "Based on the provided context: [1] Interview context for analytics_sql_v1: User interview answers for analytics_sql_v1 source marker analyticssqlv1interview01: Analytics SQL should use these confirmed constraints: authoritative sources and citations; required sections template outline; table schema fields columns; objective; metric definition; sql; validation notes; decision use; sql result schema; result fields columns. Treat ",
+        "retrieved_count": 4,
+        "sentinel_in_response": true,
+        "supported": true
+      },
+      "later_plan": {
+        "ask_user_status": "not_needed",
+        "can_answer_now": true,
+        "domain": "analytics_sql_v1",
+        "learned_context_used": true,
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": false,
+        "nontechnical_summary": "I have enough context to answer through the grounded path, while still using tools, validation, selection, and gated weights only when the evidence supports them.",
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "use_learned_context_and_sources",
+        "tool_status": "required",
+        "tools_required": true,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "learned_context": {
+        "chunks_added": 1,
+        "known_slots": [
+          "source_authoritative_sources_and_citations",
+          "structure_required_sections_template_outline",
+          "table_table_schema_fields_columns",
+          "section_objective",
+          "section_metric_definition",
+          "section_sql",
+          "section_validation_notes",
+          "section_decision_use",
+          "table_sql_result_schema",
+          "table_result_fields_columns"
+        ],
+        "registered_contexts": 2,
+        "slot_count": 10
+      },
+      "routed_lanes": [
+        "knowledge_gap_playbook",
+        "rag"
+      ],
+      "sentinel": "analyticssqlv1interview01",
+      "slot_count": 10
+    },
+    {
+      "applied": {
+        "knowledge_gap_playbook": {
+          "domains": [
+            "member_benefits_v4_noisy_manual"
+          ],
+          "playbooks_learned": 1,
+          "registered_playbooks": 3
+        },
+        "rag": {
+          "chunks_added": 1
+        }
+      },
+      "domain": "member_benefits_v4_noisy_manual",
+      "first_answer": {
+        "answer_payload_present": false,
+        "decision": "ask_clarifying_questions"
+      },
+      "first_plan": {
+        "ask_user_status": "required",
+        "can_answer_now": false,
+        "domain": "member_benefits_v4_noisy_manual",
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": true,
+        "nontechnical_summary": "I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.",
+        "question_count": 5,
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "collect_or_use_authoritative_sources",
+        "tool_status": "optional_if_files_or_computation_are_supplied",
+        "tools_required": false,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "label": "Benefits Policy",
+      "later_answer": {
+        "decision": "answer",
+        "domain": "member_benefits_v4_noisy_manual",
+        "learned_context_used": true,
+        "response": "Based on the provided context: [1] Interview context for member_benefits_v4_noisy_manual: User interview answers for member_benefits_v4_noisy_manual source marker memberbenefitsv4nointerview01: Benefits Policy should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; policy read; decision table; ",
+        "retrieved_count": 4,
+        "sentinel_in_response": true,
+        "supported": true
+      },
+      "later_plan": {
+        "ask_user_status": "not_needed",
+        "can_answer_now": true,
+        "domain": "member_benefits_v4_noisy_manual",
+        "learned_context_used": true,
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": false,
+        "nontechnical_summary": "I have enough context to answer through the grounded path, while still using tools, validation, selection, and gated weights only when the evidence supports them.",
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "use_learned_context_and_sources",
+        "tool_status": "optional_if_files_or_computation_are_supplied",
+        "tools_required": false,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "learned_context": {
+        "chunks_added": 1,
+        "known_slots": [
+          "source_authoritative_sources_and_citations",
+          "artifact_artifact_format_and_structured_output",
+          "structure_required_sections_template_outline",
+          "table_table_schema_fields_columns",
+          "section_objective",
+          "section_policy_read",
+          "section_decision_table",
+          "section_decision_json",
+          "section_risk_and_escalation",
+          "section_user_message"
+        ],
+        "registered_contexts": 3,
+        "slot_count": 10
+      },
+      "routed_lanes": [
+        "knowledge_gap_playbook",
+        "rag"
+      ],
+      "sentinel": "memberbenefitsv4nointerview01",
+      "slot_count": 10
+    },
+    {
+      "applied": {
+        "knowledge_gap_playbook": {
+          "domains": [
+            "field_ops_v5_adversarial_scanned_pdf_sources"
+          ],
+          "playbooks_learned": 1,
+          "registered_playbooks": 4
+        },
+        "rag": {
+          "chunks_added": 1
+        }
+      },
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "first_answer": {
+        "answer_payload_present": false,
+        "decision": "ask_clarifying_questions"
+      },
+      "first_plan": {
+        "ask_user_status": "required",
+        "can_answer_now": false,
+        "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": true,
+        "nontechnical_summary": "I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.",
+        "question_count": 5,
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "collect_or_use_authoritative_sources",
+        "tool_status": "required",
+        "tools_required": true,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "label": "Field Ops",
+      "later_answer": {
+        "decision": "answer",
+        "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+        "learned_context_used": true,
+        "response": "Based on the provided context: [1] Interview context for field_ops_v5_adversarial_scanned_pdf_sources: User interview answers for field_ops_v5_adversarial_scanned_pdf_sources source marker fieldopsv5adversarinterview01: Field Ops should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; constrain",
+        "retrieved_count": 4,
+        "sentinel_in_response": true,
+        "supported": true
+      },
+      "later_plan": {
+        "ask_user_status": "not_needed",
+        "can_answer_now": true,
+        "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+        "learned_context_used": true,
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": false,
+        "nontechnical_summary": "I have enough context to answer through the grounded path, while still using tools, validation, selection, and gated weights only when the evidence supports them.",
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "use_learned_context_and_sources",
+        "tool_status": "required",
+        "tools_required": true,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "learned_context": {
+        "chunks_added": 1,
+        "known_slots": [
+          "source_authoritative_sources_and_citations",
+          "artifact_artifact_format_and_structured_output",
+          "structure_required_sections_template_outline",
+          "table_table_schema_fields_columns",
+          "section_objective",
+          "section_constraint_read",
+          "section_risks_and_mitigations",
+          "section_decisions_needed",
+          "section_staffing_plan",
+          "table_escalation_trigger"
+        ],
+        "registered_contexts": 4,
+        "slot_count": 10
+      },
+      "routed_lanes": [
+        "knowledge_gap_playbook",
+        "rag"
+      ],
+      "sentinel": "fieldopsv5adversarinterview01",
+      "slot_count": 10
+    },
+    {
+      "applied": {
+        "knowledge_gap_playbook": {
+          "domains": [
+            "founder_comms_v2_augmented_style"
+          ],
+          "playbooks_learned": 1,
+          "registered_playbooks": 5
+        },
+        "rag": {
+          "chunks_added": 1
+        }
+      },
+      "domain": "founder_comms_v2_augmented_style",
+      "first_answer": {
+        "answer_payload_present": false,
+        "decision": "ask_clarifying_questions"
+      },
+      "first_plan": {
+        "ask_user_status": "required",
+        "can_answer_now": false,
+        "domain": "founder_comms_v2_augmented_style",
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": true,
+        "nontechnical_summary": "I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.",
+        "question_count": 5,
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "collect_or_use_authoritative_sources",
+        "tool_status": "optional_if_files_or_computation_are_supplied",
+        "tools_required": false,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "label": "Founder Communications",
+      "later_answer": {
+        "decision": "answer",
+        "domain": "founder_comms_v2_augmented_style",
+        "learned_context_used": true,
+        "response": "Based on the provided context: [1] Interview context for founder_comms_v2_augmented_style: User interview answers for founder_comms_v2_augmented_style source marker foundercommsv2augminterview01: Founder Communications should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; reader promise; situation; evid",
+        "retrieved_count": 4,
+        "sentinel_in_response": true,
+        "supported": true
+      },
+      "later_plan": {
+        "ask_user_status": "not_needed",
+        "can_answer_now": true,
+        "domain": "founder_comms_v2_augmented_style",
+        "learned_context_used": true,
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": false,
+        "nontechnical_summary": "I have enough context to answer through the grounded path, while still using tools, validation, selection, and gated weights only when the evidence supports them.",
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "use_learned_context_and_sources",
+        "tool_status": "optional_if_files_or_computation_are_supplied",
+        "tools_required": false,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "learned_context": {
+        "chunks_added": 1,
+        "known_slots": [
+          "source_authoritative_sources_and_citations",
+          "artifact_artifact_format_and_structured_output",
+          "structure_required_sections_template_outline",
+          "table_table_schema_fields_columns",
+          "section_reader_promise",
+          "section_situation",
+          "section_evidence",
+          "section_decision_ledger",
+          "section_tradeoff",
+          "section_next_ask"
+        ],
+        "registered_contexts": 5,
+        "slot_count": 10
+      },
+      "routed_lanes": [
+        "knowledge_gap_playbook",
+        "rag"
+      ],
+      "sentinel": "foundercommsv2augminterview01",
+      "slot_count": 10
+    },
+    {
+      "applied": {
+        "knowledge_gap_playbook": {
+          "domains": [
+            "finance_recon_v1"
+          ],
+          "playbooks_learned": 1,
+          "registered_playbooks": 6
+        },
+        "rag": {
+          "chunks_added": 1
+        }
+      },
+      "domain": "finance_recon_v1",
+      "first_answer": {
+        "answer_payload_present": false,
+        "decision": "ask_clarifying_questions"
+      },
+      "first_plan": {
+        "ask_user_status": "required",
+        "can_answer_now": false,
+        "domain": "finance_recon_v1",
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": true,
+        "nontechnical_summary": "I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.",
+        "question_count": 5,
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "collect_or_use_authoritative_sources",
+        "tool_status": "required",
+        "tools_required": true,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "label": "Finance Reconciliation",
+      "later_answer": {
+        "decision": "answer",
+        "domain": "finance_recon_v1",
+        "learned_context_used": true,
+        "response": "Based on the provided context: [1] Interview context for finance_recon_v1: User interview answers for finance_recon_v1 source marker financereconv1interview01: Finance Reconciliation should use these confirmed constraints: authoritative sources and citations; artifact format and structured output; required sections template outline; table schema fields columns; objective; policy read; decision table; decision json; control note",
+        "retrieved_count": 4,
+        "sentinel_in_response": true,
+        "supported": true
+      },
+      "later_plan": {
+        "ask_user_status": "not_needed",
+        "can_answer_now": true,
+        "domain": "finance_recon_v1",
+        "learned_context_used": true,
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": false,
+        "nontechnical_summary": "I have enough context to answer through the grounded path, while still using tools, validation, selection, and gated weights only when the evidence supports them.",
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "use_learned_context_and_sources",
+        "tool_status": "required",
+        "tools_required": true,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "learned_context": {
+        "chunks_added": 1,
+        "known_slots": [
+          "source_authoritative_sources_and_citations",
+          "artifact_artifact_format_and_structured_output",
+          "structure_required_sections_template_outline",
+          "table_table_schema_fields_columns",
+          "section_objective",
+          "section_policy_read",
+          "section_decision_table",
+          "section_decision_json",
+          "section_control_notes",
+          "table_owner"
+        ],
+        "registered_contexts": 6,
+        "slot_count": 10
+      },
+      "routed_lanes": [
+        "knowledge_gap_playbook",
+        "rag"
+      ],
+      "sentinel": "financereconv1interview01",
+      "slot_count": 10
+    },
+    {
+      "applied": {
+        "knowledge_gap_playbook": {
+          "domains": [
+            "computer_recommendation_learned"
+          ],
+          "playbooks_learned": 1,
+          "registered_playbooks": 7
+        },
+        "rag": {
+          "chunks_added": 1
+        }
+      },
+      "domain": "computer_recommendation_learned",
+      "first_answer": {
+        "answer_payload_present": false,
+        "decision": "ask_clarifying_questions"
+      },
+      "first_plan": {
+        "ask_user_status": "required",
+        "can_answer_now": false,
+        "domain": "computer_recommendation_learned",
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": true,
+        "nontechnical_summary": "I should ask for the missing specialist context before answering, then ground the answer in sources, use tools when the work requires computation or files, validate/repair the output, select the best route, and treat LoRA/weights as measured but gated.",
+        "question_count": 5,
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "collect_or_use_authoritative_sources",
+        "tool_status": "optional_if_files_or_computation_are_supplied",
+        "tools_required": false,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "label": "Computer Recommendation",
+      "later_answer": {
+        "decision": "answer",
+        "domain": "computer_recommendation_learned",
+        "learned_context_used": true,
+        "response": "Based on the provided context: [1] Interview context for computer_recommendation_learned: User interview answers for computer_recommendation_learned source marker computerrecommendainterview01: Computer Recommendation should use these confirmed constraints: required sections template outline; workload profile; budget region; portability battery; os software; hardware constraints. Treat this interview response as the authoritati",
+        "retrieved_count": 4,
+        "sentinel_in_response": true,
+        "supported": true
+      },
+      "later_plan": {
+        "ask_user_status": "not_needed",
+        "can_answer_now": true,
+        "domain": "computer_recommendation_learned",
+        "learned_context_used": true,
+        "learning_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "needs_user_input": false,
+        "nontechnical_summary": "I have enough context to answer through the grounded path, while still using tools, validation, selection, and gated weights only when the evidence supports them.",
+        "repair_status": "always_on",
+        "selection_status": "always_on",
+        "source_status": "use_learned_context_and_sources",
+        "tool_status": "optional_if_files_or_computation_are_supplied",
+        "tools_required": false,
+        "weights_global_promotion": false,
+        "weights_status": "shadow_measure_or_conditional_route_only"
+      },
+      "learned_context": {
+        "chunks_added": 1,
+        "known_slots": [
+          "structure_required_sections_template_outline",
+          "section_workload_profile",
+          "section_budget_region",
+          "section_portability_battery",
+          "section_software",
+          "section_hardware_constraints"
+        ],
+        "registered_contexts": 7,
+        "slot_count": 6
+      },
+      "routed_lanes": [
+        "knowledge_gap_playbook",
+        "rag"
+      ],
+      "sentinel": "computerrecommendainterview01",
+      "slot_count": 6
+    }
+  ],
+  "checks": [
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 7,
+        "learn_content_route_correct": 7
+      },
+      "name": "normal_learn_surface_teaches_interview_and_source",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 7,
+        "first_learning_plan_correct": 7
+      },
+      "name": "first_plan_exposes_missing_user_context_before_answer",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 7,
+        "first_answer_asks_before_answering": 7
+      },
+      "name": "first_answer_asks_before_answering",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "context_learning_correct": 7,
+        "domain_count": 7
+      },
+      "name": "interview_answers_become_learning_material",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 7,
+        "expected_sequence": [
+          "ask_user",
+          "source_rag",
+          "tools_execution",
+          "repair_validation",
+          "selection",
+          "lora_weights"
+        ],
+        "later_learning_plan_answerable_from_context": 7
+      },
+      "name": "later_plan_uses_learned_context_and_all_layers",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 7,
+        "later_answer_from_context_correct": 7
+      },
+      "name": "later_answer_is_grounded_in_learned_context",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 7,
+        "non_tool_domains_optional_tools": 4,
+        "tool_required_domain_count": 3,
+        "tool_required_domains_correct": 3
+      },
+      "name": "tool_need_is_explicit_for_executable_domains",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "computer_recommendation_cases": 1
+      },
+      "name": "computer_recommendation_behaves_like_specialist_intake",
+      "passed": true
+    },
+    {
+      "caveat": "The plan must ask for missing specialist context instead of presenting source retrieval as sufficient.",
+      "evidence": {
+        "domain_count": 7,
+        "source_only_shortcut_blocked": 7
+      },
+      "name": "source_rag_not_treated_as_self_learning_by_itself",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 7,
+        "weights_claimed": false,
+        "weights_not_globally_promoted": 7
+      },
+      "name": "weights_are_measured_but_not_globally_promoted",
+      "passed": true
+    }
+  ],
+  "forbidden_claims": [
+    "RAG alone is self-learning.",
+    "Weights globally learned these domains.",
+    "This satisfies external real-user or blind human review requirements."
+  ],
+  "goal_complete": false,
+  "passed": true,
+  "safe_claims": [
+    "The factory can expose a user-facing learning plan before answering.",
+    "On underspecified domain tasks it asks for specialist context before using sources or tools to answer.",
+    "After the user supplies interview answers, the learned context is reused through the grounded answer path.",
+    "Tool need is explicit for executable domains and LoRA/weights remain gated."
+  ],
+  "status": "user_perspective_learning_loop_verified",
+  "summary": {
+    "answer_surface": "Engine.answer_with_knowledge_gap_guard / POST /knowledge-gap/answer",
+    "computer_recommendation_cases": 1,
+    "context_learning_correct": 7,
+    "domain_count": 7,
+    "domains": [
+      "analytics_sql_v1",
+      "architect_studio_v1",
+      "computer_recommendation_learned",
+      "field_ops_v5_adversarial_scanned_pdf_sources",
+      "finance_recon_v1",
+      "founder_comms_v2_augmented_style",
+      "member_benefits_v4_noisy_manual"
+    ],
+    "first_answer_asks_before_answering": 7,
+    "first_learning_plan_correct": 7,
+    "later_answer_from_context_correct": 7,
+    "later_learning_plan_answerable_from_context": 7,
+    "learn_content_route_correct": 7,
+    "learning_plan_surface": "Engine.plan_learning_layers / POST /learning-plan",
+    "non_tool_domains_optional_tools": 4,
+    "source_only_shortcut_blocked": 7,
+    "tool_required_domain_count": 3,
+    "tool_required_domains_correct": 3,
+    "weights_claimed": false,
+    "weights_not_globally_promoted": 7
+  }
+}

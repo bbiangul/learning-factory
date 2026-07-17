@@ -1,0 +1,710 @@
+[   0.00m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 972/2076 [00:00<00:00, 9701.27it/s]Loading weights:  94%|█████████▎| 1943/2076 [00:00<00:00, 8682.16it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 8995.82it/s]
+[   0.27m] boot           engine up on mps
+[   0.27m] phase          P0 baseline
+[   4.63m] heldout        baseline: heldout ws=0.075 wo=0.075 bench ws=0.000 wo=0.000
+[   4.63m] phase          P1 owner uploads handbook + exemplars -> learn()
+Traceback (most recent call last):
+  File "/Users/brunobiangulo/projects/selflearning/scripts/simulate_owner_session_it_domain.py", line 636, in <module>
+    main()
+  File "/Users/brunobiangulo/projects/selflearning/scripts/simulate_owner_session_it_domain.py", line 454, in main
+    res = eng.learn(pack, [
+          ^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/engine.py", line 553, in learn
+    gate = self.controller.train_and_gate(pack_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/learning/controller.py", line 115, in train_and_gate
+    path = self.trainer.train(examples, Path(out_dir), self.settings.model.name,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/src/learning_core/learning/trainer.py", line 120, in train
+    model = get_peft_model(base, LoraConfig(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/mapping_func.py", line 122, in get_peft_model
+    return MODEL_TYPE_TO_PEFT_MODEL_MAPPING[peft_config.task_type](
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/peft_model.py", line 1955, in __init__
+    super().__init__(model, peft_config, adapter_name, **kwargs)
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/peft_model.py", line 129, in __init__
+    self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 315, in __init__
+    self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 913, in inject_adapter
+    self._create_and_replace(
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/tuners/lora/model.py", line 269, in _create_and_replace
+    new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/brunobiangulo/projects/selflearning/.venv/lib/python3.12/site-packages/peft/tuners/lora/model.py", line 424, in _create_new_module
+    raise ValueError(
+ValueError: Target module Gemma4ClippableLinear(
+  (linear): Linear(in_features=768, out_features=768, bias=False)
+) is not supported. Currently, only the following modules are supported: `torch.nn.Linear`, `torch.nn.Embedding`, `torch.nn.Conv1d`, `torch.nn.Conv2d`, `torch.nn.Conv3d`, `transformers.pytorch_utils.Conv1D`, `torch.nn.MultiheadAttention.`.
+[   0.00m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  56%|█████▋    | 1172/2076 [00:00<00:00, 11714.51it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10633.73it/s]
+[   0.27m] boot           engine up on mps
+[   0.27m] phase          P0 baseline
+[   6.03m] heldout        baseline: heldout ws=0.075 wo=0.075 bench ws=0.000 wo=0.000
+[   6.03m] phase          P1 owner uploads handbook + exemplars -> learn()
+[  16.21m] learn          routing decisions
+[  16.21m] learn          applied
+[  16.21m] learn          gate
+[  16.21m] learn          engine score before/after
+[  16.22m] learn          post-learn snapshot
+[  16.22m] expectation    E1_docs_routed_to_rag: PASS
+[  16.22m] expectation    E2_weights_examples_staged: PASS
+[  16.22m] expectation    E3_adapter_trained_and_gated: PASS
+[  16.22m] expectation    E4_playbook_learned: PASS
+[  16.22m] expectation    E10_wholesystem_not_worse: PASS
+[  19.48m] heldout        after_docs: heldout ws=0.15 wo=0.075 bench ws=0.083 wo=0.167
+[  19.48m] phase          P2 underspecified request -> interview -> context
+[  19.48m] interview      first request decision=ask_clarifying_questions
+[  19.48m] interview      owner answers persisted
+[  20.01m] interview      second request decision=answer
+[  20.01m] expectation    E5_ask_then_answer_from_learned_context: PASS
+[  20.01m] phase          P3 playground practice round 1
+[  20.53m] playground     round1 practice_slugify: failed (0/4 tests)
+[  21.05m] playground     round1 practice_chunk_list: failed (0/4 tests)
+[  21.55m] playground     round1 practice_parse_duration: failed (0/5 tests)
+[  21.56m] playground     round1 practice_mask_secrets: failed (0/4 tests)
+[  22.07m] playground     round1 practice_validate_semver: failed (0/5 tests)
+[  22.11m] playground     round1 practice_safe_get: failed (0/4 tests)
+[  22.11m] playground     round1: 0/6 verified, 0 staged
+[  38.12m] experiential   lessons mined=6
+[  38.12m] expectation    E9_lessons_mined_from_failures: PASS
+[  38.12m] phase          P4 train_and_gate on accumulated examples
+[  42.33m] weights        gate decision: rolled_back
+[  42.33m] weights        post-train snapshot
+[  42.33m] expectation    E3b_second_adapter_distinct_weights: PASS
+[  47.13m] heldout        after_practice_train: heldout ws=0.2 wo=0.325 bench ws=0.167 wo=0.250
+[  47.13m] phase          P5 interaction block (round 2)
+[  47.67m] owner_ask      severity question
+[  47.68m] playground     round2 practice_slugify: failed (0/4 tests)
+[  47.69m] playground     round2 practice_chunk_list: failed (0/4 tests)
+[  47.70m] playground     round2 practice_parse_duration: failed (0/5 tests)
+[  48.20m] playground     round2 practice_mask_secrets: failed (0/4 tests)
+[  48.72m] playground     round2 practice_validate_semver: failed (0/5 tests)
+[  49.23m] playground     round2 practice_safe_get: failed (0/4 tests)
+[  49.23m] playground     round2: 0/6 verified, 0 staged
+[  49.23m] phase          P5 interaction block (round 3)
+[  49.24m] owner_ask      severity question
+[  49.69m] playground     round3 practice_slugify: failed (2/4 tests)
+[  49.71m] playground     round3 practice_chunk_list: failed (0/4 tests)
+[  49.73m] playground     round3 practice_parse_duration: failed (0/5 tests)
+[  50.24m] playground     round3 practice_mask_secrets: failed (0/4 tests)
+[  50.27m] playground     round3 practice_validate_semver: failed (0/5 tests)
+[  50.80m] playground     round3 practice_safe_get: failed (0/4 tests)
+[  50.80m] playground     round3: 0/6 verified, 0 staged
+[  50.80m] phase          P5 interaction block (round 4)
+[  51.15m] owner_ask      severity question
+[  51.16m] playground     round4 practice_slugify: failed (0/4 tests)
+[  51.17m] playground     round4 practice_chunk_list: failed (0/4 tests)
+[  51.70m] playground     round4 practice_parse_duration: failed (0/5 tests)
+[  52.22m] playground     round4 practice_mask_secrets: failed (0/4 tests)
+[  52.78m] playground     round4 practice_validate_semver: failed (0/5 tests)
+[  52.79m] playground     round4 practice_safe_get: failed (0/4 tests)
+[  52.79m] playground     round4: 0/6 verified, 0 staged
+[  52.79m] phase          P5 interaction block (round 5)
+[  53.25m] owner_ask      severity question
+[  53.84m] playground     round5 practice_slugify: failed (0/4 tests)
+[  53.85m] playground     round5 practice_chunk_list: failed (0/4 tests)
+[  53.86m] playground     round5 practice_parse_duration: failed (0/5 tests)
+[  53.87m] playground     round5 practice_mask_secrets: failed (0/4 tests)
+[  54.41m] playground     round5 practice_validate_semver: failed (0/5 tests)
+[  54.43m] playground     round5 practice_safe_get: failed (0/4 tests)
+[  54.43m] playground     round5: 0/6 verified, 0 staged
+[  54.43m] phase          P5 interaction block (round 6)
+[  54.44m] owner_ask      severity question
+[  54.50m] playground     round6 practice_slugify: failed (0/4 tests)
+[  54.51m] playground     round6 practice_chunk_list: failed (0/4 tests)
+[  54.52m] playground     round6 practice_parse_duration: failed (0/5 tests)
+[  54.54m] playground     round6 practice_mask_secrets: failed (0/4 tests)
+[  54.59m] playground     round6 practice_validate_semver: failed (0/5 tests)
+[  54.60m] playground     round6 practice_safe_get: failed (0/4 tests)
+[  54.60m] playground     round6: 0/6 verified, 0 staged
+[  54.60m] phase          P5 interaction block (round 7)
+[  54.61m] owner_ask      severity question
+[  55.14m] playground     round7 practice_slugify: failed (0/4 tests)
+[  55.66m] playground     round7 practice_chunk_list: failed (0/4 tests)
+[  56.18m] playground     round7 practice_parse_duration: failed (0/5 tests)
+[  56.54m] playground     round7 practice_mask_secrets: failed (0/4 tests)
+[  57.06m] playground     round7 practice_validate_semver: failed (0/5 tests)
+[  57.10m] playground     round7 practice_safe_get: failed (0/4 tests)
+[  57.10m] playground     round7: 0/6 verified, 0 staged
+[  57.10m] phase          P5 interaction block (round 8)
+[  57.16m] owner_ask      severity question
+[  57.43m] playground     round8 practice_slugify: VERIFIED (4/4 tests)
+[  57.46m] playground     round8 practice_chunk_list: failed (0/4 tests)
+[  57.80m] playground     round8 practice_parse_duration: failed (0/5 tests)
+[  57.81m] playground     round8 practice_mask_secrets: failed (0/4 tests)
+[  57.82m] playground     round8 practice_validate_semver: failed (0/5 tests)
+[  58.34m] playground     round8 practice_safe_get: failed (0/4 tests)
+[  58.34m] playground     round8: 1/6 verified, 1 staged
+[  58.34m] phase          P5 interaction block (round 9)
+[  58.87m] owner_ask      severity question
+[  59.40m] playground     round9 practice_slugify: failed (0/4 tests)
+[  59.46m] playground     round9 practice_chunk_list: failed (0/4 tests)
+[  59.47m] playground     round9 practice_parse_duration: failed (0/5 tests)
+[  59.48m] playground     round9 practice_mask_secrets: failed (0/4 tests)
+[  59.49m] playground     round9 practice_validate_semver: failed (0/5 tests)
+[  59.50m] playground     round9 practice_safe_get: failed (0/4 tests)
+[  59.50m] playground     round9: 0/6 verified, 0 staged
+[  59.50m] phase          P5 interaction block (round 10)
+[  59.56m] owner_ask      severity question
+[  60.01m] playground     round10 practice_slugify: failed (0/4 tests)
+[  60.39m] playground     round10 practice_chunk_list: failed (0/4 tests)
+[  60.94m] playground     round10 practice_parse_duration: failed (0/5 tests)
+[  61.47m] playground     round10 practice_mask_secrets: failed (0/4 tests)
+[  62.02m] playground     round10 practice_validate_semver: failed (0/5 tests)
+[  62.58m] playground     round10 practice_safe_get: failed (0/4 tests)
+[  62.58m] playground     round10: 0/6 verified, 0 staged
+[  62.58m] phase          P5 interaction block (round 11)
+[  62.82m] owner_ask      severity question
+[  63.42m] playground     round11 practice_slugify: failed (0/4 tests)
+[  63.93m] playground     round11 practice_chunk_list: failed (0/4 tests)
+[  64.53m] playground     round11 practice_parse_duration: failed (0/5 tests)
+[  65.04m] playground     round11 practice_mask_secrets: failed (0/4 tests)
+[  65.53m] playground     round11 practice_validate_semver: failed (0/5 tests)
+[  66.02m] playground     round11 practice_safe_get: failed (0/4 tests)
+[  66.02m] playground     round11: 0/6 verified, 0 staged
+[  66.02m] phase          P5 interaction block (round 12)
+[  66.21m] owner_ask      severity question
+[  66.63m] playground     round12 practice_slugify: failed (0/4 tests)
+[  66.65m] playground     round12 practice_chunk_list: failed (0/4 tests)
+[  67.14m] playground     round12 practice_parse_duration: failed (0/5 tests)
+[  67.26m] playground     round12 practice_mask_secrets: failed (0/4 tests)
+[  67.28m] playground     round12 practice_validate_semver: failed (0/5 tests)
+[  67.77m] playground     round12 practice_safe_get: failed (0/4 tests)
+[  67.77m] playground     round12: 0/6 verified, 0 staged
+[  67.77m] phase          P5 interaction block (round 13)
+[  68.26m] owner_ask      severity question
+[  68.27m] playground     round13 practice_slugify: failed (0/4 tests)
+[  68.77m] playground     round13 practice_chunk_list: failed (0/4 tests)
+[  68.79m] playground     round13 practice_parse_duration: failed (0/5 tests)
+[  69.28m] playground     round13 practice_mask_secrets: failed (0/4 tests)
+[  69.29m] playground     round13 practice_validate_semver: failed (0/5 tests)
+[  69.79m] playground     round13 practice_safe_get: failed (0/4 tests)
+[  69.79m] playground     round13: 0/6 verified, 0 staged
+[  69.79m] phase          P5 interaction block (round 14)
+[  69.81m] owner_ask      severity question
+[  70.27m] playground     round14 practice_slugify: failed (0/4 tests)
+[  70.78m] playground     round14 practice_chunk_list: VERIFIED (4/4 tests)
+[  71.22m] playground     round14 practice_parse_duration: failed (3/5 tests)
+[  71.71m] playground     round14 practice_mask_secrets: failed (0/4 tests)
+[  71.72m] playground     round14 practice_validate_semver: failed (0/5 tests)
+[  72.20m] playground     round14 practice_safe_get: failed (0/4 tests)
+[  72.20m] playground     round14: 1/6 verified, 1 staged
+[  72.20m] phase          P5 interaction block (round 15)
+[  72.70m] owner_ask      severity question
+[  73.13m] playground     round15 practice_slugify: failed (0/4 tests)
+[  73.62m] playground     round15 practice_chunk_list: failed (0/4 tests)
+[  74.11m] playground     round15 practice_parse_duration: failed (0/5 tests)
+[  74.12m] playground     round15 practice_mask_secrets: failed (0/4 tests)
+[  74.62m] playground     round15 practice_validate_semver: failed (0/5 tests)
+[  74.62m] playground     round15 practice_safe_get: failed (0/4 tests)
+[  74.62m] playground     round15: 0/6 verified, 0 staged
+[  74.62m] phase          P5 interaction block (round 16)
+[  74.85m] owner_ask      severity question
+[  74.92m] playground     round16 practice_slugify: failed (0/4 tests)
+[  74.93m] playground     round16 practice_chunk_list: failed (0/4 tests)
+[  75.42m] playground     round16 practice_parse_duration: failed (0/5 tests)
+[  75.91m] playground     round16 practice_mask_secrets: failed (0/4 tests)
+[  76.40m] playground     round16 practice_validate_semver: failed (0/5 tests)
+[  76.89m] playground     round16 practice_safe_get: failed (0/4 tests)
+[  76.89m] playground     round16: 0/6 verified, 0 staged
+[  76.89m] phase          P5 interaction block (round 17)
+[  76.95m] owner_ask      severity question
+[  77.38m] playground     round17 practice_slugify: failed (0/4 tests)
+[  77.39m] playground     round17 practice_chunk_list: failed (0/4 tests)
+[  77.42m] playground     round17 practice_parse_duration: failed (0/5 tests)
+[  77.67m] playground     round17 practice_mask_secrets: failed (0/4 tests)
+[  77.68m] playground     round17 practice_validate_semver: failed (0/5 tests)
+[  77.74m] playground     round17 practice_safe_get: failed (0/4 tests)
+[  77.74m] playground     round17: 0/6 verified, 0 staged
+[  77.74m] phase          P5 interaction block (round 18)
+[  77.75m] owner_ask      severity question
+[  77.80m] playground     round18 practice_slugify: failed (0/4 tests)
+[  78.26m] playground     round18 practice_chunk_list: failed (0/4 tests)
+[  78.27m] playground     round18 practice_parse_duration: failed (0/5 tests)
+[  78.59m] playground     round18 practice_mask_secrets: failed (0/4 tests)
+[  78.60m] playground     round18 practice_validate_semver: failed (0/5 tests)
+[  79.09m] playground     round18 practice_safe_get: failed (0/4 tests)
+[  79.09m] playground     round18: 0/6 verified, 0 staged
+[  79.09m] phase          P5 interaction block (round 19)
+[  79.57m] owner_ask      severity question
+[  79.65m] playground     round19 practice_slugify: failed (0/4 tests)
+[  79.68m] playground     round19 practice_chunk_list: failed (0/4 tests)
+[  79.72m] playground     round19 practice_parse_duration: failed (0/5 tests)
+[  79.73m] playground     round19 practice_mask_secrets: failed (0/4 tests)
+[  79.76m] playground     round19 practice_validate_semver: failed (0/5 tests)
+[  79.86m] playground     round19 practice_safe_get: failed (0/4 tests)
+[  79.86m] playground     round19: 0/6 verified, 0 staged
+[  79.86m] phase          P5 interaction block (round 20)
+[  80.35m] owner_ask      severity question
+[  80.76m] playground     round20 practice_slugify: failed (0/4 tests)
+[  81.23m] playground     round20 practice_chunk_list: failed (0/4 tests)
+[  81.72m] playground     round20 practice_parse_duration: failed (0/5 tests)
+[  81.72m] playground     round20 practice_mask_secrets: failed (0/4 tests)
+[  81.77m] playground     round20 practice_validate_semver: failed (0/5 tests)
+[  82.25m] playground     round20 practice_safe_get: failed (0/4 tests)
+[  82.25m] playground     round20: 0/6 verified, 0 staged
+[  82.25m] phase          P5 interaction block (round 21)
+[  82.74m] owner_ask      severity question
+[  82.75m] playground     round21 practice_slugify: failed (0/4 tests)
+[  83.25m] playground     round21 practice_chunk_list: failed (0/4 tests)
+[  83.74m] playground     round21 practice_parse_duration: failed (0/5 tests)
+[  83.75m] playground     round21 practice_mask_secrets: failed (0/4 tests)
+[  84.24m] playground     round21 practice_validate_semver: failed (0/5 tests)
+[  84.25m] playground     round21 practice_safe_get: failed (0/4 tests)
+[  84.25m] playground     round21: 0/6 verified, 0 staged
+[  84.25m] phase          P5 interaction block (round 22)
+[  84.74m] owner_ask      severity question
+[  85.23m] playground     round22 practice_slugify: failed (0/4 tests)
+[  85.24m] playground     round22 practice_chunk_list: failed (0/4 tests)
+[  85.74m] playground     round22 practice_parse_duration: failed (0/5 tests)
+[  86.24m] playground     round22 practice_mask_secrets: failed (0/4 tests)
+[  86.73m] playground     round22 practice_validate_semver: failed (0/5 tests)
+[  86.74m] playground     round22 practice_safe_get: failed (0/4 tests)
+[  86.74m] playground     round22: 0/6 verified, 0 staged
+[  86.74m] phase          P5 interaction block (round 23)
+[  86.76m] owner_ask      severity question
+[  86.77m] playground     round23 practice_slugify: failed (0/4 tests)
+[  87.25m] playground     round23 practice_chunk_list: failed (0/4 tests)
+[  87.74m] playground     round23 practice_parse_duration: failed (0/5 tests)
+[  88.12m] playground     round23 practice_mask_secrets: failed (0/4 tests)
+[  88.62m] playground     round23 practice_validate_semver: failed (0/5 tests)
+[  89.10m] playground     round23 practice_safe_get: failed (0/4 tests)
+[  89.10m] playground     round23: 0/6 verified, 0 staged
+[  89.10m] phase          P5 interaction block (round 24)
+[  89.59m] owner_ask      severity question
+[  90.06m] playground     round24 practice_slugify: failed (0/4 tests)
+[  90.56m] playground     round24 practice_chunk_list: failed (0/4 tests)
+[  91.05m] playground     round24 practice_parse_duration: failed (0/5 tests)
+[  91.06m] playground     round24 practice_mask_secrets: failed (0/4 tests)
+[  91.55m] playground     round24 practice_validate_semver: failed (0/5 tests)
+[  91.68m] playground     round24 practice_safe_get: failed (0/4 tests)
+[  91.68m] playground     round24: 0/6 verified, 0 staged
+[  91.68m] phase          P5 interaction block (round 25)
+[  91.90m] owner_ask      severity question
+[  91.90m] playground     round25 practice_slugify: failed (0/4 tests)
+[  92.39m] playground     round25 practice_chunk_list: failed (0/4 tests)
+[  92.88m] playground     round25 practice_parse_duration: failed (0/5 tests)
+[  92.91m] playground     round25 practice_mask_secrets: failed (0/4 tests)
+[  92.92m] playground     round25 practice_validate_semver: failed (0/5 tests)
+[  92.93m] playground     round25 practice_safe_get: failed (0/4 tests)
+[  92.93m] playground     round25: 0/6 verified, 0 staged
+[  92.93m] phase          P5 interaction block (round 26)
+[  93.41m] owner_ask      severity question
+[  93.86m] playground     round26 practice_slugify: failed (0/4 tests)
+[  93.87m] playground     round26 practice_chunk_list: failed (0/4 tests)
+[  93.90m] playground     round26 practice_parse_duration: failed (0/5 tests)
+[  93.91m] playground     round26 practice_mask_secrets: failed (0/4 tests)
+[  94.40m] playground     round26 practice_validate_semver: failed (0/5 tests)
+[  94.89m] playground     round26 practice_safe_get: failed (0/4 tests)
+[  94.89m] playground     round26: 0/6 verified, 0 staged
+[  94.89m] phase          P5 interaction block (round 27)
+[  95.38m] owner_ask      severity question
+[  95.65m] playground     round27 practice_slugify: failed (3/4 tests)
+[  95.68m] playground     round27 practice_chunk_list: failed (0/4 tests)
+[  96.16m] playground     round27 practice_parse_duration: failed (0/5 tests)
+[  96.40m] playground     round27 practice_mask_secrets: failed (0/4 tests)
+[  96.41m] playground     round27 practice_validate_semver: failed (0/5 tests)
+[  96.42m] playground     round27 practice_safe_get: failed (0/4 tests)
+[  96.42m] playground     round27: 0/6 verified, 0 staged
+[   0.00m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 816/2076 [00:00<00:00, 7692.17it/s]Loading weights:  76%|███████▋  | 1586/2076 [00:00<00:00, 5960.51it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 6784.10it/s]
+[   0.27m] boot           engine up on mps
+[   0.27m] phase          P0 baseline
+[   5.30m] heldout        baseline: heldout ws=0.575 wo=0.6 bench ws=0.167 wo=0.167
+[   5.30m] phase          P1 owner uploads handbook + exemplars -> learn()
+[   0.27m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 955/2076 [00:00<00:00, 9537.78it/s]Loading weights:  92%|█████████▏| 1909/2076 [00:00<00:00, 8720.98it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9076.52it/s]
+[   0.54m] boot           engine up on mps
+[   0.54m] phase          P0 baseline
+[   5.40m] heldout        baseline: heldout ws=0.625 wo=0.375 bench ws=0.417 wo=0.167
+[   5.40m] phase          P1 owner uploads handbook + exemplars -> learn()
+[   5.40m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 969/2076 [00:00<00:00, 9646.59it/s]Loading weights:  93%|█████████▎| 1934/2076 [00:00<00:00, 8862.90it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9163.65it/s]
+[   5.67m] boot           engine up on mps
+[   5.67m] phase          P0 baseline
+[  10.45m] heldout        baseline: heldout ws=0.55 wo=0.575 bench ws=0.500 wo=0.167
+[  10.45m] phase          P1 owner uploads handbook + exemplars -> learn()
+[  20.40m] learn          routing decisions
+[  20.40m] learn          applied
+[  20.40m] learn          gate
+[  20.40m] learn          engine score before/after
+[  20.40m] learn          post-learn snapshot
+[  20.40m] expectation    E1_docs_routed_to_rag: FAIL
+[  20.40m] expectation    E2_weights_examples_staged: PASS
+[  20.40m] expectation    E3_adapter_trained_and_gated: PASS
+[  20.40m] expectation    E4_playbook_learned: PASS
+[  20.40m] expectation    E10_wholesystem_not_worse: PASS
+[  24.82m] heldout        after_docs: heldout ws=0.6 wo=0.6 bench ws=0.500 wo=0.167
+[  24.82m] phase          P2 underspecified request -> interview -> context
+[  24.82m] interview      first request decision=ask_clarifying_questions
+[  24.82m] interview      owner answers persisted
+[  25.08m] interview      second request decision=answer
+[  25.08m] expectation    E5_ask_then_answer_from_learned_context: PASS
+[  25.08m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 972/2076 [00:00<00:00, 9640.92it/s]Loading weights:  93%|█████████▎| 1937/2076 [00:00<00:00, 8889.52it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9180.10it/s]
+[  25.36m] boot           engine up on mps
+[  25.36m] phase          P3 playground practice round 1
+[  25.64m] playground     round1 practice_slugify: VERIFIED (4/4 tests)
+[  25.78m] playground     round1 practice_chunk_list: VERIFIED (4/4 tests)
+[  26.13m] playground     round1 practice_parse_duration: failed (0/5 tests)
+[  26.54m] playground     round1 practice_mask_secrets: failed (0/4 tests)
+[  26.93m] playground     round1 practice_validate_semver: failed (0/5 tests)
+[  27.08m] playground     round1 practice_safe_get: VERIFIED (4/4 tests)
+[  27.08m] playground     round1: 3/6 verified, 3 staged
+[  34.73m] experiential   lessons mined=3
+[  34.73m] expectation    E9_lessons_mined_from_failures: PASS
+[  34.73m] phase          P4 train_and_gate on accumulated examples
+[  25.08m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 973/2076 [00:00<00:00, 9716.23it/s]Loading weights:  94%|█████████▎| 1945/2076 [00:00<00:00, 8774.95it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9071.45it/s]
+[  25.35m] boot           engine up on mps
+[  25.08m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 1181/2076 [00:00<00:00, 11803.99it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10702.37it/s]
+[  25.35m] boot           engine up on mps
+[  25.35m] phase          P3 playground practice round 1
+[  25.58m] playground     round1 practice_slugify: VERIFIED (4/4 tests)
+[  25.73m] playground     round1 practice_chunk_list: VERIFIED (4/4 tests)
+[  26.14m] playground     round1 practice_parse_duration: failed (0/5 tests)
+[  26.42m] playground     round1 practice_mask_secrets: failed (0/4 tests)
+[  26.68m] playground     round1 practice_validate_semver: VERIFIED (5/5 tests)
+[  26.85m] playground     round1 practice_safe_get: failed (0/4 tests)
+[  26.85m] playground     round1: 3/6 verified, 3 staged
+[  39.27m] experiential   lessons mined=6
+[  39.27m] expectation    E9_lessons_mined_from_failures: PASS
+[  39.27m] phase          P4 train_and_gate on accumulated examples
+[  26.85m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 975/2076 [00:00<00:00, 9650.31it/s]Loading weights:  93%|█████████▎| 1941/2076 [00:00<00:00, 8921.27it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9201.31it/s]
+[  27.12m] boot           engine up on mps
+[  26.85m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1197/2076 [00:00<00:00, 11954.71it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11069.83it/s]
+[  27.11m] boot           engine up on mps
+[  27.11m] phase          P3 playground practice round 1
+[  39.67m] experiential   lessons mined=6
+[  39.67m] expectation    E9_lessons_mined_from_failures: PASS
+[  39.67m] phase          P4 train_and_gate on accumulated examples
+[  45.14m] weights        gate decision: rolled_back
+[  45.14m] weights        post-train snapshot
+[  45.14m] expectation    E3b_second_adapter_distinct_weights: PASS
+[  45.20m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 979/2076 [00:00<00:00, 9767.23it/s]Loading weights:  94%|█████████▍| 1956/2076 [00:00<00:00, 8970.81it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9227.65it/s]
+[  45.48m] boot           engine up on mps
+[  45.20m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 1157/2076 [00:00<00:00, 11546.45it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10508.20it/s]
+[  45.46m] boot           engine up on mps
+[  45.46m] phase          P3 playground practice round 1
+[  57.90m] experiential   lessons mined=6
+[  57.90m] expectation    E9_lessons_mined_from_failures: PASS
+[  62.34m] heldout        after_practice_train: heldout ws=0.6 wo=0.55 bench ws=0.500 wo=0.167
+[  62.34m] phase          P5 interaction block (round 2)
+[  62.40m] owner_ask      severity question
+[  62.62m] playground     round2 practice_slugify: VERIFIED (4/4 tests)
+[  62.76m] playground     round2 practice_chunk_list: VERIFIED (4/4 tests)
+[  63.16m] playground     round2 practice_parse_duration: VERIFIED (5/5 tests)
+[  63.51m] playground     round2 practice_mask_secrets: failed (1/4 tests)
+[  63.88m] playground     round2 practice_validate_semver: VERIFIED (5/5 tests)
+[  64.05m] playground     round2 practice_safe_get: failed (0/4 tests)
+[  64.05m] playground     round2: 4/6 verified, 4 staged
+[  64.05m] phase          P5 interaction block (round 3)
+[  64.12m] owner_ask      severity question
+[  64.33m] playground     round3 practice_slugify: VERIFIED (4/4 tests)
+[  64.47m] playground     round3 practice_chunk_list: VERIFIED (4/4 tests)
+[  64.87m] playground     round3 practice_parse_duration: failed (0/5 tests)
+[  65.27m] playground     round3 practice_mask_secrets: failed (0/4 tests)
+[  65.66m] playground     round3 practice_validate_semver: VERIFIED (5/5 tests)
+[  65.84m] playground     round3 practice_safe_get: failed (0/4 tests)
+[  65.84m] playground     round3: 3/6 verified, 3 staged
+[  65.84m] phase          P5 interaction block (round 4)
+[  65.91m] owner_ask      severity question
+[  66.14m] playground     round4 practice_slugify: VERIFIED (4/4 tests)
+[  66.30m] playground     round4 practice_chunk_list: VERIFIED (4/4 tests)
+[  66.69m] playground     round4 practice_parse_duration: failed (0/5 tests)
+[  67.09m] playground     round4 practice_mask_secrets: failed (0/4 tests)
+[  67.48m] playground     round4 practice_validate_semver: failed (0/5 tests)
+[  67.70m] playground     round4 practice_safe_get: failed (0/4 tests)
+[  67.70m] playground     round4: 2/6 verified, 2 staged
+[  67.70m] phase          P5 interaction block (round 5)
+[  67.76m] owner_ask      severity question
+[  68.00m] playground     round5 practice_slugify: VERIFIED (4/4 tests)
+[  68.15m] playground     round5 practice_chunk_list: VERIFIED (4/4 tests)
+[  68.52m] playground     round5 practice_parse_duration: VERIFIED (5/5 tests)
+[  68.91m] playground     round5 practice_mask_secrets: failed (0/4 tests)
+[  69.31m] playground     round5 practice_validate_semver: VERIFIED (5/5 tests)
+[  69.62m] playground     round5 practice_safe_get: failed (0/4 tests)
+[  69.62m] playground     round5: 4/6 verified, 4 staged
+[  69.62m] phase          P5 interaction block (round 6)
+[  69.68m] owner_ask      severity question
+[  69.96m] playground     round6 practice_slugify: VERIFIED (4/4 tests)
+[  70.12m] playground     round6 practice_chunk_list: VERIFIED (4/4 tests)
+[  70.51m] playground     round6 practice_parse_duration: failed (0/5 tests)
+[  70.91m] playground     round6 practice_mask_secrets: failed (0/4 tests)
+[  71.18m] playground     round6 practice_validate_semver: VERIFIED (5/5 tests)
+[  71.38m] playground     round6 practice_safe_get: VERIFIED (4/4 tests)
+[  71.38m] playground     round6: 4/6 verified, 4 staged
+[  71.38m] phase          P5 interaction block (round 7)
+[  71.44m] owner_ask      severity question
+[  71.67m] playground     round7 practice_slugify: failed (3/4 tests)
+[  71.82m] playground     round7 practice_chunk_list: VERIFIED (4/4 tests)
+[  72.17m] playground     round7 practice_parse_duration: failed (3/5 tests)
+[  72.57m] playground     round7 practice_mask_secrets: failed (0/4 tests)
+[  72.84m] playground     round7 practice_validate_semver: VERIFIED (5/5 tests)
+[  73.03m] playground     round7 practice_safe_get: failed (0/4 tests)
+[  73.03m] playground     round7: 2/6 verified, 2 staged
+[  73.03m] phase          P5 interaction block (round 8)
+[  73.09m] owner_ask      severity question
+[  73.34m] playground     round8 practice_slugify: VERIFIED (4/4 tests)
+[  73.49m] playground     round8 practice_chunk_list: VERIFIED (4/4 tests)
+[  73.89m] playground     round8 practice_parse_duration: failed (0/5 tests)
+[  74.29m] playground     round8 practice_mask_secrets: failed (0/4 tests)
+[  74.56m] playground     round8 practice_validate_semver: VERIFIED (5/5 tests)
+[  74.74m] playground     round8 practice_safe_get: failed (0/4 tests)
+[  74.74m] playground     round8: 3/6 verified, 3 staged
+[  74.74m] phase          P5 interaction block (round 9)
+[  74.82m] owner_ask      severity question
+[  75.07m] playground     round9 practice_slugify: VERIFIED (4/4 tests)
+[  75.23m] playground     round9 practice_chunk_list: VERIFIED (4/4 tests)
+[  75.63m] playground     round9 practice_parse_duration: failed (0/5 tests)
+[  75.98m] playground     round9 practice_mask_secrets: failed (1/4 tests)
+[  76.38m] playground     round9 practice_validate_semver: failed (0/5 tests)
+[  76.56m] playground     round9 practice_safe_get: failed (0/4 tests)
+[  76.56m] playground     round9: 2/6 verified, 2 staged
+[  76.56m] phase          P5 interaction block (round 10)
+[  76.63m] owner_ask      severity question
+[  76.88m] playground     round10 practice_slugify: VERIFIED (4/4 tests)
+[  77.04m] playground     round10 practice_chunk_list: VERIFIED (4/4 tests)
+[  77.39m] playground     round10 practice_parse_duration: VERIFIED (5/5 tests)
+[  77.79m] playground     round10 practice_mask_secrets: failed (0/4 tests)
+[  78.13m] playground     round10 practice_validate_semver: VERIFIED (5/5 tests)
+[  78.30m] playground     round10 practice_safe_get: failed (0/4 tests)
+[  78.30m] playground     round10: 4/6 verified, 4 staged
+[  78.30m] phase          P5 interaction block (round 11)
+[  78.37m] owner_ask      severity question
+[  78.60m] playground     round11 practice_slugify: VERIFIED (4/4 tests)
+[  78.74m] playground     round11 practice_chunk_list: VERIFIED (4/4 tests)
+[  79.14m] playground     round11 practice_parse_duration: failed (0/5 tests)
+[  79.54m] playground     round11 practice_mask_secrets: failed (0/4 tests)
+[  79.84m] playground     round11 practice_validate_semver: VERIFIED (5/5 tests)
+[  80.03m] playground     round11 practice_safe_get: VERIFIED (4/4 tests)
+[  80.03m] playground     round11: 4/6 verified, 4 staged
+[  80.03m] phase          P5 interaction block (round 12)
+[  80.09m] owner_ask      severity question
+[  80.35m] playground     round12 practice_slugify: VERIFIED (4/4 tests)
+[  80.50m] playground     round12 practice_chunk_list: VERIFIED (4/4 tests)
+[  80.84m] playground     round12 practice_parse_duration: VERIFIED (5/5 tests)
+[  81.24m] playground     round12 practice_mask_secrets: failed (0/4 tests)
+[  81.54m] playground     round12 practice_validate_semver: VERIFIED (5/5 tests)
+[  81.70m] playground     round12 practice_safe_get: VERIFIED (4/4 tests)
+[  81.70m] playground     round12: 5/6 verified, 5 staged
+[  81.70m] phase          P5 interaction block (round 13)
+[  81.76m] owner_ask      severity question
+[  81.99m] playground     round13 practice_slugify: VERIFIED (4/4 tests)
+[  82.14m] playground     round13 practice_chunk_list: VERIFIED (4/4 tests)
+[  82.54m] playground     round13 practice_parse_duration: failed (0/5 tests)
+[  82.94m] playground     round13 practice_mask_secrets: failed (0/4 tests)
+[  83.19m] playground     round13 practice_validate_semver: VERIFIED (5/5 tests)
+[  83.37m] playground     round13 practice_safe_get: failed (0/4 tests)
+[  83.37m] playground     round13: 3/6 verified, 3 staged
+[  83.37m] phase          P5 interaction block (round 14)
+[  83.43m] owner_ask      severity question
+[  83.64m] playground     round14 practice_slugify: VERIFIED (4/4 tests)
+[  83.79m] playground     round14 practice_chunk_list: VERIFIED (4/4 tests)
+[  84.20m] playground     round14 practice_parse_duration: failed (0/5 tests)
+[  84.60m] playground     round14 practice_mask_secrets: failed (0/4 tests)
+[  84.87m] playground     round14 practice_validate_semver: VERIFIED (5/5 tests)
+[  85.05m] playground     round14 practice_safe_get: VERIFIED (4/4 tests)
+[  85.05m] playground     round14: 4/6 verified, 4 staged
+[  85.05m] phase          P5 interaction block (round 15)
+[  85.12m] owner_ask      severity question
+[  85.36m] playground     round15 practice_slugify: VERIFIED (4/4 tests)
+[  85.51m] playground     round15 practice_chunk_list: VERIFIED (4/4 tests)
+[  85.89m] playground     round15 practice_parse_duration: VERIFIED (5/5 tests)
+[  86.15m] playground     round15 practice_mask_secrets: failed (1/4 tests)
+[  86.45m] playground     round15 practice_validate_semver: VERIFIED (5/5 tests)
+[  86.63m] playground     round15 practice_safe_get: failed (0/4 tests)
+[  86.63m] playground     round15: 4/6 verified, 4 staged
+[  86.63m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 985/2076 [00:00<00:00, 9786.87it/s]Loading weights:  95%|█████████▍| 1964/2076 [00:00<00:00, 9053.29it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9314.06it/s]
+[  86.92m] boot           engine up on mps
+[  86.92m] phase          P5 interaction block (round 16)
+[  87.01m] owner_ask      severity question
+[  87.24m] playground     round16 practice_slugify: VERIFIED (4/4 tests)
+[  87.38m] playground     round16 practice_chunk_list: VERIFIED (4/4 tests)
+[  87.80m] playground     round16 practice_parse_duration: failed (0/5 tests)
+[  88.20m] playground     round16 practice_mask_secrets: failed (0/4 tests)
+[  88.46m] playground     round16 practice_validate_semver: VERIFIED (5/5 tests)
+[  88.63m] playground     round16 practice_safe_get: failed (0/4 tests)
+[  88.63m] playground     round16: 3/6 verified, 3 staged
+[  88.63m] phase          P5 interaction block (round 17)
+[  88.70m] owner_ask      severity question
+[  88.93m] playground     round17 practice_slugify: VERIFIED (4/4 tests)
+[  89.08m] playground     round17 practice_chunk_list: VERIFIED (4/4 tests)
+[  89.47m] playground     round17 practice_parse_duration: VERIFIED (5/5 tests)
+[  89.86m] playground     round17 practice_mask_secrets: failed (0/4 tests)
+[  90.26m] playground     round17 practice_validate_semver: failed (0/5 tests)
+[  90.42m] playground     round17 practice_safe_get: failed (0/4 tests)
+[  90.42m] playground     round17: 3/6 verified, 3 staged
+[  90.42m] phase          P5 interaction block (round 18)
+[  90.49m] owner_ask      severity question
+[  90.72m] playground     round18 practice_slugify: VERIFIED (4/4 tests)
+[  90.86m] playground     round18 practice_chunk_list: VERIFIED (4/4 tests)
+[  91.26m] playground     round18 practice_parse_duration: failed (0/5 tests)
+[  91.66m] playground     round18 practice_mask_secrets: failed (0/4 tests)
+[  92.05m] playground     round18 practice_validate_semver: failed (0/5 tests)
+[  92.23m] playground     round18 practice_safe_get: failed (0/4 tests)
+[  92.23m] playground     round18: 2/6 verified, 2 staged
+[  92.23m] phase          P5 interaction block (round 19)
+[  92.30m] owner_ask      severity question
+[  92.51m] playground     round19 practice_slugify: VERIFIED (4/4 tests)
+[  92.66m] playground     round19 practice_chunk_list: VERIFIED (4/4 tests)
+[  93.03m] playground     round19 practice_parse_duration: VERIFIED (5/5 tests)
+[  93.41m] playground     round19 practice_mask_secrets: VERIFIED (4/4 tests)
+[  93.69m] playground     round19 practice_validate_semver: VERIFIED (5/5 tests)
+[  93.87m] playground     round19 practice_safe_get: failed (0/4 tests)
+[  93.87m] playground     round19: 5/6 verified, 5 staged
+[  93.87m] phase          P5 interaction block (round 20)
+[  93.93m] owner_ask      severity question
+[  94.17m] playground     round20 practice_slugify: VERIFIED (4/4 tests)
+[  94.31m] playground     round20 practice_chunk_list: VERIFIED (4/4 tests)
+[  94.70m] playground     round20 practice_parse_duration: VERIFIED (5/5 tests)
+[  95.01m] playground     round20 practice_mask_secrets: failed (1/4 tests)
+[  95.27m] playground     round20 practice_validate_semver: VERIFIED (5/5 tests)
+[  95.44m] playground     round20 practice_safe_get: VERIFIED (4/4 tests)
+[  95.44m] playground     round20: 5/6 verified, 5 staged
+[  95.44m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1196/2076 [00:00<00:00, 11948.42it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11016.89it/s]
+[  95.71m] boot           engine up on mps
+[  95.71m] phase          P5 interaction block (round 21)
+[  95.80m] owner_ask      severity question
+[  96.06m] playground     round21 practice_slugify: VERIFIED (4/4 tests)
+[  96.19m] playground     round21 practice_chunk_list: VERIFIED (4/4 tests)
+[  96.58m] playground     round21 practice_parse_duration: VERIFIED (5/5 tests)
+[  96.98m] playground     round21 practice_mask_secrets: failed (0/4 tests)
+[  97.23m] playground     round21 practice_validate_semver: VERIFIED (5/5 tests)
+[  97.41m] playground     round21 practice_safe_get: failed (0/4 tests)
+[  97.41m] playground     round21: 4/6 verified, 4 staged
+[  97.41m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 1192/2076 [00:00<00:00, 11893.36it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11010.29it/s]
+[  97.69m] boot           engine up on mps
+[  97.41m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 982/2076 [00:00<00:00, 9788.69it/s]Loading weights:  94%|█████████▍| 1961/2076 [00:00<00:00, 8919.73it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9204.78it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  97.69m] boot           engine up on mps
+[  97.41m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1197/2076 [00:00<00:00, 11882.22it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11072.06it/s]
+[  97.67m] boot           engine up on mps
+[  97.67m] phase          P5 interaction block (round 22)
+[  97.76m] owner_ask      severity question
+[  98.01m] playground     round22 practice_slugify: VERIFIED (4/4 tests)
+[  98.14m] playground     round22 practice_chunk_list: VERIFIED (4/4 tests)
+[  98.56m] playground     round22 practice_parse_duration: failed (0/5 tests)
+[  98.85m] playground     round22 practice_mask_secrets: failed (1/4 tests)
+[  99.25m] playground     round22 practice_validate_semver: failed (0/5 tests)
+[  99.41m] playground     round22 practice_safe_get: VERIFIED (4/4 tests)
+[  99.41m] playground     round22: 3/6 verified, 3 staged
+[  99.41m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1202/2076 [00:00<00:00, 11930.89it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11061.68it/s]
+[  99.69m] boot           engine up on mps
+[  99.69m] phase          P5 interaction block (round 23)
+[  99.78m] owner_ask      severity question
+[ 100.02m] playground     round23 practice_slugify: VERIFIED (4/4 tests)
+[ 100.16m] playground     round23 practice_chunk_list: VERIFIED (4/4 tests)
+[ 100.58m] playground     round23 practice_parse_duration: failed (0/5 tests)
+[ 100.93m] playground     round23 practice_mask_secrets: VERIFIED (4/4 tests)
+[ 101.25m] playground     round23 practice_validate_semver: VERIFIED (5/5 tests)
+[ 101.41m] playground     round23 practice_safe_get: VERIFIED (4/4 tests)
+[ 101.41m] playground     round23: 5/6 verified, 5 staged
+[ 101.41m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1205/2076 [00:00<00:00, 11865.14it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11110.51it/s]
+[ 101.68m] boot           engine up on mps
+[ 101.68m] phase          P5 interaction block (round 24)
+[ 101.78m] owner_ask      severity question
+[ 102.01m] playground     round24 practice_slugify: VERIFIED (4/4 tests)
+[ 102.15m] playground     round24 practice_chunk_list: VERIFIED (4/4 tests)
+[ 102.57m] playground     round24 practice_parse_duration: failed (0/5 tests)
+[ 102.97m] playground     round24 practice_mask_secrets: failed (0/4 tests)
+[ 103.23m] playground     round24 practice_validate_semver: VERIFIED (5/5 tests)
+[ 103.41m] playground     round24 practice_safe_get: VERIFIED (4/4 tests)
+[ 103.41m] playground     round24: 4/6 verified, 4 staged
+[ 103.41m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1194/2076 [00:00<00:00, 11922.25it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10993.80it/s]
+[ 103.68m] boot           engine up on mps
+[ 103.41m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 987/2076 [00:00<00:00, 9846.77it/s]Loading weights:  95%|█████████▍| 1972/2076 [00:00<00:00, 8752.94it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9052.85it/s]
+[ 103.69m] boot           engine up on mps
+[ 103.41m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 1199/2076 [00:00<00:00, 11971.43it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11053.25it/s]
+[ 103.68m] boot           engine up on mps
+[ 103.68m] phase          P5 interaction block (round 25)
+[ 103.76m] owner_ask      severity question
+[ 104.02m] playground     round25 practice_slugify: failed (3/4 tests)
+[ 104.16m] playground     round25 practice_chunk_list: VERIFIED (4/4 tests)
+[ 104.57m] playground     round25 practice_parse_duration: failed (0/5 tests)
+[ 104.85m] playground     round25 practice_mask_secrets: VERIFIED (4/4 tests)
+[ 105.25m] playground     round25 practice_validate_semver: failed (0/5 tests)
+[ 105.44m] playground     round25 practice_safe_get: failed (0/4 tests)
+[ 105.44m] playground     round25: 2/6 verified, 2 staged
+[ 105.44m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 1177/2076 [00:00<00:00, 11664.88it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10813.57it/s]
+[ 105.71m] boot           engine up on mps
+[ 105.71m] phase          P5 interaction block (round 26)
+[ 105.81m] owner_ask      severity question
+[ 106.09m] playground     round26 practice_slugify: VERIFIED (4/4 tests)
+[ 106.26m] playground     round26 practice_chunk_list: failed (0/4 tests)
+[ 106.68m] playground     round26 practice_parse_duration: failed (0/5 tests)
+[ 107.09m] playground     round26 practice_mask_secrets: failed (0/4 tests)
+[ 107.35m] playground     round26 practice_validate_semver: VERIFIED (5/5 tests)
+[ 107.53m] playground     round26 practice_safe_get: failed (0/4 tests)
+[ 107.53m] playground     round26: 2/6 verified, 2 staged
+[ 107.53m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 1178/2076 [00:00<00:00, 11763.88it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 10735.94it/s]
+[ 107.82m] boot           engine up on mps
+[ 107.53m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 971/2076 [00:00<00:00, 9699.12it/s]Loading weights:  93%|█████████▎| 1941/2076 [00:00<00:00, 8844.47it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9132.54it/s]
+[ 107.82m] boot           engine up on mps
+[ 107.53m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 975/2076 [00:00<00:00, 9703.42it/s]Loading weights:  94%|█████████▎| 1946/2076 [00:00<00:00, 8972.86it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9260.04it/s]
+[ 107.82m] boot           engine up on mps
+[ 107.53m] boot           loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 941/2076 [00:00<00:00, 9360.00it/s]Loading weights:  90%|█████████ | 1877/2076 [00:00<00:00, 8602.29it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 8990.20it/s]
+[ 107.81m] boot           engine up on mps
+[ 112.04m] weights        gate decision (final cycle): rolled_back
+[ 116.86m] heldout        late_session: heldout ws=0.625 wo=0.375 bench ws=0.417 wo=0.250
+[ 116.86m] phase          P6 engine restart persistence
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 988/2076 [00:00<00:00, 9776.66it/s]Loading weights:  95%|█████████▍| 1966/2076 [00:00<00:00, 9201.43it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9432.46it/s]
+[ 117.30m] restart        reloaded
+[ 117.60m] expectation    E6_context_survives_restart: PASS
+[ 117.60m] expectation    E4b_champion_state_persisted: PASS
+[ 117.60m] phase          P7 final evaluation
+[ 122.15m] heldout        final: heldout ws=0.44 wo=0.4 bench ws=0.500 wo=0.167
+[ 122.15m] expectation    E8_heldout_not_worse_than_baseline: FAIL
+[ 122.15m] expectation    E7_practice_no_collapse: PASS
+[ 122.15m] expectation    E0_session_length_2h: PASS
+[ 122.15m] done           wrote docs/runs/v239_owner_session_it_domain_20260701/session_report.md

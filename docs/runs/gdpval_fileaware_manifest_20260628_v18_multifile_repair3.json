@@ -1,0 +1,134 @@
+{
+  "created_at": "2026-06-28T19:08:02.815518+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "manifest_size": 3,
+  "selection_rule": "Explicit task IDs provided by the operator before generation.",
+  "selection_metadata": {
+    "selection_mode": "explicit_task_ids",
+    "requested_n": 3
+  },
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "lane_definitions": {
+    "base": "prompt only; no attachment extracts; no artifact tools",
+    "attachment_only": "prompt plus extracted attachment context; no artifact tools",
+    "attachment_artifact": "prompt plus extracted attachment context plus minimal artifact wrapper/tools",
+    "full_fileaware": "prompt plus extracted attachment context plus generic document skill plus artifact tools"
+  },
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "all lane generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "attachment_only generation",
+      "attachment_artifact generation",
+      "full_fileaware generation"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "Recreation Workers",
+      "held_out_task_id": "a73fbc98-90d4-4134-a54f-2b1d0c838791",
+      "held_out_prompt_hash": "ce067ff0b414917c",
+      "held_out_rubric_hash": "71224cc9754ec384",
+      "reference_file_names": [
+        "reference_files/d7917d91b02ecce291abb41486b37909/Spring Bazaar 2025 Vendors List-v2.xlsx",
+        "reference_files/4524060e6c713e97eb4c34229d22d88f/Meeting Room table layout-v2.pdf",
+        "reference_files/aa4c414a1cc862720134505c3922d1e5/Arena table layout-v3.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/d7917d91b02ecce291abb41486b37909/Spring%20Bazaar%202025%20Vendors%20List-v2.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/4524060e6c713e97eb4c34229d22d88f/Meeting%20Room%20table%20layout-v2.pdf",
+        "hf://datasets/openai/gdpval@main/reference_files/aa4c414a1cc862720134505c3922d1e5/Arena%20table%20layout-v3.pdf"
+      ],
+      "reference_context_hash": "5a582ab3a4e23a36",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/d7917d91b02ecce291abb41486b37909/Spring Bazaar 2025 Vendors List-v2.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/d7917d91b02ecce291abb41486b37909/Spring%20Bazaar%202025%20Vendors%20List-v2.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/d7917d91b02ecce291abb41486b37909/Spring Bazaar 2025 Vendors List-v2.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "05e62b1adb1cc270"
+        },
+        {
+          "name": "reference_files/4524060e6c713e97eb4c34229d22d88f/Meeting Room table layout-v2.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/4524060e6c713e97eb4c34229d22d88f/Meeting%20Room%20table%20layout-v2.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/4524060e6c713e97eb4c34229d22d88f/Meeting Room table layout-v2.pdf",
+          "chars_extracted": 59,
+          "sha16": "c51fcd49249fe0d2"
+        },
+        {
+          "name": "reference_files/aa4c414a1cc862720134505c3922d1e5/Arena table layout-v3.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/aa4c414a1cc862720134505c3922d1e5/Arena%20table%20layout-v3.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/aa4c414a1cc862720134505c3922d1e5/Arena table layout-v3.pdf",
+          "chars_extracted": 417,
+          "sha16": "3286e97d2580cc85"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx",
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Buyers and Purchasing Agents",
+      "held_out_task_id": "05389f78-589a-473c-a4ae-67c61050bfca",
+      "held_out_prompt_hash": "8899271b4be9dd49",
+      "held_out_rubric_hash": "1b05b19345607f37",
+      "reference_file_names": [
+        "reference_files/c41747c5d1641a515ac32263e9a697d6/Model A HL quotes_1.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/c41747c5d1641a515ac32263e9a697d6/Model%20A%20HL%20quotes_1.docx"
+      ],
+      "reference_context_hash": "6d51c4bd700cbf52",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/c41747c5d1641a515ac32263e9a697d6/Model A HL quotes_1.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/c41747c5d1641a515ac32263e9a697d6/Model%20A%20HL%20quotes_1.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/c41747c5d1641a515ac32263e9a697d6/Model A HL quotes_1.docx",
+          "chars_extracted": 256,
+          "sha16": "93c11d96e61a2880"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Customer Service Representatives",
+      "held_out_task_id": "61717508-4df7-41be-bf97-318dfb2475c0",
+      "held_out_prompt_hash": "7cb3cffbf80aa6d4",
+      "held_out_rubric_hash": "c8da4d40852d50c7",
+      "reference_file_names": [
+        "reference_files/b7fd699f200e9fd2975bcb48857a75f0/Elder Abuse Internal Policy.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/b7fd699f200e9fd2975bcb48857a75f0/Elder%20Abuse%20Internal%20Policy.pdf"
+      ],
+      "reference_context_hash": "254c76b93df0aeee",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/b7fd699f200e9fd2975bcb48857a75f0/Elder Abuse Internal Policy.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/b7fd699f200e9fd2975bcb48857a75f0/Elder%20Abuse%20Internal%20Policy.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/b7fd699f200e9fd2975bcb48857a75f0/Elder Abuse Internal Policy.pdf",
+          "chars_extracted": 738,
+          "sha16": "b4b82d4975f9dd15"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    }
+  ]
+}

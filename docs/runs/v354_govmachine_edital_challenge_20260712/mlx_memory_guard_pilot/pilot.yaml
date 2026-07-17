@@ -1,0 +1,22 @@
+model: mlx-community/Qwen3.5-4B-MLX-4bit
+train: true
+fine_tune_type: lora
+optimizer: adamw
+data: /Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/mlx_memory_guard_pilot/data
+seed: 0
+num_layers: 4
+batch_size: 1
+iters: 8
+val_batches: 0
+learning_rate: 1.0e-05
+steps_per_report: 1
+steps_per_eval: 10000000
+adapter_path: /Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/mlx_memory_guard_pilot/adapter
+save_every: 2
+max_seq_length: 512
+grad_checkpoint: true
+mask_prompt: true
+lora_parameters:
+  rank: 8
+  dropout: 0.05
+  scale: 16.0

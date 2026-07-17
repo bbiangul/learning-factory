@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "status": "synthetic_system_proof_verified",
+  "completion_assessment": "Goal is still not fully complete because the proof remains synthetic, not blind human/expert-reviewed, and not weights-positive.",
+  "checks": [
+    {
+      "name": "coverage_5_domains_20_cases",
+      "passed": true,
+      "evidence": {
+        "n_runs": 5,
+        "n_cases": 20
+      },
+      "caveat": ""
+    },
+    {
+      "name": "base_is_weaker_than_factory",
+      "passed": true,
+      "evidence": {
+        "base_mean": 0.367,
+        "user_selected_mean": 1.0,
+        "delta": 0.633,
+        "wins": 20,
+        "cases": 20
+      },
+      "caveat": ""
+    },
+    {
+      "name": "production_clean_all_current_synthetic_cases",
+      "passed": true,
+      "evidence": {
+        "production_clean_runs": 5,
+        "n_runs": 5,
+        "production_clean_cases": 20,
+        "n_cases": 20
+      },
+      "caveat": "Local validator-clean does not equal human/expert-certified quality."
+    },
+    {
+      "name": "weights_exercised_but_not_promoted",
+      "passed": true,
+      "evidence": {
+        "weights_promoted_runs": 0,
+        "runs_with_adapter_only": 5,
+        "runs_with_adapter_tools": 5
+      },
+      "caveat": "This proves measured rejection, not weights-positive learning."
+    },
+    {
+      "name": "source_rag_layer_exercised",
+      "passed": true,
+      "evidence": {
+        "runs_with_source_grounded": 5,
+        "n_runs": 5
+      },
+      "caveat": ""
+    },
+    {
+      "name": "tools_layer_exercised",
+      "passed": true,
+      "evidence": {
+        "runs_with_tools_only": 5
+      },
+      "caveat": ""
+    },
+    {
+      "name": "repair_selection_layers_drive_production_route",
+      "passed": true,
+      "evidence": {
+        "selected_leaf_sources": [
+          "full_constrained_repaired",
+          "full_extracted_decision_tool",
+          "full_sql_tool",
+          "full_with_adapter_constrained_repaired",
+          "full_with_adapter_sql_tool"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "heldout_split_hygiene",
+      "passed": true,
+      "evidence": [
+        {
+          "pack_dir": "docs/domain_packs/architect_studio_v1",
+          "heldout_tasks": 4,
+          "record_tasks": 4,
+          "unknown_record_tasks": [],
+          "missing_record_tasks": [],
+          "training_leaks": [],
+          "gdp_style_surface_failures": [],
+          "passed": true
+        },
+        {
+          "pack_dir": "docs/domain_packs/analytics_sql_v1",
+          "heldout_tasks": 4,
+          "record_tasks": 4,
+          "unknown_record_tasks": [],
+          "missing_record_tasks": [],
+          "training_leaks": [],
+          "gdp_style_surface_failures": [],
+          "passed": true
+        },
+        {
+          "pack_dir": "docs/domain_packs/member_benefits_v4_noisy_manual",
+          "heldout_tasks": 4,
+          "record_tasks": 4,
+          "unknown_record_tasks": [],
+          "missing_record_tasks": [],
+          "training_leaks": [],
+          "gdp_style_surface_failures": [],
+          "passed": true
+        },
+        {
+          "pack_dir": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources",
+          "heldout_tasks": 4,
+          "record_tasks": 4,
+          "unknown_record_tasks": [],
+          "missing_record_tasks": [],
+          "training_leaks": [],
+          "gdp_style_surface_failures": [],
+          "passed": true
+        },
+        {
+          "pack_dir": "docs/domain_packs/founder_comms_v2_augmented_style",
+          "heldout_tasks": 4,
+          "record_tasks": 4,
+          "unknown_record_tasks": [],
+          "missing_record_tasks": [],
+          "training_leaks": [],
+          "gdp_style_surface_failures": [],
+          "passed": true
+        }
+      ],
+      "caveat": "Exact prompt/title/task-id leakage check; it does not prove absence of all semantic overlap."
+    },
+    {
+      "name": "no_production_gate_failure_counts",
+      "passed": true,
+      "evidence": {},
+      "caveat": ""
+    }
+  ],
+  "open_requirements": [
+    "real_or_anonymized_user_domain_material",
+    "blind_human_or_expert_review_for_open_ended_quality",
+    "weights_positive_result_or_explicit_product_claim_that_weights_are_not_required"
+  ]
+}

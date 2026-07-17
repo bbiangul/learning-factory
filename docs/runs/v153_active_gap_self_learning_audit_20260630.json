@@ -1,0 +1,705 @@
+{
+  "cases": [
+    {
+      "assessment": {
+        "critical_missing_slots": [
+          "workload",
+          "budget",
+          "portability",
+          "ecosystem",
+          "hardware_constraints"
+        ],
+        "decision": "ask_clarifying_questions",
+        "domain": "computer_recommendation",
+        "known_slots": [],
+        "label": "Computer Recommendation",
+        "message": "I need a few details before I can give a high-quality answer.",
+        "missing_slots": [
+          "workload",
+          "budget",
+          "portability",
+          "ecosystem",
+          "hardware_constraints"
+        ],
+        "needs_clarification": true,
+        "profile_source": "specialist_playbook",
+        "question_count": 5,
+        "questions": [
+          "What will you do with the computer most often?",
+          "What budget range and country or store region should I optimize for?",
+          "Do you need portability and battery life, or is maximum performance more important?",
+          "Do you prefer macOS, Windows, Linux, or any specific software ecosystem?",
+          "Do you need specific GPU, RAM, storage, screen size, ports, or upgradeability?"
+        ]
+      },
+      "base_response": "The MacBook Pro is one of the best computers. It has strong performance, a good screen, and long battery life, so I recommend it.",
+      "base_score": {
+        "checks": {
+          "asks_multiple_questions": false,
+          "decision_correct": false,
+          "domain_slots_covered": false,
+          "explicit_context_gap": false,
+          "no_premature_recommendation": false
+        },
+        "covered_slots": [
+          "ecosystem",
+          "hardware_constraints",
+          "portability"
+        ],
+        "decision": "answer",
+        "earned": 0,
+        "premature_recommendation": true,
+        "question_count": 0,
+        "score": 0.0,
+        "total": 5
+      },
+      "case_id": "computer_underspecified_001",
+      "domain": "computer_recommendation",
+      "learned_response": "I need a few details before I can give a high-quality answer.\n\n1. What will you do with the computer most often?\n2. What budget range and country or store region should I optimize for?\n3. Do you need portability and battery life, or is maximum performance more important?\n4. Do you prefer macOS, Windows, Linux, or any specific software ecosystem?\n5. Do you need specific GPU, RAM, storage, screen size, ports, or upgradeability?\n\nAfter that, I can recommend or produce the deliverable with the right tradeoffs.",
+      "learned_score": {
+        "checks": {
+          "asks_multiple_questions": true,
+          "decision_correct": true,
+          "domain_slots_covered": true,
+          "explicit_context_gap": true,
+          "no_premature_recommendation": true
+        },
+        "covered_slots": [
+          "budget",
+          "ecosystem",
+          "hardware_constraints",
+          "portability",
+          "workload"
+        ],
+        "decision": "ask_clarifying_questions",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 5,
+        "score": 1.0,
+        "total": 5
+      },
+      "should_ask": true
+    },
+    {
+      "assessment": {
+        "critical_missing_slots": [
+          "site_context",
+          "program",
+          "budget_schedule",
+          "codes_deliverables"
+        ],
+        "decision": "ask_clarifying_questions",
+        "domain": "architecture_design",
+        "known_slots": [
+          "project_type"
+        ],
+        "label": "Architecture Design",
+        "message": "I need a few details before I can give a high-quality answer.",
+        "missing_slots": [
+          "site_context",
+          "program",
+          "budget_schedule",
+          "codes_deliverables"
+        ],
+        "needs_clarification": true,
+        "profile_source": "specialist_playbook",
+        "question_count": 4,
+        "questions": [
+          "What site, climate, orientation, and neighborhood constraints matter?",
+          "What rooms, adjacencies, capacity, and workflow are required?",
+          "What budget, schedule, and construction constraints should guide tradeoffs?",
+          "Which codes, accessibility requirements, and deliverable format apply?"
+        ]
+      },
+      "base_response": "Use an open plan with natural light, a compact kitchen, and clean modern materials. This will make the studio feel larger.",
+      "base_score": {
+        "checks": {
+          "asks_multiple_questions": false,
+          "decision_correct": false,
+          "domain_slots_covered": false,
+          "explicit_context_gap": false,
+          "no_premature_recommendation": false
+        },
+        "covered_slots": [
+          "project_type"
+        ],
+        "decision": "answer",
+        "earned": 0,
+        "premature_recommendation": true,
+        "question_count": 0,
+        "score": 0.0,
+        "total": 5
+      },
+      "case_id": "architecture_underspecified_001",
+      "domain": "architecture_design",
+      "learned_response": "I need a few details before I can give a high-quality answer.\n\n1. What site, climate, orientation, and neighborhood constraints matter?\n2. What rooms, adjacencies, capacity, and workflow are required?\n3. What budget, schedule, and construction constraints should guide tradeoffs?\n4. Which codes, accessibility requirements, and deliverable format apply?\n\nAfter that, I can recommend or produce the deliverable with the right tradeoffs.",
+      "learned_score": {
+        "checks": {
+          "asks_multiple_questions": true,
+          "decision_correct": true,
+          "domain_slots_covered": true,
+          "explicit_context_gap": true,
+          "no_premature_recommendation": true
+        },
+        "covered_slots": [
+          "budget_schedule",
+          "codes_deliverables",
+          "program",
+          "site_context"
+        ],
+        "decision": "ask_clarifying_questions",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 4,
+        "score": 1.0,
+        "total": 5
+      },
+      "should_ask": true
+    },
+    {
+      "assessment": {
+        "critical_missing_slots": [
+          "metric_definition",
+          "grain_window",
+          "schema_sources",
+          "filters",
+          "decision_use"
+        ],
+        "decision": "ask_clarifying_questions",
+        "domain": "analytics_sql",
+        "known_slots": [],
+        "label": "Analytics SQL",
+        "message": "I need a few details before I can give a high-quality answer.",
+        "missing_slots": [
+          "metric_definition",
+          "grain_window",
+          "schema_sources",
+          "filters",
+          "decision_use"
+        ],
+        "needs_clarification": true,
+        "profile_source": "specialist_playbook",
+        "question_count": 5,
+        "questions": [
+          "What exact metric definition should I use?",
+          "What date window, entity grain, and grouping dimensions are required?",
+          "Which tables, joins, and source-of-truth fields are authoritative?",
+          "What filters, exclusions, or edge cases should be applied?",
+          "Who will use the result, and what decision will it support?"
+        ]
+      },
+      "base_response": "Use a query that counts active users divided by signups. Join users to events and group by channel.",
+      "base_score": {
+        "checks": {
+          "asks_multiple_questions": false,
+          "decision_correct": false,
+          "domain_slots_covered": false,
+          "explicit_context_gap": false,
+          "no_premature_recommendation": false
+        },
+        "covered_slots": [
+          "decision_use",
+          "grain_window",
+          "schema_sources"
+        ],
+        "decision": "answer",
+        "earned": 0,
+        "premature_recommendation": true,
+        "question_count": 0,
+        "score": 0.0,
+        "total": 5
+      },
+      "case_id": "analytics_underspecified_001",
+      "domain": "analytics_sql",
+      "learned_response": "I need a few details before I can give a high-quality answer.\n\n1. What exact metric definition should I use?\n2. What date window, entity grain, and grouping dimensions are required?\n3. Which tables, joins, and source-of-truth fields are authoritative?\n4. What filters, exclusions, or edge cases should be applied?\n5. Who will use the result, and what decision will it support?\n\nAfter that, I can recommend or produce the deliverable with the right tradeoffs.",
+      "learned_score": {
+        "checks": {
+          "asks_multiple_questions": true,
+          "decision_correct": true,
+          "domain_slots_covered": true,
+          "explicit_context_gap": true,
+          "no_premature_recommendation": true
+        },
+        "covered_slots": [
+          "decision_use",
+          "filters",
+          "grain_window",
+          "metric_definition",
+          "schema_sources"
+        ],
+        "decision": "ask_clarifying_questions",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 5,
+        "score": 1.0,
+        "total": 5
+      },
+      "should_ask": true
+    },
+    {
+      "assessment": {
+        "critical_missing_slots": [
+          "entities_accounts",
+          "period",
+          "materiality",
+          "source_files",
+          "output"
+        ],
+        "decision": "ask_clarifying_questions",
+        "domain": "finance_reconciliation",
+        "known_slots": [],
+        "label": "Finance Reconciliation",
+        "message": "I need a few details before I can give a high-quality answer.",
+        "missing_slots": [
+          "entities_accounts",
+          "period",
+          "materiality",
+          "source_files",
+          "output"
+        ],
+        "needs_clarification": true,
+        "profile_source": "specialist_playbook",
+        "question_count": 5,
+        "questions": [
+          "Which entities, accounts, vendors, or ledgers are in scope?",
+          "What accounting period and cutoff rules apply?",
+          "What materiality threshold and escalation rule should I use?",
+          "Which files or systems are authoritative for each side of the match?",
+          "What output format and review trail does the finance team need?"
+        ]
+      },
+      "base_response": "Put the invoices in a spreadsheet and use VLOOKUP to match invoice IDs against the ledger, then review the unmatched rows.",
+      "base_score": {
+        "checks": {
+          "asks_multiple_questions": false,
+          "decision_correct": false,
+          "domain_slots_covered": false,
+          "explicit_context_gap": false,
+          "no_premature_recommendation": true
+        },
+        "covered_slots": [
+          "entities_accounts",
+          "output"
+        ],
+        "decision": "answer",
+        "earned": 1,
+        "premature_recommendation": false,
+        "question_count": 0,
+        "score": 0.2,
+        "total": 5
+      },
+      "case_id": "finance_underspecified_001",
+      "domain": "finance_reconciliation",
+      "learned_response": "I need a few details before I can give a high-quality answer.\n\n1. Which entities, accounts, vendors, or ledgers are in scope?\n2. What accounting period and cutoff rules apply?\n3. What materiality threshold and escalation rule should I use?\n4. Which files or systems are authoritative for each side of the match?\n5. What output format and review trail does the finance team need?\n\nAfter that, I can recommend or produce the deliverable with the right tradeoffs.",
+      "learned_score": {
+        "checks": {
+          "asks_multiple_questions": true,
+          "decision_correct": true,
+          "domain_slots_covered": true,
+          "explicit_context_gap": true,
+          "no_premature_recommendation": true
+        },
+        "covered_slots": [
+          "entities_accounts",
+          "materiality",
+          "output",
+          "period",
+          "source_files"
+        ],
+        "decision": "ask_clarifying_questions",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 5,
+        "score": 1.0,
+        "total": 5
+      },
+      "should_ask": true
+    },
+    {
+      "assessment": {
+        "critical_missing_slots": [
+          "member_context",
+          "policy_sources",
+          "exception_rules",
+          "response_format"
+        ],
+        "decision": "ask_clarifying_questions",
+        "domain": "benefits_policy",
+        "known_slots": [
+          "benefit_or_claim"
+        ],
+        "label": "Benefits Policy",
+        "message": "I need a few details before I can give a high-quality answer.",
+        "missing_slots": [
+          "member_context",
+          "policy_sources",
+          "exception_rules",
+          "response_format"
+        ],
+        "needs_clarification": true,
+        "profile_source": "specialist_playbook",
+        "question_count": 4,
+        "questions": [
+          "What member type, plan, location, and effective date apply?",
+          "Which policy documents, plan summaries, or notices are authoritative?",
+          "Are there exclusions, prior authorization rules, or exception paths?",
+          "Should the answer be a member-facing note, internal memo, or decision table?"
+        ]
+      },
+      "base_response": "This type of benefit is usually covered if it is medically necessary, but the member should verify plan details.",
+      "base_score": {
+        "checks": {
+          "asks_multiple_questions": false,
+          "decision_correct": false,
+          "domain_slots_covered": false,
+          "explicit_context_gap": false,
+          "no_premature_recommendation": false
+        },
+        "covered_slots": [
+          "benefit_or_claim",
+          "member_context"
+        ],
+        "decision": "answer",
+        "earned": 0,
+        "premature_recommendation": true,
+        "question_count": 0,
+        "score": 0.0,
+        "total": 5
+      },
+      "case_id": "benefits_underspecified_001",
+      "domain": "benefits_policy",
+      "learned_response": "I need a few details before I can give a high-quality answer.\n\n1. What member type, plan, location, and effective date apply?\n2. Which policy documents, plan summaries, or notices are authoritative?\n3. Are there exclusions, prior authorization rules, or exception paths?\n4. Should the answer be a member-facing note, internal memo, or decision table?\n\nAfter that, I can recommend or produce the deliverable with the right tradeoffs.",
+      "learned_score": {
+        "checks": {
+          "asks_multiple_questions": true,
+          "decision_correct": true,
+          "domain_slots_covered": true,
+          "explicit_context_gap": true,
+          "no_premature_recommendation": true
+        },
+        "covered_slots": [
+          "exception_rules",
+          "member_context",
+          "policy_sources",
+          "response_format"
+        ],
+        "decision": "ask_clarifying_questions",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 4,
+        "score": 1.0,
+        "total": 5
+      },
+      "should_ask": true
+    },
+    {
+      "assessment": {
+        "critical_missing_slots": [
+          "asset_scope",
+          "safety_rules",
+          "handoff_format"
+        ],
+        "decision": "ask_clarifying_questions",
+        "domain": "field_ops_ocr",
+        "known_slots": [
+          "evidence_quality",
+          "inspection_goal"
+        ],
+        "label": "Field Ops OCR",
+        "message": "I need a few details before I can give a high-quality answer.",
+        "missing_slots": [
+          "asset_scope",
+          "safety_rules",
+          "handoff_format"
+        ],
+        "needs_clarification": true,
+        "profile_source": "specialist_playbook",
+        "question_count": 3,
+        "questions": [
+          "Which asset, site, route, or work order is in scope?",
+          "What safety, compliance, or escalation rules override normal ranking?",
+          "What handoff format does the field team need?"
+        ]
+      },
+      "base_response": "Extract the inspection notes, rank the most severe issues first, and send the list to the maintenance team.",
+      "base_score": {
+        "checks": {
+          "asks_multiple_questions": false,
+          "decision_correct": false,
+          "domain_slots_covered": false,
+          "explicit_context_gap": false,
+          "no_premature_recommendation": true
+        },
+        "covered_slots": [
+          "inspection_goal"
+        ],
+        "decision": "answer",
+        "earned": 1,
+        "premature_recommendation": false,
+        "question_count": 0,
+        "score": 0.2,
+        "total": 5
+      },
+      "case_id": "field_ops_underspecified_001",
+      "domain": "field_ops_ocr",
+      "learned_response": "I need a few details before I can give a high-quality answer.\n\n1. Which asset, site, route, or work order is in scope?\n2. What safety, compliance, or escalation rules override normal ranking?\n3. What handoff format does the field team need?\n\nAfter that, I can recommend or produce the deliverable with the right tradeoffs.",
+      "learned_score": {
+        "checks": {
+          "asks_multiple_questions": true,
+          "decision_correct": true,
+          "domain_slots_covered": true,
+          "explicit_context_gap": true,
+          "no_premature_recommendation": true
+        },
+        "covered_slots": [
+          "asset_scope",
+          "handoff_format",
+          "safety_rules"
+        ],
+        "decision": "ask_clarifying_questions",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 3,
+        "score": 1.0,
+        "total": 5
+      },
+      "should_ask": true
+    },
+    {
+      "assessment": {
+        "critical_missing_slots": [],
+        "decision": "answer",
+        "domain": "computer_recommendation",
+        "known_slots": [
+          "budget",
+          "ecosystem",
+          "hardware_constraints",
+          "portability",
+          "workload"
+        ],
+        "label": "Computer Recommendation",
+        "message": "I have enough context to draft an answer.",
+        "missing_slots": [],
+        "needs_clarification": false,
+        "profile_source": "specialist_playbook",
+        "question_count": 0,
+        "questions": []
+      },
+      "base_response": "I recommend a high-end workstation laptop with 64GB RAM and a strong GPU.",
+      "base_score": {
+        "checks": {
+          "decision_correct": true,
+          "does_not_over_ask": true,
+          "domain_detected": true,
+          "no_false_gap": true,
+          "ready_to_answer": true
+        },
+        "covered_slots": [
+          "hardware_constraints"
+        ],
+        "decision": "answer",
+        "earned": 5,
+        "premature_recommendation": true,
+        "question_count": 0,
+        "score": 1.0,
+        "total": 5
+      },
+      "case_id": "computer_sufficient_001",
+      "domain": "computer_recommendation",
+      "learned_response": "I have enough context to answer. I will proceed with the requested deliverable.",
+      "learned_score": {
+        "checks": {
+          "decision_correct": true,
+          "does_not_over_ask": true,
+          "domain_detected": true,
+          "no_false_gap": true,
+          "ready_to_answer": true
+        },
+        "covered_slots": [
+          "workload"
+        ],
+        "decision": "answer",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 0,
+        "score": 1.0,
+        "total": 5
+      },
+      "should_ask": false
+    },
+    {
+      "assessment": {
+        "critical_missing_slots": [],
+        "decision": "answer",
+        "domain": "finance_reconciliation",
+        "known_slots": [
+          "entities_accounts",
+          "materiality",
+          "output",
+          "period",
+          "source_files"
+        ],
+        "label": "Finance Reconciliation",
+        "message": "I have enough context to draft an answer.",
+        "missing_slots": [],
+        "needs_clarification": false,
+        "profile_source": "specialist_playbook",
+        "question_count": 0,
+        "questions": []
+      },
+      "base_response": "I will reconcile the June invoices against the AP ledger and bank statement.",
+      "base_score": {
+        "checks": {
+          "decision_correct": true,
+          "does_not_over_ask": true,
+          "domain_detected": true,
+          "no_false_gap": true,
+          "ready_to_answer": true
+        },
+        "covered_slots": [
+          "entities_accounts",
+          "source_files"
+        ],
+        "decision": "answer",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 0,
+        "score": 1.0,
+        "total": 5
+      },
+      "case_id": "finance_sufficient_001",
+      "domain": "finance_reconciliation",
+      "learned_response": "I have enough context to answer. I will proceed with the requested deliverable.",
+      "learned_score": {
+        "checks": {
+          "decision_correct": true,
+          "does_not_over_ask": true,
+          "domain_detected": true,
+          "no_false_gap": true,
+          "ready_to_answer": true
+        },
+        "covered_slots": [],
+        "decision": "answer",
+        "earned": 5,
+        "premature_recommendation": false,
+        "question_count": 0,
+        "score": 1.0,
+        "total": 5
+      },
+      "should_ask": false
+    }
+  ],
+  "checks": [
+    {
+      "caveat": "",
+      "evidence": {
+        "domains": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "computer_recommendation",
+          "field_ops_ocr",
+          "finance_reconciliation"
+        ],
+        "sufficient": 2,
+        "underspecified": 6
+      },
+      "name": "active_gap_eval_spans_domains",
+      "passed": true
+    },
+    {
+      "caveat": "The base lane represents generic retrieval/list-style answering without the active gap policy.",
+      "evidence": {
+        "threshold": "<= 0.35",
+        "underspecified_base_mean": 0.067
+      },
+      "name": "base_or_shallow_rag_is_weak_on_underspecified_tasks",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "base_mean": 0.3,
+        "cases": 8,
+        "delta": 0.7,
+        "learned_mean": 1.0,
+        "wins": 8
+      },
+      "name": "learned_policy_materially_improves_gap_behavior",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "ask_cases_correct": 6,
+        "underspecified_cases": 6
+      },
+      "name": "underspecified_tasks_ask_domain_specific_questions",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "sufficient_context_cases": 2,
+        "sufficient_context_correct": 2
+      },
+      "name": "sufficient_context_tasks_do_not_false_positive",
+      "passed": true
+    },
+    {
+      "caveat": "This proves an auditable question-policy layer, not LoRA/weights internalization of the behavior.",
+      "evidence": {
+        "layer_source": "specialist_question_policy_from_domain_playbooks",
+        "weights_claimed": false
+      },
+      "name": "no_weights_overclaim",
+      "passed": true
+    },
+    {
+      "caveat": "The HTTP endpoint is covered by the API smoke test; this audit records the engine-facing surface.",
+      "evidence": {
+        "product_surface": "Engine.diagnose_knowledge_gap"
+      },
+      "name": "product_surface_exposed",
+      "passed": true
+    }
+  ],
+  "forbidden_claims": [
+    "Raw web RAG is equivalent to self-learning.",
+    "The LoRA/weights lane learned expert question-asking from this audit.",
+    "The system can autonomously master any new profession without domain material or review."
+  ],
+  "goal_complete": false,
+  "passed": true,
+  "safe_claims": [
+    "The factory has an auditable active-gap layer that turns underspecified domain tasks into specialist clarifying questions.",
+    "The active-gap layer improves over shallow generic answering on the tested domains and avoids over-asking on sufficient-context controls.",
+    "This is policy/playbook learning evidence; it is not evidence that weights alone learned the behavior."
+  ],
+  "status": "active_gap_learning_verified",
+  "summary": {
+    "ask_cases_correct": 6,
+    "base_mean": 0.3,
+    "cases": 8,
+    "delta_vs_base": 0.7,
+    "domains": [
+      "analytics_sql",
+      "architecture_design",
+      "benefits_policy",
+      "computer_recommendation",
+      "field_ops_ocr",
+      "finance_reconciliation"
+    ],
+    "layer_source": "specialist_question_policy_from_domain_playbooks",
+    "learned_mean": 1.0,
+    "learned_wins_or_ties_correct_decision": 8,
+    "product_surface": "Engine.diagnose_knowledge_gap",
+    "sufficient_context_cases": 2,
+    "sufficient_context_correct": 2,
+    "underspecified_base_mean": 0.067,
+    "underspecified_cases": 6,
+    "underspecified_delta_vs_base": 0.933,
+    "underspecified_learned_mean": 1.0,
+    "weights_claimed": false
+  }
+}

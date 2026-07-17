@@ -1,0 +1,88 @@
+{
+  "run_dir": "docs/runs/gdpval_weights_gemma4_20260629_v4_multiocc3_rank8_epoch2_tool_weights",
+  "eps": 0.05,
+  "allow_losses": 0,
+  "n_cases": 3,
+  "missing": [],
+  "adapter_tools_vs_tools": {
+    "n": 3,
+    "mean": 0.339,
+    "wins": 2,
+    "losses": 1,
+    "ties": 0
+  },
+  "full_with_adapter_vs_full": {
+    "n": 3,
+    "mean": -0.037,
+    "wins": 0,
+    "losses": 1,
+    "ties": 2
+  },
+  "artifact_failure_count": 2,
+  "task_validator_failure_count": 1,
+  "large_regression_count": 2,
+  "adapter_tools_gate_passed": false,
+  "full_with_adapter_gate_passed": false,
+  "hygiene_gate_passed": false,
+  "regression_gate_passed": false,
+  "promotion_gate_passed": false,
+  "rows": [
+    {
+      "occupation": "Lawyers",
+      "held_out_task_id": "cd9efc18-d14a-4f69-8531-5d178a08084d",
+      "tools_only": 0.25,
+      "adapter_tools": 0.857,
+      "adapter_tools_delta_vs_tools": 0.607,
+      "full": 0.429,
+      "full_with_adapter": 0.35,
+      "full_with_adapter_delta_vs_full": -0.079,
+      "adapter_only_delta_vs_base": -0.05,
+      "artifact_failures": {},
+      "task_validator_failures": {}
+    },
+    {
+      "occupation": "Concierges",
+      "held_out_task_id": "fccaa4a1-1c39-49ac-b701-55361a19966b",
+      "tools_only": 0.278,
+      "adapter_tools": 0.87,
+      "adapter_tools_delta_vs_tools": 0.592,
+      "full": 0.574,
+      "full_with_adapter": 0.574,
+      "full_with_adapter_delta_vs_full": 0.0,
+      "adapter_only_delta_vs_base": -0.056,
+      "artifact_failures": {
+        "adapter_tools": [
+          "missing_inline_source_or_image_url"
+        ],
+        "full_with_adapter": [
+          "missing_inline_source_or_image_url"
+        ]
+      },
+      "task_validator_failures": {}
+    },
+    {
+      "occupation": "Software Developers",
+      "held_out_task_id": "854f3814-681c-4950-91ac-55b0db0e3781",
+      "tools_only": 0.576,
+      "adapter_tools": 0.394,
+      "adapter_tools_delta_vs_tools": -0.182,
+      "full": 0.576,
+      "full_with_adapter": 0.545,
+      "full_with_adapter_delta_vs_full": -0.031,
+      "adapter_only_delta_vs_base": 0.091,
+      "artifact_failures": {
+        "full_with_adapter": [
+          "meta_or_refusal_language"
+        ]
+      },
+      "task_validator_failures": {
+        "adapter_tools": [
+          "overpassql: corrupted_selector, malformed_out_header, missing_i40_safe_selector, missing_relation_selector, missing_timeout, missing_valid_out_json_header, placeholder_marker, unbalanced_brackets"
+        ],
+        "full_with_adapter": [
+          "overpassql: corrupted_i40, corrupted_selector, malformed_out_header, missing_valid_out_json_header, placeholder_marker, timeout_below_120, unbalanced_brackets"
+        ]
+      }
+    }
+  ]
+}

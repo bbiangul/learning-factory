@@ -1,0 +1,185 @@
+{
+  "status": "system_proof_verified_external_validity_open",
+  "goal_complete": false,
+  "satisfied_count": 10,
+  "requirement_count": 12,
+  "open_requirements": [
+    "real_or_anonymized_user_domain_material",
+    "blind_human_or_expert_review"
+  ],
+  "requirements": [
+    {
+      "requirement": "deliberately_weak_base_model",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "base_mean": 0.342,
+        "threshold": "<= 0.60",
+        "model": "google/gemma-4-E4B-it"
+      },
+      "caveat": "The base is deliberately weak relative to the current synthetic GDP-style matrix."
+    },
+    {
+      "requirement": "factory_materially_stronger_than_base",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "wins": 96,
+        "cases": 96,
+        "delta": 0.658,
+        "user_selected_mean": 1.0
+      },
+      "caveat": ""
+    },
+    {
+      "requirement": "heldout_gdp_style_domain_matrix",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "proof_status": "synthetic_system_proof_verified",
+        "runs": 9,
+        "cases": 96
+      },
+      "caveat": "This is GDP-style synthetic/local held-out evidence, not official GDPval certification."
+    },
+    {
+      "requirement": "production_clean_current_matrix",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "production_clean_cases": 96,
+        "cases": 96,
+        "production_clean_runs": 9,
+        "runs": 9
+      },
+      "caveat": "Validator-clean does not equal human/expert-certified quality."
+    },
+    {
+      "requirement": "source_rag_layer_isolated",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "present_cases": 96,
+        "positive_cases": 88,
+        "negative_cases": 4,
+        "zeroish_cases": 4,
+        "mean_delta": 0.403
+      },
+      "caveat": ""
+    },
+    {
+      "requirement": "tools_layer_isolated",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "present_cases": 96,
+        "positive_cases": 84,
+        "negative_cases": 2,
+        "zeroish_cases": 10,
+        "mean_delta": 0.51,
+        "tool_selected_cases": 88
+      },
+      "caveat": "This includes structured execution/guards in the tool-contract runs."
+    },
+    {
+      "requirement": "repair_and_selection_layers_isolated",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "present_cases": 96,
+        "positive_cases": 38,
+        "negative_cases": 0,
+        "zeroish_cases": 58,
+        "mean_delta": 0.106,
+        "repair_or_selection_selected_cases": 96
+      },
+      "caveat": ""
+    },
+    {
+      "requirement": "lora_weights_exercised_and_gated",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "product_position": "system_learning_with_weights_optional_experimental",
+        "weights_promoted_runs": 0,
+        "adapter_only": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        }
+      },
+      "caveat": "Weights are measured and optional/experimental, not globally promoted."
+    },
+    {
+      "requirement": "extraction_rows_not_copied_from_hidden_answers",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "packs": 2,
+        "tasks": 8,
+        "passed_tasks": 8
+      },
+      "caveat": "This strengthens extracted-decision lanes but does not make the extractor domain-generic."
+    },
+    {
+      "requirement": "claim_boundary_prevents_overclaiming",
+      "status": "satisfied",
+      "satisfied": true,
+      "evidence": {
+        "allowed_claims": [
+          "Synthetic system-level learning proof: the weak local base model is materially improved by the factory-selected route across the current held-out GDP-style synthetic matrix.",
+          "Layer attribution proof: source/RAG, structured tools/execution, repair, selection, and LoRA/weights were separately exercised and measured.",
+          "Weights are optional and experimental for the current product proof: the selected production route does not require LoRA promotion."
+        ],
+        "forbidden_claims": [
+          "The current proof uses real/anonymized user material.",
+          "The current proof is blind human/expert-reviewed.",
+          "LoRA/weights are globally promoted.",
+          "The base model weights alone reliably learned the domains."
+        ],
+        "closed_requirement": "weights_positive_result_or_explicit_product_claim_that_weights_are_not_required"
+      },
+      "caveat": ""
+    },
+    {
+      "requirement": "real_or_anonymized_user_domain_material",
+      "status": "open",
+      "satisfied": false,
+      "evidence": {
+        "remaining_open_requirements": [
+          "real_or_anonymized_user_domain_material",
+          "blind_human_or_expert_review_for_open_ended_quality"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "requirement": "blind_human_or_expert_review",
+      "status": "open",
+      "satisfied": false,
+      "evidence": {
+        "remaining_open_requirements": [
+          "real_or_anonymized_user_domain_material",
+          "blind_human_or_expert_review_for_open_ended_quality"
+        ]
+      },
+      "caveat": ""
+    }
+  ],
+  "current_safe_claim": "Synthetic system-level learning and layer attribution are verified; weights are optional/experimental for the current product proof.",
+  "current_forbidden_claims": [
+    "The current proof uses real/anonymized user material.",
+    "The current proof is blind human/expert-reviewed.",
+    "LoRA/weights are globally promoted.",
+    "The base model weights alone reliably learned the domains."
+  ]
+}

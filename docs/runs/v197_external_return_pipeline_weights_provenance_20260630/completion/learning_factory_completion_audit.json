@@ -1,0 +1,1031 @@
+{
+  "status": "core_synthetic_objective_verified_external_open",
+  "passed": true,
+  "goal_complete": false,
+  "core_synthetic_objective_complete": true,
+  "external_admission_complete": false,
+  "objective": "Prove the learning factory by showing a deliberately weak local base model becomes materially stronger after the factory across held-out GDP-style domain eval cases, while isolating source/RAG, tools, repair, selection, and LoRA/weights.",
+  "summary": {
+    "runs": 9,
+    "cases": 96,
+    "base_mean": 0.342,
+    "selected_mean": 1.0,
+    "selected_delta_vs_base": 0.658,
+    "selected_wins_vs_base": 96,
+    "production_clean_cases": 96,
+    "core_requirements_satisfied": 22,
+    "core_requirements": 22,
+    "external_requirements_satisfied": 0,
+    "external_requirements": 2,
+    "external_open_requirements": [
+      "real_or_anonymized_user_domain_material",
+      "blind_human_or_domain_expert_review"
+    ]
+  },
+  "artifacts": {
+    "matrix": {
+      "path": "docs/runs/v69_domain_learning_proof_matrix_20260630.json",
+      "exists": true
+    },
+    "matrix_integrity": {
+      "path": "docs/runs/v132_proof_matrix_integrity_audit_20260630.json",
+      "exists": true
+    },
+    "layer_audit": {
+      "path": "docs/runs/v70_layer_isolation_audit_20260630.json",
+      "exists": true
+    },
+    "weights_contribution": {
+      "path": "docs/runs/v70_weights_contribution_audit_20260630.json",
+      "exists": true
+    },
+    "weights_lane_admission": {
+      "path": "docs/runs/v99_weights_lane_admission_audit_20260630.json",
+      "exists": true
+    },
+    "weights_routing_decision": {
+      "path": "docs/runs/v158_weights_routing_decision_audit_20260630.json",
+      "exists": true
+    },
+    "weights_selection_provenance": {
+      "path": "docs/runs/v193_weights_selection_provenance_audit_20260630.json",
+      "exists": true
+    },
+    "gdp_style_eval_cases": {
+      "path": "docs/runs/v78_gdp_style_eval_case_audit_20260630.json",
+      "exists": true
+    },
+    "gdp_style_layer_coverage": {
+      "path": "docs/runs/v148_gdp_style_layer_coverage_audit_20260630.json",
+      "exists": true
+    },
+    "active_gap_learning": {
+      "path": "docs/runs/v153_active_gap_self_learning_audit_20260630.json",
+      "exists": true
+    },
+    "playbook_induction": {
+      "path": "docs/runs/v168_playbook_induction_audit_20260630.json",
+      "exists": true
+    },
+    "playbook_activation": {
+      "path": "docs/runs/v173_playbook_activation_audit_20260630.json",
+      "exists": true
+    },
+    "playbook_persistence": {
+      "path": "docs/runs/v178_playbook_persistence_audit_20260630.json",
+      "exists": true
+    },
+    "unified_learning_surface": {
+      "path": "docs/runs/v183_unified_learning_surface_audit_20260630.json",
+      "exists": true
+    },
+    "active_gap_answer_guard": {
+      "path": "docs/runs/v188_active_gap_answer_guard_audit_20260630.json",
+      "exists": true
+    },
+    "selection_integrity": {
+      "path": "docs/runs/v120_selection_integrity_audit_20260630.json",
+      "exists": true
+    },
+    "selection_policy": {
+      "path": "docs/runs/v163_selection_policy_audit_20260630.json",
+      "exists": true
+    },
+    "layer_metric_integrity": {
+      "path": "docs/runs/v126_layer_metric_integrity_audit_20260630.json",
+      "exists": true
+    },
+    "layer_contribution_decision": {
+      "path": "docs/runs/v143_layer_contribution_decision_audit_20260630.json",
+      "exists": true
+    },
+    "artifact_rubric_evidence": {
+      "path": "docs/runs/v89_artifact_rubric_evidence_audit_20260630.json",
+      "exists": true
+    },
+    "user_layer_decision": {
+      "path": "docs/runs/v92_user_layer_decision_audit_20260630.json",
+      "exists": true
+    },
+    "evidence_ledger": {
+      "path": "docs/runs/v133_learning_factory_evidence_ledger_matrix_integrity_20260630.json",
+      "exists": true
+    },
+    "external_proof_dossier": {
+      "path": "docs/runs/v197_external_return_pipeline_weights_provenance_20260630/inbox_run/intake_run/external_proof_dossier.json",
+      "exists": true
+    },
+    "external_evidence_kit": {
+      "path": "docs/runs/v196_external_evidence_collection_kit_weights_provenance_20260630/external_evidence_collection_kit_audit.json",
+      "exists": true
+    }
+  },
+  "checks": [
+    {
+      "name": "all_completion_artifacts_present",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "missing": [],
+        "artifact_count": 24
+      },
+      "caveat": ""
+    },
+    {
+      "name": "deliberately_weak_local_base_model",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "lead_model": "google/gemma-4-E4B-it",
+        "base_mean": 0.342,
+        "threshold": "<= 0.60",
+        "matrix_integrity_status": "matrix_integrity_verified",
+        "matrix_integrity_summary": {
+          "runs": 9,
+          "cases": 96,
+          "proof_critical_aggregate": {
+            "n_runs": 9,
+            "n_cases": 96,
+            "base_mean": 0.342,
+            "user_selected_mean": 1.0,
+            "user_selected_delta_vs_base": 0.658,
+            "user_selected_wins_vs_base": 96,
+            "production_clean_runs": 9,
+            "production_clean_cases": 96,
+            "production_clean_delta_vs_base": 0.658,
+            "weights_promoted_runs": 0
+          },
+          "aggregate_diff_count": 0,
+          "run_diff_count": 0,
+          "input_issues": [],
+          "proof_critical_issues": []
+        }
+      },
+      "caveat": "Weak means weak on the current held-out synthetic/local matrix, not universally weak."
+    },
+    {
+      "name": "material_factory_lift_vs_base",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "selected_mean": 1.0,
+        "delta": 0.658,
+        "wins": 96,
+        "cases": 96,
+        "matrix_integrity_status": "matrix_integrity_verified",
+        "matrix_integrity_summary": {
+          "runs": 9,
+          "cases": 96,
+          "proof_critical_aggregate": {
+            "n_runs": 9,
+            "n_cases": 96,
+            "base_mean": 0.342,
+            "user_selected_mean": 1.0,
+            "user_selected_delta_vs_base": 0.658,
+            "user_selected_wins_vs_base": 96,
+            "production_clean_runs": 9,
+            "production_clean_cases": 96,
+            "production_clean_delta_vs_base": 0.658,
+            "weights_promoted_runs": 0
+          },
+          "aggregate_diff_count": 0,
+          "run_diff_count": 0,
+          "input_issues": [],
+          "proof_critical_issues": []
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "heldout_gdp_style_domain_eval_cases",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "gdp_style_eval_cases_verified",
+        "non_tool_cases": 24,
+        "gdp_style_ready_cases": 24,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ]
+      },
+      "caveat": "This is GDP-style local evaluation, not official GDPval external certification."
+    },
+    {
+      "name": "gdp_style_layer_coverage_separated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "gdp_style_layer_coverage_verified",
+        "summary": {
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "non_tool_runs": 6,
+          "non_tool_cases": 24,
+          "tool_contract_runs": 3,
+          "tool_contract_cases": 72,
+          "gdp_style_ready_cases": 24,
+          "source_rag_non_tool_mean_delta": 0.241,
+          "tools_non_tool_mean_delta": 0.056,
+          "repair_selection_non_tool_mean_delta": 0.291,
+          "selection_non_tool_mean_delta": 0.645,
+          "adapter_only_non_tool_mean_delta": -0.008,
+          "adapter_selected_non_tool_mean_delta": -0.005,
+          "adapter_only_tool_contract_mean_delta": 0.151,
+          "non_tool_tool_selected_cases": 16,
+          "non_tool_repair_or_selection_selected_cases": 24,
+          "non_tool_adapter_selected_cases": 3,
+          "weights_global_promotion": false
+        }
+      },
+      "caveat": "This separates GDP-style non-tool layer evidence from tool-contract seed evidence; it does not make the seed cases GDP-style work samples."
+    },
+    {
+      "name": "active_gap_self_learning_behavior",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "active_gap_learning_verified",
+        "summary": {
+          "ask_cases_correct": 6,
+          "base_mean": 0.3,
+          "cases": 8,
+          "delta_vs_base": 0.7,
+          "domains": [
+            "analytics_sql",
+            "architecture_design",
+            "benefits_policy",
+            "computer_recommendation",
+            "field_ops_ocr",
+            "finance_reconciliation"
+          ],
+          "layer_source": "specialist_question_policy_from_domain_playbooks",
+          "learned_mean": 1.0,
+          "learned_wins_or_ties_correct_decision": 8,
+          "product_surface": "Engine.diagnose_knowledge_gap",
+          "sufficient_context_cases": 2,
+          "sufficient_context_correct": 2,
+          "underspecified_base_mean": 0.067,
+          "underspecified_cases": 6,
+          "underspecified_delta_vs_base": 0.933,
+          "underspecified_learned_mean": 1.0,
+          "weights_claimed": false
+        }
+      },
+      "caveat": "This proves an auditable missing-context/question-policy layer; it does not prove weights-only internalization of specialist question asking."
+    },
+    {
+      "name": "domain_playbook_induction_from_material",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "playbook_induction_verified",
+        "summary": {
+          "ask_cases_correct": 6,
+          "base_mean": 0.367,
+          "cases": 12,
+          "delta_vs_base": 0.633,
+          "domain_count": 6,
+          "domains": [
+            "analytics_sql_v1",
+            "architect_studio_v1",
+            "field_ops_v5_adversarial_scanned_pdf_sources",
+            "finance_recon_v1",
+            "founder_comms_v2_augmented_style",
+            "member_benefits_v4_noisy_manual"
+          ],
+          "heldout_used_for_induction": false,
+          "induction_source": "training_examples_only",
+          "learned_mean": 1.0,
+          "mean_heldout_alignment": 0.978,
+          "mean_induced_slots": 10.0,
+          "min_heldout_alignment": 0.87,
+          "min_induced_slots": 10,
+          "product_surface": "Engine.learn_knowledge_gap_playbook",
+          "sufficient_context_cases": 6,
+          "sufficient_context_correct": 6,
+          "underspecified_cases": 6,
+          "weights_claimed": false
+        }
+      },
+      "caveat": "This proves training-example-induced question playbooks over synthetic packs; held-out tasks score relevance but are not used for induction."
+    },
+    {
+      "name": "learned_playbooks_activated_in_product_path",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "playbook_activation_verified",
+        "summary": {
+          "api_surface": "POST /knowledge-gap/playbooks -> POST /knowledge-gap",
+          "domain_count": 6,
+          "domains": [
+            "analytics_sql_v1",
+            "architect_studio_v1",
+            "field_ops_v5_adversarial_scanned_pdf_sources",
+            "finance_recon_v1",
+            "founder_comms_v2_augmented_style",
+            "member_benefits_v4_noisy_manual"
+          ],
+          "min_induced_slots": 10,
+          "product_surface": "Engine.learn_knowledge_gap_playbook -> Engine.diagnose_knowledge_gap",
+          "registered_playbooks": 6,
+          "sufficient_context_correct": 6,
+          "underspecified_correct": 6,
+          "weights_claimed": false
+        }
+      },
+      "caveat": "This proves induced playbooks are used through the ordinary engine/API diagnosis path; it does not prove persistence or weights internalization."
+    },
+    {
+      "name": "learned_playbooks_persist_across_restart",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "playbook_persistence_verified",
+        "summary": {
+          "domain_count": 6,
+          "domains": [
+            "analytics_sql_v1",
+            "architect_studio_v1",
+            "field_ops_v5_adversarial_scanned_pdf_sources",
+            "finance_recon_v1",
+            "founder_comms_v2_augmented_style",
+            "member_benefits_v4_noisy_manual"
+          ],
+          "loaded_after_restart": 6,
+          "min_induced_slots": 10,
+          "persisted_after_restart": 6,
+          "persisted_before_restart": 6,
+          "product_surface_after_restart": "Engine.diagnose_knowledge_gap",
+          "reload_surface": "Engine startup -> db.list_knowledge_gap_playbooks",
+          "storage": "SQLite knowledge_gap_playbook table",
+          "sufficient_context_correct_after_restart": 6,
+          "underspecified_correct_after_restart": 6,
+          "weights_claimed": false
+        }
+      },
+      "caveat": "This proves learned question playbooks persist and reload after an engine restart; it does not prove weights internalization."
+    },
+    {
+      "name": "active_gap_learning_available_through_unified_learn_surface",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "unified_learning_surface_verified",
+        "summary": {
+          "activation_surface": "Engine.diagnose_knowledge_gap / POST /knowledge-gap",
+          "domain_count": 6,
+          "domains": [
+            "analytics_sql_v1",
+            "architect_studio_v1",
+            "field_ops_v5_adversarial_scanned_pdf_sources",
+            "finance_recon_v1",
+            "founder_comms_v2_augmented_style",
+            "member_benefits_v4_noisy_manual"
+          ],
+          "learn_content_route_correct": 6,
+          "min_induced_slots": 10,
+          "product_surface": "Engine.learn / POST /packs/{pack_id}/learn-content",
+          "sufficient_context_correct": 6,
+          "underspecified_correct": 6,
+          "weights_claimed": false
+        }
+      },
+      "caveat": "This proves active-gap playbook learning is reachable through the normal learn-content surface; it does not prove weights internalization."
+    },
+    {
+      "name": "active_gap_guarded_answer_path",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "active_gap_answer_guard_verified",
+        "summary": {
+          "answer_after_context_correct": 6,
+          "ask_first_correct": 6,
+          "domain_count": 6,
+          "domains": [
+            "analytics_sql_v1",
+            "architect_studio_v1",
+            "field_ops_v5_adversarial_scanned_pdf_sources",
+            "finance_recon_v1",
+            "founder_comms_v2_augmented_style",
+            "member_benefits_v4_noisy_manual"
+          ],
+          "learn_content_route_correct": 6,
+          "learning_surface": "Engine.learn / POST /packs/{pack_id}/learn-content",
+          "product_surface": "Engine.answer_with_knowledge_gap_guard / POST /knowledge-gap/answer",
+          "source_grounded_correct": 6,
+          "weights_claimed": false
+        }
+      },
+      "caveat": "This proves the learned active-gap layer guards the answer path and then answers through source/RAG after context is supplied; it does not prove weights internalization."
+    },
+    {
+      "name": "source_rag_benefit_isolated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "source_rag_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 88,
+          "negative_cases": 4,
+          "zeroish_cases": 4,
+          "mean_delta": 0.403
+        },
+        "layer_metric_integrity_status": "layer_metric_integrity_verified",
+        "layer_metric_integrity_summary": {
+          "runs": 9,
+          "cases": 96,
+          "proof_critical_metrics": {
+            "source_rag_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 88,
+              "negative_cases": 4,
+              "zeroish_cases": 4,
+              "mean_delta": 0.403
+            },
+            "tools_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 84,
+              "negative_cases": 2,
+              "zeroish_cases": 10,
+              "mean_delta": 0.51
+            },
+            "adapter_only_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 45,
+              "negative_cases": 13,
+              "zeroish_cases": 38,
+              "mean_delta": 0.111
+            },
+            "adapter_tools_vs_tools": {
+              "present_cases": 96,
+              "positive_cases": 3,
+              "negative_cases": 4,
+              "zeroish_cases": 89,
+              "mean_delta": -0.003
+            },
+            "selected_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 96,
+              "negative_cases": 0,
+              "zeroish_cases": 0,
+              "mean_delta": 0.658
+            },
+            "selected_vs_full": {
+              "present_cases": 96,
+              "positive_cases": 38,
+              "negative_cases": 0,
+              "zeroish_cases": 58,
+              "mean_delta": 0.106
+            },
+            "adapter_selected_vs_selected": {
+              "present_cases": 96,
+              "positive_cases": 0,
+              "negative_cases": 1,
+              "zeroish_cases": 95,
+              "mean_delta": -0.001
+            }
+          },
+          "aggregate_diff_count": 0,
+          "run_diff_count": 0,
+          "denominator_issues": []
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "tools_execution_benefit_isolated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "tools_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 84,
+          "negative_cases": 2,
+          "zeroish_cases": 10,
+          "mean_delta": 0.51
+        },
+        "tool_selected_cases": 88,
+        "layer_metric_integrity_status": "layer_metric_integrity_verified",
+        "layer_metric_integrity_summary": {
+          "runs": 9,
+          "cases": 96,
+          "proof_critical_metrics": {
+            "source_rag_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 88,
+              "negative_cases": 4,
+              "zeroish_cases": 4,
+              "mean_delta": 0.403
+            },
+            "tools_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 84,
+              "negative_cases": 2,
+              "zeroish_cases": 10,
+              "mean_delta": 0.51
+            },
+            "adapter_only_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 45,
+              "negative_cases": 13,
+              "zeroish_cases": 38,
+              "mean_delta": 0.111
+            },
+            "adapter_tools_vs_tools": {
+              "present_cases": 96,
+              "positive_cases": 3,
+              "negative_cases": 4,
+              "zeroish_cases": 89,
+              "mean_delta": -0.003
+            },
+            "selected_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 96,
+              "negative_cases": 0,
+              "zeroish_cases": 0,
+              "mean_delta": 0.658
+            },
+            "selected_vs_full": {
+              "present_cases": 96,
+              "positive_cases": 38,
+              "negative_cases": 0,
+              "zeroish_cases": 58,
+              "mean_delta": 0.106
+            },
+            "adapter_selected_vs_selected": {
+              "present_cases": 96,
+              "positive_cases": 0,
+              "negative_cases": 1,
+              "zeroish_cases": 95,
+              "mean_delta": -0.001
+            }
+          },
+          "aggregate_diff_count": 0,
+          "run_diff_count": 0,
+          "denominator_issues": []
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "repair_selection_benefit_isolated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "selected_vs_full": {
+          "present_cases": 96,
+          "positive_cases": 38,
+          "negative_cases": 0,
+          "zeroish_cases": 58,
+          "mean_delta": 0.106
+        },
+        "repair_or_selection_selected_cases": 96,
+        "selection_integrity_status": "selection_integrity_verified",
+        "selection_integrity_summary": {
+          "runs": 9,
+          "records": 96,
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "selected_lanes": {
+            "production_selected": 16,
+            "full_selected": 8,
+            "source_tool_induced_guard": 72
+          },
+          "terminal_leaves": {
+            "full_constrained_repaired": 6,
+            "full_sql_tool": 3,
+            "full_with_adapter_sql_tool": 1,
+            "full_extracted_decision_tool": 8,
+            "full_with_adapter_constrained_repaired": 2,
+            "full_decision_tool": 4,
+            "source_tool_induced_guard": 72
+          },
+          "issue_counts": {}
+        },
+        "layer_metric_integrity_status": "layer_metric_integrity_verified",
+        "layer_metric_integrity_summary": {
+          "runs": 9,
+          "cases": 96,
+          "proof_critical_metrics": {
+            "source_rag_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 88,
+              "negative_cases": 4,
+              "zeroish_cases": 4,
+              "mean_delta": 0.403
+            },
+            "tools_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 84,
+              "negative_cases": 2,
+              "zeroish_cases": 10,
+              "mean_delta": 0.51
+            },
+            "adapter_only_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 45,
+              "negative_cases": 13,
+              "zeroish_cases": 38,
+              "mean_delta": 0.111
+            },
+            "adapter_tools_vs_tools": {
+              "present_cases": 96,
+              "positive_cases": 3,
+              "negative_cases": 4,
+              "zeroish_cases": 89,
+              "mean_delta": -0.003
+            },
+            "selected_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 96,
+              "negative_cases": 0,
+              "zeroish_cases": 0,
+              "mean_delta": 0.658
+            },
+            "selected_vs_full": {
+              "present_cases": 96,
+              "positive_cases": 38,
+              "negative_cases": 0,
+              "zeroish_cases": 58,
+              "mean_delta": 0.106
+            },
+            "adapter_selected_vs_selected": {
+              "present_cases": 96,
+              "positive_cases": 0,
+              "negative_cases": 1,
+              "zeroish_cases": 95,
+              "mean_delta": -0.001
+            }
+          },
+          "aggregate_diff_count": 0,
+          "run_diff_count": 0,
+          "denominator_issues": []
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "bounded_selection_policy_not_oracle",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "selection_policy_verified",
+        "summary": {
+          "alias_counts": {
+            "full_selected": 24,
+            "full_with_adapter_selected": 24,
+            "production_selected": 24,
+            "tool_user_lane_order": 72,
+            "user_lane_order": 24
+          },
+          "issue_counts": {},
+          "matrix_cases": 96,
+          "optional_missing_alias_counts": {
+            "production_selected": 8
+          },
+          "records": 96,
+          "runs": 9,
+          "selected_counts": {
+            "full_selected::full_constrained_repaired": 8,
+            "full_selected::full_decision_tool": 4,
+            "full_selected::full_extracted_decision_tool": 8,
+            "full_selected::full_sql_tool": 4,
+            "full_with_adapter_selected::full_with_adapter_constrained_repaired": 8,
+            "full_with_adapter_selected::full_with_adapter_decision_tool": 4,
+            "full_with_adapter_selected::full_with_adapter_extracted_decision_tool": 8,
+            "full_with_adapter_selected::full_with_adapter_sql_tool": 4,
+            "production_selected::None": 8,
+            "production_selected::full_selected": 13,
+            "production_selected::full_with_adapter_selected": 3,
+            "tool_user_lane_order::source_tool_induced_guard": 72,
+            "user_lane_order::full_selected": 8,
+            "user_lane_order::production_selected": 16
+          }
+        }
+      },
+      "caveat": "This verifies selected outputs follow a fixed strict-pass, clean, then score policy plus fixed top-level lane order; it does not replace human quality review."
+    },
+    {
+      "name": "lora_weights_exercised_and_gated",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "weights_status": "weights_contribution_audited_not_promoted",
+        "promotion_decision": "do_not_globally_promote_lora",
+        "weights_admission_status": "weights_lane_exercised_conditional_not_globally_admitted",
+        "weights_admission_decision": "admit_conditional_weights_signal_do_not_globally_promote",
+        "replayable_adapters": true,
+        "conditional_weight_signal_admitted": true,
+        "weights_globally_admitted": false,
+        "adapter_only_vs_base": {
+          "present_cases": 96,
+          "positive_cases": 45,
+          "negative_cases": 13,
+          "zeroish_cases": 38,
+          "mean_delta": 0.111
+        },
+        "adapter_tools_vs_tools": {
+          "present_cases": 96,
+          "positive_cases": 3,
+          "negative_cases": 4,
+          "zeroish_cases": 89,
+          "mean_delta": -0.003
+        },
+        "adapter_selected_vs_selected": {
+          "present_cases": 96,
+          "positive_cases": 0,
+          "negative_cases": 1,
+          "zeroish_cases": 95,
+          "mean_delta": -0.001
+        },
+        "weights_promoted_runs": 0,
+        "matrix_integrity_status": "matrix_integrity_verified",
+        "matrix_integrity_summary": {
+          "runs": 9,
+          "cases": 96,
+          "proof_critical_aggregate": {
+            "n_runs": 9,
+            "n_cases": 96,
+            "base_mean": 0.342,
+            "user_selected_mean": 1.0,
+            "user_selected_delta_vs_base": 0.658,
+            "user_selected_wins_vs_base": 96,
+            "production_clean_runs": 9,
+            "production_clean_cases": 96,
+            "production_clean_delta_vs_base": 0.658,
+            "weights_promoted_runs": 0
+          },
+          "aggregate_diff_count": 0,
+          "run_diff_count": 0,
+          "input_issues": [],
+          "proof_critical_issues": []
+        },
+        "layer_metric_integrity_status": "layer_metric_integrity_verified",
+        "layer_metric_integrity_summary": {
+          "runs": 9,
+          "cases": 96,
+          "proof_critical_metrics": {
+            "source_rag_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 88,
+              "negative_cases": 4,
+              "zeroish_cases": 4,
+              "mean_delta": 0.403
+            },
+            "tools_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 84,
+              "negative_cases": 2,
+              "zeroish_cases": 10,
+              "mean_delta": 0.51
+            },
+            "adapter_only_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 45,
+              "negative_cases": 13,
+              "zeroish_cases": 38,
+              "mean_delta": 0.111
+            },
+            "adapter_tools_vs_tools": {
+              "present_cases": 96,
+              "positive_cases": 3,
+              "negative_cases": 4,
+              "zeroish_cases": 89,
+              "mean_delta": -0.003
+            },
+            "selected_vs_base": {
+              "present_cases": 96,
+              "positive_cases": 96,
+              "negative_cases": 0,
+              "zeroish_cases": 0,
+              "mean_delta": 0.658
+            },
+            "selected_vs_full": {
+              "present_cases": 96,
+              "positive_cases": 38,
+              "negative_cases": 0,
+              "zeroish_cases": 58,
+              "mean_delta": 0.106
+            },
+            "adapter_selected_vs_selected": {
+              "present_cases": 96,
+              "positive_cases": 0,
+              "negative_cases": 1,
+              "zeroish_cases": 95,
+              "mean_delta": -0.001
+            }
+          },
+          "aggregate_diff_count": 0,
+          "run_diff_count": 0,
+          "denominator_issues": []
+        }
+      },
+      "caveat": "This proves weights were exercised with replayable adapters and gated; it does not prove global LoRA promotion."
+    },
+    {
+      "name": "weights_routing_decision_audited",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "weights_routing_decision_verified",
+        "summary": {
+          "adapter_only_non_tool_mean_delta": -0.008,
+          "adapter_only_tool_contract_mean_delta": 0.151,
+          "adapter_selected_non_tool_mean_delta": -0.005,
+          "neutral_or_regressive_non_tool_domains": [
+            "architect_studio_v1",
+            "field_ops_v5_adversarial_scanned_pdf_sources",
+            "finance_recon_v1",
+            "member_benefits_v4_noisy_manual"
+          ],
+          "non_tool_cases": 24,
+          "non_tool_runs": 6,
+          "routing_decision": "use_weights_selectively_when_same_surface_adapter_leaf_wins",
+          "runs": 9,
+          "selected_adapter_cases_non_tool": 3,
+          "selected_adapter_domains": [
+            "analytics_sql_v1",
+            "founder_comms_v2_augmented_style"
+          ],
+          "selected_adapter_positive_cases": 3,
+          "tool_contract_cases": 72,
+          "tool_contract_runs": 3,
+          "weights_global_promotion": false
+        }
+      },
+      "caveat": "This upgrades the weights claim from measured/gated to selectively routed; it still forbids global LoRA promotion."
+    },
+    {
+      "name": "weights_selection_provenance_audited",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "weights_selection_provenance_verified",
+        "summary": {
+          "artifact_issue_count": 0,
+          "cases": 96,
+          "count_mismatch_count": 0,
+          "production_adapter_count": 3,
+          "runs": 9,
+          "same_surface_win_count": 3,
+          "shadow_adapter_count": 96,
+          "weights_global_promotion": false
+        }
+      },
+      "caveat": "This proves production-selected adapter use is recomputed from raw records and not conflated with the shadow adapter-selection measurement."
+    },
+    {
+      "name": "layer_contribution_decision_story",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "layer_contribution_decision_verified",
+        "summary": {
+          "runs": 9,
+          "cases": 96,
+          "base_mean": 0.342,
+          "selected_mean": 1.0,
+          "selected_delta_vs_base": 0.658,
+          "admitted_layers": [
+            "source_rag",
+            "tools_execution",
+            "repair_selection",
+            "selection",
+            "lora_weights"
+          ],
+          "source_rag_mean_delta": 0.403,
+          "tools_mean_delta": 0.51,
+          "repair_selection_mean_delta": 0.106,
+          "adapter_only_mean_delta": 0.111,
+          "adapter_tools_mean_delta": -0.003,
+          "adapter_selected_mean_delta": -0.001,
+          "tool_selected_cases": 88,
+          "repair_or_selection_selected_cases": 96,
+          "adapter_selected_cases": 3,
+          "weights_global_promotion": false,
+          "route_families": [
+            "constrained_repair",
+            "decision_tool",
+            "extracted_decision_tool",
+            "source_guard_tool",
+            "sql_tool"
+          ]
+        }
+      },
+      "caveat": "This is a decision audit over already measured layers; it does not prove external validity."
+    },
+    {
+      "name": "selected_outputs_production_clean",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "production_clean_cases": 96,
+        "cases": 96,
+        "production_clean_runs": 9,
+        "runs": 9,
+        "matrix_integrity_status": "matrix_integrity_verified",
+        "matrix_integrity_summary": {
+          "runs": 9,
+          "cases": 96,
+          "proof_critical_aggregate": {
+            "n_runs": 9,
+            "n_cases": 96,
+            "base_mean": 0.342,
+            "user_selected_mean": 1.0,
+            "user_selected_delta_vs_base": 0.658,
+            "user_selected_wins_vs_base": 96,
+            "production_clean_runs": 9,
+            "production_clean_cases": 96,
+            "production_clean_delta_vs_base": 0.658,
+            "weights_promoted_runs": 0
+          },
+          "aggregate_diff_count": 0,
+          "run_diff_count": 0,
+          "input_issues": [],
+          "proof_critical_issues": []
+        }
+      },
+      "caveat": "Validator-clean does not replace human usefulness review."
+    },
+    {
+      "name": "artifact_evidence_visible",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "artifact_rubric_evidence_verified",
+        "rubric_items": 167,
+        "artifact_evidenced_rubric_items": 167,
+        "unevidenced_rubric_items": 0
+      },
+      "caveat": ""
+    },
+    {
+      "name": "false_positive_and_leakage_controls",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "evaluator_falsification_matches_matrix": true,
+        "split_contamination_passed": true,
+        "cross_domain_negative_control_passed": true,
+        "wrong_source_dependency_passed": true,
+        "open_ended_source_mutation_passed": true,
+        "wrong_source_generation_expanded_passed": true
+      },
+      "caveat": "These controls are local/synthetic; they reduce but do not eliminate overfit risk."
+    },
+    {
+      "name": "user_facing_layer_decision_story",
+      "group": "core",
+      "passed": true,
+      "evidence": {
+        "status": "user_layer_decision_verified",
+        "decision_cards": 9,
+        "route_families": [
+          "constrained_repair",
+          "decision_tool",
+          "extracted_decision_tool",
+          "source_guard_tool",
+          "sql_tool"
+        ],
+        "selected_clean_cases": 96,
+        "selected_wins_vs_base": 96
+      },
+      "caveat": ""
+    },
+    {
+      "name": "real_or_anonymized_user_domain_material",
+      "group": "external",
+      "passed": false,
+      "evidence": {
+        "external_complete": false,
+        "external_open_requirements": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material"
+        ],
+        "real_user_pipeline_status": "real_user_pipeline_not_ready"
+      },
+      "caveat": "Open until an admitted real/anonymized user pack runs through the same proof chain."
+    },
+    {
+      "name": "blind_human_or_domain_expert_review",
+      "group": "external",
+      "passed": false,
+      "evidence": {
+        "external_complete": false,
+        "external_open_requirements": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material"
+        ]
+      },
+      "caveat": "Open until completed independent blind human/domain review is admitted."
+    }
+  ],
+  "completion_decision": "Do not mark the full goal complete until real/anonymized user material and blind human/domain review are admitted."
+}

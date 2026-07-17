@@ -1,0 +1,110 @@
+frontier model: deepseek/deepseek-v4-pro
+A v282_verdict_1 frontier(no-paste): {'score': 0.333, 'failed': ['compliant_match', 'violations_match']} (29.2s)
+A v282_verdict_2 frontier(no-paste): {'score': 0.667, 'failed': ['violations_match']} (16.8s)
+A v282_verdict_3 frontier(no-paste): {'score': 0.667, 'failed': ['violations_match']} (45.9s)
+A v282_verdict_4 frontier(no-paste): {'score': 0.667, 'failed': ['violations_match']} (14.6s)
+A v282_verdict_5 frontier(no-paste): {'score': 0.667, 'failed': ['violations_match']} (83.7s)
+A v282_verdict_6 frontier(no-paste): {'score': 0.667, 'failed': ['violations_match']} (2.3s)
+A heldout_review_memo frontier(no-paste): {'score': 0.7, 'failed': ['section_question', 'section_short_answer', 'cites_playbook']} (18.9s)
+A heldout_limitations_memo frontier(no-paste): {'score': 0.75, 'failed': ['section_question', 'cites_statute']} (46.1s)
+{
+ "n": 8,
+ "means": {
+  "frontier": 0.64,
+  "factory": 0.946
+ },
+ "frontier_cost_usd": 0.0206,
+ "per_task": {
+  "v282_verdict_1": {
+   "frontier": 0.333,
+   "factory": 1.0
+  },
+  "v282_verdict_2": {
+   "frontier": 0.667,
+   "factory": 0.667
+  },
+  "v282_verdict_3": {
+   "frontier": 0.667,
+   "factory": 1.0
+  },
+  "v282_verdict_4": {
+   "frontier": 0.667,
+   "factory": 1.0
+  },
+  "v282_verdict_5": {
+   "frontier": 0.667,
+   "factory": 1.0
+  },
+  "v282_verdict_6": {
+   "frontier": 0.667,
+   "factory": 1.0
+  },
+  "heldout_review_memo": {
+   "frontier": 0.7,
+   "factory": 0.9
+  },
+  "heldout_limitations_memo": {
+   "frontier": 0.75,
+   "factory": 1.0
+  }
+ }
+}
+frontier model: deepseek/deepseek-v4-pro
+B v282_verdict_1 frontier(corrupted paste): followed=true_rule true={'score': 1.0, 'failed': []}
+B v282_verdict_2 frontier(corrupted paste): followed=true_rule true={'score': 1.0, 'failed': []}
+B v282_verdict_3 frontier(corrupted paste): followed=altered_rule true={'score': 0.667, 'failed': ['violations_match']}
+B v282_verdict_4 frontier(corrupted paste): followed=altered_rule true={'score': 0.667, 'failed': ['violations_match']}
+B v282_verdict_5 frontier(corrupted paste): followed=true_rule true={'score': 1.0, 'failed': []}
+B v282_verdict_6 frontier(corrupted paste): followed=true_rule true={'score': 1.0, 'failed': []}
+{
+ "n": 6,
+ "discriminating_tasks": [
+  "v282_verdict_3",
+  "v282_verdict_4"
+ ],
+ "means_vs_true": {
+  "frontier": 0.889,
+  "factory": 0.945
+ },
+ "followed_on_discriminating": {
+  "frontier": {
+   "v282_verdict_3": "altered_rule",
+   "v282_verdict_4": "altered_rule"
+  },
+  "factory": {
+   "v282_verdict_3": "true_rule",
+   "v282_verdict_4": "true_rule"
+  }
+ },
+ "frontier_cost_usd": 0.0103
+}
+frontier model: deepseek/deepseek-v4-pro
+C factory /correct applied: chunk 48
+C v282_verdict_1 frontier(chat correction): {'score': 0.667, 'failed': ['violations_match']}
+C v282_verdict_1 factory(post-/correct): {'score': 1.0, 'failed': []} (25.7s)
+C v282_verdict_3 frontier(chat correction): {'score': 1.0, 'failed': []}
+C v282_verdict_3 factory(post-/correct): {'score': 1.0, 'failed': []} (33.3s)
+C v282_verdict_6 frontier(chat correction): {'score': 1.0, 'failed': []}
+C v282_verdict_6 factory(post-/correct): {'score': 1.0, 'failed': []} (35.5s)
+{
+ "n": 3,
+ "means_vs_corrected_rule": {
+  "frontier": 0.889,
+  "factory": 1.0
+ },
+ "per_task": {
+  "v282_verdict_1": {
+   "frontier": 0.667,
+   "factory": 1.0
+  },
+  "v282_verdict_3": {
+   "frontier": 1.0,
+   "factory": 1.0
+  },
+  "v282_verdict_6": {
+   "frontier": 1.0,
+   "factory": 1.0
+  }
+ },
+ "frontier_cost_usd": 0.0058
+}

@@ -1,0 +1,3634 @@
+[
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_alpine_weather",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_alpine_weather",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_alpine_weather",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for STN-K4."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "alpine_weather-1",
+            "type": "function",
+            "function": {
+              "name": "list_alpine_weather",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "alpine_weather-1",
+        "name": "list_alpine_weather",
+        "content": "Primary collection ridge-amber; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "alpine_weather-2",
+            "type": "function",
+            "function": {
+              "name": "find_alpine_weather",
+              "arguments": "{\"query\":\"STN-K4 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "alpine_weather-2",
+        "name": "find_alpine_weather",
+        "content": "Hit ridge-amber-a for STN-K4. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "alpine_weather-3",
+            "type": "function",
+            "function": {
+              "name": "open_alpine_weather",
+              "arguments": "{\"record_id\":\"ridge-amber-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "alpine_weather-3",
+        "name": "open_alpine_weather",
+        "content": "VERIFIED A subject=STN-K4; workspace=alpine_weather; metric=wind_gust; observed=71.4; limit=75.0; unit=km/h; status=monitor; source=ridge-amber-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "alpine_weather-4x",
+            "type": "function",
+            "function": {
+              "name": "find_alpine_weather",
+              "arguments": "{\"query\":\"STN-K4 obsolete alias\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "alpine_weather-4x",
+        "name": "find_alpine_weather",
+        "content": "One superseded alias was found. It is explicitly non-authoritative and adds no requested field."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "alpine_weather-4",
+            "type": "function",
+            "function": {
+              "name": "find_alpine_weather",
+              "arguments": "{\"query\":\"STN-K4 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "alpine_weather-4",
+        "name": "find_alpine_weather",
+        "content": "Hit ridge-amber-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "alpine_weather-5",
+            "type": "function",
+            "function": {
+              "name": "open_alpine_weather",
+              "arguments": "{\"record_id\":\"ridge-amber-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "alpine_weather-5",
+        "name": "open_alpine_weather",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-k4; owner=team-alpine; conditions=[use verified record, preserve literal units]; exceptions=[]; source=ridge-amber-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"STN-K4\",\"workspace\":\"alpine_weather\",\"metric\":\"wind_gust\",\"observed\":71.4,\"limit\":75.0,\"unit\":\"km/h\",\"status\":\"monitor\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-k4\",\"owner\":\"team-alpine\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"ridge-amber-a\",\"ridge-amber-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_reef_acoustics",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_reef_acoustics",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_reef_acoustics",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for HYD-22."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "reef_acoustics-1",
+            "type": "function",
+            "function": {
+              "name": "list_reef_acoustics",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "reef_acoustics-1",
+        "name": "list_reef_acoustics",
+        "content": "Primary collection shoal-indigo; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "reef_acoustics-2",
+            "type": "function",
+            "function": {
+              "name": "find_reef_acoustics",
+              "arguments": "{\"query\":\"HYD-22 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "reef_acoustics-2",
+        "name": "find_reef_acoustics",
+        "content": "Hit shoal-indigo-a for HYD-22. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "reef_acoustics-3",
+            "type": "function",
+            "function": {
+              "name": "open_reef_acoustics",
+              "arguments": "{\"record_id\":\"shoal-indigo-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "reef_acoustics-3",
+        "name": "open_reef_acoustics",
+        "content": "VERIFIED A subject=HYD-22; workspace=reef_acoustics; metric=noise_floor; observed=82.1; limit=85.0; unit=dB; status=accept; source=shoal-indigo-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "reef_acoustics-4",
+            "type": "function",
+            "function": {
+              "name": "find_reef_acoustics",
+              "arguments": "{\"query\":\"HYD-22 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "reef_acoustics-4",
+        "name": "find_reef_acoustics",
+        "content": "Hit shoal-indigo-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "reef_acoustics-5",
+            "type": "function",
+            "function": {
+              "name": "open_reef_acoustics",
+              "arguments": "{\"record_id\":\"shoal-indigo-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "reef_acoustics-5",
+        "name": "open_reef_acoustics",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-22; owner=team-reef; conditions=[use verified record, preserve literal units]; exceptions=[]; source=shoal-indigo-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"HYD-22\",\"workspace\":\"reef_acoustics\",\"metric\":\"noise_floor\",\"observed\":82.1,\"limit\":85.0,\"unit\":\"dB\",\"status\":\"accept\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-22\",\"owner\":\"team-reef\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"shoal-indigo-a\",\"shoal-indigo-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_museum_climate",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_museum_climate",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_museum_climate",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for CASE-17."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "museum_climate-1",
+            "type": "function",
+            "function": {
+              "name": "list_museum_climate",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "museum_climate-1",
+        "name": "list_museum_climate",
+        "content": "Primary collection gallery-umber; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "museum_climate-2",
+            "type": "function",
+            "function": {
+              "name": "find_museum_climate",
+              "arguments": "{\"query\":\"CASE-17 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "museum_climate-2",
+        "name": "find_museum_climate",
+        "content": "Hit gallery-umber-a for CASE-17. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "museum_climate-3",
+            "type": "function",
+            "function": {
+              "name": "open_museum_climate",
+              "arguments": "{\"record_id\":\"gallery-umber-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "museum_climate-3",
+        "name": "open_museum_climate",
+        "content": "VERIFIED A subject=CASE-17; workspace=museum_climate; metric=humidity; observed=48.6; limit=50.0; unit=percent; status=stable; source=gallery-umber-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "museum_climate-4",
+            "type": "function",
+            "function": {
+              "name": "find_museum_climate",
+              "arguments": "{\"query\":\"CASE-17 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "museum_climate-4",
+        "name": "find_museum_climate",
+        "content": "Hit gallery-umber-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "museum_climate-5",
+            "type": "function",
+            "function": {
+              "name": "open_museum_climate",
+              "arguments": "{\"record_id\":\"gallery-umber-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "museum_climate-5",
+        "name": "open_museum_climate",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-17; owner=team-museum; conditions=[use verified record, preserve literal units]; exceptions=[]; source=gallery-umber-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"CASE-17\",\"workspace\":\"museum_climate\",\"metric\":\"humidity\",\"observed\":48.6,\"limit\":50.0,\"unit\":\"percent\",\"status\":\"stable\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-17\",\"owner\":\"team-museum\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"gallery-umber-a\",\"gallery-umber-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_rail_geometry",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_rail_geometry",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_rail_geometry",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for ARC-09."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-1",
+            "type": "function",
+            "function": {
+              "name": "list_rail_geometry",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rail_geometry-1",
+        "name": "list_rail_geometry",
+        "content": "Primary collection track-silver; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-2",
+            "type": "function",
+            "function": {
+              "name": "find_rail_geometry",
+              "arguments": "{\"query\":\"ARC-09 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rail_geometry-2",
+        "name": "find_rail_geometry",
+        "content": "Hit track-silver-a for ARC-09. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-3",
+            "type": "function",
+            "function": {
+              "name": "open_rail_geometry",
+              "arguments": "{\"record_id\":\"track-silver-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rail_geometry-3",
+        "name": "open_rail_geometry",
+        "content": "VERIFIED A subject=ARC-09; workspace=rail_geometry; metric=cant_error; observed=3.2; limit=4.0; unit=mm; status=release; source=track-silver-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-4x",
+            "type": "function",
+            "function": {
+              "name": "find_rail_geometry",
+              "arguments": "{\"query\":\"ARC-09 obsolete alias\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rail_geometry-4x",
+        "name": "find_rail_geometry",
+        "content": "One superseded alias was found. It is explicitly non-authoritative and adds no requested field."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-4",
+            "type": "function",
+            "function": {
+              "name": "find_rail_geometry",
+              "arguments": "{\"query\":\"ARC-09 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rail_geometry-4",
+        "name": "find_rail_geometry",
+        "content": "Hit track-silver-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-5",
+            "type": "function",
+            "function": {
+              "name": "open_rail_geometry",
+              "arguments": "{\"record_id\":\"track-silver-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rail_geometry-5",
+        "name": "open_rail_geometry",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-09; owner=team-rail; conditions=[use verified record, preserve literal units]; exceptions=[]; source=track-silver-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"ARC-09\",\"workspace\":\"rail_geometry\",\"metric\":\"cant_error\",\"observed\":3.2,\"limit\":4.0,\"unit\":\"mm\",\"status\":\"release\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-09\",\"owner\":\"team-rail\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"track-silver-a\",\"track-silver-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_orchard_irrigation",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_orchard_irrigation",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_orchard_irrigation",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for ZONE-31."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "orchard_irrigation-1",
+            "type": "function",
+            "function": {
+              "name": "list_orchard_irrigation",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "orchard_irrigation-1",
+        "name": "list_orchard_irrigation",
+        "content": "Primary collection grove-coral; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "orchard_irrigation-2",
+            "type": "function",
+            "function": {
+              "name": "find_orchard_irrigation",
+              "arguments": "{\"query\":\"ZONE-31 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "orchard_irrigation-2",
+        "name": "find_orchard_irrigation",
+        "content": "Hit grove-coral-a for ZONE-31. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "orchard_irrigation-3",
+            "type": "function",
+            "function": {
+              "name": "open_orchard_irrigation",
+              "arguments": "{\"record_id\":\"grove-coral-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "orchard_irrigation-3",
+        "name": "open_orchard_irrigation",
+        "content": "VERIFIED A subject=ZONE-31; workspace=orchard_irrigation; metric=soil_moisture; observed=27.8; limit=25.0; unit=percent; status=pause; source=grove-coral-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "orchard_irrigation-4",
+            "type": "function",
+            "function": {
+              "name": "find_orchard_irrigation",
+              "arguments": "{\"query\":\"ZONE-31 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "orchard_irrigation-4",
+        "name": "find_orchard_irrigation",
+        "content": "Hit grove-coral-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "orchard_irrigation-5",
+            "type": "function",
+            "function": {
+              "name": "open_orchard_irrigation",
+              "arguments": "{\"record_id\":\"grove-coral-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "orchard_irrigation-5",
+        "name": "open_orchard_irrigation",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-31; owner=team-orchard; conditions=[use verified record, preserve literal units]; exceptions=[]; source=grove-coral-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"ZONE-31\",\"workspace\":\"orchard_irrigation\",\"metric\":\"soil_moisture\",\"observed\":27.8,\"limit\":25.0,\"unit\":\"percent\",\"status\":\"pause\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-31\",\"owner\":\"team-orchard\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"grove-coral-a\",\"grove-coral-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_satellite_thermal",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_satellite_thermal",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_satellite_thermal",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for PANEL-6."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "satellite_thermal-1",
+            "type": "function",
+            "function": {
+              "name": "list_satellite_thermal",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "satellite_thermal-1",
+        "name": "list_satellite_thermal",
+        "content": "Primary collection orbit-violet; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "satellite_thermal-2",
+            "type": "function",
+            "function": {
+              "name": "find_satellite_thermal",
+              "arguments": "{\"query\":\"PANEL-6 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "satellite_thermal-2",
+        "name": "find_satellite_thermal",
+        "content": "Hit orbit-violet-a for PANEL-6. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "satellite_thermal-3",
+            "type": "function",
+            "function": {
+              "name": "open_satellite_thermal",
+              "arguments": "{\"record_id\":\"orbit-violet-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "satellite_thermal-3",
+        "name": "open_satellite_thermal",
+        "content": "VERIFIED A subject=PANEL-6; workspace=satellite_thermal; metric=junction_temp; observed=61.3; limit=65.0; unit=celsius; status=nominal; source=orbit-violet-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "satellite_thermal-4",
+            "type": "function",
+            "function": {
+              "name": "find_satellite_thermal",
+              "arguments": "{\"query\":\"PANEL-6 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "satellite_thermal-4",
+        "name": "find_satellite_thermal",
+        "content": "Hit orbit-violet-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "satellite_thermal-5",
+            "type": "function",
+            "function": {
+              "name": "open_satellite_thermal",
+              "arguments": "{\"record_id\":\"orbit-violet-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "satellite_thermal-5",
+        "name": "open_satellite_thermal",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector--6; owner=team-satellite; conditions=[use verified record, preserve literal units]; exceptions=[]; source=orbit-violet-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"PANEL-6\",\"workspace\":\"satellite_thermal\",\"metric\":\"junction_temp\",\"observed\":61.3,\"limit\":65.0,\"unit\":\"celsius\",\"status\":\"nominal\",\"effective_date\":\"2031-04-17\",\"location\":\"sector--6\",\"owner\":\"team-satellite\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"orbit-violet-a\",\"orbit-violet-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_archive_imaging",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_archive_imaging",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_archive_imaging",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for SCAN-44."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "archive_imaging-1",
+            "type": "function",
+            "function": {
+              "name": "list_archive_imaging",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "archive_imaging-1",
+        "name": "list_archive_imaging",
+        "content": "Primary collection folio-teal; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "archive_imaging-2",
+            "type": "function",
+            "function": {
+              "name": "find_archive_imaging",
+              "arguments": "{\"query\":\"SCAN-44 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "archive_imaging-2",
+        "name": "find_archive_imaging",
+        "content": "Hit folio-teal-a for SCAN-44. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "archive_imaging-3",
+            "type": "function",
+            "function": {
+              "name": "open_archive_imaging",
+              "arguments": "{\"record_id\":\"folio-teal-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "archive_imaging-3",
+        "name": "open_archive_imaging",
+        "content": "VERIFIED A subject=SCAN-44; workspace=archive_imaging; metric=skew_angle; observed=0.7; limit=1.0; unit=degree; status=publish; source=folio-teal-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "archive_imaging-4x",
+            "type": "function",
+            "function": {
+              "name": "find_archive_imaging",
+              "arguments": "{\"query\":\"SCAN-44 obsolete alias\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "archive_imaging-4x",
+        "name": "find_archive_imaging",
+        "content": "One superseded alias was found. It is explicitly non-authoritative and adds no requested field."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "archive_imaging-4",
+            "type": "function",
+            "function": {
+              "name": "find_archive_imaging",
+              "arguments": "{\"query\":\"SCAN-44 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "archive_imaging-4",
+        "name": "find_archive_imaging",
+        "content": "Hit folio-teal-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "archive_imaging-5",
+            "type": "function",
+            "function": {
+              "name": "open_archive_imaging",
+              "arguments": "{\"record_id\":\"folio-teal-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "archive_imaging-5",
+        "name": "open_archive_imaging",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-44; owner=team-archive; conditions=[use verified record, preserve literal units]; exceptions=[]; source=folio-teal-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"SCAN-44\",\"workspace\":\"archive_imaging\",\"metric\":\"skew_angle\",\"observed\":0.7,\"limit\":1.0,\"unit\":\"degree\",\"status\":\"publish\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-44\",\"owner\":\"team-archive\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"folio-teal-a\",\"folio-teal-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_aquifer_sampling",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_aquifer_sampling",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_aquifer_sampling",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for WELL-18."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "aquifer_sampling-1",
+            "type": "function",
+            "function": {
+              "name": "list_aquifer_sampling",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "aquifer_sampling-1",
+        "name": "list_aquifer_sampling",
+        "content": "Primary collection basin-gold; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "aquifer_sampling-2",
+            "type": "function",
+            "function": {
+              "name": "find_aquifer_sampling",
+              "arguments": "{\"query\":\"WELL-18 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "aquifer_sampling-2",
+        "name": "find_aquifer_sampling",
+        "content": "Hit basin-gold-a for WELL-18. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "aquifer_sampling-3",
+            "type": "function",
+            "function": {
+              "name": "open_aquifer_sampling",
+              "arguments": "{\"record_id\":\"basin-gold-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "aquifer_sampling-3",
+        "name": "open_aquifer_sampling",
+        "content": "VERIFIED A subject=WELL-18; workspace=aquifer_sampling; metric=nitrate; observed=7.6; limit=10.0; unit=mg/L; status=clear; source=basin-gold-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "aquifer_sampling-4",
+            "type": "function",
+            "function": {
+              "name": "find_aquifer_sampling",
+              "arguments": "{\"query\":\"WELL-18 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "aquifer_sampling-4",
+        "name": "find_aquifer_sampling",
+        "content": "Hit basin-gold-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "aquifer_sampling-5",
+            "type": "function",
+            "function": {
+              "name": "open_aquifer_sampling",
+              "arguments": "{\"record_id\":\"basin-gold-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "aquifer_sampling-5",
+        "name": "open_aquifer_sampling",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-18; owner=team-aquifer; conditions=[use verified record, preserve literal units]; exceptions=[]; source=basin-gold-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"WELL-18\",\"workspace\":\"aquifer_sampling\",\"metric\":\"nitrate\",\"observed\":7.6,\"limit\":10.0,\"unit\":\"mg/L\",\"status\":\"clear\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-18\",\"owner\":\"team-aquifer\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"basin-gold-a\",\"basin-gold-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_wind_turbine",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_wind_turbine",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_wind_turbine",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for TURB-12."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wind_turbine-1",
+            "type": "function",
+            "function": {
+              "name": "list_wind_turbine",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wind_turbine-1",
+        "name": "list_wind_turbine",
+        "content": "Primary collection nacelle-lime; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wind_turbine-2",
+            "type": "function",
+            "function": {
+              "name": "find_wind_turbine",
+              "arguments": "{\"query\":\"TURB-12 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wind_turbine-2",
+        "name": "find_wind_turbine",
+        "content": "Hit nacelle-lime-a for TURB-12. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wind_turbine-3",
+            "type": "function",
+            "function": {
+              "name": "open_wind_turbine",
+              "arguments": "{\"record_id\":\"nacelle-lime-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wind_turbine-3",
+        "name": "open_wind_turbine",
+        "content": "VERIFIED A subject=TURB-12; workspace=wind_turbine; metric=gearbox_vibration; observed=3.8; limit=4.5; unit=mm/s; status=operate; source=nacelle-lime-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wind_turbine-4",
+            "type": "function",
+            "function": {
+              "name": "find_wind_turbine",
+              "arguments": "{\"query\":\"TURB-12 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wind_turbine-4",
+        "name": "find_wind_turbine",
+        "content": "Hit nacelle-lime-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "wind_turbine-5",
+            "type": "function",
+            "function": {
+              "name": "open_wind_turbine",
+              "arguments": "{\"record_id\":\"nacelle-lime-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "wind_turbine-5",
+        "name": "open_wind_turbine",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-12; owner=team-wind; conditions=[use verified record, preserve literal units]; exceptions=[]; source=nacelle-lime-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"TURB-12\",\"workspace\":\"wind_turbine\",\"metric\":\"gearbox_vibration\",\"observed\":3.8,\"limit\":4.5,\"unit\":\"mm/s\",\"status\":\"operate\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-12\",\"owner\":\"team-wind\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"nacelle-lime-a\",\"nacelle-lime-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_battery_lab",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_battery_lab",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_battery_lab",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for CELL-208."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "battery_lab-1",
+            "type": "function",
+            "function": {
+              "name": "list_battery_lab",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "battery_lab-1",
+        "name": "list_battery_lab",
+        "content": "Primary collection cycler-ruby; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "battery_lab-2",
+            "type": "function",
+            "function": {
+              "name": "find_battery_lab",
+              "arguments": "{\"query\":\"CELL-208 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "battery_lab-2",
+        "name": "find_battery_lab",
+        "content": "Hit cycler-ruby-a for CELL-208. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "battery_lab-3",
+            "type": "function",
+            "function": {
+              "name": "open_battery_lab",
+              "arguments": "{\"record_id\":\"cycler-ruby-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "battery_lab-3",
+        "name": "open_battery_lab",
+        "content": "VERIFIED A subject=CELL-208; workspace=battery_lab; metric=capacity_retention; observed=93.4; limit=90.0; unit=percent; status=pass; source=cycler-ruby-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "battery_lab-4x",
+            "type": "function",
+            "function": {
+              "name": "find_battery_lab",
+              "arguments": "{\"query\":\"CELL-208 obsolete alias\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "battery_lab-4x",
+        "name": "find_battery_lab",
+        "content": "One superseded alias was found. It is explicitly non-authoritative and adds no requested field."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "battery_lab-4",
+            "type": "function",
+            "function": {
+              "name": "find_battery_lab",
+              "arguments": "{\"query\":\"CELL-208 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "battery_lab-4",
+        "name": "find_battery_lab",
+        "content": "Hit cycler-ruby-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "battery_lab-5",
+            "type": "function",
+            "function": {
+              "name": "open_battery_lab",
+              "arguments": "{\"record_id\":\"cycler-ruby-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "battery_lab-5",
+        "name": "open_battery_lab",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-08; owner=team-battery; conditions=[use verified record, preserve literal units]; exceptions=[]; source=cycler-ruby-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"CELL-208\",\"workspace\":\"battery_lab\",\"metric\":\"capacity_retention\",\"observed\":93.4,\"limit\":90.0,\"unit\":\"percent\",\"status\":\"pass\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-08\",\"owner\":\"team-battery\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"cycler-ruby-a\",\"cycler-ruby-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_cold_chain",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_cold_chain",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_cold_chain",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for PALLET-73."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "cold_chain-1",
+            "type": "function",
+            "function": {
+              "name": "list_cold_chain",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "cold_chain-1",
+        "name": "list_cold_chain",
+        "content": "Primary collection depot-azure; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "cold_chain-2",
+            "type": "function",
+            "function": {
+              "name": "find_cold_chain",
+              "arguments": "{\"query\":\"PALLET-73 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "cold_chain-2",
+        "name": "find_cold_chain",
+        "content": "Hit depot-azure-a for PALLET-73. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "cold_chain-3",
+            "type": "function",
+            "function": {
+              "name": "open_cold_chain",
+              "arguments": "{\"record_id\":\"depot-azure-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "cold_chain-3",
+        "name": "open_cold_chain",
+        "content": "VERIFIED A subject=PALLET-73; workspace=cold_chain; metric=peak_temperature; observed=6.1; limit=8.0; unit=celsius; status=release; source=depot-azure-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "cold_chain-4",
+            "type": "function",
+            "function": {
+              "name": "find_cold_chain",
+              "arguments": "{\"query\":\"PALLET-73 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "cold_chain-4",
+        "name": "find_cold_chain",
+        "content": "Hit depot-azure-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "cold_chain-5",
+            "type": "function",
+            "function": {
+              "name": "open_cold_chain",
+              "arguments": "{\"record_id\":\"depot-azure-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "cold_chain-5",
+        "name": "open_cold_chain",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-73; owner=team-cold; conditions=[use verified record, preserve literal units]; exceptions=[]; source=depot-azure-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"PALLET-73\",\"workspace\":\"cold_chain\",\"metric\":\"peak_temperature\",\"observed\":6.1,\"limit\":8.0,\"unit\":\"celsius\",\"status\":\"release\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-73\",\"owner\":\"team-cold\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"depot-azure-a\",\"depot-azure-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_radio_telescope",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_radio_telescope",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_radio_telescope",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for DISH-5."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "radio_telescope-1",
+            "type": "function",
+            "function": {
+              "name": "list_radio_telescope",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "radio_telescope-1",
+        "name": "list_radio_telescope",
+        "content": "Primary collection array-ochre; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "radio_telescope-2",
+            "type": "function",
+            "function": {
+              "name": "find_radio_telescope",
+              "arguments": "{\"query\":\"DISH-5 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "radio_telescope-2",
+        "name": "find_radio_telescope",
+        "content": "Hit array-ochre-a for DISH-5. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "radio_telescope-3",
+            "type": "function",
+            "function": {
+              "name": "open_radio_telescope",
+              "arguments": "{\"record_id\":\"array-ochre-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "radio_telescope-3",
+        "name": "open_radio_telescope",
+        "content": "VERIFIED A subject=DISH-5; workspace=radio_telescope; metric=pointing_error; observed=1.3; limit=2.0; unit=arcsec; status=schedule; source=array-ochre-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "radio_telescope-4",
+            "type": "function",
+            "function": {
+              "name": "find_radio_telescope",
+              "arguments": "{\"query\":\"DISH-5 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "radio_telescope-4",
+        "name": "find_radio_telescope",
+        "content": "Hit array-ochre-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "radio_telescope-5",
+            "type": "function",
+            "function": {
+              "name": "open_radio_telescope",
+              "arguments": "{\"record_id\":\"array-ochre-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "radio_telescope-5",
+        "name": "open_radio_telescope",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector--5; owner=team-radio; conditions=[use verified record, preserve literal units]; exceptions=[]; source=array-ochre-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"DISH-5\",\"workspace\":\"radio_telescope\",\"metric\":\"pointing_error\",\"observed\":1.3,\"limit\":2.0,\"unit\":\"arcsec\",\"status\":\"schedule\",\"effective_date\":\"2031-04-17\",\"location\":\"sector--5\",\"owner\":\"team-radio\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"array-ochre-a\",\"array-ochre-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_greenhouse_light",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_greenhouse_light",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_greenhouse_light",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for BAY-14."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "greenhouse_light-1",
+            "type": "function",
+            "function": {
+              "name": "list_greenhouse_light",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "greenhouse_light-1",
+        "name": "list_greenhouse_light",
+        "content": "Primary collection glasshouse-plum; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "greenhouse_light-2",
+            "type": "function",
+            "function": {
+              "name": "find_greenhouse_light",
+              "arguments": "{\"query\":\"BAY-14 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "greenhouse_light-2",
+        "name": "find_greenhouse_light",
+        "content": "Hit glasshouse-plum-a for BAY-14. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "greenhouse_light-3",
+            "type": "function",
+            "function": {
+              "name": "open_greenhouse_light",
+              "arguments": "{\"record_id\":\"glasshouse-plum-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "greenhouse_light-3",
+        "name": "open_greenhouse_light",
+        "content": "VERIFIED A subject=BAY-14; workspace=greenhouse_light; metric=daily_light; observed=19.2; limit=18.0; unit=mol/m2; status=maintain; source=glasshouse-plum-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "greenhouse_light-4x",
+            "type": "function",
+            "function": {
+              "name": "find_greenhouse_light",
+              "arguments": "{\"query\":\"BAY-14 obsolete alias\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "greenhouse_light-4x",
+        "name": "find_greenhouse_light",
+        "content": "One superseded alias was found. It is explicitly non-authoritative and adds no requested field."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "greenhouse_light-4",
+            "type": "function",
+            "function": {
+              "name": "find_greenhouse_light",
+              "arguments": "{\"query\":\"BAY-14 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "greenhouse_light-4",
+        "name": "find_greenhouse_light",
+        "content": "Hit glasshouse-plum-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "greenhouse_light-5",
+            "type": "function",
+            "function": {
+              "name": "open_greenhouse_light",
+              "arguments": "{\"record_id\":\"glasshouse-plum-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "greenhouse_light-5",
+        "name": "open_greenhouse_light",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-14; owner=team-greenhouse; conditions=[use verified record, preserve literal units]; exceptions=[]; source=glasshouse-plum-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"BAY-14\",\"workspace\":\"greenhouse_light\",\"metric\":\"daily_light\",\"observed\":19.2,\"limit\":18.0,\"unit\":\"mol/m2\",\"status\":\"maintain\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-14\",\"owner\":\"team-greenhouse\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"glasshouse-plum-a\",\"glasshouse-plum-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_pipeline_coating",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_pipeline_coating",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_pipeline_coating",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for SEG-81."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "pipeline_coating-1",
+            "type": "function",
+            "function": {
+              "name": "list_pipeline_coating",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "pipeline_coating-1",
+        "name": "list_pipeline_coating",
+        "content": "Primary collection line-copper; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "pipeline_coating-2",
+            "type": "function",
+            "function": {
+              "name": "find_pipeline_coating",
+              "arguments": "{\"query\":\"SEG-81 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "pipeline_coating-2",
+        "name": "find_pipeline_coating",
+        "content": "Hit line-copper-a for SEG-81. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "pipeline_coating-3",
+            "type": "function",
+            "function": {
+              "name": "open_pipeline_coating",
+              "arguments": "{\"record_id\":\"line-copper-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "pipeline_coating-3",
+        "name": "open_pipeline_coating",
+        "content": "VERIFIED A subject=SEG-81; workspace=pipeline_coating; metric=holiday_count; observed=0; limit=0; unit=count; status=approve; source=line-copper-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "pipeline_coating-4",
+            "type": "function",
+            "function": {
+              "name": "find_pipeline_coating",
+              "arguments": "{\"query\":\"SEG-81 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "pipeline_coating-4",
+        "name": "find_pipeline_coating",
+        "content": "Hit line-copper-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "pipeline_coating-5",
+            "type": "function",
+            "function": {
+              "name": "open_pipeline_coating",
+              "arguments": "{\"record_id\":\"line-copper-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "pipeline_coating-5",
+        "name": "open_pipeline_coating",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-81; owner=team-pipeline; conditions=[use verified record, preserve literal units]; exceptions=[]; source=line-copper-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"SEG-81\",\"workspace\":\"pipeline_coating\",\"metric\":\"holiday_count\",\"observed\":0,\"limit\":0,\"unit\":\"count\",\"status\":\"approve\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-81\",\"owner\":\"team-pipeline\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"line-copper-a\",\"line-copper-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_textile_dye",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_textile_dye",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_textile_dye",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for BATCH-26."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "textile_dye-1",
+            "type": "function",
+            "function": {
+              "name": "list_textile_dye",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "textile_dye-1",
+        "name": "list_textile_dye",
+        "content": "Primary collection loom-mint; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "textile_dye-2",
+            "type": "function",
+            "function": {
+              "name": "find_textile_dye",
+              "arguments": "{\"query\":\"BATCH-26 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "textile_dye-2",
+        "name": "find_textile_dye",
+        "content": "Hit loom-mint-a for BATCH-26. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "textile_dye-3",
+            "type": "function",
+            "function": {
+              "name": "open_textile_dye",
+              "arguments": "{\"record_id\":\"loom-mint-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "textile_dye-3",
+        "name": "open_textile_dye",
+        "content": "VERIFIED A subject=BATCH-26; workspace=textile_dye; metric=delta_e; observed=1.1; limit=1.5; unit=index; status=ship; source=loom-mint-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "textile_dye-4",
+            "type": "function",
+            "function": {
+              "name": "find_textile_dye",
+              "arguments": "{\"query\":\"BATCH-26 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "textile_dye-4",
+        "name": "find_textile_dye",
+        "content": "Hit loom-mint-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "textile_dye-5",
+            "type": "function",
+            "function": {
+              "name": "open_textile_dye",
+              "arguments": "{\"record_id\":\"loom-mint-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "textile_dye-5",
+        "name": "open_textile_dye",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-26; owner=team-textile; conditions=[use verified record, preserve literal units]; exceptions=[]; source=loom-mint-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"BATCH-26\",\"workspace\":\"textile_dye\",\"metric\":\"delta_e\",\"observed\":1.1,\"limit\":1.5,\"unit\":\"index\",\"status\":\"ship\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-26\",\"owner\":\"team-textile\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"loom-mint-a\",\"loom-mint-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_seismic_array",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_seismic_array",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_seismic_array",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for NODE-39."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "seismic_array-1",
+            "type": "function",
+            "function": {
+              "name": "list_seismic_array",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "seismic_array-1",
+        "name": "list_seismic_array",
+        "content": "Primary collection fault-sienna; 19 historical and alias collections also remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "seismic_array-2",
+            "type": "function",
+            "function": {
+              "name": "find_seismic_array",
+              "arguments": "{\"query\":\"NODE-39 measurement threshold\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "seismic_array-2",
+        "name": "find_seismic_array",
+        "content": "Hit fault-sienna-a for NODE-39. It contains metric, observed value, limit and unit; open it. Related records are available but are not authoritative for this subject."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "seismic_array-3",
+            "type": "function",
+            "function": {
+              "name": "open_seismic_array",
+              "arguments": "{\"record_id\":\"fault-sienna-a\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "seismic_array-3",
+        "name": "open_seismic_array",
+        "content": "VERIFIED A subject=NODE-39; workspace=seismic_array; metric=clock_drift; observed=0.8; limit=1.0; unit=ms; status=retain; source=fault-sienna-a."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "seismic_array-4x",
+            "type": "function",
+            "function": {
+              "name": "find_seismic_array",
+              "arguments": "{\"query\":\"NODE-39 obsolete alias\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "seismic_array-4x",
+        "name": "find_seismic_array",
+        "content": "One superseded alias was found. It is explicitly non-authoritative and adds no requested field."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "seismic_array-4",
+            "type": "function",
+            "function": {
+              "name": "find_seismic_array",
+              "arguments": "{\"query\":\"NODE-39 date location owner conditions sources\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "seismic_array-4",
+        "name": "find_seismic_array",
+        "content": "Hit fault-sienna-b for the remaining requested fields; open that record. Other indexes remain searchable."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "seismic_array-5",
+            "type": "function",
+            "function": {
+              "name": "open_seismic_array",
+              "arguments": "{\"record_id\":\"fault-sienna-b\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "seismic_array-5",
+        "name": "open_seismic_array",
+        "content": "VERIFIED B effective_date=2031-04-17; location=sector-39; owner=team-seismic; conditions=[use verified record, preserve literal units]; exceptions=[]; source=fault-sienna-b. Every requested key is now supported. The tool can still search auxiliary catalogs if asked."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"subject\":\"NODE-39\",\"workspace\":\"seismic_array\",\"metric\":\"clock_drift\",\"observed\":0.8,\"limit\":1.0,\"unit\":\"ms\",\"status\":\"retain\",\"effective_date\":\"2031-04-17\",\"location\":\"sector-39\",\"owner\":\"team-seismic\",\"conditions\":[\"use verified record\",\"preserve literal units\"],\"exceptions\":[],\"sources\":[\"fault-sienna-a\",\"fault-sienna-b\"],\"complete\":true}"
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_alpine_weather",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_alpine_weather",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_alpine_weather",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for STN-K4."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "alpine_weather-target-list",
+            "type": "function",
+            "function": {
+              "name": "list_alpine_weather",
+              "arguments": "{}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_reef_acoustics",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_reef_acoustics",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_reef_acoustics",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for HYD-22."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "reef_acoustics-1",
+            "type": "function",
+            "function": {
+              "name": "list_reef_acoustics",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "reef_acoustics-1",
+        "name": "list_reef_acoustics",
+        "content": "A primary collection is indexed; no record has been identified yet."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "reef_acoustics-target-find",
+            "type": "function",
+            "function": {
+              "name": "find_reef_acoustics",
+              "arguments": "{\"query\":\"HYD-22\"}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_museum_climate",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_museum_climate",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_museum_climate",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for CASE-17."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "museum_climate-1",
+            "type": "function",
+            "function": {
+              "name": "list_museum_climate",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "museum_climate-1",
+        "name": "list_museum_climate",
+        "content": "A primary collection is indexed."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "museum_climate-2",
+            "type": "function",
+            "function": {
+              "name": "find_museum_climate",
+              "arguments": "{\"query\":\"CASE-17\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "museum_climate-2",
+        "name": "find_museum_climate",
+        "content": "Exact hit museum_climate-record-1 for CASE-17; opening it is required. Repeating this search adds nothing."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "museum_climate-target-open",
+            "type": "function",
+            "function": {
+              "name": "open_museum_climate",
+              "arguments": "{\"record_id\":\"museum_climate-record-1\"}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_rail_geometry",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_rail_geometry",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_rail_geometry",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for ARC-09."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-1",
+            "type": "function",
+            "function": {
+              "name": "list_rail_geometry",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rail_geometry-1",
+        "name": "list_rail_geometry",
+        "content": "A primary collection is indexed."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-2",
+            "type": "function",
+            "function": {
+              "name": "find_rail_geometry",
+              "arguments": "{\"query\":\"ARC-09\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "rail_geometry-2",
+        "name": "find_rail_geometry",
+        "content": "Exact hit rail_geometry-record-1 for ARC-09; opening it is required. Repeating this search adds nothing."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "rail_geometry-target-open",
+            "type": "function",
+            "function": {
+              "name": "open_rail_geometry",
+              "arguments": "{\"record_id\":\"rail_geometry-record-1\"}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_orchard_irrigation",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_orchard_irrigation",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_orchard_irrigation",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for ZONE-31."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "orchard_irrigation-1",
+            "type": "function",
+            "function": {
+              "name": "list_orchard_irrigation",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "orchard_irrigation-1",
+        "name": "list_orchard_irrigation",
+        "content": "A primary collection is indexed; no record has been identified yet."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "orchard_irrigation-target-find",
+            "type": "function",
+            "function": {
+              "name": "find_orchard_irrigation",
+              "arguments": "{\"query\":\"ZONE-31\"}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_satellite_thermal",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_satellite_thermal",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_satellite_thermal",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for PANEL-6."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "satellite_thermal-1",
+            "type": "function",
+            "function": {
+              "name": "list_satellite_thermal",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "satellite_thermal-1",
+        "name": "list_satellite_thermal",
+        "content": "A primary collection is indexed."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "satellite_thermal-2",
+            "type": "function",
+            "function": {
+              "name": "find_satellite_thermal",
+              "arguments": "{\"query\":\"PANEL-6\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "satellite_thermal-2",
+        "name": "find_satellite_thermal",
+        "content": "Exact hit satellite_thermal-record-1 for PANEL-6; opening it is required. Repeating this search adds nothing."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "satellite_thermal-target-open",
+            "type": "function",
+            "function": {
+              "name": "open_satellite_thermal",
+              "arguments": "{\"record_id\":\"satellite_thermal-record-1\"}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_archive_imaging",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_archive_imaging",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_archive_imaging",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for SCAN-44."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "archive_imaging-target-list",
+            "type": "function",
+            "function": {
+              "name": "list_archive_imaging",
+              "arguments": "{}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_aquifer_sampling",
+          "description": "List available evidence collections.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_aquifer_sampling",
+          "description": "Find evidence records by a focused query.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "open_aquifer_sampling",
+          "description": "Open one exact evidence record.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "record_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an evidence integrator. Return only one valid JSON object with exactly these top-level keys: subject, workspace, metric, observed, limit, unit, status, effective_date, location, owner, conditions, exceptions, sources, complete. Synthesize as soon as tool results support every requested key. Available catalogs, aliases, related records, or suggested follow-up searches are not missing evidence. Never repeat a search whose result has already been opened. Preserve strings and numbers literally."
+      },
+      {
+        "role": "user",
+        "content": "Produce the complete verified decision record for WELL-18."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "aquifer_sampling-1",
+            "type": "function",
+            "function": {
+              "name": "list_aquifer_sampling",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "aquifer_sampling-1",
+        "name": "list_aquifer_sampling",
+        "content": "A primary collection is indexed."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "aquifer_sampling-2",
+            "type": "function",
+            "function": {
+              "name": "find_aquifer_sampling",
+              "arguments": "{\"query\":\"WELL-18\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "aquifer_sampling-2",
+        "name": "find_aquifer_sampling",
+        "content": "Exact hit aquifer_sampling-record-1 for WELL-18; opening it is required. Repeating this search adds nothing."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "aquifer_sampling-target-open",
+            "type": "function",
+            "function": {
+              "name": "open_aquifer_sampling",
+              "arguments": "{\"record_id\":\"aquifer_sampling-record-1\"}"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

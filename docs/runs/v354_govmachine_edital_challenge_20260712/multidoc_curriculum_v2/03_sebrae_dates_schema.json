@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T4-SEBRAE-DATES",
+  "source_family": "sebrae_pe09",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Diferencie acolhimento, abertura, disputa e esclarecimento. Use exatamente tipo_sessao, sistema_compras, sistema_compras_url, datas, prazo_impugnacao_esclarecimento e fontes. Responda apenas JSON válido."},
+    {"role":"user","content":"Normalize o portal e as datas operacionais do pregão SEBRAE sem fundir eventos."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Licitações-e início limite abertura disputa consultas\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[sebrae-edital L18-L20 §1 p.1] aplicativo ‘Licitações-e’ constante da página do Banco do Brasil S.A.; www.licitacoes-e.com.br.\n[sebrae-edital L27-L41 §1.2 p.1] início 25/05/2026 10h; limite e abertura 03/06/2026 09h45; disputa 03/06/2026 10h; consultas até o terceiro dia útil anterior à abertura."},
+    {"role":"assistant","content":"{\"tipo_sessao\":\"eletronica\",\"sistema_compras\":\"Licitações-e / Banco do Brasil\",\"sistema_compras_url\":\"www.licitacoes-e.com.br\",\"datas\":{\"inicio_acolhimento\":\"25/05/2026 10:00\",\"abertura_propostas\":\"03/06/2026 09:45\",\"inicio_disputa\":\"03/06/2026 10:00\"},\"prazo_impugnacao_esclarecimento\":\"até o terceiro dia útil anterior à abertura\",\"fontes\":{\"portal\":\"sebrae-edital §1, p.1, L18-L20\",\"datas\":\"sebrae-edital §1.2, p.1, L27-L41\"}}"}
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-06-29T11:38:19.900952+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": true,
+  "selection_rule": "For each preselected occupation, sort text-only tasks by task_id, use the first train_per_occ tasks as sibling training tasks, and use the last heldout_per_occ tasks as held-out evaluation cases.",
+  "train_per_occ": 2,
+  "heldout_per_occ": 1,
+  "occupations": [
+    "Lawyers",
+    "Concierges",
+    "Software Developers"
+  ],
+  "lanes": [
+    "base",
+    "tools_only",
+    "skill_only",
+    "adapter_only",
+    "adapter_tools",
+    "retrieval_only",
+    "adapter_retrieval",
+    "full",
+    "full_with_adapter"
+  ],
+  "leakage_policy": {
+    "adapter_training_uses_held_out_prompt": false,
+    "adapter_training_uses_held_out_rubric": false,
+    "per_case_prompt_repairs_after_viewing_outputs": false,
+    "held_out_prompt_used_for": [
+      "lane generation",
+      "answer-time retrieval query",
+      "grading"
+    ]
+  },
+  "cases": [
+    {
+      "occupation": "Lawyers",
+      "held_out_task_id": "cd9efc18-d14a-4f69-8531-5d178a08084d",
+      "held_out_prompt_hash": "20c08c6478423900",
+      "held_out_rubric_hash": "d87cd6fca09b4db2",
+      "sibling_train_ids": [
+        "3f625cb2-f40e-4ead-8a97-6924356d5989",
+        "8314d1b1-5b0f-42a4-b5d5-91c0867b0913"
+      ]
+    },
+    {
+      "occupation": "Concierges",
+      "held_out_task_id": "fccaa4a1-1c39-49ac-b701-55361a19966b",
+      "held_out_prompt_hash": "944c0758a8226a38",
+      "held_out_rubric_hash": "07ee910ee16d8acf",
+      "sibling_train_ids": [
+        "0e4fe8cd-16d0-4f41-8247-6385b4762582",
+        "2fa8e956-7b35-4c13-95dc-027f02be318b"
+      ]
+    },
+    {
+      "occupation": "Software Developers",
+      "held_out_task_id": "854f3814-681c-4950-91ac-55b0db0e3781",
+      "held_out_prompt_hash": "bb9e56fe60fef50c",
+      "held_out_rubric_hash": "4e98c046aa752bdf",
+      "sibling_train_ids": [
+        "0e386e32-df20-4d1f-b536-7159bc409ad5",
+        "2c249e0f-4a8c-4f8e-b4f4-6508ba29b34f"
+      ]
+    }
+  ]
+}

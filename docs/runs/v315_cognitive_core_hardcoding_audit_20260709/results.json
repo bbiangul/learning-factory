@@ -1,0 +1,75 @@
+{
+  "status": "hardcoding_audit_passed",
+  "passed": true,
+  "checks": [
+    {
+      "name": "default_playbook_set_is_empty",
+      "passed": true,
+      "evidence": "()"
+    },
+    {
+      "name": "engine_inference_uses_only_persisted_playbooks",
+      "passed": true,
+      "evidence": "    def _knowledge_gap_playbooks_for_inference(self) -> tuple[DomainPlaybook, ...]:\n        \"\"\"Return only persisted, user-induced domain policy.\n\n        Built-in specialist profiles would contaminate an acquisition claim by\n        giving named domains behavior they had not learned.\n        \"\"\"\n        return tuple(self._knowledge_gap_playbooks)\n"
+    },
+    {
+      "name": "engine_has_no_known_domain_id_switch",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "production_has_no_audit_eval_tokens",
+      "passed": true,
+      "evidence": {}
+    },
+    {
+      "name": "named_domains_receive_no_cold_start_privilege",
+      "passed": true,
+      "evidence": [
+        "generic",
+        "generic",
+        "generic",
+        "generic"
+      ]
+    },
+    {
+      "name": "renamed_unseen_domains_get_equivalent_learned_behavior",
+      "passed": true,
+      "evidence": [
+        {
+          "domain": "quasar_alpha",
+          "diagnosed": "quasar_alpha",
+          "decision": "ask_clarifying_questions",
+          "slot_count": 7,
+          "tools": [
+            "sql_execution",
+            "schema_check",
+            "result_validation"
+          ],
+          "plan_tools": [
+            "sql_execution",
+            "schema_check",
+            "result_validation"
+          ]
+        },
+        {
+          "domain": "omega_totally_new",
+          "diagnosed": "omega_totally_new",
+          "decision": "ask_clarifying_questions",
+          "slot_count": 7,
+          "tools": [
+            "sql_execution",
+            "schema_check",
+            "result_validation"
+          ],
+          "plan_tools": [
+            "sql_execution",
+            "schema_check",
+            "result_validation"
+          ]
+        }
+      ]
+    }
+  ],
+  "caveat": "This falsifies several concrete hardcoding paths; no finite static/black-box audit can prove the absence of every possible overfit mechanism."
+}

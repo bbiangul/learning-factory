@@ -1,0 +1,29 @@
+{
+  "model_requested": "google/gemini-2.5-pro",
+  "model_returned": "google/gemini-2.5-pro",
+  "content": "```json\n{\n  \"expression\": {\n    \"op\": \"round\",\n    \"args\": [\n      {\n        \"op\": \"add\",\n        \"args\": [\n          {\n            \"op\": \"mul\",\n            \"args\": [\n              {\n                \"op\": \"add\",\n                \"args\": [\n                  {\n                    \"op\": \"mul\",\n                    \"args\": [\n                      {\n                        \"field\": \"core_temp\"\n                      },\n                      0.41\n                    ]\n                  },\n                  {\n                    \"op\": \"if\",\n                    \"args\": [\n                      {\n                        \"field\": \"vent_open\"\n                      },\n                      -4.2,\n                      6.8\n                    ]\n                  }\n                ]\n              },\n              {\n                \"op\": \"if\",\n                \"args\": [\n                  {\n                    \"op\": \"eq\",\n                    \"args\": [\n                      {\n                        \"field\": \"alloy_grade\"\n                      },\n                      \"ferex\"\n                    ]\n                  },\n                  1.05,\n                  {\n                    \"op\": \"if\",\n                    \"args\": [\n                      {\n                        \"op\": \"eq\",\n                        \"args\": [\n                          {\n                            \"field\": \"alloy_grade\"\n                          },\n                          \"cindal\"\n                        ]\n                      },\n                      0.92,\n                      1.15\n                    ]\n                  }\n                ]\n              }\n            ]\n          },\n          {\n            \"op\": \"div\",\n            \"args\": [\n              {\n                \"field\": \"pressure_load\"\n              },\n              10\n            ]\n          },\n          {\n            \"op\": \"mul\",\n            \"args\": [\n              {\n                \"field\": \"batch_size\"\n              },\n              0.15\n            ]\n          }\n        ]\n      },\n      2\n    ]\n  }\n}\n```",
+  "usage": {
+    "prompt_tokens": 2050,
+    "completion_tokens": 687,
+    "total_tokens": 2737,
+    "cost": 0.009338175,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0094325,
+      "upstream_inference_prompt_cost": 0.0025625,
+      "upstream_inference_completions_cost": 0.00687
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 241,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "latency_s": 6.64
+}

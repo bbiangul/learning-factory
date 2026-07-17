@@ -1,0 +1,412 @@
+{
+  "status": "external_gate_closure_readiness_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "completion_open_requirements": [
+      "blind_human_or_domain_expert_review",
+      "real_or_anonymized_user_domain_material",
+      "user_perspective_interaction_review"
+    ],
+    "dossier_open_requirements": [
+      "blind_human_or_expert_review",
+      "real_or_anonymized_user_domain_material",
+      "user_perspective_interaction_review"
+    ],
+    "kit_open_requirements": [
+      "blind_human_or_expert_review",
+      "real_or_anonymized_user_domain_material",
+      "user_perspective_interaction_review"
+    ],
+    "critique_open_requirements": [
+      "blind_human_or_domain_expert_review",
+      "real_or_anonymized_user_domain_material",
+      "user_perspective_interaction_review"
+    ],
+    "kit_required_checks_passed": 8,
+    "kit_required_checks": 8,
+    "pipeline_required_checks_passed": 4,
+    "pipeline_required_checks": 4,
+    "admission_contract_status": "external_admission_contract_verified",
+    "admission_contract_required_return_groups": [
+      "real_user_same_pack_proof",
+      "standard_blind_review",
+      "user_loop_interaction_review"
+    ],
+    "admission_contract_false_positive_checks_passed": true,
+    "false_positive_required_checks_passed": 10,
+    "false_positive_required_checks": 10,
+    "false_positive_scenarios": 12,
+    "non_fixture_scenario_failures": [],
+    "scenario_expectation_failures": [],
+    "goal_complete": false
+  },
+  "checks": [
+    {
+      "name": "all_gate_readiness_artifacts_present",
+      "passed": true,
+      "evidence": {
+        "missing": [],
+        "artifact_count": 8
+      },
+      "caveat": ""
+    },
+    {
+      "name": "core_complete_but_external_truthfully_open",
+      "passed": true,
+      "evidence": {
+        "completion_status": "core_synthetic_objective_verified_external_open",
+        "completion_open_requirements": [
+          "blind_human_or_domain_expert_review",
+          "real_or_anonymized_user_domain_material",
+          "user_perspective_interaction_review"
+        ],
+        "dossier_status": "core_proof_ready_external_admission_open",
+        "dossier_open_requirements": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material",
+          "user_perspective_interaction_review"
+        ]
+      },
+      "caveat": "This proves only that the external boundary is truthful; it does not satisfy the external gates."
+    },
+    {
+      "name": "collection_kit_is_actionable_key_free_and_separated",
+      "passed": true,
+      "evidence": {
+        "kit_status": "external_evidence_collection_ready",
+        "kit_required_checks": {
+          "blind_review_public_bundle_key_free_and_checksum_clean": true,
+          "blind_review_templates_actionable": true,
+          "completion_audit_core_ready_external_open": true,
+          "external_dossier_open_and_consistent": true,
+          "real_user_pipeline_next_commands_present": true,
+          "real_user_template_is_intake_ready_scaffold": true,
+          "review_track_return_contract_separates_manifests": true,
+          "user_perspective_interaction_review_ready": true
+        },
+        "handoff_summary": {
+          "reviewer_items": 24,
+          "reviewer_bundle": "docs/runs/v81_blind_review_public_bundle_six_domains_previewed_20260630",
+          "interaction_reviewer_items": 7,
+          "interaction_reviewer_bundle": "docs/runs/v215_user_perspective_review_public_bundle_20260701",
+          "interaction_reviewer_form_status": "external_reviewer_form_ready",
+          "standard_reviewer_manifest_return": "reviewer_manifest.json",
+          "interaction_reviewer_manifest_return": "interaction_reviewer_manifest.json",
+          "interaction_reviewer_manifest_fallback": "interaction_review_results/reviewer_manifest.json",
+          "distinct_review_track_reviewer_ids_required": true,
+          "real_user_template": "docs/domain_packs/_templates/real_user_pack",
+          "pipeline_status": "real_user_pipeline_not_ready",
+          "dossier_status": "core_proof_ready_external_admission_open",
+          "completion_status": "core_synthetic_objective_verified_external_open",
+          "core_synthetic_objective_complete": true,
+          "external_admission_complete": false,
+          "open_requirements": [
+            "blind_human_or_expert_review",
+            "real_or_anonymized_user_domain_material",
+            "user_perspective_interaction_review"
+          ]
+        }
+      },
+      "caveat": "The kit is a collection path, not completed external evidence."
+    },
+    {
+      "name": "field_guide_names_all_three_external_returns",
+      "passed": true,
+      "evidence": {
+        "field_guide": "docs/runs/v219_external_evidence_collection_kit_interaction_review_gate_20260701/FIELD_GUIDE.md",
+        "has_standard_review_results": true,
+        "has_interaction_review_results": true,
+        "has_real_user_pack_scaffold": true,
+        "has_answer_key_warning": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "return_pipeline_waits_and_refreshes_child_artifacts",
+      "passed": true,
+      "evidence": {
+        "pipeline_status": "external_return_pipeline_waiting",
+        "pipeline_checks": {
+          "completion_refreshed_from_return_dossier": true,
+          "goal_completion_follows_completion_audit": true,
+          "inbox_ran": true,
+          "kit_refreshed_or_not_needed": true
+        },
+        "child_statuses": {
+          "inbox": {
+            "status": "external_evidence_inbox_waiting",
+            "passed": true,
+            "goal_complete": false
+          },
+          "intake": {
+            "status": "waiting_for_external_evidence",
+            "passed": true,
+            "goal_complete": false,
+            "external_evidence_supplied": false
+          },
+          "completion": {
+            "status": "core_synthetic_objective_verified_external_open",
+            "passed": true,
+            "goal_complete": false,
+            "core_synthetic_objective_complete": true,
+            "external_admission_complete": false
+          },
+          "external_evidence_kit": {
+            "status": "external_evidence_collection_ready",
+            "passed": true,
+            "goal_complete": false
+          }
+        },
+        "artifact_state": {
+          "required": [
+            "completion",
+            "completion_markdown",
+            "external_evidence_field_guide",
+            "external_evidence_kit",
+            "inbox",
+            "intake",
+            "pipeline",
+            "pipeline_markdown",
+            "receipt",
+            "receipt_markdown",
+            "return_dossier"
+          ],
+          "missing_keys": [],
+          "exists": {
+            "completion": true,
+            "completion_markdown": true,
+            "external_evidence_field_guide": true,
+            "external_evidence_kit": true,
+            "inbox": true,
+            "intake": true,
+            "pipeline": true,
+            "pipeline_markdown": true,
+            "receipt": true,
+            "receipt_markdown": true,
+            "return_dossier": true
+          }
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "external_admission_contract_is_explicit_and_non_admitting",
+      "passed": true,
+      "evidence": {
+        "admission_contract_status": "external_admission_contract_verified",
+        "summary": {
+          "open_external_gates": 3,
+          "required_return_groups": [
+            "standard_blind_review",
+            "user_loop_interaction_review",
+            "real_user_same_pack_proof"
+          ],
+          "receipt_missing_count": 3,
+          "blocking_issue_count": 0,
+          "goal_evidence_complete_candidate": false,
+          "false_positive_required_checks": 9,
+          "false_positive_required_checks_passed": 9
+        },
+        "allowed_claims": [
+          "The external admission contract is explicit and machine-checked for the three open external gates.",
+          "Returned evidence must include standard blind review, separate user-loop interaction review, and same-pack real/anonymized user proof before the goal can close."
+        ],
+        "forbidden_claims": [
+          "The external gates are complete.",
+          "The current empty inbox is external evidence.",
+          "Fixture returns or scaffold templates admit the full learning-factory goal."
+        ]
+      },
+      "caveat": "This is the external returned-evidence acceptance contract; it is not external evidence."
+    },
+    {
+      "name": "false_positive_replay_blocks_partial_or_contaminated_returns",
+      "passed": true,
+      "evidence": {
+        "false_positive_status": "external_return_false_positive_audit_passed",
+        "fixture_only": true,
+        "required_checks": {
+          "all_three_fixture_is_positive_control_only": true,
+          "answer_key_leak_blocks_intake": true,
+          "bare_review_notes_do_not_admit": true,
+          "fixture_inboxes_keep_answer_keys_private": true,
+          "item_base_advantage_does_not_admit": true,
+          "partial_returns_do_not_complete_goal": true,
+          "shared_reviewers_across_review_tracks_do_not_admit": true,
+          "standard_and_interaction_reviews_still_require_real_user_proof": true,
+          "standard_review_plus_real_user_still_requires_interaction_review": true,
+          "swapped_review_bundles_do_not_admit": true
+        },
+        "scenario_missing": [],
+        "scenario_expectation_failures": [],
+        "non_fixture_scenario_failures": [],
+        "scenario_state": {
+          "no_evidence_waits": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_waiting",
+            "intake_status": "waiting_for_external_evidence"
+          },
+          "standard_review_only_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_received_not_admitted",
+            "intake_status": "external_evidence_received_not_admitted"
+          },
+          "interaction_review_only_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_received_not_admitted",
+            "intake_status": "external_evidence_received_not_admitted"
+          },
+          "real_user_only_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_received_not_admitted",
+            "intake_status": "external_evidence_received_not_admitted"
+          },
+          "standard_plus_real_without_interaction_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_received_not_admitted",
+            "intake_status": "external_evidence_received_not_admitted"
+          },
+          "standard_plus_interaction_without_real_user_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_received_not_admitted",
+            "intake_status": "external_evidence_received_not_admitted"
+          },
+          "all_three_fixture_admits_mechanically": {
+            "expected_goal_complete": true,
+            "goal_complete": true,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_goal_complete",
+            "intake_status": "external_evidence_admitted_goal_complete"
+          },
+          "swapped_review_bundles_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_received_not_admitted",
+            "intake_status": "external_evidence_received_not_admitted"
+          },
+          "answer_key_leak_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": false,
+            "status": "external_return_pipeline_failed",
+            "intake_status": null
+          },
+          "shared_reviewers_across_review_tracks_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": false,
+            "status": "external_return_pipeline_failed",
+            "intake_status": "external_evidence_intake_failed"
+          },
+          "bare_review_notes_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_received_not_admitted",
+            "intake_status": "external_evidence_received_not_admitted"
+          },
+          "item_base_advantage_rejected": {
+            "expected_goal_complete": false,
+            "goal_complete": false,
+            "passed_matches_expectation": true,
+            "pipeline_passed": true,
+            "status": "external_return_pipeline_received_not_admitted",
+            "intake_status": "external_evidence_received_not_admitted"
+          }
+        }
+      },
+      "caveat": "The all-three fixture is allowed to close mechanics only as fixture evidence; V221 explicitly forbids counting it as real external proof."
+    },
+    {
+      "name": "critique_ledger_keeps_external_gates_open",
+      "passed": true,
+      "evidence": {
+        "critique_status": "adversarial_critique_readiness_verified",
+        "critique_summary": {
+          "critiques": 13,
+          "answered_by_evidence": 9,
+          "bounded_not_claimed": 1,
+          "open_external_gates": 3,
+          "unanswered": 0,
+          "external_complete": false,
+          "external_open_requirements": [
+            "blind_human_or_domain_expert_review",
+            "real_or_anonymized_user_domain_material",
+            "user_perspective_interaction_review"
+          ],
+          "core_synthetic_objective_complete": true,
+          "completion_goal_complete": false
+        }
+      },
+      "caveat": ""
+    }
+  ],
+  "artifacts": {
+    "completion_audit": {
+      "path": "docs/runs/v211_learning_factory_completion_audit_user_perspective_loop_20260701.json",
+      "exists": true
+    },
+    "external_proof_dossier": {
+      "path": "docs/runs/v210_external_proof_dossier_user_perspective_loop_20260701.json",
+      "exists": true
+    },
+    "external_evidence_kit": {
+      "path": "docs/runs/v219_external_evidence_collection_kit_interaction_review_gate_20260701/external_evidence_collection_kit_audit.json",
+      "exists": true
+    },
+    "external_return_pipeline": {
+      "path": "docs/runs/v220_external_return_pipeline_interaction_review_gate_20260701/external_return_pipeline.json",
+      "exists": true
+    },
+    "external_return_false_positive": {
+      "path": "docs/runs/v221_external_return_false_positive_audit_20260701/external_return_false_positive_audit.json",
+      "exists": true
+    },
+    "external_admission_contract": {
+      "path": "docs/runs/v234_external_admission_contract_audit_20260701.json",
+      "exists": true
+    },
+    "adversarial_critique": {
+      "path": "docs/runs/v224_adversarial_critique_readiness_audit_20260701.json",
+      "exists": true
+    },
+    "field_guide": {
+      "path": "docs/runs/v219_external_evidence_collection_kit_interaction_review_gate_20260701/FIELD_GUIDE.md",
+      "exists": true
+    }
+  },
+  "caveat": "This proves the external gates are actionable, key-free, and false-positive guarded. It does not provide real/anonymized user material or completed independent review rows.",
+  "next_action": "Collect real external returns through V220: standard blind review, supplemental user-loop review, and same-pack real/anonymized user proof.",
+  "forbidden_claims": [
+    "V227 is external evidence.",
+    "The all-three V221 fixture proves external validity.",
+    "A ready collection kit satisfies human/domain review.",
+    "The real-user scaffold is admitted user material.",
+    "The V234 admission contract is itself returned external evidence."
+  ]
+}

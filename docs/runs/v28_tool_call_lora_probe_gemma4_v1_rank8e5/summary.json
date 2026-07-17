@@ -1,0 +1,213 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "domain": "tool_call_lora_probe_v1",
+  "n_train_cases": 8,
+  "n_heldout_cases": 4,
+  "lanes": [
+    "base_tool",
+    "source_tool",
+    "adapter_tool",
+    "adapter_source_tool"
+  ],
+  "mean_scores": {
+    "base_tool": 0.312,
+    "source_tool": 0.688,
+    "adapter_tool": 0.291,
+    "adapter_source_tool": 0.812
+  },
+  "mean_delta_adapter_tool_vs_base_tool": -0.021,
+  "mean_delta_source_tool_vs_base_tool": 0.376,
+  "wins_vs_base_tool": {
+    "source_tool": 3,
+    "adapter_tool": 1,
+    "adapter_source_tool": 4
+  },
+  "cases": [
+    {
+      "task_id": "holdout_001",
+      "scores": {
+        "base_tool": 0.333,
+        "source_tool": 1.0,
+        "adapter_tool": 0.333,
+        "adapter_source_tool": 1.0
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4,
+            "q2": 35,
+            "m9": 8,
+            "r4": 1260,
+            "z6": 6
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r4": 4,
+            "z6": 8
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4,
+            "q2": 35,
+            "m9": 8,
+            "r4": 1260,
+            "z6": 6
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r4": 4,
+            "z6": 8
+          }
+        }
+      }
+    },
+    {
+      "task_id": "holdout_002",
+      "scores": {
+        "base_tool": 0.25,
+        "source_tool": 0.0,
+        "adapter_tool": 0.0,
+        "adapter_source_tool": 0.75
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 1,
+            "m9": 1,
+            "r4": 5,
+            "z6": 900
+          }
+        },
+        "source_tool": null,
+        "adapter_tool": null,
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 9270,
+            "q2": 5,
+            "m9": 30,
+            "r4": 3,
+            "z6": 5
+          }
+        }
+      }
+    },
+    {
+      "task_id": "holdout_003",
+      "scores": {
+        "base_tool": 0.333,
+        "source_tool": 0.75,
+        "adapter_tool": 0.333,
+        "adapter_source_tool": 0.5
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 9,
+            "q2": 12,
+            "m9": 40,
+            "r4": 2800,
+            "z6": 4
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2240,
+            "q2": 4,
+            "m9": 40,
+            "r4": 9,
+            "z6": 12
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 28,
+            "q2": 12,
+            "m9": 40,
+            "r4": 2,
+            "z6": 9
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2240,
+            "q2": 4,
+            "m9": 50,
+            "r4": 9,
+            "z6": 12
+          }
+        }
+      }
+    },
+    {
+      "task_id": "holdout_004",
+      "scores": {
+        "base_tool": 0.333,
+        "source_tool": 1.0,
+        "adapter_tool": 0.5,
+        "adapter_source_tool": 1.0
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f1": 1,
+            "q2": 770,
+            "m9": 22.0,
+            "r4": 5,
+            "z6": 7
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 7,
+            "m9": 22,
+            "r4": 5,
+            "z6": 6
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 0.4,
+            "m9": 22,
+            "r4": 5,
+            "z6": 7
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 7,
+            "m9": 22,
+            "r4": 5,
+            "z6": 6
+          }
+        }
+      }
+    }
+  ]
+}

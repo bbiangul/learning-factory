@@ -1,0 +1,144 @@
+v293: reused cached frontier line for C (paste _mean=1.0) — frontier NOT re-called
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 1069/2076 [00:00<00:00, 10626.12it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9019.69it/s] 
+FACTORY C iter0 (BASE) ws=0.0 wo=0.0 active_adapter=None
+FACTORY C iter1 ws=0.5 wo=0.0 gate=rolled_back guard_reg=None harvested=14/16 active=None
+FACTORY C iter2 ws=0.7 wo=0.0 gate=rolled_back guard_reg=None harvested=16/16 active=None
+FACTORY C iter3 ws=0.9 wo=0.0 gate=rolled_back guard_reg=None harvested=15/16 active=None
+FACTORY C iter4 ws=1.0 wo=0.0 gate=rolled_back guard_reg=None harvested=16/16 active=None
+factory domain C done
+{
+ "frontier_model": "deepseek/deepseek-v4-pro",
+ "factory_model": "google/gemma-4-E4B-it",
+ "n_iters": 4,
+ "domains": {
+  "C": {
+   "name": "shipping_tiers",
+   "frontier_line_paste": 1.0,
+   "frontier_nodef": null,
+   "factory_curve_wholesystem": [
+    0.0,
+    0.5,
+    0.7,
+    0.9,
+    1.0
+   ],
+   "factory_curve_weightsonly": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gap_at_base": 1.0,
+   "gap_at_final": 0.0,
+   "gap_closed_pct": 100.0,
+   "iterations_to_cross": 4,
+   "iter_details": {
+    "iter1": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "route_guard_regressions": null,
+     "route_guard_fired": false,
+     "harvested": 14,
+     "harvest_rate": 0.875
+    },
+    "iter2": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "route_guard_regressions": null,
+     "route_guard_fired": false,
+     "harvested": 16,
+     "harvest_rate": 1.0
+    },
+    "iter3": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "route_guard_regressions": null,
+     "route_guard_fired": false,
+     "harvested": 15,
+     "harvest_rate": 0.938
+    },
+    "iter4": {
+     "gate_status": "rolled_back",
+     "gate_weightsonly_passed": false,
+     "route_guard_regressions": null,
+     "route_guard_fired": false,
+     "harvested": 16,
+     "harvest_rate": 1.0
+    }
+   }
+  }
+ }
+}
+results + curves written
+{
+ "findings": [
+  {
+   "check": "independent_score_rederivation",
+   "n_rescored": {
+    "frontier": 0,
+    "factory_ws": 50,
+    "factory_wo": 50
+   },
+   "discrepancies": 0,
+   "detail": [],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "manual_label_spot_ledger_F41_class",
+   "n_labels": 2,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "heldout_disjoint_from_training",
+   "leaks": {
+    "C": []
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "practice_heldout_seed_disjoint",
+   "overlap_counts": {
+    "C": 0
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "clean_base_at_iter0",
+   "per_domain": {
+    "C": true
+   },
+   "verdict": "CONFIRMED"
+  },
+  {
+   "check": "no_adapter_bleed_cross_domain",
+   "cross_domain_adapters": {
+    "C": []
+   },
+   "verdict": "CONFIRMED"
+  }
+ ],
+ "manual_label_ledger": [
+  {
+   "domain": "C",
+   "task": "c_brk_6kg",
+   "expected": "standard",
+   "parsed": "standard",
+   "route": null,
+   "text_head": "A shipment of 6 kg falls into the Standard bracket because the rules state that shipments \"over 2 kg up to and including 10 kg is Standard\" ",
+   "recomputed_score": 1.0
+  },
+  {
+   "domain": "C",
+   "task": "c_brk_25kg",
+   "expected": "heavy",
+   "parsed": "heavy",
+   "route": null,
+   "text_head": "A shipment of 25 kg falls into the Heavy bracket because the rules state that \"over 10 kg up to and including 30 kg is Heavy\" [1].\n\nANSWER: ",
+   "recomputed_score": 1.0
+  }
+ ],
+ "worst_finding": "none \u2014 all CONFIRMED"
+}
+audit written

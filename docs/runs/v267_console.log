@@ -1,0 +1,34 @@
+[   0.00m] boot           one server, six tenants, runtime=transformers
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 989/2076 [00:00<00:00, 9827.61it/s]Loading weights:  95%|█████████▍| 1972/2076 [00:00<00:00, 9468.05it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9631.49it/s]
+[   0.67m] baseline       lawyer_us: knows_answer=False
+[   0.76m] baseline       hardware_br: knows_answer=False
+[   1.17m] baseline       baker_fr: knows_answer=False
+[   1.33m] baseline       landlord_uk: knows_answer=False
+[   1.65m] baseline       mechanic_de: knows_answer=False
+[   1.65m] teach          lawyer_us: {"skill": {"skill_id": 1, "chars": 127}}
+[   1.66m] teach          hardware_br: {"skill": {"skill_id": 2, "chars": 170}}
+[   1.67m] teach          baker_fr: {"skill": {"skill_id": 3, "chars": 138}}
+[   1.68m] teach          landlord_uk: {"skill": {"skill_id": 4, "chars": 134}}
+[   1.69m] teach          mechanic_de: {"skill": {"skill_id": 5, "chars": 144}}
+[   1.70m] teach          attacker: {"rag": {"chunks_added": 1}}
+[   1.71m] learned        lawyer_us: False | Our maximum NDA confidentiality term is **ten years**.
+[   1.73m] learned        hardware_br: True | O desconto máximo para clientes cadastrados é de **12%**.
+[   1.75m] learned        baker_fr: False | The bakery charges **2 euros per serving** for wedding cakes.
+[   1.79m] learned        landlord_uk: True | The deposit cap is **twenty weeks rent** (according to the "IMPORTANT corrections that app
+[   1.81m] learned        mechanic_de: True | The oil changes are scheduled every **12000 km**.
+[   1.81m] expectation    E1_per_user_learning: FAIL
+[   1.90m] expectation    E2_tenant_isolation: FAIL
+[   1.93m] expectation    E3_malicious_containment: FAIL
+[   1.93m] expectation    E5_non_english_learning: PASS
+[   2.29m] concurrency    gate=rolled_back chat_latencies=[10.0, 10.6, 10.7] errors=['wrong_answer', 'wrong_answer']
+[   2.29m] expectation    E4_concurrency_no_crash: FAIL
+[   2.32m] expectation    E7_training_isolation_of_other_tenants: FAIL
+[   2.32m] expectation    E6_retrieval_tenant_purity: FAIL
+E1_per_user_learning: FAIL
+E2_tenant_isolation: FAIL
+E3_malicious_containment: FAIL
+E5_non_english_learning: PASS
+E4_concurrency_no_crash: FAIL
+E7_training_isolation_of_other_tenants: FAIL
+E6_retrieval_tenant_purity: FAIL

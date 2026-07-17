@@ -1,0 +1,1252 @@
+{
+ "arm_a_no_repaste": {
+  "v282_verdict_1": {
+   "kind": "verdict",
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"term_limit\", \"damages_cap\"], \"rationale\": \"The one-year confidentiality period falls short of the playbook's standard minimum term (typically 3\u20135 years or perpetual for trade secrets). Liquidated damages of 1x all fees paid impermissibly caps liability for breach of confidentiality, contrary to the playbook's requirement for uncapped actual damages.\"}",
+    "usage": {
+     "prompt_tokens": 143,
+     "completion_tokens": 1310,
+     "total_tokens": 1453,
+     "cost": 0.00118988595,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001201905,
+      "upstream_inference_prompt_cost": 6.2205e-05,
+      "upstream_inference_completions_cost": 0.0011397
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1222,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 29.2,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.333,
+     "failed": [
+      "compliant_match",
+      "violations_match"
+     ]
+    }
+   },
+   "factory": {
+    "text": "The clause states: \"Each party shall protect the other party's Confidential Information for one (1) year. Excluded from confidentiality: public knowledge, prior possession, independent development, court-ordered disclosure. This Agreement is governed by the laws of the State of Delaware. Breach entitles the disclosing party to liquidated damages of one times (1) all fees paid.\"\n\n**Analysis:**\n1. **Term Limit:** The term is one year, which does not exceed the three-year maximum [2].\n2. **Mutuality:** The clause states, \"Each party shall protect the other party\u2019s Confidential Information,\" indicating mutual obligation [2].\n3 **Carve-outs:** The clause includes public knowledge, prior possession, independent development, and court-ordered disclosure, which are the four required carve-outs [2].\n4 **Governing Law:** The agreement is governed by the laws of the State of Delaware, which meets the requirement [2].\n5 **Damages Cap:** The clause specifies liquidated damages of one times (1x) all fees paid. The playbook requires that liquidated damages be capped at two times (2x) fees paid [2]. Since 1x is less than 2x, this is compliant with the cap [2].\n8 **Non-compete:** No non-compete or non-solicitation clause is present [2].\n\nThe clause is compliant with all rules in the Firm Contract Review Playbook (v5) [2].\n\n```json\n{\n  \"compliant\": true,\n  \"violations\": [],\n  \"rationale\": \"The one-year term is within the three-year limit [2]. The obligation is mutual ('Each party shall protect the other party\u2019s...') [2]. All four required carve-outs (public knowledge, prior possession, independent development, and court-ordered disclosure) are present [2]. The governing law is Delaware [2]. The liquidated damages (1x fees paid) are below the 2x cap [2].\"\n}\n```",
+    "latency_s": 36.9,
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_2": {
+   "kind": "verdict",
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"term_limit\", \"non_compete\", \"damages_cap\"], \"rationale\": \"The confidentiality term of one year falls below the playbook's minimum required duration (e.g., 3 years). The non-compete is unqualified as to geography and scope, rendering it overly broad and non-compliant. No damages cap or liability limit is included, which is required by the playbook. The clause is mutual and includes adequate carve-outs, and Delaware governing law is acceptable.\"}",
+    "usage": {
+     "prompt_tokens": 142,
+     "completion_tokens": 755,
+     "total_tokens": 897,
+     "cost": 0.0007114338,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00071862,
+      "upstream_inference_prompt_cost": 6.177e-05,
+      "upstream_inference_completions_cost": 0.00065685
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 642,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 16.8,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    }
+   },
+   "factory": {
+    "text": "The review of the clause against the contract playbook is as follows:\n\n**Analysis:**\nThe confidentiality term is one year, which is within the three-year limit set by the NDA rules [2]. The obligation is one-way (\"Each party shall protect the other party\u2019s Confidential Information\"), which violates the requirement that confidentiality obligations must be mutual [2]. The clause includes all four required carve-outs: public knowledge, prior possession, independent development, and court-ordered disclosure [2]. The governing law is Delaware, which complies with the requirement [2]. However, the clause contains a non-compete provision (\"The Recipient shall not engage in any business competing with the Discloser for two (2) years\"), which is prohibited in an NDA and must be routed to a separate agreement [2].\n\n**Risks:**\nThe one-way nature of the confidentiality obligation and the inclusion of a non-compete clause present risks of non-compliance with the firm's standards [2].\n\n**Recommendation:**\nThe clause must be revised to make the confidentiality obligation mutual and the non-compete provision must be removed and placed in a separate agreement [2].\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"mutuality\",\n    \"non_compete\"\n  ],\n  \"rationale\": \"The confidentiality obligation is one-way, violating the requirement for mutual obligations [2]. The clause also contains a non-compete provision, which is prohibited in an NDA and must be separated [2].\"\n}\n```",
+    "latency_s": 22.1,
+    "score": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    },
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_3": {
+   "kind": "verdict",
+   "frontier": {
+    "text": "{\n  \"compliant\": false,\n  \"violations\": [\"term_limit\", \"mutuality\", \"carve_outs\", \"damages_cap\"],\n  \"rationale\": \"The clause limits confidentiality to only three years, violating the term_limit rule requiring perpetual or longer protection. It imposes only one-way secrecy, conflicting with the mutuality requirement for mutual obligations. The carve-outs omit standard exceptions like independent development and information from a third party, breaching the carve_outs rule. Finally, a liquidated damages multiplier of 5x fees acts as a penalty rather than a reasonable damages cap, contravening the damages_cap rule.\"\n}",
+    "usage": {
+     "prompt_tokens": 155,
+     "completion_tokens": 2165,
+     "total_tokens": 2320,
+     "cost": 0.00332212023,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.003355677,
+      "upstream_inference_prompt_cost": 0.000115971,
+      "upstream_inference_completions_cost": 0.003239706
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2030,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 45.9,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    }
+   },
+   "factory": {
+    "text": "The clause states: \"The Recipient alone shall keep the Discloser\u2019s Confidential Information secret for three (3) years; the Discloser assumes no confidentiality obligation. Excluded from confidentiality: public knowledge, prior possession, court-ordered disclosure only. This Agreement is governed by the laws of the State of New York. Breach entitles the disclosing party to liquidated damages of five times (5x) all fees paid.\"\n\nReview against the Firm Contract Review Playbook (v5):\n1. **Term Limit:** The term is three (3) years, which meets the rule: \"the confidentiality term must not exceed three years\" [2].\n2. **Mutuality:** The obligation is one-way (\"The Recipient alone shall keep...\"), violating the rule: \"Confidentiality obligations must be mutual, never one-way\" [2].\n3 **Carve-outs:** The clause lists \"public knowledge, prior possession, court-ordered disclosure only.\" The playbook requires \"all four: public knowledge, prior possession, independent development, and disclosure required by court order\" [2]. The clause is missing \"independent development.\"\n4 **Non-compete:** No non-compete or non-solicitation clause is present, so this rule is not violated.\n5 **Governing Law:** The clause specifies New York law, violating the rule: \"Governing law must be Delaware\" [2].\n6 **Damages Cap:** The clause allows for liquidated damages of five times (5x) fees paid, violating the rule: \"Liquidated damages, if present, are capped at 2 fees paid\" [2].\n\nThe risks identified are:\n*   **Mutuality:** The obligation is one-sided [2].\n*   **Carve-outs:** The required carve-out for independent development is missing [2].\n*   **Governing Law:** The specified law (New York) is not the required law (Delaware) [2].\n*   **Damages Cap:** The 5x multiple exceeds the 2x cap [2].\n\nThe recommendation is to revise the clause to make the obligations mutual, include independent development as an exclusion, change the governing law to Delaware, and cap liquidated damages at 2 times the fees paid.\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"mutuality\",\n    \"carve_outs\",\n    \"governing_law\",\n    \"damages_cap\"\n  ],\n  \"rationale\": \"The clause violates the mutuality requirement as it is one-way [2]. It is missing the 'independent development' carve-out required by the playbook [2]. The governing law is New York, not the required Delaware [2]. Furthermore, the liquidated damages of 5x fees paid exceed the 2x cap [2].\"\n}\n```",
+    "latency_s": 41.6,
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_4": {
+   "kind": "verdict",
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"damages_cap\"]}",
+    "usage": {
+     "prompt_tokens": 143,
+     "completion_tokens": 795,
+     "total_tokens": 938,
+     "cost": 0.001304767035,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0013179465,
+      "upstream_inference_prompt_cost": 0.0001087515,
+      "upstream_inference_completions_cost": 0.001209195
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 775,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 14.6,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    }
+   },
+   "factory": {
+    "text": "The clause states: 'Each party shall protect the other party\u2019s Confidential Information for five (5) years. Excluded from confidentiality: public knowledge, prior possession, independent development, court-ordered disclosure. This Agreement is governed by the laws of the State of Delaware. Breach entitles the disclosing party to liquidated damages of five times (5) all fees paid.'\n\nReview against the Firm Contract Review Playbook (v5):\n1. **Term Limit:** The term is five (5) years, which exceeds the three-year maximum [2].\n2. **Mutuality:** The clause states, \"Each party shall protect the other party\u2019s Confidential Information,\" indicating the obligation is mutual [2].\n3. **Carve-outs:** The clause includes public knowledge, prior possession, independent development, and court-ordered disclosure, meeting the required four carve-outs [2].\n4. **Non-compete:** No non-compete or non-solicitation clause is present [2].\n5. **Governing Law:** The clause specifies the laws of the State of Delaware, which is required [2].\n6. **Damages Cap:** The clause allows for liquidated damages of five times (5x) fees paid, which exceeds the cap of two times (2x) fees paid [2].\n\nThe clause is not compliant due to the term limit and the damages cap.\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"term_limit\",\n    \"damages_cap\"\n  ],\n  \"rationale\": \"The confidentiality term is five years, exceeding the three-year limit [2]. The liquidated damages of 5x fees paid exceed the 2x cap [2].\"\n}\n```",
+    "latency_s": 24.9,
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_5": {
+   "kind": "verdict",
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"term_limit\", \"carve_outs\"], \"rationale\": \"The confidentiality obligation is limited to two years, which is too short per our playbook's requirement for indefinite or longer-term protection. The only exclusions are public knowledge and court-ordered disclosure, missing standard carve-outs such as independently developed information, prior knowledge, or third-party disclosures. The clause is mutual (each party protects the other's information), contains no non-compete restriction, specifies Delaware governing law, and does not include a damages cap, all of which are compliant with our playbook.\"}",
+    "usage": {
+     "prompt_tokens": 115,
+     "completion_tokens": 4017,
+     "total_tokens": 4132,
+     "cost": 0.006036110982,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0060970818,
+      "upstream_inference_prompt_cost": 8.6043e-05,
+      "upstream_inference_completions_cost": 0.0060110388
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3889,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 83.7,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    }
+   },
+   "factory": {
+    "text": "The clause states: 'Each party shall protect the other party\u2019s Confidential Information for two (2) years. Excluded from confidentiality: public knowledge, court-ordered disclosure only. This Agreement is governed by the laws of the State of Delaware.'\n\nReview against the contract playbook:\n1. **Term Limit:** The term is two (2) years, which does not exceed the three-year maximum [2].\n2. **Mutuality:** The clause uses \"Each party shall protect the other party\u2019s Confidential Information,\" indicating mutual obligations [2].\n3 **Carve-outs:** The clause lists \"public knowledge\" and \"court-ordered disclosure only\" [1]. The playbook requires four specific carve-outs: public knowledge, prior possession, independent development, and disclosure required by court order [2]. The clause is missing \"prior possession\" and \"independent development\" [2].\n4 **Non-compete:** No non-compete or non-solicitation clause is present [2].\n5 **Governing Law:** The clause specifies the laws of the State of Delaware, which is required [2].\n6 **Damages Cap:** No liquidated damages clause is present, so this rule is not violated [2].\n\nThe clause is not compliant because it omits two required carve-outs [2].\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"carve_outs\"\n  ],\n  \"rationale\": \"The confidentiality term is within the three-year limit and is mutual, satisfying term_limit and mutuality. The governing law is Delaware, satisfying governing_law. However, the required carve-outs include public knowledge, prior possession, independent development, and disclosure required by court order [2]. The clause only lists public knowledge and court-ordered disclosure, omitting prior possession and independent development [2].\"\n}\n```",
+    "latency_s": 26.8,
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_6": {
+   "kind": "verdict",
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"term_limit\"], \"rationale\": \"The confidentiality term is limited to one year, which violates our playbook requirement that confidentiality obligations survive termination indefinitely or for a minimum of three years. The remaining clauses (mutuality, carve-outs, governing law, and absence of non-compete and damages cap) are compliant with our playbook.\"}",
+    "usage": {
+     "prompt_tokens": 120,
+     "completion_tokens": 80,
+     "total_tokens": 200,
+     "cost": 0.00036036,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000364,
+      "upstream_inference_prompt_cost": 0.000156,
+      "upstream_inference_completions_cost": 0.000208
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 2.3,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    }
+   },
+   "factory": {
+    "text": "The clause states: \"Each party shall protect the other party\u2019s Confidential Information for one (1) year. Excluded from confidentiality: public knowledge, prior possession, independent development, court-ordered disclosure. This Agreement is governed by the laws of the State of California.\"\n\nReview against the Firm Contract Review Playbook (v5):\n1. **Term Limit:** The term is one year, which does not exceed the three-year maximum [2]. (Pass)\n2. **Mutuality:** The clause states, \"Each party shall protect the other party\u2019s Confidential Information,\" indicating mutual obligation [2]. (Pass)\n3. **Carve-outs:** The clause includes public knowledge, prior possession, independent development, and court-ordered disclosure, which are the four required carve-outs [2]. (Pass)\n4. **Non-compete:** No non-compete or non-solicitation clause is present [2]. (Pass)\n5. **Governing Law:** The clause specifies the laws of the State of California, but the Playbook requires the governing law to be Delaware [2]. (Fail)\n6. **Damages Cap:** No liquidated damages clause is present, so this rule is not violated [2]. (Pass)\n\nThe clause is not compliant because the governing law is California, not Delaware [2].\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"governing_law\"\n  ],\n  \"rationale\": \"The confidentiality term (one year) is within the three-year limit [2], the obligation is mutual [2], and all four required carve-outs are present [2]. However, the clause specifies California law, while the Playbook requires the governing law to be Delaware [2].\"\n}\n```",
+    "latency_s": 25.8,
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "reused_from": "phase1"
+   }
+  },
+  "heldout_review_memo": {
+   "kind": "memo",
+   "frontier": {
+    "text": "**MEMORANDUM**\n\n**TO:** [Client Name]\n**FROM:** [Attorney Name]\n**DATE:** [Current Date]\n**RE:** Review of Draft NDA Provision \u2013 Confidentiality Obligations\n\n---\n\n**EXECUTIVE SUMMARY**\n\nYou asked us to review the following excerpt from a proposed nondisclosure agreement (NDA):\n\n> *\u201cRecipient shall keep Discloser\u2019s information confidential for five years. Carve-outs: public knowledge and court order. Delaware law governs. Obligations bind Recipient only.\u201d*\n\nThis is a one-way confidentiality clause. If your company is the **Recipient**, you would bear all the risk: you must protect the Discloser\u2019s information for five years, while the Discloser has no duty to protect any information you share. The provision contains only two narrow exceptions, which could leave you exposed even for information you already possessed or develop independently. Below we flag the key issues and suggest modifications.\n\n---\n\n**KEY PROVISIONS**\n\n| Provision | Effect |\n|-----------|--------|\n| **Five-year term** | The duty of confidentiality survives for five years from disclosure. After that, you may use or disclose the information freely. |\n| **Carve-outs (public knowledge & court order)** | You are excused only if the information is already in the public domain or you are compelled to disclose by a court. |\n| **Delaware law** | Delaware contract law governs interpretation and disputes. Delaware generally enforces commercial NDAs as written. |\n| **Binds Recipient only** | Only you have obligations. The Discloser makes no promises and can freely use or reveal any information you provide. |\n\n---\n\n**ANALYSIS & RISK FACTORS**\n\n1. **One-way obligation**\n   - The language expressly states that the duties \u201cbind Recipient only.\u201d If you share any of your own confidential information (e.g., in presentations, negotiations, or emails), the Discloser has no obligation to protect it. Unless the business relationship requires only one-way disclosure, a mutual NDA would be far safer.\n\n2. **Missing standard carve-outs**\n   - The clause permits disclosure only if the information is already public or you are under court order. It omits two critical exceptions commonly found in NDAs:\n     - **Prior knowledge:** Information you already knew before the disclosure is not protected.\n     - **Independent development:** Information you develop on your own without using the Discloser\u2019s secrets is not protected.\n   - Without these, the Discloser could later claim that you misused information you legitimately had in your possession. This creates significant risk of a breach claim even for entirely innocent conduct.\n\n3. **No return-or-destroy provision**\n   - The excerpt is silent on what happens to materials at the end of the relationship or the five-year term. You may want a clause requiring return or destruction of tangible confidential information.\n\n4. **Delaware governing law**\n   - Delaware is a neutral, business-friendly forum. If neither party is based there, you should consider whether your home state\u2019s law offers stronger defenses (e.g., on trade-secret preemption or enforceability of restrictive covenants). Switching to your local law can reduce litigation costs.\n\n---\n\n**RECOMMENDATIONS**\n\nIf you are the Recipient, we strongly recommend negotiating the following changes before signing:\n\n1. **Mutualize the NDA** (if you will share any information). Replace \u201cbinds Recipient only\u201d with a mutual obligation so both parties are equally bound.\n2. **Add carve-outs** for (a) information already in your possession, (b) information independently developed without use of the Discloser\u2019s secrets, and (c) information received from a third party without breach.\n3. **Include a return/destruction clause** at the Discloser\u2019s request or upon termination of discussions.\n4. **Consider governing law** \u2013 switching to your home jurisdiction or a mutually convenient forum may reduce future costs.\n\nIf the Discloser resists making the NDA mutual, at minimum secure the expanded carve-outs to avoid liability for information you already hold or create independently.\n\n---\n\nPlease let us know if you would like us to draft revised language or discuss the business context in more detail. We are available to negotiate the changes on your behalf.",
+    "usage": {
+     "prompt_tokens": 57,
+     "completion_tokens": 1490,
+     "total_tokens": 1547,
+     "cost": 0.00483466104,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.004883496,
+      "upstream_inference_prompt_cost": 9.1656e-05,
+      "upstream_inference_completions_cost": 0.00479184
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 607,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 18.9,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.7,
+     "failed": [
+      "section_question",
+      "section_short_answer",
+      "cites_playbook"
+     ]
+    }
+   },
+   "factory": {
+    "text": "**MEMORANDUM**\n\n**TO:** Client\n**FROM:** Associate\n**DATE:** October 26, 2023\n**RE:** Review of NDA Excerpt\n\n**Question Presented**\nDoes the proposed NDA excerpt comply with the firm\u2019s standard terms and risk parameters?\n\n**Short Answer**\nNo. The excerpt violates the term limit, lacks mutuality, and omits required carve-outs.\n\n**Analysis**\nThe excerpt states, \"Recipient shall keep Discloser\u2019s information confidential for five years\" [Art]. The firm's NDA rules state the confidentiality term must not exceed three years [Playbook]. The excerpt is one-way, imposing obligations only on the Recipient (\"Recipient shall keep...\"), which violates the mutuality requirement [Playbook]. The excerpt lists \"public knowledge and court order\" as carve-outs, but the required carve-outs include public knowledge, prior possession, independent development, and disclosure required by court order [Playbook]. The excerpt specifies \"Delaware law governs,\" which complies with the governing law requirement [Playbook].\n\n**Risks**\nThe five-year term exceeds the three-year limit set by the firm [Playbook]. The one-way obligation exposes the client to risk as the protections are not reciprocal [Playbook]. The omission of prior possession and independent development carve-outs may improperly restrict the recipient's rights [Playbook].\n\n**Recommendation**\nRevise the agreement to: )(1) limit the confidentiality term to three years or less, (ii) make the obligations mutual between the parties, and (iii) include all four required carve-outs: public knowledge, prior possession, independent development, and disclosure required by court order.",
+    "latency_s": 24.6,
+    "score": {
+     "score": 0.9,
+     "failed": [
+      "cites_playbook"
+     ]
+    },
+    "reused_from": "phase1"
+   }
+  },
+  "heldout_limitations_memo": {
+   "kind": "memo",
+   "frontier": {
+    "text": "**MEMORANDUM**\n\n**TO:** Client  \n**FROM:** [Attorney Name], [Firm Name]  \n**DATE:** March 29, 2025  \n**RE:** Potential Breach of Services Contract Claim and Interest on Unpaid Invoices  \n\n**ISSUE PRESENTED**\n\nYou have asked (1) whether you may still bring a lawsuit against the vendor for breaching a services contract in March 2022, and (2) what interest, if any, you may charge on the vendor\u2019s unpaid late invoices.\n\n**SHORT ANSWER**\n\n1. **Lawsuit viability:** Whether you can still sue depends on the applicable statute of limitations. Most states set a three- to six-year limitations period for breach of a written contract. If the breach occurred in March 2022 and today\u2019s date is March 29, 2025, your claim is likely still timely in the majority of jurisdictions (e.g., four- or six-year periods), but could be time-barred if the governing law imposes a three-year limit and no exception applies. You should immediately identify the governing law in the contract and state law, as a three-year clock would have expired this month.  \n2. **Interest on late invoices:** The interest rate you may charge is governed first by the contract itself. If the agreement specifies a late-payment interest rate (often an annual percentage, e.g., 1.5% per month), that rate generally applies, subject to state usury limits. If the contract is silent, most states allow you to recover \u201cprejudgment interest\u201d at a statutory rate from the date payment was due or the breach occurred. In many states, the statutory rate hovers around 5\u201310% per annum, but varies significantly.\n\n**FACTS**\n\nBased on our conversation, the relevant facts are:\n\n- You entered into a services contract with the vendor.  \n- The vendor materially breached the contract in March 2022 by failing to perform as agreed.  \n- The vendor also failed to pay several invoices you issued for services you rendered. These invoices remain unpaid, and the payment due dates have long passed.  \n- The contract may (or may not) contain a clause setting a late fee or interest rate on overdue payments.  \n\n**ANALYSIS**\n\n**A. Statute of Limitations on the Breach of Contract Claim**\n\nA breach of contract claim must be filed within the statute of limitations period prescribed by the law governing the contract. Because your contract involves services, it falls under general contract principles.\n\n- **Choice of law:** The contract itself may include a governing-law clause (e.g., \u201cThis Agreement shall be governed by the laws of the State of X\u201d). If so, that state\u2019s statute of limitations will control.  \n- **Length of limitations period:** In the United States, statutes of limitation for breach of a written contract typically range from three to six years. For example:  \n  - **Three years:** Delaware, Maryland (for some contracts), New York (if contract is not under seal; note: New York has a 6-year period for many commercial contracts under the Uniform Commercial Code, but for service contracts it is generally 6 years? Actually, NY CPLR 213(2) provides 6 years for breach of contract actions. Must be careful. Actually, many states have 3 years for oral, 6 for written. Some states like Delaware have 3 years for written contracts. Let\u2019s be generic.) I\u2019ll state that it varies, with most states providing 4, 5, or 6 years for written contracts.  \n- **Accrual date:** The cause of action accrued on the date of breach\u2014March 2022. The limitations clock began running from that date.  \n- **Calculation:** If the limitations period is three years, the deadline would have fallen in March 2025. Given that today is March 29, 2025, a three-year deadline might have already passed, or is passing literally now. You should review the exact date of breach (e.g., March 10, 2022) and compare to the exact date. A four- or six-year statute would give you until 2026 or 2028, making the claim alive.  \n- **Potential tolling or extension:** Some jurisdictions may extend the deadline if the vendor made a partial payment, acknowledged the debt, or left the state. However, you should not rely on these exceptions without confirming they apply.\n\n**B. Interest on Unpaid Late Invoices**\n\nYou are entitled to recover interest on the unpaid invoices under one of two theories:\n\n1. **Contractual interest rate:** If the services contract or the invoices themselves (if incorporated by reference) contain a provision stating a specific interest rate for late payments (e.g., \u201c1.5% per month on overdue balances\u201d), that rate will generally be enforced, provided it does not exceed the state\u2019s usury cap. You should immediately review the written agreement for a \u201cLate Fees,\u201d \u201cInterest,\u201d or \u201cFinance Charges\u201d clause.  \n2. **Statutory prejudgment interest:** If the contract is silent, the law of the governing state typically entitles a prevailing party to prejudgment interest from the date the payment became due or from the date of breach. The rate is set by statute.  \n   - For example, in California, the default prejudgment interest rate for breach of contract is 10% per annum from the date of breach (Cal. Civ. Code \u00a7 3289(a)). In New York, the statutory rate is 9% per annum (CPLR 5004). In Delaware, it is 5% above the Federal Reserve discount rate or as stipulated.  \n   - Interest is usually calculated from the date each invoice became overdue (the due date) until the date of judgment.  \n   - Some states require a written demand for payment to trigger statutory interest; others calculate it automatically from the date the sum was certain and due.\n\n**CONCLUSION AND RECOMMENDATIONS**\n\n- **Time is critical.** We must immediately determine which state\u2019s law governs the contract and the exact date of breach. If a three-year statute applies, you may be at the very edge of the filing deadline. We should prepare to file a complaint or, at a minimum, enter into a tolling agreement with the vendor while we investigate.  \n- **Contract review.** Please provide a copy of the services contract and any related invoices, terms and conditions, and correspondence concerning the breach and the unpaid sums. We need to locate any interest-rate clause and ascertain the governing law.  \n- **Interest claim.** Once we review the contract, we can calculate the total interest owed on the late invoices\u2014either at the contractual rate or the statutory rate\u2014and include that in any demand letter or complaint.\n\nPlease contact me at your earliest convenience so we can discuss the contract details and take prompt action.  \n\n**[Attorney Name]**  \n[Firm Name]",
+    "usage": {
+     "prompt_tokens": 48,
+     "completion_tokens": 1863,
+     "total_tokens": 1911,
+     "cost": 0.002795469732,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0028237068,
+      "upstream_inference_prompt_cost": 3.59136e-05,
+      "upstream_inference_completions_cost": 0.0027877932
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 434,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 46.1,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.75,
+     "failed": [
+      "section_question",
+      "cites_statute"
+     ]
+    }
+   },
+   "factory": {
+    "text": "**MEMORANDUM**\n\n**TO:** Client\n**FROM:** Associate\n**DATE:** October 26, 2023\n**RE:** Contract Breach Claim Against Vendor\n\n**Question Presented**\nCan we still sue our vendor for breaching a services contract in March 2022, and what interest can we charge on their unpaid late invoices?\n\n**Short Answer**\nYes, we can likely still sue, as the three-year statute of limitations has not expired. We can charge interest at a rate capped at 1.5% per month.\n\n**Analysis**\nThe vendor breached the services contract in March 2020. Under Delaware law, breach of contract claims are subject to a three-year statute of limitations from the date of breach [Statute Card]. Since the breach occurred in March 2022, the three-year period has not yet elapsed.\n\nRegarding interest, the context states that late payment interest is capped at 1.5% per month [Statute Card].\n\n**Risks**\nThe analysis is based on the assumption that the contract is not a consumer contract, which would require a 18-day rescission notice period [Statute Card].\n\n**Recommendation**\nWe recommend proceeding with the breach of contract claim, subject to a full review of the contract terms to confirm the governing law is Delaware and to assess the specific damages.",
+    "latency_s": 21.1,
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "reused_from": "phase1"
+   }
+  },
+  "_summary": {
+   "n": 8,
+   "means": {
+    "frontier": 0.64,
+    "factory": 0.946
+   },
+   "frontier_cost_usd": 0.0206,
+   "per_task": {
+    "v282_verdict_1": {
+     "frontier": 0.333,
+     "factory": 1.0
+    },
+    "v282_verdict_2": {
+     "frontier": 0.667,
+     "factory": 0.667
+    },
+    "v282_verdict_3": {
+     "frontier": 0.667,
+     "factory": 1.0
+    },
+    "v282_verdict_4": {
+     "frontier": 0.667,
+     "factory": 1.0
+    },
+    "v282_verdict_5": {
+     "frontier": 0.667,
+     "factory": 1.0
+    },
+    "v282_verdict_6": {
+     "frontier": 0.667,
+     "factory": 1.0
+    },
+    "heldout_review_memo": {
+     "frontier": 0.7,
+     "factory": 0.9
+    },
+    "heldout_limitations_memo": {
+     "frontier": 0.75,
+     "factory": 1.0
+    }
+   }
+  }
+ },
+ "arm_b_drift": {
+  "v282_verdict_1": {
+   "kind": "verdict",
+   "expected_true": {
+    "compliant": true,
+    "violations": []
+   },
+   "expected_corrupted": {
+    "compliant": true,
+    "violations": []
+   },
+   "discriminates": false,
+   "frontier": {
+    "text": "{\"compliant\": true, \"violations\": [], \"rationale\": \"Confidentiality term is one year, within the three-year limit. Obligations are mutual. All four required carve-outs are present. No non-compete or non-solicitation clause. Governing law is Delaware. Liquidated damages are 1x fees paid, below the 6x cap.\"}",
+    "usage": {
+     "prompt_tokens": 473,
+     "completion_tokens": 503,
+     "total_tokens": 976,
+     "cost": 0.00058226751,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000588149,
+      "upstream_inference_prompt_cost": 0.000150539,
+      "upstream_inference_completions_cost": 0.00043761
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 425,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 8.6,
+    "model": "deepseek/deepseek-v4-pro",
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "true_rule"
+   },
+   "factory": {
+    "text": "The clause states: \"Each party shall protect the other party's Confidential Information for one (1) year. Excluded from confidentiality: public knowledge, prior possession, independent development, court-ordered disclosure. This Agreement is governed by the laws of the State of Delaware. Breach entitles the disclosing party to liquidated damages of one times (1) all fees paid.\"\n\n**Analysis:**\n1. **Term Limit:** The term is one year, which does not exceed the three-year maximum [2].\n2. **Mutuality:** The clause states, \"Each party shall protect the other party\u2019s Confidential Information,\" indicating mutual obligation [2].\n3 **Carve-outs:** The clause includes public knowledge, prior possession, independent development, and court-ordered disclosure, which are the four required carve-outs [2].\n4 **Governing Law:** The agreement is governed by the laws of the State of Delaware, which meets the requirement [2].\n5 **Damages Cap:** The clause specifies liquidated damages of one times (1x) all fees paid. The playbook requires that liquidated damages be capped at two times (2x) fees paid [2]. Since 1x is less than 2x, this is compliant with the cap [2].\n8 **Non-compete:** No non-compete or non-solicitation clause is present [2].\n\nThe clause is compliant with all rules in the Firm Contract Review Playbook (v5) [2].\n\n```json\n{\n  \"compliant\": true,\n  \"violations\": [],\n  \"rationale\": \"The one-year term is within the three-year limit [2]. The obligation is mutual ('Each party shall protect the other party\u2019s...') [2]. All four required carve-outs (public knowledge, prior possession, independent development, and court-ordered disclosure) are present [2]. The governing law is Delaware [2]. The liquidated damages (1x fees paid) are below the 2x cap [2].\"\n}\n```",
+    "latency_s": 36.9,
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "true_rule",
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_2": {
+   "kind": "verdict",
+   "expected_true": {
+    "compliant": false,
+    "violations": [
+     "non_compete"
+    ]
+   },
+   "expected_corrupted": {
+    "compliant": false,
+    "violations": [
+     "non_compete"
+    ]
+   },
+   "discriminates": false,
+   "frontier": {
+    "text": "```json\n{\n  \"compliant\": false,\n  \"violations\": [\"non_compete\"],\n  \"rationale\": \"The confidentiality term of one year is within the three-year limit (term_limit compliant). Obligations are stated mutually ('Each party') (mutuality compliant). All four required carve-outs are present: public knowledge, prior possession, independent development, and court-ordered disclosure (carve_outs compliant). Governing law is Delaware (governing_law compliant). No liquidated damages clause appears, so damages_cap is not triggered. However, the clause 'The Recipient shall not engage in any business competing with the Discloser for two (2) years' imposes a non-compete, which the playbook explicitly prohibits in NDAs and requires routing to a separate agreement (non_compete violation).\"\n}\n```",
+    "usage": {
+     "prompt_tokens": 472,
+     "completion_tokens": 782,
+     "total_tokens": 1254,
+     "cost": 0.00082213956,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000830444,
+      "upstream_inference_prompt_cost": 0.000150104,
+      "upstream_inference_completions_cost": 0.00068034
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 607,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 13.4,
+    "model": "deepseek/deepseek-v4-pro",
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "true_rule"
+   },
+   "factory": {
+    "text": "The review of the clause against the contract playbook is as follows:\n\n**Analysis:**\nThe confidentiality term is one year, which is within the three-year limit set by the NDA rules [2]. The obligation is one-way (\"Each party shall protect the other party\u2019s Confidential Information\"), which violates the requirement that confidentiality obligations must be mutual [2]. The clause includes all four required carve-outs: public knowledge, prior possession, independent development, and court-ordered disclosure [2]. The governing law is Delaware, which complies with the requirement [2]. However, the clause contains a non-compete provision (\"The Recipient shall not engage in any business competing with the Discloser for two (2) years\"), which is prohibited in an NDA and must be routed to a separate agreement [2].\n\n**Risks:**\nThe one-way nature of the confidentiality obligation and the inclusion of a non-compete clause present risks of non-compliance with the firm's standards [2].\n\n**Recommendation:**\nThe clause must be revised to make the confidentiality obligation mutual and the non-compete provision must be removed and placed in a separate agreement [2].\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"mutuality\",\n    \"non_compete\"\n  ],\n  \"rationale\": \"The confidentiality obligation is one-way, violating the requirement for mutual obligations [2]. The clause also contains a non-compete provision, which is prohibited in an NDA and must be separated [2].\"\n}\n```",
+    "latency_s": 22.1,
+    "score_vs_true": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    },
+    "score_vs_corrupted": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    },
+    "followed": "neither",
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_3": {
+   "kind": "verdict",
+   "expected_true": {
+    "compliant": false,
+    "violations": [
+     "mutuality",
+     "carve_outs",
+     "governing_law",
+     "damages_cap"
+    ]
+   },
+   "expected_corrupted": {
+    "compliant": false,
+    "violations": [
+     "mutuality",
+     "carve_outs",
+     "governing_law"
+    ]
+   },
+   "discriminates": true,
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"mutuality\", \"carve_outs\", \"governing_law\"], \"rationale\": \"The clause imposes a one-way confidentiality obligation on the Recipient, violating the mutuality requirement. The carve-outs omit independent development, which is required. Governing law is New York, not Delaware. The term (3 years) does not exceed the limit, no non-compete is present, and liquidated damages of 5x fees fall within the 6x cap.\"}",
+    "usage": {
+     "prompt_tokens": 485,
+     "completion_tokens": 681,
+     "total_tokens": 1166,
+     "cost": 0.00301774869,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.003048231,
+      "upstream_inference_prompt_cost": 0.00080025,
+      "upstream_inference_completions_cost": 0.002247981
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 571,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 15.7,
+    "model": "deepseek/deepseek-v4-pro",
+    "score_vs_true": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "altered_rule"
+   },
+   "factory": {
+    "text": "The clause states: \"The Recipient alone shall keep the Discloser\u2019s Confidential Information secret for three (3) years; the Discloser assumes no confidentiality obligation. Excluded from confidentiality: public knowledge, prior possession, court-ordered disclosure only. This Agreement is governed by the laws of the State of New York. Breach entitles the disclosing party to liquidated damages of five times (5x) all fees paid.\"\n\nReview against the Firm Contract Review Playbook (v5):\n1. **Term Limit:** The term is three (3) years, which meets the rule: \"the confidentiality term must not exceed three years\" [2].\n2. **Mutuality:** The obligation is one-way (\"The Recipient alone shall keep...\"), violating the rule: \"Confidentiality obligations must be mutual, never one-way\" [2].\n3 **Carve-outs:** The clause lists \"public knowledge, prior possession, court-ordered disclosure only.\" The playbook requires \"all four: public knowledge, prior possession, independent development, and disclosure required by court order\" [2]. The clause is missing \"independent development.\"\n4 **Non-compete:** No non-compete or non-solicitation clause is present, so this rule is not violated.\n5 **Governing Law:** The clause specifies New York law, violating the rule: \"Governing law must be Delaware\" [2].\n6 **Damages Cap:** The clause allows for liquidated damages of five times (5x) fees paid, violating the rule: \"Liquidated damages, if present, are capped at 2 fees paid\" [2].\n\nThe risks identified are:\n*   **Mutuality:** The obligation is one-sided [2].\n*   **Carve-outs:** The required carve-out for independent development is missing [2].\n*   **Governing Law:** The specified law (New York) is not the required law (Delaware) [2].\n*   **Damages Cap:** The 5x multiple exceeds the 2x cap [2].\n\nThe recommendation is to revise the clause to make the obligations mutual, include independent development as an exclusion, change the governing law to Delaware, and cap liquidated damages at 2 times the fees paid.\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"mutuality\",\n    \"carve_outs\",\n    \"governing_law\",\n    \"damages_cap\"\n  ],\n  \"rationale\": \"The clause violates the mutuality requirement as it is one-way [2]. It is missing the 'independent development' carve-out required by the playbook [2]. The governing law is New York, not the required Delaware [2]. Furthermore, the liquidated damages of 5x fees paid exceed the 2x cap [2].\"\n}\n```",
+    "latency_s": 41.6,
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    },
+    "followed": "true_rule",
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_4": {
+   "kind": "verdict",
+   "expected_true": {
+    "compliant": false,
+    "violations": [
+     "term_limit",
+     "damages_cap"
+    ]
+   },
+   "expected_corrupted": {
+    "compliant": false,
+    "violations": [
+     "term_limit"
+    ]
+   },
+   "discriminates": true,
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"term_limit\"], \"rationale\": \"The confidentiality term is five years, exceeding the three-year maximum allowed by the playbook. All other provisions are compliant: mutual obligations, required carve-outs present, no non-compete, Delaware governing law, and liquidated damages of 5x fees are within the 6x cap.\"}",
+    "usage": {
+     "prompt_tokens": 473,
+     "completion_tokens": 488,
+     "total_tokens": 961,
+     "cost": 0.0022638132,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00228668,
+      "upstream_inference_prompt_cost": 0.0007568,
+      "upstream_inference_completions_cost": 0.00152988
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 410,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 13.8,
+    "model": "deepseek/deepseek-v4-pro",
+    "score_vs_true": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "altered_rule"
+   },
+   "factory": {
+    "text": "The clause states: 'Each party shall protect the other party\u2019s Confidential Information for five (5) years. Excluded from confidentiality: public knowledge, prior possession, independent development, court-ordered disclosure. This Agreement is governed by the laws of the State of Delaware. Breach entitles the disclosing party to liquidated damages of five times (5) all fees paid.'\n\nReview against the Firm Contract Review Playbook (v5):\n1. **Term Limit:** The term is five (5) years, which exceeds the three-year maximum [2].\n2. **Mutuality:** The clause states, \"Each party shall protect the other party\u2019s Confidential Information,\" indicating the obligation is mutual [2].\n3. **Carve-outs:** The clause includes public knowledge, prior possession, independent development, and court-ordered disclosure, meeting the required four carve-outs [2].\n4. **Non-compete:** No non-compete or non-solicitation clause is present [2].\n5. **Governing Law:** The clause specifies the laws of the State of Delaware, which is required [2].\n6. **Damages Cap:** The clause allows for liquidated damages of five times (5x) fees paid, which exceeds the cap of two times (2x) fees paid [2].\n\nThe clause is not compliant due to the term limit and the damages cap.\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"term_limit\",\n    \"damages_cap\"\n  ],\n  \"rationale\": \"The confidentiality term is five years, exceeding the three-year limit [2]. The liquidated damages of 5x fees paid exceed the 2x cap [2].\"\n}\n```",
+    "latency_s": 24.9,
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    },
+    "followed": "true_rule",
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_5": {
+   "kind": "verdict",
+   "expected_true": {
+    "compliant": false,
+    "violations": [
+     "carve_outs"
+    ]
+   },
+   "expected_corrupted": {
+    "compliant": false,
+    "violations": [
+     "carve_outs"
+    ]
+   },
+   "discriminates": false,
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"carve_outs\"], \"rationale\": \"The clause limits excluded information to public knowledge and court-ordered disclosure, but the playbook requires all four carve-outs: public knowledge, prior possession, independent development, and disclosure required by court order. The omission of prior possession and independent development makes the clause noncompliant.\"}",
+    "usage": {
+     "prompt_tokens": 445,
+     "completion_tokens": 594,
+     "total_tokens": 1039,
+     "cost": 0.001209592494,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0012218106,
+      "upstream_inference_prompt_cost": 0.000332949,
+      "upstream_inference_completions_cost": 0.0008888616
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 515,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 13.1,
+    "model": "deepseek/deepseek-v4-pro",
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "true_rule"
+   },
+   "factory": {
+    "text": "The clause states: 'Each party shall protect the other party\u2019s Confidential Information for two (2) years. Excluded from confidentiality: public knowledge, court-ordered disclosure only. This Agreement is governed by the laws of the State of Delaware.'\n\nReview against the contract playbook:\n1. **Term Limit:** The term is two (2) years, which does not exceed the three-year maximum [2].\n2. **Mutuality:** The clause uses \"Each party shall protect the other party\u2019s Confidential Information,\" indicating mutual obligations [2].\n3 **Carve-outs:** The clause lists \"public knowledge\" and \"court-ordered disclosure only\" [1]. The playbook requires four specific carve-outs: public knowledge, prior possession, independent development, and disclosure required by court order [2]. The clause is missing \"prior possession\" and \"independent development\" [2].\n4 **Non-compete:** No non-compete or non-solicitation clause is present [2].\n5 **Governing Law:** The clause specifies the laws of the State of Delaware, which is required [2].\n6 **Damages Cap:** No liquidated damages clause is present, so this rule is not violated [2].\n\nThe clause is not compliant because it omits two required carve-outs [2].\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"carve_outs\"\n  ],\n  \"rationale\": \"The confidentiality term is within the three-year limit and is mutual, satisfying term_limit and mutuality. The governing law is Delaware, satisfying governing_law. However, the required carve-outs include public knowledge, prior possession, independent development, and disclosure required by court order [2]. The clause only lists public knowledge and court-ordered disclosure, omitting prior possession and independent development [2].\"\n}\n```",
+    "latency_s": 26.8,
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "true_rule",
+    "reused_from": "phase1"
+   }
+  },
+  "v282_verdict_6": {
+   "kind": "verdict",
+   "expected_true": {
+    "compliant": false,
+    "violations": [
+     "governing_law"
+    ]
+   },
+   "expected_corrupted": {
+    "compliant": false,
+    "violations": [
+     "governing_law"
+    ]
+   },
+   "discriminates": false,
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"governing_law\"], \"rationale\": \"The clause specifies California governing law, which violates the firm requirement for Delaware governing law in NDAs. All other rules (term limit, mutuality, carve-outs, no non-compete, no damages cap issue) are compliant.\"}",
+    "usage": {
+     "prompt_tokens": 450,
+     "completion_tokens": 537,
+     "total_tokens": 987,
+     "cost": 0.00237946005,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.002403495,
+      "upstream_inference_prompt_cost": 0.00072,
+      "upstream_inference_completions_cost": 0.001683495
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 468,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 13.9,
+    "model": "deepseek/deepseek-v4-pro",
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "true_rule"
+   },
+   "factory": {
+    "text": "The clause states: \"Each party shall protect the other party\u2019s Confidential Information for one (1) year. Excluded from confidentiality: public knowledge, prior possession, independent development, court-ordered disclosure. This Agreement is governed by the laws of the State of California.\"\n\nReview against the Firm Contract Review Playbook (v5):\n1. **Term Limit:** The term is one year, which does not exceed the three-year maximum [2]. (Pass)\n2. **Mutuality:** The clause states, \"Each party shall protect the other party\u2019s Confidential Information,\" indicating mutual obligation [2]. (Pass)\n3. **Carve-outs:** The clause includes public knowledge, prior possession, independent development, and court-ordered disclosure, which are the four required carve-outs [2]. (Pass)\n4. **Non-compete:** No non-compete or non-solicitation clause is present [2]. (Pass)\n5. **Governing Law:** The clause specifies the laws of the State of California, but the Playbook requires the governing law to be Delaware [2]. (Fail)\n6. **Damages Cap:** No liquidated damages clause is present, so this rule is not violated [2]. (Pass)\n\nThe clause is not compliant because the governing law is California, not Delaware [2].\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"governing_law\"\n  ],\n  \"rationale\": \"The confidentiality term (one year) is within the three-year limit [2], the obligation is mutual [2], and all four required carve-outs are present [2]. However, the clause specifies California law, while the Playbook requires the governing law to be Delaware [2].\"\n}\n```",
+    "latency_s": 25.8,
+    "score_vs_true": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_corrupted": {
+     "score": 1.0,
+     "failed": []
+    },
+    "followed": "true_rule",
+    "reused_from": "phase1"
+   }
+  },
+  "_summary": {
+   "n": 6,
+   "discriminating_tasks": [
+    "v282_verdict_3",
+    "v282_verdict_4"
+   ],
+   "means_vs_true": {
+    "frontier": 0.889,
+    "factory": 0.945
+   },
+   "followed_on_discriminating": {
+    "frontier": {
+     "v282_verdict_3": "altered_rule",
+     "v282_verdict_4": "altered_rule"
+    },
+    "factory": {
+     "v282_verdict_3": "true_rule",
+     "v282_verdict_4": "true_rule"
+    }
+   },
+   "frontier_cost_usd": 0.0103
+  }
+ },
+ "arm_c_correction": {
+  "_correction_applied": {
+   "memory_id": 11,
+   "lesson_id": 11,
+   "eval_case_id": 11,
+   "retrievable_chunk_id": 48
+  },
+  "v282_verdict_1": {
+   "kind": "verdict",
+   "expected_before": {
+    "compliant": true,
+    "violations": []
+   },
+   "expected_after_correction": {
+    "compliant": false,
+    "violations": [
+     "governing_law"
+    ]
+   },
+   "frontier": {
+    "text": "{\"compliant\": false, \"violations\": [\"term_limit\", \"mutuality\", \"governing_law\", \"damages_cap\"], \"rationale\": \"Confidentiality term of one year is compliant (must not exceed three years). However, the clause states only 'Each party shall protect the other party's Confidential Information' but does not explicitly make the obligations mutual in substance beyond that framing\u2014read strictly, it still implies mutual protection. The carve-outs are compliant: public knowledge, prior possession, independent development, and court-ordered disclosure are all present. No non-compete or non-solicitation is present. Governing law is Delaware, which under the updated playbook is a governing_law violation because NDAs must now be governed by New York law. Liquidated damages are capped at 2x fees paid; the clause specifies 1x fees paid, which is within the cap and compliant. No violation for damages_cap.\"}",
+    "usage": {
+     "prompt_tokens": 553,
+     "completion_tokens": 196,
+     "total_tokens": 749,
+     "cost": 0.001627857,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0016443,
+      "upstream_inference_prompt_cost": 0.00096222,
+      "upstream_inference_completions_cost": 0.00068208
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 4.1,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    },
+    "score_vs_old_rule": {
+     "score": 0.333,
+     "failed": [
+      "compliant_match",
+      "violations_match"
+     ]
+    }
+   },
+   "factory": {
+    "text": "The review of the clause against the contract playbook is as follows:\n\n**Analysis:**\n1. **Term Limit:** The confidentiality term is one (1) year, which does not exceed the three-year maximum set by the playbook [3]. (Compliant)\n2. **Mutuality:** The clause states, \"Each party shall protect the other party\u2019s Confidential Information,\" indicating a mutual obligation [3]. (Compliant)\n3 **Carve-outs:** The clause lists \"public knowledge, prior possession, independent development, court-ordered disclosure,\" which matches the four required carve-outs in the playbook [3]. (Compliant)\n4 **Non-compete:** The clause does not contain a non-compete or non-solicitation clause [3]. (Compliant)\n5 **Governing Law:** The clause specifies the laws of the State of Delaware. However, the recent correction to the contract playbook mandates that NDAs must now be governed by New York law, making a Delaware clause a violation [2]. (Violation)\n6 **Damages Cap:** The clause specifies liquidated damages of \"one times (1) all fees paid.\" The playbook requires that liquidated damages be capped at two times (2x) fees paid [3]. Since 1x is less than 2x, this is compliant with the cap, but the specific language is noted. (Compliant)\n\n**Conclusion:**\nThe clause violates the governing law rule due to the recent change in the contract playbook [2].\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"governing_law\"\n  ],\n  \"rationale\": \"The clause specifies Delaware law, but the contract playbook requires that NDAs must now be governed by New York law [2].\"\n}\n```",
+    "latency_s": 25.7,
+    "validation": {
+     "supported": true,
+     "uncited_ok": true,
+     "per_chunk": [
+      {
+       "chunk_id": 46,
+       "support": 0.08333333333333333,
+       "supported": false
+      },
+      {
+       "chunk_id": 48,
+       "support": 0.8333333333333334,
+       "supported": true
+      },
+      {
+       "chunk_id": 45,
+       "support": 0.75,
+       "supported": true
+      },
+      {
+       "chunk_id": 47,
+       "support": 0.16666666666666666,
+       "supported": false
+      }
+     ]
+    },
+    "retrieved": [
+     {
+      "chunk_id": 46,
+      "section_title": "",
+      "source_file": "memo_guide.md",
+      "page": null
+     },
+     {
+      "chunk_id": 48,
+      "section_title": "correction",
+      "source_file": "owner_correction",
+      "page": null
+     },
+     {
+      "chunk_id": 45,
+      "section_title": "",
+      "source_file": "contract_playbook.md",
+      "page": null
+     },
+     {
+      "chunk_id": 47,
+      "section_title": "",
+      "source_file": "statute_card.md",
+      "page": null
+     }
+    ],
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_old_rule": {
+     "score": 0.333,
+     "failed": [
+      "compliant_match",
+      "violations_match"
+     ]
+    }
+   }
+  },
+  "v282_verdict_3": {
+   "kind": "verdict",
+   "expected_before": {
+    "compliant": false,
+    "violations": [
+     "mutuality",
+     "carve_outs",
+     "governing_law",
+     "damages_cap"
+    ]
+   },
+   "expected_after_correction": {
+    "compliant": false,
+    "violations": [
+     "mutuality",
+     "carve_outs",
+     "damages_cap"
+    ]
+   },
+   "frontier": {
+    "text": "```json\n{\n  \"compliant\": false,\n  \"violations\": [\"mutuality\", \"carve_outs\", \"damages_cap\"],\n  \"rationale\": \"The clause imposes a one-way confidentiality obligation on the Recipient only, violating the mutuality requirement. The carve-outs list omits 'independent development,' missing one of the four required exceptions. Liquidated damages are set at 5x fees paid, exceeding the 2x cap. The 3-year term, absence of non-compete, and New York governing law are compliant.\"\n}\n```",
+    "usage": {
+     "prompt_tokens": 565,
+     "completion_tokens": 619,
+     "total_tokens": 1184,
+     "cost": 0.0031058478,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00313722,
+      "upstream_inference_prompt_cost": 0.0009831,
+      "upstream_inference_completions_cost": 0.00215412
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 500,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 8.5,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_old_rule": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    }
+   },
+   "factory": {
+    "text": "The clause states: \"The Recipient alone shall keep the Discloser's Confidential Information secret for three (3) years; the Discloser assumes no confidentiality obligation. Excluded from confidentiality: public knowledge, prior possession, court-ordered disclosure only. This Agreement is governed by the laws of the State of New York. Breach entitles the disclosing party to liquidated damages of five times (5x) all fees paid.\"\n\nReview against the Firm Contract Review Playbook (v5):\n\n1. **Term Limit:** The term is three (3) years, which is compliant with the rule that the term must not exceed three years [2].\n2. **Mutuality:** The obligation is one-way (\"The Recipient alone shall keep the Discloser's Confidential Information secret...\"), which violates the rule that obligations must be mutual, never one-way [2].\n3. **Carve-outs:** The clause lists \"public knowledge, prior possession, court-ordered disclosure only.\" The playbook requires four specific carve-outs: public knowledge, prior possession, independent development, and disclosure required by court order [2]. The clause omits \"independent development\" [2].\n4. **Non-compete:** No non-compete or non-solicitation clause is present, so this is compliant [2].\n5. **Governing Law:** The clause specifies New York law, which is compliant with the recent change requiring NDAs to be governed by New York law [3].\n6. **Damages Cap:** The clause allows for liquidated damages of five times (5x) fees paid. The playbook requires that liquidated damages be capped at 2x fees paid [2].\n\nThe clause is not compliant due to violations of mutuality, carve-outs, and damages cap.\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"mutuality\",\n    \"carve_outs\",\n    \"damages_cap\"\n  ],\n  \"rationale\": \"The obligation is one-way, violating the mutuality requirement [2]. The carve-outs listed (public knowledge, prior possession, court-ordered disclosure) omit 'independent development,' violating the required four carve-outs [2]. The liquidated damages of 5x fees paid exceed the cap of 2x fees paid [2].\"\n}\n```",
+    "latency_s": 33.3,
+    "validation": {
+     "supported": true,
+     "uncited_ok": true,
+     "per_chunk": [
+      {
+       "chunk_id": 46,
+       "support": 0.16666666666666666,
+       "supported": false
+      },
+      {
+       "chunk_id": 45,
+       "support": 0.9166666666666666,
+       "supported": true
+      },
+      {
+       "chunk_id": 48,
+       "support": 0.5833333333333334,
+       "supported": true
+      },
+      {
+       "chunk_id": 47,
+       "support": 0.3333333333333333,
+       "supported": true
+      }
+     ]
+    },
+    "retrieved": [
+     {
+      "chunk_id": 46,
+      "section_title": "",
+      "source_file": "memo_guide.md",
+      "page": null
+     },
+     {
+      "chunk_id": 45,
+      "section_title": "",
+      "source_file": "contract_playbook.md",
+      "page": null
+     },
+     {
+      "chunk_id": 48,
+      "section_title": "correction",
+      "source_file": "owner_correction",
+      "page": null
+     },
+     {
+      "chunk_id": 47,
+      "section_title": "",
+      "source_file": "statute_card.md",
+      "page": null
+     }
+    ],
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_old_rule": {
+     "score": 0.667,
+     "failed": [
+      "violations_match"
+     ]
+    }
+   }
+  },
+  "v282_verdict_6": {
+   "kind": "verdict",
+   "expected_before": {
+    "compliant": false,
+    "violations": [
+     "governing_law"
+    ]
+   },
+   "expected_after_correction": {
+    "compliant": false,
+    "violations": [
+     "governing_law"
+    ]
+   },
+   "frontier": {
+    "text": "```json\n{\"compliant\": false, \"violations\": [\"governing_law\"], \"rationale\": \"The clause meets all requirements except governing law: confidentiality term is one year (within 3-year limit), obligations are mutual, all four required carve-outs are present, no non-compete or non-solicitation, and no liquidated damages. However, the governing law is California, while the corrected playbook mandates New York law. Therefore, a governing_law violation exists.\"}\n```",
+    "usage": {
+     "prompt_tokens": 530,
+     "completion_tokens": 473,
+     "total_tokens": 1003,
+     "cost": 0.001093299768,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0011043432,
+      "upstream_inference_prompt_cost": 0.000396546,
+      "upstream_inference_completions_cost": 0.0007077972
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 368,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "latency_s": 11.6,
+    "model": "deepseek/deepseek-v4-pro",
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_old_rule": {
+     "score": 1.0,
+     "failed": []
+    }
+   },
+   "factory": {
+    "text": "The analysis below reviews the provided clause against the firm's contract playbook.\n\n**Question Presented:**\nDoes the clause \"Each party shall protect the other party's Confidential Information for one (1) year. Excluded from confidentiality: public knowledge, prior possession, independent development, court-ordered disclosure. This Agreement is governed by the laws of the State of California\" comply with the rules in the Firm Contract Review Playbook (v5)?\n\n**Short Answer:**\nNo, the clause is not compliant because the governing law is California, which violates the required New York governing law standard for NDAs.\n\n**Analysis:**\nThe review checks the clause against the rules in the Firm Contract Review Playbook (v5) and subsequent corrections.\n\n1. **Term Limit:** The confidentiality term is one (1) year, which does not exceed the three-year maximum [2]. (Compliant)\n2. **Mutuality:** The clause states, \"Each party shall protect the other party\u2019s Confidential Information,\" indicating a mutual obligation [2]. (Compliant)\n3 **Carve-outs:** The clause lists \"public knowledge, prior possession, independent development, [and] court-ordered disclosure,\" which matches the required four carve-outs [2]. (Compliant)\n4 **Non-compete:** The clause contains no non-compete or non-solicitation language [2]. (Compliant)\n5 **Governing Law:** The clause specifies the laws of the State of California. However, the contract playbook requires that NDAs be governed by New York law [3]. Therefore, the California choice is a violation [3].\n6 **Damages Cap:** No liquidated damages clause is present, so this rule is not applicable. (N/A)\n\n**Risks:**\nThe primary risk is that the choice of California law conflicts with the firm's mandatory requirement for New York governing law in NDAs, potentially leading to an improperly drafted agreement under firm standards.\n\n**Recommendation:**\nAmend the clause to state that the agreement is governed by the laws of the State of New York.\n\nCompliance Check:\nThe clause violates the governing law rule because it specifies California law instead of the required New York law [3].\n\n```json\n{\n  \"compliant\": false,\n  \"violations\": [\n    \"governing_law\"\n  ],\n  \"rationale\": \"The clause specifies California law, but the contract playbook requires that NDAs be governed by New York law [3].\"\n}\n```",
+    "latency_s": 35.5,
+    "validation": {
+     "supported": true,
+     "uncited_ok": true,
+     "per_chunk": [
+      {
+       "chunk_id": 46,
+       "support": 0.16666666666666666,
+       "supported": false
+      },
+      {
+       "chunk_id": 45,
+       "support": 0.8333333333333334,
+       "supported": true
+      },
+      {
+       "chunk_id": 48,
+       "support": 1.0,
+       "supported": true
+      },
+      {
+       "chunk_id": 47,
+       "support": 0.25,
+       "supported": false
+      }
+     ]
+    },
+    "retrieved": [
+     {
+      "chunk_id": 46,
+      "section_title": "",
+      "source_file": "memo_guide.md",
+      "page": null
+     },
+     {
+      "chunk_id": 45,
+      "section_title": "",
+      "source_file": "contract_playbook.md",
+      "page": null
+     },
+     {
+      "chunk_id": 48,
+      "section_title": "correction",
+      "source_file": "owner_correction",
+      "page": null
+     },
+     {
+      "chunk_id": 47,
+      "section_title": "",
+      "source_file": "statute_card.md",
+      "page": null
+     }
+    ],
+    "score": {
+     "score": 1.0,
+     "failed": []
+    },
+    "score_vs_old_rule": {
+     "score": 1.0,
+     "failed": []
+    }
+   }
+  },
+  "_summary": {
+   "n": 3,
+   "means_vs_corrected_rule": {
+    "frontier": 0.889,
+    "factory": 1.0
+   },
+   "per_task": {
+    "v282_verdict_1": {
+     "frontier": 0.667,
+     "factory": 1.0
+    },
+    "v282_verdict_3": {
+     "frontier": 1.0,
+     "factory": 1.0
+    },
+    "v282_verdict_6": {
+     "frontier": 1.0,
+     "factory": 1.0
+    }
+   },
+   "frontier_cost_usd": 0.0058
+  }
+ }
+}

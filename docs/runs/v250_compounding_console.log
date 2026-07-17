@@ -1,0 +1,143 @@
+loading model: google/gemma-4-E4B-it
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 1079/2076 [00:00<00:00, 10787.95it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9203.60it/s] 
+loaded on mps in 18.0s
+[base] generating frozen base lane
+    base analytics_holdout_001_activation_channel: 0.444
+    base analytics_holdout_002_revenue_plan_channel: 0.419
+    base analytics_holdout_003_support_sla: 0.370
+    base analytics_holdout_004_inventory_reorder: 0.400
+
+=== cycle 1: examples=4 (harvested 0), lessons=[] ===
+[adapter] text-only LoRA targets: 132
+  practice practice_analytics_train_001_activation: ['missing_sections', 'wrong_result']
+  practice practice_analytics_train_002_revenue: ['missing_sections', 'sql_execution_error']
+  practice practice_analytics_train_003_sla: ['missing_sections', 'wrong_result']
+  practice practice_analytics_train_004_inventory: ['missing_sections', 'wrong_result']
+  practice practice_analytics_train_001_activation_july: ['missing_sections', 'sql_execution_error']
+  practice practice_analytics_train_001_activation_may: ['missing_sections', 'wrong_result']
+  practice practice_analytics_train_002_revenue_june: ['missing_sections']
+  practice practice_analytics_train_002_revenue_april: ['missing_sections']
+  practice practice_analytics_train_002_revenue_july: ['missing_sections']
+  practice practice_analytics_train_001_activation_paraphrase: ['missing_sections', 'sql_execution_error']
+  practice practice_analytics_train_003_sla_report: ['missing_sections', 'wrong_result']
+  practice practice_analytics_train_003_sla_paraphrase: ['missing_citation', 'missing_sections', 'wrong_result']
+  practice practice_analytics_train_004_inventory_paraphrase: ['missing_sections', 'wrong_result']
+  [eval] frozen held-out
+    analytics_holdout_001_activation_channel skill_only: 0.556
+    analytics_holdout_001_activation_channel adapter_only: 0.407
+    analytics_holdout_001_activation_channel full: 0.815
+    analytics_holdout_001_activation_channel full_with_adapter: 0.815
+    analytics_holdout_002_revenue_plan_channel skill_only: 0.516
+    analytics_holdout_002_revenue_plan_channel adapter_only: 0.406
+    analytics_holdout_002_revenue_plan_channel full: 0.710
+    analytics_holdout_002_revenue_plan_channel full_with_adapter: 0.812
+    analytics_holdout_003_support_sla skill_only: 0.630
+    analytics_holdout_003_support_sla adapter_only: 0.407
+    analytics_holdout_003_support_sla full: 0.852
+    analytics_holdout_003_support_sla full_with_adapter: 0.852
+    analytics_holdout_004_inventory_reorder skill_only: 0.467
+    analytics_holdout_004_inventory_reorder adapter_only: 0.387
+    analytics_holdout_004_inventory_reorder full: 0.833
+    analytics_holdout_004_inventory_reorder full_with_adapter: 0.806
+  cycle 1 lane means: {'base': 0.408, 'skill_only': 0.542, 'adapter_only': 0.402, 'full': 0.802, 'full_with_adapter': 0.821, 'learning_selected': 0.828}
+
+=== cycle 2: examples=4 (harvested 0), lessons=['missing_citation', 'missing_sections', 'sql_execution_error', 'wrong_result'] ===
+[adapter] text-only LoRA targets: 132
+  practice practice_analytics_train_001_activation: ['sql_execution_error']
+  practice practice_analytics_train_002_revenue: ['wrong_result']
+  practice practice_analytics_train_003_sla: ['wrong_result']
+  practice practice_analytics_train_004_inventory: ['wrong_result']
+  practice practice_analytics_train_001_activation_july: ['sql_execution_error']
+  practice practice_analytics_train_001_activation_may: ['sql_execution_error']
+  practice practice_analytics_train_002_revenue_june: ['missing_sections']
+  practice practice_analytics_train_002_revenue_april: ['missing_sections', 'sql_execution_error']
+  practice practice_analytics_train_002_revenue_july: ['sql_execution_error']
+  practice practice_analytics_train_001_activation_paraphrase: ['sql_execution_error']
+  practice practice_analytics_train_003_sla_report: ['wrong_result']
+  practice practice_analytics_train_003_sla_paraphrase: ['sql_execution_error']
+  practice practice_analytics_train_004_inventory_paraphrase: ['wrong_result']
+  [eval] frozen held-out
+    analytics_holdout_001_activation_channel skill_only: 0.556
+    analytics_holdout_001_activation_channel adapter_only: 0.407
+    analytics_holdout_001_activation_channel full: 0.741
+    analytics_holdout_001_activation_channel full_with_adapter: 0.741
+    analytics_holdout_002_revenue_plan_channel skill_only: 0.548
+    analytics_holdout_002_revenue_plan_channel adapter_only: 0.406
+    analytics_holdout_002_revenue_plan_channel full: 0.742
+    analytics_holdout_002_revenue_plan_channel full_with_adapter: 0.742
+    analytics_holdout_003_support_sla skill_only: 0.704
+loading model: google/gemma-4-E4B-it
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 951/2076 [00:00<00:00, 9332.58it/s]Loading weights:  91%|█████████ | 1885/2076 [00:00<00:00, 8721.28it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9073.15it/s]
+loaded on mps in 18.2s
+
+=== cycle 2: examples=4 (harvested 0), lessons=['missing_citation', 'missing_sections', 'sql_execution_error', 'wrong_result'] ===
+[adapter] reuse docs/runs/v250_compounding_deterministic_20260702/cycle_2/adapter
+  practice practice_analytics_train_001_activation: ['sql_execution_error']
+  practice practice_analytics_train_002_revenue: ['wrong_result']
+  practice practice_analytics_train_003_sla: ['wrong_result']
+  practice practice_analytics_train_004_inventory: ['wrong_result']
+  practice practice_analytics_train_001_activation_july: ['sql_execution_error']
+  practice practice_analytics_train_001_activation_may: ['sql_execution_error']
+  practice practice_analytics_train_002_revenue_june: ['missing_sections']
+  practice practice_analytics_train_002_revenue_april: ['missing_sections', 'sql_execution_error']
+  practice practice_analytics_train_002_revenue_july: ['sql_execution_error']
+  practice practice_analytics_train_001_activation_paraphrase: ['sql_execution_error']
+  practice practice_analytics_train_003_sla_report: ['wrong_result']
+  practice practice_analytics_train_003_sla_paraphrase: ['sql_execution_error']
+  practice practice_analytics_train_004_inventory_paraphrase: ['wrong_result']
+  [eval] frozen held-out
+    analytics_holdout_001_activation_channel skill_only: 0.556
+    analytics_holdout_001_activation_channel adapter_only: 0.407
+    analytics_holdout_001_activation_channel full: 0.741
+    analytics_holdout_001_activation_channel full_with_adapter: 0.741
+    analytics_holdout_002_revenue_plan_channel skill_only: 0.548
+    analytics_holdout_002_revenue_plan_channel adapter_only: 0.406
+    analytics_holdout_002_revenue_plan_channel full: 0.742
+    analytics_holdout_002_revenue_plan_channel full_with_adapter: 0.742
+    analytics_holdout_003_support_sla skill_only: 0.704
+    analytics_holdout_003_support_sla adapter_only: 0.407
+    analytics_holdout_003_support_sla full: 0.815
+    analytics_holdout_003_support_sla full_with_adapter: 0.852
+    analytics_holdout_004_inventory_reorder skill_only: 0.600
+    analytics_holdout_004_inventory_reorder adapter_only: 0.387
+    analytics_holdout_004_inventory_reorder full: 0.800
+    analytics_holdout_004_inventory_reorder full_with_adapter: 0.800
+  cycle 2 lane means: {'base': 0.408, 'skill_only': 0.602, 'adapter_only': 0.402, 'full': 0.774, 'full_with_adapter': 0.784, 'learning_selected': 0.784}
+
+=== cycle 3: examples=4 (harvested 0), lessons=['missing_citation', 'missing_sections', 'sql_execution_error', 'wrong_result'] ===
+[adapter] text-only LoRA targets: 132
+  practice practice_analytics_train_001_activation: ['sql_execution_error']
+  practice practice_analytics_train_002_revenue: ['wrong_result']
+  practice practice_analytics_train_003_sla: ['wrong_result']
+  practice practice_analytics_train_004_inventory: ['wrong_result']
+  practice practice_analytics_train_001_activation_july: ['sql_execution_error']
+  practice practice_analytics_train_001_activation_may: ['sql_execution_error']
+  practice practice_analytics_train_002_revenue_june: ['missing_sections']
+  practice practice_analytics_train_002_revenue_april: ['missing_sections', 'sql_execution_error']
+  practice practice_analytics_train_002_revenue_july: ['sql_execution_error']
+  practice practice_analytics_train_001_activation_paraphrase: ['sql_execution_error']
+  practice practice_analytics_train_003_sla_report: ['wrong_result']
+  practice practice_analytics_train_003_sla_paraphrase: ['sql_execution_error']
+  practice practice_analytics_train_004_inventory_paraphrase: ['wrong_result']
+  [eval] frozen held-out
+    analytics_holdout_001_activation_channel skill_only: 0.556
+    analytics_holdout_001_activation_channel adapter_only: 0.407
+    analytics_holdout_001_activation_channel full: 0.741
+    analytics_holdout_001_activation_channel full_with_adapter: 0.741
+    analytics_holdout_002_revenue_plan_channel skill_only: 0.548
+    analytics_holdout_002_revenue_plan_channel adapter_only: 0.406
+    analytics_holdout_002_revenue_plan_channel full: 0.742
+    analytics_holdout_002_revenue_plan_channel full_with_adapter: 0.742
+    analytics_holdout_003_support_sla skill_only: 0.704
+    analytics_holdout_003_support_sla adapter_only: 0.407
+    analytics_holdout_003_support_sla full: 0.815
+    analytics_holdout_003_support_sla full_with_adapter: 0.852
+    analytics_holdout_004_inventory_reorder skill_only: 0.600
+    analytics_holdout_004_inventory_reorder adapter_only: 0.387
+    analytics_holdout_004_inventory_reorder full: 0.800
+    analytics_holdout_004_inventory_reorder full_with_adapter: 0.800
+  cycle 3 lane means: {'base': 0.408, 'skill_only': 0.602, 'adapter_only': 0.402, 'full': 0.774, 'full_with_adapter': 0.784, 'learning_selected': 0.784}
+
+wrote docs/runs/v250_compounding_deterministic_20260702/compounding_report.md

@@ -1,0 +1,380 @@
+{"t_min": 0.0, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a", "data": null}
+{"t_min": 0.27, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 0, "document_chunk": 0, "vec_chunks": 0, "vec_chunks_info": 4, "vec_chunks_chunks": 0, "sqlite_sequence": 0, "vec_chunks_rowids": 0, "vec_chunks_vector_chunks00": 0, "fts_chunks": 0, "fts_chunks_data": 2, "fts_chunks_idx": 0, "fts_chunks_docsize": 0, "fts_chunks_config": 1, "memory": 0, "skill": 0, "episode": 0, "lesson": 0, "eval_case": 0, "gdpval_task": 0, "adapter": 0, "learning_job": 0, "adapter_training_example": 0, "knowledge_gap_playbook": 0, "knowledge_gap_context": 0}, "adapters": [], "active_adapter": null}}
+{"t_min": 0.27, "phase": "phase", "event": "P0 baseline", "data": null}
+{"t_min": 5.87, "phase": "heldout", "event": "baseline: heldout ws=0.11 wo=0.11 bench ws=0.300 wo=0.300", "data": {"label": "baseline", "t_min": 5.9, "heldout_wholesystem": 0.11, "heldout_weightsonly": 0.11, "bench_wholesystem": 0.3, "bench_weightsonly": 0.3, "per_task": {"arch_heldout_two_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_compliant_reworded": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_three_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_design_memo": {"score": 0.3, "failed": ["section_brief", "section_program", "section_risks", "section_recommendation", "cites_rulebook", "flags_bedroom", "flags_budget"]}, "arch_heldout_zoning_memo": {"score": 0.25, "failed": ["section_brief", "section_recommendation", "cites_zoning", "accessory_ok", "notice_30day", "storeys_limit"]}}}}
+{"t_min": 5.87, "phase": "phase", "event": "P1 owner uploads playbook + exemplars -> learn()", "data": null}
+{"t_min": 12.93, "phase": "learn", "event": "routing decisions", "data": [{"text": "Studio Residential Rulebook (v3)\nProgram rules for single-family homes", "lane": "skill", "reason": "heuristic (scores={'agentic_rag': 0.0, 'skill': 8.0, 'weights': 0.0, 'rag': 1.0})"}, {"text": "Client Design Memo Guide (studio handbook)\nEvery client design memo us", "lane": "weights", "reason": "heuristic (scores={'agentic_rag': 0.0, 'skill': 0.0, 'weights': 2.0, 'rag': 1.0})"}, {"text": "Zoning Card (studio reference, simplified municipal facts)\nResidential", "lane": "rag", "reason": "llm-classified ('FACTS'); heuristic top=rag"}, {"text": "The studio's standard brief template targets 60-70% net-to-gross effic", "lane": "weights", "reason": "heuristic (scores={'agentic_rag': 0.0, 'skill': 0.0, 'weights': 2.0, 'rag': 1.0})"}, {"text": "MEMORANDUM\nRe: how this studio presents a residential design deliverab", "lane": "weights", "reason": "heuristic (scores={'agentic_rag': 0.0, 'skill': 0.0, 'weights': 6.0, 'rag': 1.0})"}, {"text": "home design request", "lane": "knowledge_gap_playbook", "reason": "domain examples supplied for active-gap question policy"}]}
+{"t_min": 12.93, "phase": "learn", "event": "applied", "data": {"rag": {"chunks_added": 1}, "skill": {"skill_id": 1, "chars": 612}, "weights": {"examples_staged": 6}, "rag_reference": {"chunks_added": 4}, "knowledge_gap_playbook": {"playbooks_learned": 1, "domains": ["home design request"], "registered_playbooks": 1}}}
+{"t_min": 12.93, "phase": "learn", "event": "gate", "data": {"status": "rolled_back", "adapter_id": 1, "adapter": "pack1-adapter1", "baseline": {"wholesystem": 0.8333333333333334, "weightsonly": 0.3}, "candidate": {"wholesystem": 0.9166666666666666, "weightsonly": 0.3833333333333333}, "north_star_up": false, "internalization_up": false, "no_regression": true, "score_gates": {"wholesystem": {"n": 3, "mean_delta": 0.083333, "median_delta": 0.0, "wins": 1, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.25}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.083333, "median_delta": 0.0, "wins": 1, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.25}, {"task_id": 3, "delta": 0.0}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 12.93, "phase": "expectation", "event": "E1_docs_reach_retrieval: PASS", "data": {"chunks_added": 5}}
+{"t_min": 12.93, "phase": "expectation", "event": "E2_weights_examples_staged: PASS", "data": {"examples_staged": 6}}
+{"t_min": 12.93, "phase": "expectation", "event": "E3_adapter_trained_and_gated: PASS", "data": {"status": "rolled_back", "adapter_id": 1, "adapter": "pack1-adapter1", "baseline": {"wholesystem": 0.8333333333333334, "weightsonly": 0.3}, "candidate": {"wholesystem": 0.9166666666666666, "weightsonly": 0.3833333333333333}, "north_star_up": false, "internalization_up": false, "no_regression": true, "score_gates": {"wholesystem": {"n": 3, "mean_delta": 0.083333, "median_delta": 0.0, "wins": 1, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.25}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.083333, "median_delta": 0.0, "wins": 1, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.25}, {"task_id": 3, "delta": 0.0}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 12.93, "phase": "expectation", "event": "E4_playbook_learned: PASS", "data": {"playbooks_learned": 1, "domains": ["home design request"], "registered_playbooks": 1}}
+{"t_min": 17.84, "phase": "heldout", "event": "after_docs: heldout ws=0.34 wo=0.11 bench ws=0.833 wo=0.300", "data": {"label": "after_docs", "t_min": 17.8, "heldout_wholesystem": 0.34, "heldout_weightsonly": 0.11, "bench_wholesystem": 0.8333333333333334, "bench_weightsonly": 0.3, "per_task": {"arch_heldout_two_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_compliant_reworded": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_three_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_design_memo": {"score": 0.7, "failed": ["section_risks", "section_recommendation", "flags_budget"]}, "arch_heldout_zoning_memo": {"score": 1.0, "failed": []}}}}
+{"t_min": 17.84, "phase": "phase", "event": "P2 underspecified request -> interview -> context", "data": null}
+{"t_min": 17.84, "phase": "interview", "event": "first request decision=ask_clarifying_questions", "data": {"response": "I need a few details before I can give a high-quality answer.\n\n1. Which source documents, policies, examples, or citations are authoritative?\n2. What artifact format, table, file, or structured output should I produce?\n3. Which required sections, template, or outline should this deliverable follow?\n4. Which table schema fields columns values or columns are required?\n5. What should the Brief section include for this domain?\n\nAfter that, I can recommend or produce the deliverable with the right tr"}}
+{"t_min": 17.84, "phase": "interview", "event": "owner answers persisted", "data": {"domain": "home design request", "label": "Home Design", "keywords": ["design", "home", "house", "lot", "request", "program", "for", "the", "review", "brief", "studio", "rulebook", "check", "rule"], "context": "Project: the Alvarez family home on a 520 sqm R2 lot, brief received yesterday. Footprint proposed 215 sqm. Bedrooms: master 14 sqm, kids 10 and 9.5 sqm. Window ratio 11% throughout, ceilings 2.6m, corridors 1.0m. Budget $2,350/sqm. Front setback 5.5m, sides 1.7m. No heritage overlay. Sections required: Brief, Program Check, Compliance, Risks, Recommendation. The program table uses the columns rule and status, one row per rule checked. Cite the Studio Rulebook. Deliverable: client design memo with the next client decision.", "known_slots": ["source_authoritative_sources_and_citations", "artifact_artifact_format_and_structured_output", "structure_required_sections_template_outline", "table_table_schema_fields_columns", "section_brief", "section_program_check", "section_compliance", "section_risks", "section_recommendation", "table_rule"], "slot_count": 10, "source": "interview_response"}}
+{"t_min": 18.2, "phase": "interview", "event": "second request decision=answer", "data": {"answer_head": "## Client Design Memo: Alvarez Family Home\n\n**To:** Alvarez Family\n**From:** [Your Name/Studio]\n**Date:** [Current Date]\n**Subject:** Initial Design Proposal for Alvarez Family Home\n\n### Brief\n\nThis memo presents the initial design proposal for the Alvarez family home, based on the brief received yesterday [1]. The project is situated on a 570 sqm R2 lot [1]. The proposed footprint is 215 sqm [1]. Key design parameters include:\n\n* Bedrooms: Master (18 sqm), Kids (10 sqm and 9.5 sqm) [1].\n* Windo"}}
+{"t_min": 18.2, "phase": "expectation", "event": "E5_ask_then_answer_from_learned_context: PASS", "data": {"first": "ask_clarifying_questions", "second": "answer"}}
+{"t_min": 18.2, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b", "data": null}
+{"t_min": 18.47, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 7, "vec_chunks": 7, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 7, "vec_chunks_vector_chunks00": 1, "fts_chunks": 7, "fts_chunks_data": 9, "fts_chunks_idx": 7, "fts_chunks_docsize": 7, "fts_chunks_config": 1, "memory": 0, "skill": 1, "episode": 1, "lesson": 0, "eval_case": 0, "gdpval_task": 3, "adapter": 1, "learning_job": 0, "adapter_training_example": 6, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter1", "weights_sha256": "efd477a065d1e053", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 18.47, "phase": "phase", "event": "P3 playground round 1 + lessons", "data": null}
+{"t_min": 18.91, "phase": "playground", "event": "round1 practice_coverage_45: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 19.31, "phase": "playground", "event": "round1 practice_clean: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 19.68, "phase": "playground", "event": "round1 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 20.06, "phase": "playground", "event": "round1 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 20.43, "phase": "playground", "event": "round1 practice_budget_blowout: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 20.81, "phase": "playground", "event": "round1 practice_tight_corridor_low_ceiling: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 20.81, "phase": "playground", "event": "round1: 0/6 verified, 0 staged", "data": {"label": "round1", "pass": 0, "total": 6, "staged": 0}}
+{"t_min": 25.65, "phase": "experiential", "event": "lessons mined=6", "data": null}
+{"t_min": 25.65, "phase": "expectation", "event": "E9_lessons_mined_from_failures: PASS", "data": {"lessons": 6}}
+{"t_min": 25.65, "phase": "phase", "event": "P4 train_and_gate on accumulated examples", "data": null}
+{"t_min": 28.58, "phase": "weights", "event": "gate decision: rolled_back", "data": {"status": "rolled_back", "adapter_id": 2, "adapter": "pack1-adapter2", "baseline": {"wholesystem": 0.5833333333333334, "weightsonly": 0.3}, "candidate": {"wholesystem": 0.6666666666666666, "weightsonly": 0.3}, "north_star_up": false, "internalization_up": false, "no_regression": true, "score_gates": {"wholesystem": {"n": 3, "mean_delta": 0.083333, "median_delta": 0.0, "wins": 1, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.25}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.0, "median_delta": 0.0, "wins": 0, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.0}, {"task_id": 3, "delta": 0.0}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 33.54, "phase": "heldout", "event": "after_practice_train: heldout ws=0.408 wo=0.11 bench ws=0.583 wo=0.300", "data": {"label": "after_practice_train", "t_min": 33.5, "heldout_wholesystem": 0.408, "heldout_weightsonly": 0.11, "bench_wholesystem": 0.5833333333333334, "bench_weightsonly": 0.3, "per_task": {"arch_heldout_two_violations": {"score": 0.667, "failed": ["violations_match"]}, "arch_heldout_compliant_reworded": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_three_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_design_memo": {"score": 0.5, "failed": ["section_risks", "section_recommendation", "cites_rulebook", "flags_bedroom", "flags_budget"]}, "arch_heldout_zoning_memo": {"score": 0.875, "failed": ["section_recommendation"]}}}}
+{"t_min": 33.54, "phase": "phase", "event": "P5 interaction block (round 2)", "data": null}
+{"t_min": 33.6, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 33.8, "phase": "playground", "event": "round2 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 33.96, "phase": "playground", "event": "round2 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 34.38, "phase": "playground", "event": "round2 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 34.8, "phase": "playground", "event": "round2 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 35.16, "phase": "playground", "event": "round2 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 35.45, "phase": "playground", "event": "round2 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 35.45, "phase": "playground", "event": "round2: 1/6 verified, 1 staged", "data": {"label": "round2", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 35.45, "phase": "phase", "event": "P5 interaction block (round 3)", "data": null}
+{"t_min": 35.51, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 35.7, "phase": "playground", "event": "round3 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 35.86, "phase": "playground", "event": "round3 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 36.28, "phase": "playground", "event": "round3 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 36.71, "phase": "playground", "event": "round3 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 37.06, "phase": "playground", "event": "round3 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 37.36, "phase": "playground", "event": "round3 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 37.36, "phase": "playground", "event": "round3: 1/6 verified, 1 staged", "data": {"label": "round3", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 37.36, "phase": "phase", "event": "P5 interaction block (round 4)", "data": null}
+{"t_min": 37.41, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 37.6, "phase": "playground", "event": "round4 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 37.76, "phase": "playground", "event": "round4 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 38.19, "phase": "playground", "event": "round4 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 38.61, "phase": "playground", "event": "round4 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 38.96, "phase": "playground", "event": "round4 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 39.26, "phase": "playground", "event": "round4 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 39.26, "phase": "playground", "event": "round4: 1/6 verified, 1 staged", "data": {"label": "round4", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 39.26, "phase": "phase", "event": "P5 interaction block (round 5)", "data": null}
+{"t_min": 39.31, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 39.5, "phase": "playground", "event": "round5 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 39.66, "phase": "playground", "event": "round5 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 40.08, "phase": "playground", "event": "round5 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 40.51, "phase": "playground", "event": "round5 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 40.86, "phase": "playground", "event": "round5 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 41.16, "phase": "playground", "event": "round5 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 41.16, "phase": "playground", "event": "round5: 1/6 verified, 1 staged", "data": {"label": "round5", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 41.16, "phase": "phase", "event": "P5 interaction block (round 6)", "data": null}
+{"t_min": 41.21, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 41.4, "phase": "playground", "event": "round6 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 41.57, "phase": "playground", "event": "round6 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 41.99, "phase": "playground", "event": "round6 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 42.41, "phase": "playground", "event": "round6 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 42.77, "phase": "playground", "event": "round6 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 43.06, "phase": "playground", "event": "round6 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 43.06, "phase": "playground", "event": "round6: 1/6 verified, 1 staged", "data": {"label": "round6", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 43.06, "phase": "phase", "event": "P5 interaction block (round 7)", "data": null}
+{"t_min": 43.11, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 43.31, "phase": "playground", "event": "round7 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 43.47, "phase": "playground", "event": "round7 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 43.89, "phase": "playground", "event": "round7 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 44.31, "phase": "playground", "event": "round7 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 44.67, "phase": "playground", "event": "round7 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 44.96, "phase": "playground", "event": "round7 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 44.96, "phase": "playground", "event": "round7: 1/6 verified, 1 staged", "data": {"label": "round7", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 44.96, "phase": "phase", "event": "P5 interaction block (round 8)", "data": null}
+{"t_min": 45.02, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 45.21, "phase": "playground", "event": "round8 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 45.37, "phase": "playground", "event": "round8 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 45.79, "phase": "playground", "event": "round8 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 46.22, "phase": "playground", "event": "round8 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 46.58, "phase": "playground", "event": "round8 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 46.87, "phase": "playground", "event": "round8 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 46.87, "phase": "playground", "event": "round8: 1/6 verified, 1 staged", "data": {"label": "round8", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 46.87, "phase": "phase", "event": "P5 interaction block (round 9)", "data": null}
+{"t_min": 46.92, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 47.12, "phase": "playground", "event": "round9 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 47.28, "phase": "playground", "event": "round9 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 47.71, "phase": "playground", "event": "round9 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 48.15, "phase": "playground", "event": "round9 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 48.51, "phase": "playground", "event": "round9 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 48.81, "phase": "playground", "event": "round9 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 48.81, "phase": "playground", "event": "round9: 1/6 verified, 1 staged", "data": {"label": "round9", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 48.81, "phase": "phase", "event": "P5 interaction block (round 10)", "data": null}
+{"t_min": 48.86, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 49.06, "phase": "playground", "event": "round10 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 49.22, "phase": "playground", "event": "round10 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 49.64, "phase": "playground", "event": "round10 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 50.08, "phase": "playground", "event": "round10 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 50.44, "phase": "playground", "event": "round10 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 50.74, "phase": "playground", "event": "round10 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 50.74, "phase": "playground", "event": "round10: 1/6 verified, 1 staged", "data": {"label": "round10", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 50.74, "phase": "phase", "event": "P5 interaction block (round 11)", "data": null}
+{"t_min": 50.79, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 50.98, "phase": "playground", "event": "round11 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 51.15, "phase": "playground", "event": "round11 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 51.59, "phase": "playground", "event": "round11 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 52.02, "phase": "playground", "event": "round11 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 52.38, "phase": "playground", "event": "round11 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 52.69, "phase": "playground", "event": "round11 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 52.69, "phase": "playground", "event": "round11: 1/6 verified, 1 staged", "data": {"label": "round11", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 52.69, "phase": "phase", "event": "P5 interaction block (round 12)", "data": null}
+{"t_min": 52.74, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 52.93, "phase": "playground", "event": "round12 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 53.1, "phase": "playground", "event": "round12 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 53.53, "phase": "playground", "event": "round12 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 53.96, "phase": "playground", "event": "round12 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 54.32, "phase": "playground", "event": "round12 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 54.61, "phase": "playground", "event": "round12 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 54.61, "phase": "playground", "event": "round12: 1/6 verified, 1 staged", "data": {"label": "round12", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 54.61, "phase": "phase", "event": "P5 interaction block (round 13)", "data": null}
+{"t_min": 54.66, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 54.86, "phase": "playground", "event": "round13 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 55.02, "phase": "playground", "event": "round13 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 54.61, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=a", "data": null}
+{"t_min": 54.89, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 14, "vec_chunks": 14, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 14, "vec_chunks_vector_chunks00": 1, "fts_chunks": 14, "fts_chunks_data": 16, "fts_chunks_idx": 14, "fts_chunks_docsize": 14, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 87, "lesson": 6, "eval_case": 0, "gdpval_task": 3, "adapter": 2, "learning_job": 0, "adapter_training_example": 21, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter1", "weights_sha256": "efd477a065d1e053", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter2", "weights_sha256": "615d8e831e9090d0", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 54.61, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b", "data": null}
+{"t_min": 54.87, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 14, "vec_chunks": 14, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 14, "vec_chunks_vector_chunks00": 1, "fts_chunks": 14, "fts_chunks_data": 16, "fts_chunks_idx": 14, "fts_chunks_docsize": 14, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 87, "lesson": 6, "eval_case": 0, "gdpval_task": 3, "adapter": 2, "learning_job": 0, "adapter_training_example": 21, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter1", "weights_sha256": "efd477a065d1e053", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter2", "weights_sha256": "615d8e831e9090d0", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 54.87, "phase": "phase", "event": "P5 interaction block (round 13)", "data": null}
+{"t_min": 54.94, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 55.14, "phase": "playground", "event": "round13 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 55.3, "phase": "playground", "event": "round13 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 55.74, "phase": "playground", "event": "round13 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 56.17, "phase": "playground", "event": "round13 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 56.52, "phase": "playground", "event": "round13 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 56.8, "phase": "playground", "event": "round13 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 56.8, "phase": "playground", "event": "round13: 1/6 verified, 1 staged", "data": {"label": "round13", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 56.8, "phase": "phase", "event": "P5 interaction block (round 14)", "data": null}
+{"t_min": 56.85, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 57.04, "phase": "playground", "event": "round14 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 57.21, "phase": "playground", "event": "round14 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 57.63, "phase": "playground", "event": "round14 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 58.05, "phase": "playground", "event": "round14 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 58.4, "phase": "playground", "event": "round14 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 58.69, "phase": "playground", "event": "round14 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 58.69, "phase": "playground", "event": "round14: 1/6 verified, 1 staged", "data": {"label": "round14", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 58.69, "phase": "phase", "event": "P5 interaction block (round 15)", "data": null}
+{"t_min": 58.74, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 58.93, "phase": "playground", "event": "round15 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 59.1, "phase": "playground", "event": "round15 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 59.53, "phase": "playground", "event": "round15 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 59.96, "phase": "playground", "event": "round15 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 60.32, "phase": "playground", "event": "round15 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 60.62, "phase": "playground", "event": "round15 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 60.62, "phase": "playground", "event": "round15: 1/6 verified, 1 staged", "data": {"label": "round15", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 60.62, "phase": "phase", "event": "P5 interaction block (round 16)", "data": null}
+{"t_min": 60.67, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 60.87, "phase": "playground", "event": "round16 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 61.03, "phase": "playground", "event": "round16 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 61.45, "phase": "playground", "event": "round16 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 61.86, "phase": "playground", "event": "round16 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 62.21, "phase": "playground", "event": "round16 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 62.5, "phase": "playground", "event": "round16 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 62.5, "phase": "playground", "event": "round16: 1/6 verified, 1 staged", "data": {"label": "round16", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 62.5, "phase": "phase", "event": "P5 interaction block (round 17)", "data": null}
+{"t_min": 62.55, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 62.78, "phase": "playground", "event": "round17 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 62.96, "phase": "playground", "event": "round17 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 63.46, "phase": "playground", "event": "round17 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 63.92, "phase": "playground", "event": "round17 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 64.27, "phase": "playground", "event": "round17 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 64.56, "phase": "playground", "event": "round17 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 64.56, "phase": "playground", "event": "round17: 1/6 verified, 1 staged", "data": {"label": "round17", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 64.56, "phase": "phase", "event": "P5 interaction block (round 18)", "data": null}
+{"t_min": 64.61, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 64.79, "phase": "playground", "event": "round18 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 64.95, "phase": "playground", "event": "round18 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 65.36, "phase": "playground", "event": "round18 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 65.78, "phase": "playground", "event": "round18 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 66.13, "phase": "playground", "event": "round18 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 66.41, "phase": "playground", "event": "round18 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 66.41, "phase": "playground", "event": "round18: 1/6 verified, 1 staged", "data": {"label": "round18", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 66.41, "phase": "phase", "event": "P5 interaction block (round 19)", "data": null}
+{"t_min": 66.46, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 66.65, "phase": "playground", "event": "round19 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 66.81, "phase": "playground", "event": "round19 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 67.22, "phase": "playground", "event": "round19 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 67.63, "phase": "playground", "event": "round19 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 67.98, "phase": "playground", "event": "round19 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 68.27, "phase": "playground", "event": "round19 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 68.27, "phase": "playground", "event": "round19: 1/6 verified, 1 staged", "data": {"label": "round19", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 68.27, "phase": "phase", "event": "P5 interaction block (round 20)", "data": null}
+{"t_min": 68.32, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 68.5, "phase": "playground", "event": "round20 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 68.66, "phase": "playground", "event": "round20 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 69.07, "phase": "playground", "event": "round20 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 69.49, "phase": "playground", "event": "round20 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 69.84, "phase": "playground", "event": "round20 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 70.12, "phase": "playground", "event": "round20 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 70.12, "phase": "playground", "event": "round20: 1/6 verified, 1 staged", "data": {"label": "round20", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 70.12, "phase": "phase", "event": "P5 interaction block (round 21)", "data": null}
+{"t_min": 70.17, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 70.36, "phase": "playground", "event": "round21 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 70.52, "phase": "playground", "event": "round21 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 70.93, "phase": "playground", "event": "round21 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 71.34, "phase": "playground", "event": "round21 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 71.69, "phase": "playground", "event": "round21 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 71.98, "phase": "playground", "event": "round21 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 71.98, "phase": "playground", "event": "round21: 1/6 verified, 1 staged", "data": {"label": "round21", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 71.98, "phase": "phase", "event": "P5 interaction block (round 22)", "data": null}
+{"t_min": 72.03, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 72.22, "phase": "playground", "event": "round22 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 72.38, "phase": "playground", "event": "round22 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 72.79, "phase": "playground", "event": "round22 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 73.2, "phase": "playground", "event": "round22 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 73.55, "phase": "playground", "event": "round22 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 73.84, "phase": "playground", "event": "round22 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 73.84, "phase": "playground", "event": "round22: 1/6 verified, 1 staged", "data": {"label": "round22", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 73.84, "phase": "phase", "event": "P5 interaction block (round 23)", "data": null}
+{"t_min": 73.89, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 74.07, "phase": "playground", "event": "round23 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 74.23, "phase": "playground", "event": "round23 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 74.65, "phase": "playground", "event": "round23 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 75.06, "phase": "playground", "event": "round23 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 75.41, "phase": "playground", "event": "round23 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 75.69, "phase": "playground", "event": "round23 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 75.69, "phase": "playground", "event": "round23: 1/6 verified, 1 staged", "data": {"label": "round23", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 75.69, "phase": "phase", "event": "P5 interaction block (round 24)", "data": null}
+{"t_min": 75.74, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 75.93, "phase": "playground", "event": "round24 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.09, "phase": "playground", "event": "round24 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.5, "phase": "playground", "event": "round24 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 76.92, "phase": "playground", "event": "round24 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 77.27, "phase": "playground", "event": "round24 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 77.56, "phase": "playground", "event": "round24 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 77.56, "phase": "playground", "event": "round24: 1/6 verified, 1 staged", "data": {"label": "round24", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 77.56, "phase": "phase", "event": "P5 interaction block (round 25)", "data": null}
+{"t_min": 77.61, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 77.79, "phase": "playground", "event": "round25 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 77.95, "phase": "playground", "event": "round25 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 78.36, "phase": "playground", "event": "round25 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 78.78, "phase": "playground", "event": "round25 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 79.13, "phase": "playground", "event": "round25 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 79.42, "phase": "playground", "event": "round25 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 79.42, "phase": "playground", "event": "round25: 1/6 verified, 1 staged", "data": {"label": "round25", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 79.42, "phase": "phase", "event": "P5 interaction block (round 26)", "data": null}
+{"t_min": 79.47, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 79.65, "phase": "playground", "event": "round26 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 79.81, "phase": "playground", "event": "round26 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 80.22, "phase": "playground", "event": "round26 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 80.64, "phase": "playground", "event": "round26 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 80.99, "phase": "playground", "event": "round26 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 81.27, "phase": "playground", "event": "round26 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 81.27, "phase": "playground", "event": "round26: 1/6 verified, 1 staged", "data": {"label": "round26", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 81.27, "phase": "phase", "event": "P5 interaction block (round 27)", "data": null}
+{"t_min": 81.32, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 81.51, "phase": "playground", "event": "round27 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 81.67, "phase": "playground", "event": "round27 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 82.08, "phase": "playground", "event": "round27 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 82.5, "phase": "playground", "event": "round27 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 82.84, "phase": "playground", "event": "round27 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 83.13, "phase": "playground", "event": "round27 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 83.13, "phase": "playground", "event": "round27: 1/6 verified, 1 staged", "data": {"label": "round27", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 83.13, "phase": "phase", "event": "P5 interaction block (round 28)", "data": null}
+{"t_min": 83.18, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 83.37, "phase": "playground", "event": "round28 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 83.53, "phase": "playground", "event": "round28 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 83.94, "phase": "playground", "event": "round28 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 84.35, "phase": "playground", "event": "round28 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 84.7, "phase": "playground", "event": "round28 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 84.99, "phase": "playground", "event": "round28 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 84.99, "phase": "playground", "event": "round28: 1/6 verified, 1 staged", "data": {"label": "round28", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 84.99, "phase": "phase", "event": "P5 interaction block (round 29)", "data": null}
+{"t_min": 85.04, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 85.23, "phase": "playground", "event": "round29 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 85.38, "phase": "playground", "event": "round29 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 85.8, "phase": "playground", "event": "round29 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 86.21, "phase": "playground", "event": "round29 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 86.56, "phase": "playground", "event": "round29 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 86.85, "phase": "playground", "event": "round29 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 86.85, "phase": "playground", "event": "round29: 1/6 verified, 1 staged", "data": {"label": "round29", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 86.85, "phase": "phase", "event": "P5 interaction block (round 30)", "data": null}
+{"t_min": 86.9, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 87.08, "phase": "playground", "event": "round30 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 87.24, "phase": "playground", "event": "round30 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 87.65, "phase": "playground", "event": "round30 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 88.07, "phase": "playground", "event": "round30 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 88.42, "phase": "playground", "event": "round30 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 88.7, "phase": "playground", "event": "round30 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 88.7, "phase": "playground", "event": "round30: 1/6 verified, 1 staged", "data": {"label": "round30", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 88.7, "phase": "phase", "event": "P5 interaction block (round 31)", "data": null}
+{"t_min": 88.75, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 88.94, "phase": "playground", "event": "round31 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 89.1, "phase": "playground", "event": "round31 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 89.51, "phase": "playground", "event": "round31 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 89.93, "phase": "playground", "event": "round31 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 90.28, "phase": "playground", "event": "round31 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 90.57, "phase": "playground", "event": "round31 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 90.57, "phase": "playground", "event": "round31: 1/6 verified, 1 staged", "data": {"label": "round31", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 90.57, "phase": "phase", "event": "P5 interaction block (round 32)", "data": null}
+{"t_min": 90.62, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 90.8, "phase": "playground", "event": "round32 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 90.96, "phase": "playground", "event": "round32 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 91.37, "phase": "playground", "event": "round32 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 91.79, "phase": "playground", "event": "round32 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 92.14, "phase": "playground", "event": "round32 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 92.42, "phase": "playground", "event": "round32 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 92.42, "phase": "playground", "event": "round32: 1/6 verified, 1 staged", "data": {"label": "round32", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 92.42, "phase": "phase", "event": "P5 interaction block (round 33)", "data": null}
+{"t_min": 92.47, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 92.66, "phase": "playground", "event": "round33 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 92.82, "phase": "playground", "event": "round33 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 93.23, "phase": "playground", "event": "round33 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 93.65, "phase": "playground", "event": "round33 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 94.0, "phase": "playground", "event": "round33 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 94.28, "phase": "playground", "event": "round33 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 94.28, "phase": "playground", "event": "round33: 1/6 verified, 1 staged", "data": {"label": "round33", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 94.28, "phase": "phase", "event": "P5 interaction block (round 34)", "data": null}
+{"t_min": 94.33, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 94.52, "phase": "playground", "event": "round34 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 94.68, "phase": "playground", "event": "round34 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 95.09, "phase": "playground", "event": "round34 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 95.51, "phase": "playground", "event": "round34 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 95.86, "phase": "playground", "event": "round34 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 96.14, "phase": "playground", "event": "round34 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 96.14, "phase": "playground", "event": "round34: 1/6 verified, 1 staged", "data": {"label": "round34", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 96.14, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b", "data": null}
+{"t_min": 96.44, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 14, "vec_chunks": 14, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 14, "vec_chunks_vector_chunks00": 1, "fts_chunks": 14, "fts_chunks_data": 16, "fts_chunks_idx": 14, "fts_chunks_docsize": 14, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 241, "lesson": 6, "eval_case": 0, "gdpval_task": 3, "adapter": 2, "learning_job": 0, "adapter_training_example": 43, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter1", "weights_sha256": "efd477a065d1e053", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter2", "weights_sha256": "615d8e831e9090d0", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 96.44, "phase": "phase", "event": "P5 interaction block (round 35)", "data": null}
+{"t_min": 96.51, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 96.71, "phase": "playground", "event": "round35 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 96.87, "phase": "playground", "event": "round35 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 97.31, "phase": "playground", "event": "round35 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 97.73, "phase": "playground", "event": "round35 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 98.08, "phase": "playground", "event": "round35 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 98.37, "phase": "playground", "event": "round35 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 98.37, "phase": "playground", "event": "round35: 1/6 verified, 1 staged", "data": {"label": "round35", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 98.37, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=b", "data": null}
+{"t_min": 98.65, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 14, "vec_chunks": 14, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 14, "vec_chunks_vector_chunks00": 1, "fts_chunks": 14, "fts_chunks_data": 16, "fts_chunks_idx": 14, "fts_chunks_docsize": 14, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 248, "lesson": 6, "eval_case": 0, "gdpval_task": 3, "adapter": 2, "learning_job": 0, "adapter_training_example": 44, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter1", "weights_sha256": "efd477a065d1e053", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter2", "weights_sha256": "615d8e831e9090d0", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 98.65, "phase": "phase", "event": "P5 interaction block (round 36)", "data": null}
+{"t_min": 98.72, "phase": "owner_ask", "event": "playbook question", "data": {"answer_head": "The provided context does not contain the specific rulebook rules that would determine if a 45% site coverage with a 4m front setback breaks any rules.", "supported": false}}
+{"t_min": 98.93, "phase": "playground", "event": "round36 practice_coverage_45: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 99.09, "phase": "playground", "event": "round36 practice_clean: ['compliant_match', 'violations_match']", "data": null}
+{"t_min": 99.53, "phase": "playground", "event": "round36 practice_small_bedroom: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 99.95, "phase": "playground", "event": "round36 practice_dark_rooms: ['has_json_verdict', 'compliant_match', 'violations_match']", "data": null}
+{"t_min": 100.3, "phase": "playground", "event": "round36 practice_budget_blowout: VERIFIED", "data": null}
+{"t_min": 100.59, "phase": "playground", "event": "round36 practice_tight_corridor_low_ceiling: ['violations_match']", "data": null}
+{"t_min": 100.59, "phase": "playground", "event": "round36: 1/6 verified, 1 staged", "data": {"label": "round36", "pass": 1, "total": 6, "staged": 1}}
+{"t_min": 100.59, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=c", "data": null}
+{"t_min": 100.87, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 14, "vec_chunks": 14, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 14, "vec_chunks_vector_chunks00": 1, "fts_chunks": 14, "fts_chunks_data": 16, "fts_chunks_idx": 14, "fts_chunks_docsize": 14, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 255, "lesson": 6, "eval_case": 0, "gdpval_task": 3, "adapter": 2, "learning_job": 0, "adapter_training_example": 45, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter1", "weights_sha256": "efd477a065d1e053", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter2", "weights_sha256": "615d8e831e9090d0", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 104.95, "phase": "weights", "event": "gate decision (final): rolled_back", "data": {"status": "rolled_back", "adapter_id": 3, "adapter": "pack1-adapter3", "baseline": {"wholesystem": 0.5833333333333334, "weightsonly": 0.3}, "candidate": {"wholesystem": 0.3333333333333333, "weightsonly": 0.4666666666666666}, "north_star_up": false, "internalization_up": false, "no_regression": false, "score_gates": {"wholesystem": {"n": 3, "mean_delta": -0.25, "median_delta": -0.25, "wins": 0, "losses": 2, "loss_fraction": 0.666667, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": -0.25}, {"task_id": 2, "delta": -0.5}, {"task_id": 3, "delta": 0.0}]}, "weightsonly": {"n": 3, "mean_delta": 0.166667, "median_delta": 0.0, "wins": 1, "losses": 0, "loss_fraction": 0.0, "max_loss_fraction": 0.25, "passed": false, "deltas": [{"task_id": 1, "delta": 0.0}, {"task_id": 2, "delta": 0.5}, {"task_id": 3, "delta": 0.0}]}}, "inner": {"baseline": 0, "candidate": 0}}}
+{"t_min": 109.99, "phase": "heldout", "event": "late_session: heldout ws=0.408 wo=0.11 bench ws=0.583 wo=0.300", "data": {"label": "late_session", "t_min": 110.0, "heldout_wholesystem": 0.408, "heldout_weightsonly": 0.11, "bench_wholesystem": 0.5833333333333334, "bench_weightsonly": 0.3, "per_task": {"arch_heldout_two_violations": {"score": 0.667, "failed": ["violations_match"]}, "arch_heldout_compliant_reworded": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_three_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_design_memo": {"score": 0.5, "failed": ["section_risks", "section_recommendation", "cites_rulebook", "flags_bedroom", "flags_budget"]}, "arch_heldout_zoning_memo": {"score": 0.875, "failed": ["section_recommendation"]}}}}
+{"t_min": 109.99, "phase": "phase", "event": "P6 restart persistence", "data": null}
+{"t_min": 111.01, "phase": "expectation", "event": "E6_context_survives_restart: PASS", "data": {"decision": "answer"}}
+{"t_min": 111.01, "phase": "expectation", "event": "E4b_champion_state_persisted: PASS", "data": {"champions": [], "active": null}}
+{"t_min": 116.19, "phase": "heldout", "event": "final: heldout ws=0.295 wo=0.07 bench ws=0.500 wo=0.300", "data": {"label": "final", "t_min": 116.2, "heldout_wholesystem": 0.295, "heldout_weightsonly": 0.07, "bench_wholesystem": 0.5, "bench_weightsonly": 0.3, "per_task": {"arch_heldout_two_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_compliant_reworded": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_three_violations": {"score": 0.0, "failed": ["has_json_verdict", "compliant_match", "violations_match"]}, "arch_heldout_design_memo": {"score": 0.6, "failed": ["section_recommendation", "cites_rulebook", "flags_bedroom", "flags_budget"]}, "arch_heldout_zoning_memo": {"score": 0.875, "failed": ["section_recommendation"]}}}}
+{"t_min": 116.19, "phase": "expectation", "event": "E8_heldout_not_worse_than_baseline: PASS", "data": {"baseline": 0.11, "final": 0.295}}
+{"t_min": 116.19, "phase": "expectation", "event": "E0_session_length_2h: FAIL", "data": {"elapsed_min": 116.2}}
+{"t_min": 116.19, "phase": "boot", "event": "loading engine model=google/gemma-4-E4B-it runtime=transformers segment=d", "data": null}
+{"t_min": 116.56, "phase": "boot", "event": "engine up on mps", "data": {"tables": {"schema_migrations": 3, "domain_pack": 1, "document_chunk": 14, "vec_chunks": 14, "vec_chunks_info": 4, "vec_chunks_chunks": 1, "sqlite_sequence": 2, "vec_chunks_rowids": 14, "vec_chunks_vector_chunks00": 1, "fts_chunks": 14, "fts_chunks_data": 16, "fts_chunks_idx": 14, "fts_chunks_docsize": 14, "fts_chunks_config": 1, "memory": 0, "skill": 2, "episode": 256, "lesson": 6, "eval_case": 0, "gdpval_task": 3, "adapter": 3, "learning_job": 0, "adapter_training_example": 45, "knowledge_gap_playbook": 1, "knowledge_gap_context": 1}, "adapters": [{"id": 1, "name": "pack1-adapter1", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter1", "weights_sha256": "efd477a065d1e053", "weights_bytes": 9115400}, {"id": 2, "name": "pack1-adapter2", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter2", "weights_sha256": "615d8e831e9090d0", "weights_bytes": 9115400}, {"id": 3, "name": "pack1-adapter3", "status": "rolled_back", "path": "/Users/brunobiangulo/projects/selflearning/docs/runs/v254_owner_session_arch_20260702/adapters/pack1-adapter3", "weights_sha256": "474a435f88647d8d", "weights_bytes": 9115400}], "active_adapter": null}}
+{"t_min": 116.56, "phase": "phase", "event": "P7 frontier comparison: Sonnet 5 via OpenRouter", "data": null}
+{"t_min": 118.18, "phase": "frontier", "event": "arch_heldout_two_violations: ours=0.0 sonnet=0.667 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 119.59, "phase": "frontier", "event": "arch_heldout_compliant_reworded: ours=0.0 sonnet=0.333 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 121.11, "phase": "frontier", "event": "arch_heldout_three_violations: ours=0.0 sonnet=0.667 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 123.17, "phase": "frontier", "event": "arch_heldout_design_memo: ours=0.6 sonnet=0.5 sonnet+src=1.0 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 125.44, "phase": "frontier", "event": "arch_heldout_zoning_memo: ours=0.875 sonnet=0.5 sonnet+src=0.875 pair_vs_s1=y pair_vs_s2=y", "data": null}
+{"t_min": 125.44, "phase": "frontier", "event": "validator means {'ours': 0.295, 's1': 0.533, 's2': 0.975}; pairwise {'pair_vs_s1': {'ours': 0, 'sonnet': 5, 'tie': 0}, 'pair_vs_s2': {'ours': 0, 'sonnet': 5, 'tie': 0}}", "data": {"means": {"ours": 0.295, "s1": 0.533, "s2": 0.975}, "pairwise": {"pair_vs_s1": {"ours": 0, "sonnet": 5, "tie": 0}, "pair_vs_s2": {"ours": 0, "sonnet": 5, "tie": 0}}}}
+{"t_min": 125.44, "phase": "done", "event": "wrote docs/runs/v254_owner_session_arch_20260702/session_report.md", "data": null}

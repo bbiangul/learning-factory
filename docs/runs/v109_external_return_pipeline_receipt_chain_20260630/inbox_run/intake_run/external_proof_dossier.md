@@ -1,0 +1,91 @@
+# Learning Factory External Proof Dossier
+
+- Status: `core_proof_ready_external_admission_open`
+- Passed: `True`
+- Goal complete: `False`
+- External complete: `False`
+- User verdict: The synthetic learning-factory proof is presentation-ready and guarded against the current leakage, validator, layer-attribution, and weights-overclaim critiques. External admission is still open until real/anonymized user proof and blind human/domain-expert review pass.
+- Next action: Collect a real/anonymized user pack and completed blind human/domain-expert review rows, then rerun V43 and this dossier.
+
+## Evidence Summary
+
+- Lead model: `google/gemma-4-E4B-it`
+- Runs: `9`
+- Cases: `96`
+- Base mean: `0.342`
+- Selected delta vs base: `0.658`
+- Selected wins vs base: `96`
+- Production-clean cases: `96`
+- Weights decision: `do_not_globally_promote_lora`
+- Weights admission: `weights_lane_exercised_conditional_not_globally_admitted`
+- User contribution audit: `user_contribution_view_verified`
+- Eval surface coverage: `eval_surface_coverage_verified`
+- Matrix breadth: `matrix_breadth_verified`
+- GDP-style eval cases: `gdp_style_eval_cases_verified`
+- Rubric traceability: `rubric_traceability_verified`
+- Rubric item anchors: `rubric_item_anchors_verified`
+- Artifact rubric evidence: `artifact_rubric_evidence_verified`
+- User layer decision: `user_layer_decision_verified`
+- Split contamination: `split_contamination_audit_passed`
+- Cross-domain negative control: `cross_domain_negative_control_passed`
+- Wrong-source dependency: `wrong_source_dependency_passed`
+- Open-ended source mutation: `open_ended_source_mutation_passed`
+- Wrong-source generation probe: `wrong_source_generation_passed`
+- Expanded wrong-source generation: `wrong_source_generation_passed`
+- Evaluator falsification: `evaluator_falsification_passed`
+
+## Checks
+
+| check | passed | evidence | caveat |
+|---|---|---|---|
+| `all_dossier_artifacts_present` | `True` | `{"artifact_count": 26, "missing": []}` |  |
+| `core_synthetic_proof_ready` | `True` | `{"artifact_rubric_evidence_status": "artifact_rubric_evidence_verified", "artifact_rubric_evidence_summary": {"artifact_evidenced_rubric_items": 167, "artifact_readable_cases": 24, "evidence_counts": {"artifact_type": 28, "decision_execution": 26, "safety_forbidden": 4, "schema_or_check_terms": 9...` |  |
+| `layer_and_weights_attribution_present` | `True` | `{"conditional_weight_signal_admitted": true, "layer_cases": 96, "layer_status": "layer_isolation_verified", "promotion_decision": "do_not_globally_promote_lora", "repair_selection": {"mean_delta": 0.106, "negative_cases": 0, "positive_cases": 38, "present_cases": 96, "zeroish_cases": 58}, "runs_w...` |  |
+| `evaluator_falsification_passed` | `True` | `{"aggregate": {"cases": 96, "caught_mutations": 328, "false_positive_mutations": 0, "mutation_count": 328, "original_selected_validation_failures": 0, "runs": 9}, "eval_surface_status": "eval_surface_coverage_verified", "eval_surface_summary": {"base_substantive_failures": 96, "cases": 96, "categ...` |  |
+| `gdp_style_eval_cases_passed` | `True` | `{"status": "gdp_style_eval_cases_verified", "summary": {"artifact_types": ["docx", "pdf", "xlsx"], "criteria_counts": {"base_is_deliberately_weak": 24, "domain_specific_facts": 24, "frozen_heldout_policy": 24, "negative_constraints": 24, "no_exact_training_overlap": 24, "professional_workflow_pro...` | This checks GDP-style structure of synthetic/local work samples; it does not replace external GDPval or real-user review. |
+| `rubric_traceability_passed` | `True` | `{"status": "rubric_traceability_verified", "summary": {"category_evidenced_counts": {"artifact": 24, "decision_execution": 26, "safety_forbidden": 5, "source_fact": 117, "spreadsheet_execution": 4, "sql_execution": 4, "structure": 36}, "category_expected_counts": {"artifact": 24, "decision_execut...` | This traces rubric items to machine hooks; it does not replace blind human/domain quality judgment. |
+| `rubric_item_anchors_passed` | `True` | `{"status": "rubric_item_anchors_verified", "summary": {"anchor_counts": {"artifact_type": 28, "decision_execution": 26, "safety_forbidden": 4, "schema_or_check_terms": 92, "source_label": 20, "spreadsheet_execution": 8, "sql_execution": 4, "structure_sections": 24, "structure_table": 12}, "anchor...` | This checks item-specific machine anchors for rubric promises; it still does not judge qualitative usefulness. |
+| `artifact_rubric_evidence_passed` | `True` | `{"status": "artifact_rubric_evidence_verified", "summary": {"artifact_evidenced_rubric_items": 167, "artifact_readable_cases": 24, "evidence_counts": {"artifact_type": 28, "decision_execution": 26, "safety_forbidden": 4, "schema_or_check_terms": 92, "source_label": 20, "spreadsheet_execution": 8,...` | This verifies visible evidence inside selected artifact files, including active workbook sheets; it still does not replace human usefulness review. |
+| `user_layer_decision_passed` | `True` | `{"status": "user_layer_decision_verified", "summary": {"artifact_evidenced_rubric_items": 167, "base_mean": 0.342, "cases": 96, "decision_cards": 9, "non_tool_artifact_visible_domains": 6, "non_tool_domains": 6, "route_families": ["constrained_repair", "decision_tool", "extracted_decision_tool", ...` | This verifies the user-facing layer decision story over synthetic/local evidence; it does not replace external review. |
+| `split_contamination_passed` | `True` | `{"aggregate": {"answer_leak_count": 0, "domain_pack_runs": 6, "exact_leak_count": 0, "heldout_tasks": 96, "input_tuple_overlap_count": 0, "near_duplicate_count": 0, "record_tasks": 96, "runs": 9, "tool_contract_runs": 3, "training_examples": 94}, "matrix_cases": 96, "matrix_runs": 9, "status": "s...` | This is lexical/exact-answer split screening, not full semantic independence. |
+| `negative_controls_passed` | `True` | `{"cross_domain_status": "cross_domain_negative_control_passed", "cross_domain_summary": {"cross_domain_validations": 480, "domain_runs": 6, "max_wrong_domain_score": 0.513, "mean_wrong_domain_score": 0.226, "own_domain_selected_clean": 24, "source_cases": 24, "target_tasks": 24, "wrong_domain_pas...` | These are synthetic/local negative controls; they do not replace real-user evidence or human review. |
+| `external_status_matches_child_gates` | `True` | `{"blind_satisfied": false, "expected_open_requirements": ["blind_human_or_expert_review", "real_or_anonymized_user_domain_material"], "external_blind_status": "open", "external_goal_complete": false, "external_open_requirements": ["blind_human_or_expert_review", "real_or_anonymized_user_domain_ma...` | The dossier must not admit external validity until both real-user proof and blind human/expert review are satisfied. |
+| `blind_review_has_human_attestation_if_admitted` | `True` | `{"blind_goal_requirement_satisfied": false, "blind_status": "waiting_for_reviews", "review_rows_received": 0}` |  |
+| `real_user_admission_requires_same_pack_proof` | `True` | `{"admission_status": "real_user_proof_not_ready", "pack_satisfied": false, "pipeline_complete": false, "proof_admission_satisfied": false}` |  |
+| `goal_completion_not_overclaimed` | `True` | `{"external_complete": false, "external_status": "external_validity_open", "goal_complete": false, "goal_status": "system_proof_verified_external_validity_open"}` |  |
+
+## Artifact Manifest
+
+- `matrix`: `docs/runs/v69_domain_learning_proof_matrix_20260630.json` sha256 `aceb3a1931dbdb4a81a7c5cdb66e7e7806caee017d6fbd21462616a1f24fa734`
+- `layer_audit`: `docs/runs/v70_layer_isolation_audit_20260630.json` sha256 `9c6f2f0e2f59d667e88077bfe17f2e52fae25e22996cfe8f704fce286a979149`
+- `goal_status`: `docs/runs/v109_external_return_pipeline_receipt_chain_20260630/inbox_run/intake_run/goal_status_after_external_intake.json` sha256 `b26e346a09738f9666809918a3b9e485213b2574346c8339753754adbf2aab57`
+- `blind_review_consensus`: `docs/runs/v38_blind_review_consensus_audit_20260630.json` sha256 `9547771fe7f192a800ebef033f9251fa64578b69a8488a9a1b39bd8a67fd1899`
+- `real_user_pack_intake`: `docs/runs/v73_real_user_external_pipeline_20260630/real_user_pack_intake_audit.json` sha256 `05fc58044b3ea2beb64e90f88957cac6495b5e8a6d6d091a53e00ffa1bf631ca`
+- `external_validity_status`: `docs/runs/v109_external_return_pipeline_receipt_chain_20260630/inbox_run/intake_run/external_validity_status_audit.json` sha256 `0e49f3d074874e230ea55ba7f831e4fb45c38b0dbfeec236842fef19ee1e37a7`
+- `real_user_proof_admission`: `docs/runs/v73_real_user_external_pipeline_20260630/real_user_proof_admission_audit.json` sha256 `d1e1ee19a68d4c98bde0a17552502f8a4af31b9492b37dce64e992b4315ec1f0`
+- `real_user_pipeline`: `docs/runs/v73_real_user_external_pipeline_20260630/real_user_external_pipeline.json` sha256 `7b7d6698e8e18f737509b621ad7a255e1ef2b4c1a5f1e583861edec272167afc`
+- `weights_contribution`: `docs/runs/v70_weights_contribution_audit_20260630.json` sha256 `e880b617f7bcf822f823fcfa9ece494b485a44bdece0d095daa25b0851dad1d0`
+- `weights_lane_admission`: `docs/runs/v99_weights_lane_admission_audit_20260630.json` sha256 `f84b57464749dd55740b505dfdab7718417cc7b4a0752dc5fdec3ee97cba202f`
+- `user_contribution`: `docs/runs/v70_user_contribution_audit_20260630.json` sha256 `4f2ef03ff82d5c43a7b108f2b33e553a505f76d03559014574a02e361edc32c5`
+- `eval_surface_coverage`: `docs/runs/v69_eval_surface_coverage_audit_20260630.json` sha256 `3604a5488b47451fc6c643aef84d7beb5c5c47c99c57dd7cc7e717067d723520`
+- `matrix_breadth`: `docs/runs/v69_matrix_breadth_audit_20260630.json` sha256 `2e29dc99eb3093c87e572d96c9e6d321574aed77ea97202666c02ea2202a11f2`
+- `gdp_style_eval_cases`: `docs/runs/v78_gdp_style_eval_case_audit_20260630.json` sha256 `210007bd766290f8542ed7d9c1e90bcb1adf8947530ce0529cdf2ff036664066`
+- `rubric_traceability`: `docs/runs/v83_rubric_traceability_audit_20260630.json` sha256 `3111526a907416825289ccfe42bbccf791f10facce39039b2d863b9f26c26d24`
+- `rubric_item_anchors`: `docs/runs/v86_rubric_item_anchor_audit_20260630.json` sha256 `69140147ebe3afb5098fa94a9eb1d90192ecd922883131f96fcc95d88da9545f`
+- `artifact_rubric_evidence`: `docs/runs/v89_artifact_rubric_evidence_audit_20260630.json` sha256 `1c186c2f0e6e689ce52cebb23243bf34af98c53fc9c3b151802f9865ca25f774`
+- `user_layer_decision`: `docs/runs/v92_user_layer_decision_audit_20260630.json` sha256 `6f2b79250d98ab991274c29abbbf181dfca86acbe4dd218d49313a3be77711ea`
+- `evaluator_falsification`: `docs/runs/v70_evaluator_falsification_audit_20260630.json` sha256 `c1310b98c3b3e7e1c4246edae508b69982104bbddeb90116b4a705d3b046e63a`
+- `evidence_ledger`: `docs/runs/v93_learning_factory_evidence_ledger_audit_20260630.json` sha256 `9fff3156443e0e650c20afa87e9dcb33e3b0d84f01229f4f32ab82b4b0615fb7`
+- `split_contamination`: `docs/runs/v70_split_contamination_audit_20260630.json` sha256 `8a1bd743c479bd99cf3a8a0b77f284bd729ad57957cb9f19d058616a8ec17fa1`
+- `cross_domain_negative_control`: `docs/runs/v70_cross_domain_negative_control_audit_20260630.json` sha256 `7b4124236b32ddcc52321e95b50000213cb94ec2c8e73e1dd6c305b5f3d1da6d`
+- `wrong_source_dependency`: `docs/runs/v55_wrong_source_dependency_audit_20260630.json` sha256 `bbc8230f39b3856940a8ae4307d120a5df399bc7dd85e936adf9545f9969cb40`
+- `open_ended_source_mutation`: `docs/runs/v57_open_ended_source_mutation_audit_20260630.json` sha256 `f45e43eaaf803bc6436955847ff500f713cc5b7a42ac295986c7ff812abecbb3`
+- `wrong_source_generation_probe`: `docs/runs/v59_wrong_source_generation_probe_20260630/wrong_source_generation_probe.json` sha256 `0719ac64042522eef62c39803efb6f12c1139ac67677f0b0970b94cbf6838855`
+- `wrong_source_generation_expanded`: `docs/runs/v61_wrong_source_generation_expanded_20260630/wrong_source_generation_probe.json` sha256 `7103a9dc7d7f574c74543688418d0c563a569938a707b3c5b93480236fec1a2e`
+
+## Forbidden Claims
+
+- The full learning-factory goal is complete.
+- The proof has passed real/anonymized user-domain admission.
+- The proof has completed blind human/domain-expert review.
+- LoRA/weights are globally promoted.

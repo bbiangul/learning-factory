@@ -1,0 +1,270 @@
+{
+  "status": "split_contamination_audit_passed",
+  "passed": true,
+  "criteria": {
+    "near_jaccard_threshold": 0.88,
+    "near_sequence_threshold": 0.92
+  },
+  "aggregate": {
+    "runs": 9,
+    "domain_pack_runs": 6,
+    "tool_contract_runs": 3,
+    "training_examples": 94,
+    "heldout_tasks": 96,
+    "record_tasks": 96,
+    "near_duplicate_count": 0,
+    "answer_leak_count": 0,
+    "exact_leak_count": 0,
+    "input_tuple_overlap_count": 0
+  },
+  "checks": [
+    {
+      "name": "record_split_integrity",
+      "passed": true,
+      "evidence": [],
+      "caveat": ""
+    },
+    {
+      "name": "no_train_heldout_id_overlap",
+      "passed": true,
+      "evidence": {
+        "id_overlap": 0,
+        "tool_config_overlap": 0
+      },
+      "caveat": ""
+    },
+    {
+      "name": "no_exact_prompt_title_or_prompt_overlap",
+      "passed": true,
+      "evidence": {
+        "exact_pack_leaks": 0,
+        "tool_prompt_overlap": 0
+      },
+      "caveat": ""
+    },
+    {
+      "name": "no_high_similarity_train_heldout_prompts",
+      "passed": true,
+      "evidence": {
+        "near_duplicate_count": 0,
+        "token_jaccard_threshold": 0.88,
+        "sequence_threshold": 0.92
+      },
+      "caveat": "This is lexical near-duplicate screening, not a proof of all semantic independence."
+    },
+    {
+      "name": "no_hidden_answer_row_leaks",
+      "passed": true,
+      "evidence": {
+        "answer_leak_count": 0
+      },
+      "caveat": "Checks exact required rows, claim/workstream IDs, and expected fact strings against training examples."
+    },
+    {
+      "name": "tool_contract_inputs_disjoint",
+      "passed": true,
+      "evidence": {
+        "input_tuple_overlap": 0
+      },
+      "caveat": ""
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "pack_dir": "docs/domain_packs/architect_studio_v1",
+      "kind": "domain_pack",
+      "training_examples": 6,
+      "heldout_tasks": 4,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 4,
+        "heldout_count": 4
+      },
+      "train_heldout_id_overlap": [],
+      "exact_leaks": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "pack_dir": "docs/domain_packs/analytics_sql_v1",
+      "kind": "domain_pack",
+      "training_examples": 4,
+      "heldout_tasks": 4,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 4,
+        "heldout_count": 4
+      },
+      "train_heldout_id_overlap": [],
+      "exact_leaks": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "pack_dir": "docs/domain_packs/member_benefits_v4_noisy_manual",
+      "kind": "domain_pack",
+      "training_examples": 4,
+      "heldout_tasks": 4,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 4,
+        "heldout_count": 4
+      },
+      "train_heldout_id_overlap": [],
+      "exact_leaks": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "pack_dir": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources",
+      "kind": "domain_pack",
+      "training_examples": 4,
+      "heldout_tasks": 4,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 4,
+        "heldout_count": 4
+      },
+      "train_heldout_id_overlap": [],
+      "exact_leaks": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "pack_dir": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "kind": "domain_pack",
+      "training_examples": 12,
+      "heldout_tasks": 4,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 4,
+        "heldout_count": 4
+      },
+      "train_heldout_id_overlap": [],
+      "exact_leaks": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    },
+    {
+      "domain": "finance_recon_v1",
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "pack_dir": "docs/domain_packs/finance_recon_v1",
+      "kind": "domain_pack",
+      "training_examples": 4,
+      "heldout_tasks": 4,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 4,
+        "heldout_count": 4
+      },
+      "train_heldout_id_overlap": [],
+      "exact_leaks": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+      "kind": "tool_contract",
+      "contracts": [
+        "mira_capacity",
+        "novastock_reorder"
+      ],
+      "training_examples": 20,
+      "heldout_tasks": 24,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 24,
+        "heldout_count": 24
+      },
+      "train_heldout_id_overlap": [],
+      "config_train_heldout_overlap": [],
+      "input_tuple_overlap": [],
+      "prompt_overlap": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+      "kind": "tool_contract",
+      "contracts": [
+        "mira_capacity",
+        "novastock_reorder"
+      ],
+      "training_examples": 20,
+      "heldout_tasks": 24,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 24,
+        "heldout_count": 24
+      },
+      "train_heldout_id_overlap": [],
+      "config_train_heldout_overlap": [],
+      "input_tuple_overlap": [],
+      "prompt_overlap": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+      "kind": "tool_contract",
+      "contracts": [
+        "mira_capacity",
+        "novastock_reorder"
+      ],
+      "training_examples": 20,
+      "heldout_tasks": 24,
+      "record_integrity": {
+        "unknown_record_tasks": [],
+        "missing_record_tasks": [],
+        "duplicate_record_tasks": [],
+        "record_count": 24,
+        "heldout_count": 24
+      },
+      "train_heldout_id_overlap": [],
+      "config_train_heldout_overlap": [],
+      "input_tuple_overlap": [],
+      "prompt_overlap": [],
+      "near_duplicates": [],
+      "answer_leaks": [],
+      "passed": true
+    }
+  ],
+  "caveat": "This strengthens split hygiene beyond exact prompt/title checks. It remains a lexical and exact-answer audit, not a complete semantic no-overfit proof."
+}

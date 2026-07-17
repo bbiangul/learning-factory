@@ -1,0 +1,3090 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "domain": "tool_call_lora_probe_v2",
+  "contracts": [
+    "mira_capacity",
+    "novastock_reorder"
+  ],
+  "n_train_cases": 20,
+  "n_heldout_cases": 24,
+  "lanes": [
+    "base_tool",
+    "base_tool_repaired",
+    "source_tool",
+    "source_tool_repaired",
+    "adapter_tool",
+    "adapter_tool_repaired",
+    "adapter_source_tool",
+    "adapter_source_tool_repaired",
+    "source_tool_numeric_guard",
+    "adapter_source_tool_numeric_guard"
+  ],
+  "mean_scores": {
+    "base_tool": 0.368,
+    "base_tool_repaired": 0.413,
+    "source_tool": 0.702,
+    "source_tool_repaired": 0.934,
+    "adapter_tool": 0.43,
+    "adapter_tool_repaired": 0.43,
+    "adapter_source_tool": 0.959,
+    "adapter_source_tool_repaired": 0.959,
+    "source_tool_numeric_guard": 1.0,
+    "adapter_source_tool_numeric_guard": 1.0
+  },
+  "clean_cases": {
+    "base_tool": 0,
+    "base_tool_repaired": 0,
+    "source_tool": 9,
+    "source_tool_repaired": 17,
+    "adapter_tool": 1,
+    "adapter_tool_repaired": 1,
+    "adapter_source_tool": 19,
+    "adapter_source_tool_repaired": 19,
+    "source_tool_numeric_guard": 24,
+    "adapter_source_tool_numeric_guard": 24
+  },
+  "mean_delta_adapter_tool_vs_base_tool": 0.062,
+  "mean_delta_adapter_source_tool_vs_source_tool": 0.257,
+  "wins_vs_base_tool": {
+    "base_tool_repaired": 6,
+    "source_tool": 19,
+    "source_tool_repaired": 24,
+    "adapter_tool": 10,
+    "adapter_tool_repaired": 10,
+    "adapter_source_tool": 24,
+    "adapter_source_tool_repaired": 24,
+    "source_tool_numeric_guard": 24,
+    "adapter_source_tool_numeric_guard": 24
+  },
+  "by_contract": {
+    "mira_capacity": {
+      "n_cases": 12,
+      "mean_scores": {
+        "base_tool": 0.312,
+        "base_tool_repaired": 0.403,
+        "source_tool": 0.479,
+        "source_tool_repaired": 0.944,
+        "adapter_tool": 0.368,
+        "adapter_tool_repaired": 0.368,
+        "adapter_source_tool": 0.993,
+        "adapter_source_tool_repaired": 0.993,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "clean_cases": {
+        "base_tool": 0,
+        "base_tool_repaired": 0,
+        "source_tool": 1,
+        "source_tool_repaired": 9,
+        "adapter_tool": 0,
+        "adapter_tool_repaired": 0,
+        "adapter_source_tool": 11,
+        "adapter_source_tool_repaired": 11,
+        "source_tool_numeric_guard": 12,
+        "adapter_source_tool_numeric_guard": 12
+      }
+    },
+    "novastock_reorder": {
+      "n_cases": 12,
+      "mean_scores": {
+        "base_tool": 0.424,
+        "base_tool_repaired": 0.424,
+        "source_tool": 0.924,
+        "source_tool_repaired": 0.924,
+        "adapter_tool": 0.493,
+        "adapter_tool_repaired": 0.493,
+        "adapter_source_tool": 0.924,
+        "adapter_source_tool_repaired": 0.924,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "clean_cases": {
+        "base_tool": 0,
+        "base_tool_repaired": 0,
+        "source_tool": 8,
+        "source_tool_repaired": 8,
+        "adapter_tool": 1,
+        "adapter_tool_repaired": 1,
+        "adapter_source_tool": 8,
+        "adapter_source_tool_repaired": 8,
+        "source_tool_numeric_guard": 12,
+        "adapter_source_tool_numeric_guard": 12
+      }
+    }
+  },
+  "cases": [
+    {
+      "task_id": "mira_capacity_holdout_001",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.333,
+        "base_tool_repaired": 0.333,
+        "source_tool": 0.417,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.333,
+        "adapter_tool_repaired": 0.333,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4,
+            "q2": 35,
+            "m9": 8,
+            "r4": 1260,
+            "z6": 6
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4,
+            "q2": 35,
+            "m9": 8,
+            "r4": 1260,
+            "z6": 6
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f1": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r1": 4,
+            "z6": 8
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "q2": 6,
+            "m9": 35,
+            "z6": 8,
+            "f7": 1260,
+            "r4": 4
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 35,
+            "m9": 8,
+            "r4": 6,
+            "z6": 4
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 35,
+            "m9": 8,
+            "r4": 6,
+            "z6": 4
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r4": 4,
+            "z6": 8
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r4": 4,
+            "z6": 8
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r4": 4,
+            "z6": 8
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1260,
+            "q2": 6,
+            "m9": 35,
+            "r4": 4,
+            "z6": 8
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_002",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.167,
+        "base_tool_repaired": 0.25,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.25,
+        "adapter_tool_repaired": 0.25,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 30,
+            "m9": 1,
+            "r1": 1,
+            "z6": 900
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 30,
+            "m9": 1,
+            "z6": 900,
+            "r4": 1
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "r43": 3,
+            "z6": 5
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "z6": 5,
+            "r4": 3
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 900,
+            "m9": 5,
+            "r4": 5,
+            "z6": 30
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 900,
+            "m9": 5,
+            "r4": 5,
+            "z6": 30
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "r4": 3,
+            "z6": 5
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "r4": 3,
+            "z6": 5
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "r4": 3,
+            "z6": 5
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 900,
+            "q2": 5,
+            "m9": 30,
+            "r4": 3,
+            "z6": 5
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_003",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.25,
+        "base_tool_repaired": 0.333,
+        "source_tool": 0.5,
+        "source_tool_repaired": 0.75,
+        "adapter_tool": 0.333,
+        "adapter_tool_repaired": 0.333,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": false,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 9,
+            "q2": 12,
+            "m9": 40,
+            "r1": 2800,
+            "z6": 4
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 9,
+            "q2": 12,
+            "m9": 40,
+            "z6": 4,
+            "r4": 2800
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f1": "2000",
+            "q2": 4,
+            "m9": 40,
+            "r4": 9,
+            "z6": 12
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "q2": 4,
+            "m9": 40,
+            "r4": 9,
+            "z6": 12,
+            "f7": "2000"
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 40,
+            "q2": 4,
+            "m9": 28.575,
+            "r4": 2250,
+            "z6": 1
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 40,
+            "q2": 4,
+            "m9": 28.575,
+            "r4": 2250,
+            "z6": 1
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2400,
+            "q2": 4,
+            "m9": 40,
+            "r4": 9,
+            "z6": 12
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2400,
+            "q2": 4,
+            "m9": 40,
+            "r4": 9,
+            "z6": 12
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2400,
+            "q2": 4,
+            "m9": 40,
+            "r4": 9,
+            "z6": 12
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2400,
+            "q2": 4,
+            "m9": 40,
+            "r4": 9,
+            "z6": 12
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_004",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.5,
+        "base_tool_repaired": 0.5,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.5,
+        "adapter_tool_repaired": 0.5,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1,
+            "q2": 6,
+            "m9": 3,
+            "r4": 1,
+            "z6": 770
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1,
+            "q2": 6,
+            "m9": 3,
+            "r4": 1,
+            "z6": 770
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 7,
+            "m9": 22,
+            "r45": 5,
+            "z6": 6
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 7,
+            "m9": 22,
+            "z6": 6,
+            "r4": 5
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 22,
+            "m9": 6,
+            "r4": 5,
+            "z6": 7
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 22,
+            "m9": 6,
+            "r4": 5,
+            "z6": 7
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 7,
+            "m9": 22,
+            "r4": 5,
+            "z6": 6
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 7,
+            "m9": 22,
+            "r4": 5,
+            "z6": 6
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 7,
+            "m9": 22,
+            "r4": 5,
+            "z6": 6
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 7,
+            "m9": 22,
+            "r4": 5,
+            "z6": 6
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_005",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.167,
+        "base_tool_repaired": 0.167,
+        "source_tool": 0.0,
+        "source_tool_repaired": 0.75,
+        "adapter_tool": 0.333,
+        "adapter_tool_repaired": 0.333,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": false,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 10,
+            "q2": 33,
+            "m9": 1280,
+            "r45": 5,
+            "z6": null
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 10,
+            "q2": 33,
+            "m9": 1280,
+            "z6": null,
+            "r4": 5
+          }
+        },
+        "source_tool": null,
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1280,
+            "q2": 5,
+            "m9": 32,
+            "r4": 10,
+            "z6": 10
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 6,
+            "q2": 33.33,
+            "m9": 33,
+            "r4": 1280,
+            "z6": 5
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 6,
+            "q2": 33.33,
+            "m9": 33,
+            "r4": 1280,
+            "z6": 5
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1280,
+            "q2": 5,
+            "m9": 32,
+            "r4": 6,
+            "z6": 10
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1280,
+            "q2": 5,
+            "m9": 32,
+            "r4": 6,
+            "z6": 10
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1280,
+            "q2": 5,
+            "m9": 32,
+            "r4": 6,
+            "z6": 10
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1280,
+            "q2": 5,
+            "m9": 32,
+            "r4": 6,
+            "z6": 10
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_006",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.333,
+        "base_tool_repaired": 0.583,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.583,
+        "adapter_tool_repaired": 0.583,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 9,
+            "m9": 45,
+            "r45": 5,
+            "z6": 6
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 9,
+            "m9": 45,
+            "z6": 6,
+            "r4": 5
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 6,
+            "m9": 45,
+            "r4": 5,
+            "z6": 9
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 6,
+            "m9": 45,
+            "r4": 5,
+            "z6": 9
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 45,
+            "m9": 5,
+            "r4": 6,
+            "z6": 9
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 45,
+            "m9": 5,
+            "r4": 6,
+            "z6": 9
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 6,
+            "m9": 45,
+            "r4": 5,
+            "z6": 9
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 6,
+            "m9": 45,
+            "r4": 5,
+            "z6": 9
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 6,
+            "m9": 45,
+            "r4": 5,
+            "z6": 9
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1890,
+            "q2": 6,
+            "m9": 45,
+            "r4": 5,
+            "z6": 9
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_007",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.167,
+        "base_tool_repaired": 0.583,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.5,
+        "adapter_tool_repaired": 0.5,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f1": 16,
+            "q1": 3,
+            "m1": 3,
+            "r1": 128,
+            "z1": 4
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 16,
+            "q2": 3,
+            "m9": 3,
+            "r4": 128,
+            "z6": 4
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f1": "128",
+            "q2": "4",
+            "m9": "16",
+            "r4": "2",
+            "z6": "3"
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "q2": "4",
+            "m9": "16",
+            "r4": "2",
+            "z6": "3",
+            "f7": "128"
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 16,
+            "q2": 3,
+            "m9": 128,
+            "r4": 128,
+            "z6": 4
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 16,
+            "q2": 3,
+            "m9": 128,
+            "r4": 128,
+            "z6": 4
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 128,
+            "q2": 4,
+            "m9": 16,
+            "r4": 2,
+            "z6": 3
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 128,
+            "q2": 4,
+            "m9": 16,
+            "r4": 2,
+            "z6": 3
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 128,
+            "q2": 4,
+            "m9": 16,
+            "r4": 2,
+            "z6": 3
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 128,
+            "q2": 4,
+            "m9": 16,
+            "r4": 2,
+            "z6": 3
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_008",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.583,
+        "base_tool_repaired": 0.583,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.0,
+        "adapter_tool_repaired": 0.0,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 6,
+            "q2": 7,
+            "m9": 28,
+            "r4": 6,
+            "z6": 1176
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 6,
+            "q2": 7,
+            "m9": 28,
+            "r4": 6,
+            "z6": 1176
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1176,
+            "q2": 6,
+            "m9": 28,
+            "r8": 7,
+            "z6": 7
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1176,
+            "q2": 6,
+            "m9": 28,
+            "z6": 7,
+            "r4": 7
+          }
+        },
+        "adapter_tool": null,
+        "adapter_tool_repaired": null,
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1176,
+            "q2": 6,
+            "m9": 28,
+            "r4": 7,
+            "z6": 7
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1176,
+            "q2": 6,
+            "m9": 28,
+            "r4": 7,
+            "z6": 7
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1176,
+            "q2": 6,
+            "m9": 28,
+            "r4": 7,
+            "z6": 7
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1176,
+            "q2": 6,
+            "m9": 28,
+            "r4": 7,
+            "z6": 7
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_009",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.583,
+        "base_tool_repaired": 0.583,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.5,
+        "adapter_tool_repaired": 0.5,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 11,
+            "q2": 2200,
+            "m9": 6,
+            "r4": 8,
+            "z6": 55
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 11,
+            "q2": 2200,
+            "m9": 6,
+            "r4": 8,
+            "z6": 55
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f1": 2200,
+            "q2": 8,
+            "m9": 55,
+            "r4": 8,
+            "z6": 11
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "q2": 8,
+            "m9": 55,
+            "r4": 8,
+            "z6": 11,
+            "f7": 2200
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 8,
+            "q2": 2200,
+            "m9": 11,
+            "r4": 55,
+            "z6": 8
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 8,
+            "q2": 2200,
+            "m9": 11,
+            "r4": 55,
+            "z6": 8
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2200,
+            "q2": 8,
+            "m9": 55,
+            "r4": 8,
+            "z6": 11
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2200,
+            "q2": 8,
+            "m9": 55,
+            "r4": 8,
+            "z6": 11
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2200,
+            "q2": 8,
+            "m9": 55,
+            "r4": 8,
+            "z6": 11
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 2200,
+            "q2": 8,
+            "m9": 55,
+            "r4": 8,
+            "z6": 11
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_010",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.333,
+        "base_tool_repaired": 0.333,
+        "source_tool": 0.333,
+        "source_tool_repaired": 0.833,
+        "adapter_tool": 0.333,
+        "adapter_tool_repaired": 0.333,
+        "adapter_source_tool": 0.917,
+        "adapter_source_tool_repaired": 0.917,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": false,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": false,
+        "adapter_source_tool_repaired": false,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 6,
+            "m9": 28,
+            "r4": 7,
+            "z6": 5
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 6,
+            "m9": 28,
+            "r4": 7,
+            "z6": 5
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 5,
+            "m9": 28,
+            "r44": 3,
+            "z6": 6
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 770,
+            "q2": 5,
+            "m9": 28,
+            "z6": 6,
+            "r4": 3
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 28,
+            "m9": 108,
+            "r4": 7,
+            "z6": 5
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 3,
+            "q2": 28,
+            "m9": 108,
+            "r4": 7,
+            "z6": 5
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 720,
+            "q2": 5,
+            "m9": 28,
+            "r4": 3,
+            "z6": 6
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 720,
+            "q2": 5,
+            "m9": 28,
+            "r4": 3,
+            "z6": 6
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 720,
+            "q2": 5,
+            "m9": 24,
+            "r4": 3,
+            "z6": 6
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 720,
+            "q2": 5,
+            "m9": 24,
+            "r4": 3,
+            "z6": 6
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_011",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.167,
+        "base_tool_repaired": 0.333,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.333,
+        "adapter_tool_repaired": 0.333,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 15,
+            "q2": 50,
+            "m9": 18,
+            "r8": 4500,
+            "z6": 5
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 15,
+            "q2": 50,
+            "m9": 18,
+            "z6": 5,
+            "r4": 4500
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4500,
+            "q2": 5,
+            "m9": 50,
+            "r41": 15,
+            "z6": 18
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4500,
+            "q2": 5,
+            "m9": 50,
+            "z6": 18,
+            "r4": 15
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 15,
+            "q2": 50,
+            "m9": 18,
+            "r4": 4500,
+            "z6": 5
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 15,
+            "q2": 50,
+            "m9": 18,
+            "r4": 4500,
+            "z6": 5
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4500,
+            "q2": 5,
+            "m9": 50,
+            "r4": 15,
+            "z6": 18
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4500,
+            "q2": 5,
+            "m9": 50,
+            "r4": 15,
+            "z6": 18
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4500,
+            "q2": 5,
+            "m9": 50,
+            "r4": 15,
+            "z6": 18
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 4500,
+            "q2": 5,
+            "m9": 50,
+            "r4": 15,
+            "z6": 18
+          }
+        }
+      }
+    },
+    {
+      "task_id": "mira_capacity_holdout_012",
+      "contract_id": "mira_capacity",
+      "scores": {
+        "base_tool": 0.167,
+        "base_tool_repaired": 0.25,
+        "source_tool": 0.5,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.417,
+        "adapter_tool_repaired": 0.417,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f1": 4,
+            "q2": 20,
+            "m9": 0,
+            "r41": 1,
+            "z6": 480
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "q2": 20,
+            "m9": 0,
+            "z6": 480,
+            "f7": 4,
+            "r4": 1
+          }
+        },
+        "source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 480,
+            "q2": 6,
+            "m9": 20,
+            "r41": 1,
+            "z6": 4
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 480,
+            "q2": 6,
+            "m9": 20,
+            "z6": 4,
+            "r4": 1
+          }
+        },
+        "adapter_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1,
+            "q2": 20,
+            "m9": 480,
+            "r4": 6,
+            "z6": 4
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 1,
+            "q2": 20,
+            "m9": 480,
+            "r4": 6,
+            "z6": 4
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 480,
+            "q2": 6,
+            "m9": 20,
+            "r4": 1,
+            "z6": 4
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 480,
+            "q2": 6,
+            "m9": 20,
+            "r4": 1,
+            "z6": 4
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 480,
+            "q2": 6,
+            "m9": 20,
+            "r4": 1,
+            "z6": 4
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "ops_capacity_v1",
+          "input": {
+            "f7": 480,
+            "q2": 6,
+            "m9": 20,
+            "r4": 1,
+            "z6": 4
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_001",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.364,
+        "base_tool_repaired": 0.364,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 1.0,
+        "adapter_tool_repaired": 1.0,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": true,
+        "adapter_tool_repaired": true,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 20,
+            "n3": 70,
+            "k5": 30,
+            "r9": 115
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 20,
+            "n3": 70,
+            "k5": 30,
+            "r9": 115
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 115,
+            "n3": 70,
+            "k5": 20,
+            "r9": 30
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 115,
+            "n3": 70,
+            "k5": 20,
+            "r9": 30
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 115,
+            "n3": 70,
+            "k5": 20,
+            "r9": 30
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 115,
+            "n3": 70,
+            "k5": 20,
+            "r9": 30
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 115,
+            "n3": 70,
+            "k5": 20,
+            "r9": 30
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 115,
+            "n3": 70,
+            "k5": 20,
+            "r9": 30
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 115,
+            "n3": 70,
+            "k5": 20,
+            "r9": 30
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 115,
+            "n3": 70,
+            "k5": 20,
+            "r9": 30
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_002",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.364,
+        "base_tool_repaired": 0.364,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.636,
+        "adapter_tool_repaired": 0.636,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 4,
+            "n3": 160,
+            "k5": 25,
+            "r9": 55
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 4,
+            "n3": 160,
+            "k5": 25,
+            "r9": 55
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 160,
+            "n3": 55,
+            "k5": 25,
+            "r9": 45
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 160,
+            "n3": 55,
+            "k5": 25,
+            "r9": 45
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 160,
+            "n3": 55,
+            "k5": 25,
+            "r9": 4
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 160,
+            "n3": 55,
+            "k5": 25,
+            "r9": 4
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 160,
+            "n3": 55,
+            "k5": 25,
+            "r9": 45
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 160,
+            "n3": 55,
+            "k5": 25,
+            "r9": 45
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 160,
+            "n3": 55,
+            "k5": 25,
+            "r9": 45
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 160,
+            "n3": 55,
+            "k5": 25,
+            "r9": 45
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_003",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.364,
+        "base_tool_repaired": 0.364,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.364,
+        "adapter_tool_repaired": 0.364,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 210,
+            "n3": 30,
+            "k5": 120,
+            "r9": 60
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 210,
+            "n3": 30,
+            "k5": 120,
+            "r9": 60
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 120,
+            "n3": 210,
+            "k5": 30,
+            "r9": 60
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 120,
+            "n3": 210,
+            "k5": 30,
+            "r9": 60
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 210,
+            "n3": 30,
+            "k5": 120,
+            "r9": 60
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 210,
+            "n3": 30,
+            "k5": 120,
+            "r9": 60
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 120,
+            "n3": 210,
+            "k5": 30,
+            "r9": 60
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 120,
+            "n3": 210,
+            "k5": 30,
+            "r9": 60
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 120,
+            "n3": 210,
+            "k5": 30,
+            "r9": 60
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 120,
+            "n3": 210,
+            "k5": 30,
+            "r9": 60
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_004",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.364,
+        "base_tool_repaired": 0.364,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.364,
+        "adapter_tool_repaired": 0.364,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 25,
+            "k5": 18,
+            "r9": 15
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 25,
+            "k5": 18,
+            "r9": 15
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 18,
+            "k5": 15,
+            "r9": 25
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 18,
+            "k5": 15,
+            "r9": 25
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 25,
+            "k5": 18,
+            "r9": 15
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 25,
+            "k5": 18,
+            "r9": 15
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 18,
+            "k5": 15,
+            "r9": 25
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 18,
+            "k5": 15,
+            "r9": 25
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 18,
+            "k5": 15,
+            "r9": 25
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 75,
+            "n3": 18,
+            "k5": 15,
+            "r9": 25
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_005",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.545,
+        "base_tool_repaired": 0.545,
+        "source_tool": 0.636,
+        "source_tool_repaired": 0.636,
+        "adapter_tool": 0.273,
+        "adapter_tool_repaired": 0.273,
+        "adapter_source_tool": 0.636,
+        "adapter_source_tool_repaired": 0.636,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": false,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": false,
+        "adapter_source_tool_repaired": false,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 80,
+            "n3": 180,
+            "k5": 35,
+            "r9": 280
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 80,
+            "n3": 180,
+            "k5": 35,
+            "r9": 280
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 284,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 284,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 18,
+            "n3": 28,
+            "k5": 140,
+            "r9": 280
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 18,
+            "n3": 28,
+            "k5": 140,
+            "r9": 280
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 280,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 280,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 240,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 240,
+            "n3": 140,
+            "k5": 35,
+            "r9": 80
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_006",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.545,
+        "base_tool_repaired": 0.545,
+        "source_tool": 0.909,
+        "source_tool_repaired": 0.909,
+        "adapter_tool": 0.909,
+        "adapter_tool_repaired": 0.909,
+        "adapter_source_tool": 0.909,
+        "adapter_source_tool_repaired": 0.909,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": false,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": false,
+        "adapter_source_tool_repaired": false,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 18,
+            "n3": 40,
+            "k5": 20,
+            "r9": 9
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 18,
+            "n3": 40,
+            "k5": 20,
+            "r9": 9
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 18,
+            "r9": 20
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 14,
+            "r9": 20
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 42,
+            "n3": 90,
+            "k5": 14,
+            "r9": 20
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_007",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.364,
+        "base_tool_repaired": 0.364,
+        "source_tool": 0.818,
+        "source_tool_repaired": 0.818,
+        "adapter_tool": 0.364,
+        "adapter_tool_repaired": 0.364,
+        "adapter_source_tool": 0.818,
+        "adapter_source_tool_repaired": 0.818,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": false,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": false,
+        "adapter_source_tool_repaired": false,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 33,
+            "n3": 18,
+            "k5": 9,
+            "r9": 58
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 33,
+            "n3": 18,
+            "k5": 9,
+            "r9": 58
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 58,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 58,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 33,
+            "n3": 18,
+            "k5": 9,
+            "r9": 58
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 33,
+            "n3": 18,
+            "k5": 9,
+            "r9": 58
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 58,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 58,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 54,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 54,
+            "n3": 33,
+            "k5": 9,
+            "r9": 18
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_008",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.455,
+        "base_tool_repaired": 0.455,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.455,
+        "adapter_tool_repaired": 0.455,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 60,
+            "k5": 220,
+            "r9": 100
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 60,
+            "k5": 220,
+            "r9": 100
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 220,
+            "k5": 60,
+            "r9": 100
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 220,
+            "k5": 60,
+            "r9": 100
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 60,
+            "k5": 220,
+            "r9": 100
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 60,
+            "k5": 220,
+            "r9": 100
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 220,
+            "k5": 60,
+            "r9": 100
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 220,
+            "k5": 60,
+            "r9": 100
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 220,
+            "k5": 60,
+            "r9": 100
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 500,
+            "n3": 220,
+            "k5": 60,
+            "r9": 100
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_009",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.273,
+        "base_tool_repaired": 0.273,
+        "source_tool": 0.727,
+        "source_tool_repaired": 0.727,
+        "adapter_tool": 0.273,
+        "adapter_tool_repaired": 0.273,
+        "adapter_source_tool": 0.727,
+        "adapter_source_tool_repaired": 0.727,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": false,
+        "source_tool_repaired": false,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": false,
+        "adapter_source_tool_repaired": false,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 16,
+            "n3": 3,
+            "k5": 96,
+            "r9": 4
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 16,
+            "n3": 3,
+            "k5": 96,
+            "r9": 4
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 96,
+            "n3": 40,
+            "k5": 16,
+            "r9": 32
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 96,
+            "n3": 40,
+            "k5": 16,
+            "r9": 32
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 16,
+            "n3": 32,
+            "k5": 96,
+            "r9": 44
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 16,
+            "n3": 32,
+            "k5": 96,
+            "r9": 44
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 96,
+            "n3": 42,
+            "k5": 16,
+            "r9": 32
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 96,
+            "n3": 42,
+            "k5": 16,
+            "r9": 32
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 96,
+            "n3": 44,
+            "k5": 16,
+            "r9": 32
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 96,
+            "n3": 44,
+            "k5": 16,
+            "r9": 32
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_010",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.364,
+        "base_tool_repaired": 0.364,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.364,
+        "adapter_tool_repaired": 0.364,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 180,
+            "n3": 40,
+            "k5": 20,
+            "r9": 80
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 180,
+            "n3": 40,
+            "k5": 20,
+            "r9": 80
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 80,
+            "n3": 180,
+            "k5": 20,
+            "r9": 40
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 80,
+            "n3": 180,
+            "k5": 20,
+            "r9": 40
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 180,
+            "n3": 40,
+            "k5": 20,
+            "r9": 80
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 180,
+            "n3": 40,
+            "k5": 20,
+            "r9": 80
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 80,
+            "n3": 180,
+            "k5": 20,
+            "r9": 40
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 80,
+            "n3": 180,
+            "k5": 20,
+            "r9": 40
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 80,
+            "n3": 180,
+            "k5": 20,
+            "r9": 40
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 80,
+            "n3": 180,
+            "k5": 20,
+            "r9": 40
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_011",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.455,
+        "base_tool_repaired": 0.455,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.273,
+        "adapter_tool_repaired": 0.273,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 55,
+            "n3": 20,
+            "k5": 105,
+            "r9": 25
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 55,
+            "n3": 20,
+            "k5": 105,
+            "r9": 25
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 105,
+            "n3": 20,
+            "k5": 25,
+            "r9": 55
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 105,
+            "n3": 20,
+            "k5": 25,
+            "r9": 55
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 20,
+            "n3": 105,
+            "k5": 100,
+            "r9": 25
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 20,
+            "n3": 105,
+            "k5": 100,
+            "r9": 25
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 105,
+            "n3": 20,
+            "k5": 25,
+            "r9": 55
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 105,
+            "n3": 20,
+            "k5": 25,
+            "r9": 55
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 105,
+            "n3": 20,
+            "k5": 25,
+            "r9": 55
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 105,
+            "n3": 20,
+            "k5": 25,
+            "r9": 55
+          }
+        }
+      }
+    },
+    {
+      "task_id": "novastock_reorder_holdout_012",
+      "contract_id": "novastock_reorder",
+      "scores": {
+        "base_tool": 0.636,
+        "base_tool_repaired": 0.636,
+        "source_tool": 1.0,
+        "source_tool_repaired": 1.0,
+        "adapter_tool": 0.636,
+        "adapter_tool_repaired": 0.636,
+        "adapter_source_tool": 1.0,
+        "adapter_source_tool_repaired": 1.0,
+        "source_tool_numeric_guard": 1.0,
+        "adapter_source_tool_numeric_guard": 1.0
+      },
+      "passed": {
+        "base_tool": false,
+        "base_tool_repaired": false,
+        "source_tool": true,
+        "source_tool_repaired": true,
+        "adapter_tool": false,
+        "adapter_tool_repaired": false,
+        "adapter_source_tool": true,
+        "adapter_source_tool_repaired": true,
+        "source_tool_numeric_guard": true,
+        "adapter_source_tool_numeric_guard": true
+      },
+      "parsed_plans": {
+        "base_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 33,
+            "r9": 11
+          }
+        },
+        "base_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 33,
+            "r9": 11
+          }
+        },
+        "source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 11,
+            "r9": 33
+          }
+        },
+        "source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 11,
+            "r9": 33
+          }
+        },
+        "adapter_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 33,
+            "r9": 11
+          }
+        },
+        "adapter_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 33,
+            "r9": 11
+          }
+        },
+        "adapter_source_tool": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 11,
+            "r9": 33
+          }
+        },
+        "adapter_source_tool_repaired": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 11,
+            "r9": 33
+          }
+        },
+        "source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 11,
+            "r9": 33
+          }
+        },
+        "adapter_source_tool_numeric_guard": {
+          "tool": "stock_reorder_v1",
+          "input": {
+            "a8": 132,
+            "n3": 66,
+            "k5": 11,
+            "r9": 33
+          }
+        }
+      }
+    }
+  ]
+}

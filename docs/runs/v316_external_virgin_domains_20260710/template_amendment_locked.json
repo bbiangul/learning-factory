@@ -1,0 +1,155 @@
+{
+  "protocol": "external_virgin_template_semantic_repair_v1",
+  "created_before_local_model_load": true,
+  "base_packet_sha256": "e6264737289a68ae024782a3c09b34dbb0ee0c7a39c2983631571bac26f54cfe",
+  "reason": "The first reviewer allowed narrative threshold/correction claims that could contradict arbitrary sampled field values; replace all held-out templates.",
+  "supersedes": "domains[].holdout_templates",
+  "auditor_models": [
+    "google/gemini-2.5-pro"
+  ],
+  "domains": [
+    {
+      "domain_id": "varnholt_grain_silos",
+      "issues_found": [
+        "Old template 2 referenced an external document ('silo handbook') and a specific label type ('stability label').",
+        "Old template 3 contained multiple hypotheticals and value judgments (e.g., 'borderline batch', 'just above the caution point', 'on the verge of aging out').",
+        "Old template 4 constructed a complex hypothetical scenario and referenced an internal rule ('structural rule').",
+        "Old template 5 introduced a hypothetical action ('divert to remediation') and referenced an external document ('the handbook').",
+        "Old template 6 mentioned a specific label type ('stability classification')."
+      ],
+      "replacement_holdout_templates": [
+        "A batch at Varnholt Grain Silos has the following recorded metrics: moisture: {moisture}, core_temp: {core_temp}, density: {density}, pest_flag: {pest_flag}, silo_age: {silo_age}. What is the correct classification for these inputs?",
+        "Varnholt Grain Silos requires a classification for a grain batch. The available data points are: pest_flag is {pest_flag}, silo_age is {silo_age}, moisture is {moisture}, core_temp is {core_temp}, and density is {density}.",
+        "For Varnholt Grain Silos, provide the classification corresponding to this set of input values: core_temp: {core_temp}, density: {density}, moisture: {moisture}, pest_flag: {pest_flag}, and silo_age: {silo_age}.",
+        "The input parameters for a batch at the Varnholt Grain Silos are given. These are: density: {density}, pest_flag: {pest_flag}, silo_age: {silo_age}, moisture: {moisture}, and core_temp: {core_temp}. Determine the resulting classification.",
+        "Data from a Varnholt Grain Silos sensor suite is as follows - silo_age: {silo_age}; moisture: {moisture}; core_temp: {core_temp}; density: {density}; pest_flag: {pest_flag}. Assign a classification based on these readings.",
+        "Given the collected data for a batch at Varnholt Grain Silos (moisture: {moisture}, core_temp: {core_temp}, density: {density}, pest_flag: {pest_flag}, silo_age: {silo_age}), what classification should be assigned?"
+      ]
+    },
+    {
+      "domain_id": "brenwick_cask_tempering",
+      "issues_found": [
+        "Old template 2 added claims that values were at operational limits, near a threshold, extreme, or at a lower bound.",
+        "Old template 3 introduced a hypothetical scenario (a stuck vent) and asked for a correction to the provided input values.",
+        "Old template 4 added a hypothetical fact about 'resonance of the alloy' being a 'dominant concern'.",
+        "Old template 5 introduced a hypothetical scenario (a sensor understatement) and asked for a correction to the provided input values."
+      ],
+      "replacement_holdout_templates": [
+        "A Brenwick Cask Tempering operation has the following input parameters: alloy_grade is {alloy_grade}, core_temp is {core_temp}, pressure_load is {pressure_load}, vent_open is {vent_open}, and batch_size is {batch_size}. Provide the resulting numeric index.",
+        "The Brenwick Cask Tempering process recorded these values: batch_size of {batch_size}, vent_open set to {vent_open}, pressure_load at {pressure_load}, core_temp of {core_temp}, and alloy_grade of {alloy_grade}. What is the numeric deliverable?",
+        "For a Brenwick Cask Tempering run, the logged inputs are an alloy_grade of {alloy_grade}, a core_temp of {core_temp}, a pressure_load of {pressure_load}, a batch_size of {batch_size}, and a vent_open status of {vent_open}. Calculate the required numerical value.",
+        "Brenwick Cask Tempering inputs are as follows: core_temp: {core_temp}; pressure_load: {pressure_load}; alloy_grade: {alloy_grade}; batch_size: {batch_size}; vent_open: {vent_open}. Determine the associated numeric index.",
+        "A batch under the Brenwick Cask Tempering procedure has the recorded values of alloy_grade: {alloy_grade}, core_temp: {core_temp}, pressure_load: {pressure_load}, vent_open: {vent_open}, and batch_size: {batch_size}. What is the numeric output?",
+        "Given the inputs for a Brenwick Cask Tempering cycle (alloy_grade={alloy_grade}, core_temp={core_temp}, pressure_load={pressure_load}, vent_open={vent_open}, batch_size={batch_size}), what is the final numeric index?"
+      ]
+    },
+    {
+      "domain_id": "quenlith_spindle_dossier",
+      "issues_found": [
+        "Old template 1 frames the task as a 'quality auditor review', adding a hypothetical scenario.",
+        "Old template 2 paraphrases a requirement by stating 'as per protocol'.",
+        "Old template 3 frames the task as a hypothetical 'simulation'.",
+        "Old template 4 adds claims about the values, describing them as 'boundary' and an 'edge case'.",
+        "Old template 5 frames the task as 'training a new analyst', adding a hypothetical scenario.",
+        "Old template 6 adds claims about the values by stating they were 'flagged' for 'manual review'."
+      ],
+      "replacement_holdout_templates": [
+        "A Quenlith Spindle run has concluded. The recorded input parameters are as follows: tension_kpa={tension_kpa}, rotation_rate={rotation_rate}, fiber_grade={fiber_grade}, coil_count={coil_count}, and humidity_pct={humidity_pct}. Produce the required dossier.",
+        "Given the following data from a Quenlith Spindle operation: fiber_grade of {fiber_grade}, humidity_pct of {humidity_pct}, coil_count of {coil_count}, rotation_rate of {rotation_rate}, and tension_kpa of {tension_kpa}. Generate the dossier.",
+        "The input values for a Quenlith Spindle process were recorded as: rotation_rate: {rotation_rate}, tension_kpa: {tension_kpa}, coil_count: {coil_count}, humidity_pct: {humidity_pct}, and fiber_grade: {fiber_grade}. Write the dossier.",
+        "For the Quenlith Spindle, the set of inputs is tension_kpa={tension_kpa}, rotation_rate={rotation_rate}, fiber_grade='{fiber_grade}', coil_count={coil_count}, and humidity_pct={humidity_pct}. Construct the dossier based on these values.",
+        "A dossier is requested for a Quenlith Spindle procedure. The process inputs were: fiber_grade={fiber_grade}, tension_kpa={tension_kpa}, humidity_pct={humidity_pct}, rotation_rate={rotation_rate}, and coil_count={coil_count}. Prepare this artifact.",
+        "The Quenlith Spindle recorded the following parameters: a coil_count of {coil_count}, a tension_kpa of {tension_kpa}, a rotation_rate of {rotation_rate}, a fiber_grade of {fiber_grade}, and a humidity_pct of {humidity_pct}. Draft the dossier."
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "domain_id": "varnholt_grain_silos",
+      "model_requested": "google/gemini-2.5-pro",
+      "model_returned": "google/gemini-2.5-pro",
+      "usage": {
+        "prompt_tokens": 1201,
+        "completion_tokens": 1503,
+        "total_tokens": 2704,
+        "cost": 0.0163659375,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.01653125,
+          "upstream_inference_prompt_cost": 0.00150125,
+          "upstream_inference_completions_cost": 0.01503
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 859,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "latency_s": 15.1
+    },
+    {
+      "domain_id": "brenwick_cask_tempering",
+      "model_requested": "google/gemini-2.5-pro",
+      "model_returned": "google/gemini-2.5-pro",
+      "usage": {
+        "prompt_tokens": 1266,
+        "completion_tokens": 1647,
+        "total_tokens": 2913,
+        "cost": 0.017871975,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0180525,
+          "upstream_inference_prompt_cost": 0.0015825,
+          "upstream_inference_completions_cost": 0.01647
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 998,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "latency_s": 15.57
+    },
+    {
+      "domain_id": "quenlith_spindle_dossier",
+      "model_requested": "google/gemini-2.5-pro",
+      "model_returned": "google/gemini-2.5-pro",
+      "usage": {
+        "prompt_tokens": 1205,
+        "completion_tokens": 1487,
+        "total_tokens": 2692,
+        "cost": 0.0162124875,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.01637625,
+          "upstream_inference_prompt_cost": 0.00150625,
+          "upstream_inference_completions_cost": 0.01487
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 812,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "latency_s": 13.99
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "manifest": "docs/runs/gdpval_fileaware_gemma4_20260628_v24e_artifact_repair_loop_69a8/manifest_snapshot.json",
+  "model": "google/gemma-4-E4B-it",
+  "lanes": [
+    "base",
+    "full_fileaware",
+    "memory_fileaware",
+    "selective_memory_fileaware"
+  ],
+  "n_cases_run": 1,
+  "n_cases_manifest": 1,
+  "lane_structural_means": {
+    "base": 0.333,
+    "full_fileaware": 1.0,
+    "memory_fileaware": 1.0,
+    "selective_memory_fileaware": 1.0
+  },
+  "structural_deltas_vs_base": {
+    "full_fileaware": 0.667,
+    "memory_fileaware": 0.667,
+    "selective_memory_fileaware": 0.667
+  },
+  "artifact_failures_by_lane": {
+    "base": 0,
+    "full_fileaware": 1,
+    "memory_fileaware": 1,
+    "selective_memory_fileaware": 1
+  },
+  "artifact_gate_passed_by_lane": {
+    "full_fileaware": false,
+    "memory_fileaware": false,
+    "selective_memory_fileaware": false
+  },
+  "cases": [
+    {
+      "occupation": "Sales Managers",
+      "held_out_task_id": "69a8ef86-4e69-4fe2-9168-080f1e978e67",
+      "requested_artifacts": [
+        "docx"
+      ],
+      "lane_structural": {
+        "base": 0.333,
+        "full_fileaware": 1.0,
+        "memory_fileaware": 1.0,
+        "selective_memory_fileaware": 1.0
+      },
+      "artifact_validation": {
+        "full_fileaware": {
+          "requested_artifacts": [
+            "docx"
+          ],
+          "expected_artifact_counts": {
+            "docx": 2
+          },
+          "issues": [
+            "docx_artifact_missing_distinct_role_content",
+            "docx_artifact_too_thin"
+          ],
+          "passed": false,
+          "inspection": {
+            "docx": {
+              "kind": "docx",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v24e_artifact_repair_loop_69a8/artifacts/sales_managers_69a8ef86_full_fileaware.docx",
+              "exists": true,
+              "bytes": 36652,
+              "ok": true,
+              "error": "",
+              "paragraphs": 1,
+              "tables": 0,
+              "table_cells": 0,
+              "text_chars": 70
+            },
+            "docx_2": {
+              "kind": "docx",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v24e_artifact_repair_loop_69a8/artifacts/sales_managers_69a8ef86_full_fileaware_2.docx",
+              "exists": true,
+              "bytes": 38825,
+              "ok": true,
+              "error": "",
+              "paragraphs": 9,
+              "tables": 2,
+              "table_cells": 72,
+              "text_chars": 723
+            }
+          }
+        },
+        "memory_fileaware": {
+          "requested_artifacts": [
+            "docx"
+          ],
+          "expected_artifact_counts": {
+            "docx": 2
+          },
+          "issues": [
+            "docx_artifact_missing_distinct_role_content"
+          ],
+          "passed": false,
+          "inspection": {
+            "docx": {
+              "kind": "docx",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v24e_artifact_repair_loop_69a8/artifacts/sales_managers_69a8ef86_memory_fileaware.docx",
+              "exists": true,
+              "bytes": 36863,
+              "ok": true,
+              "error": "",
+              "paragraphs": 4,
+              "tables": 0,
+              "table_cells": 0,
+              "text_chars": 416
+            },
+            "docx_2": {
+              "kind": "docx",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v24e_artifact_repair_loop_69a8/artifacts/sales_managers_69a8ef86_memory_fileaware_2.docx",
+              "exists": true,
+              "bytes": 38885,
+              "ok": true,
+              "error": "",
+              "paragraphs": 9,
+              "tables": 2,
+              "table_cells": 63,
+              "text_chars": 746
+            }
+          }
+        },
+        "selective_memory_fileaware": {
+          "requested_artifacts": [
+            "docx"
+          ],
+          "expected_artifact_counts": {
+            "docx": 2
+          },
+          "issues": [
+            "docx_artifact_missing_distinct_role_content",
+            "docx_artifact_too_thin"
+          ],
+          "passed": false,
+          "inspection": {
+            "docx": {
+              "kind": "docx",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v24e_artifact_repair_loop_69a8/artifacts/sales_managers_69a8ef86_selective_memory_fileaware.docx",
+              "exists": true,
+              "bytes": 36659,
+              "ok": true,
+              "error": "",
+              "paragraphs": 1,
+              "tables": 0,
+              "table_cells": 0,
+              "text_chars": 77
+            },
+            "docx_2": {
+              "kind": "docx",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v24e_artifact_repair_loop_69a8/artifacts/sales_managers_69a8ef86_selective_memory_fileaware_2.docx",
+              "exists": true,
+              "bytes": 38505,
+              "ok": true,
+              "error": "",
+              "paragraphs": 8,
+              "tables": 4,
+              "table_cells": 68,
+              "text_chars": 659
+            }
+          }
+        }
+      }
+    }
+  ],
+  "base_structural_mean": 0.333,
+  "full_structural_mean": 1.0,
+  "structural_delta": 0.667,
+  "artifact_failures": 1,
+  "artifact_gate_passed": false
+}

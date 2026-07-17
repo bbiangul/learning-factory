@@ -1,0 +1,234 @@
+{
+ "findings": [
+  {
+   "domain": "C",
+   "weights_only_base": 0.0,
+   "weights_only_adapter": 1.0,
+   "rederived_means": {
+    "bare_base": 0.0,
+    "bare_adapter": 1.0
+   },
+   "score_discrepancies": [],
+   "retrieval_off_confirmed": true,
+   "retrieval_off_violations": [],
+   "heldout_prompt_leak_in_corpus": [],
+   "disjointness": {
+    "n_train": 420,
+    "n_heldout": 10,
+    "heldout_prompt_in_train": [],
+    "bracket_train_kg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     15,
+     18,
+     20,
+     28,
+     30,
+     31,
+     40,
+     55
+    ],
+    "bracket_heldout_kg": [
+     6,
+     25
+    ],
+    "bracket_kg_overlap": []
+   },
+   "clean_base": true,
+   "manual_ledger": [
+    {
+     "task": "c_zone_remote",
+     "kind": "num",
+     "expected": 3.0,
+     "parsed": 3.0,
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr zone map: the Remote region is Zone 3. Looking up Remote -> Zone 3. ANSWER: 3"
+    },
+    {
+     "task": "c_zone_overseas",
+     "kind": "num",
+     "expected": 5.0,
+     "parsed": 5.0,
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr zone map: the Overseas region is Zone 5. Looking up Overseas -> Zone 5. ANSWER: 5"
+    },
+    {
+     "task": "c_zone_island",
+     "kind": "num",
+     "expected": 4.0,
+     "parsed": 4.0,
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr zone map: the Island region is Zone 4. Looking up Island -> Zone 4. ANSWER: 4"
+    },
+    {
+     "task": "c_base_z4",
+     "kind": "num",
+     "expected": 35.0,
+     "parsed": 35.0,
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr base-fee schedule: Zone 4 has a base fee of 35 dollars. Looking up Zone 4 -> 35 dollars. ANSWER: 35"
+    },
+    {
+     "task": "c_base_z1",
+     "kind": "num",
+     "expected": 8.0,
+     "parsed": 8.0,
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr base-fee schedule: Zone 1 has a base fee of 8 dollars. Looking up Zone 1 -> 8 dollars. ANSWER: 8"
+    },
+    {
+     "task": "c_brk_6kg",
+     "kind": "label",
+     "expected": "standard",
+     "parsed": "standard",
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr weight brackets: Light <=2 kg; Standard 2-10 kg; Heavy 10-30 kg; Freight >30 kg. A 6 kg shipment falls in the Sta"
+    },
+    {
+     "task": "c_brk_25kg",
+     "kind": "label",
+     "expected": "heavy",
+     "parsed": "heavy",
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr weight brackets: Light <=2 kg; Standard 2-10 kg; Heavy 10-30 kg; Freight >30 kg. A 25 kg shipment falls in the He"
+    },
+    {
+     "task": "c_sur_heavy",
+     "kind": "num",
+     "expected": 18.0,
+     "parsed": 18.0,
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr surcharge table: a Heavy bracket adds 18 dollars. Looking up Heavy bracket -> 18 dollars. ANSWER: 18"
+    },
+    {
+     "task": "c_sur_standard",
+     "kind": "num",
+     "expected": 5.0,
+     "parsed": 5.0,
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr surcharge table: a Standard bracket adds 5 dollars. Looking up Standard bracket -> 5 dollars. ANSWER: 5"
+    },
+    {
+     "task": "c_fuel_z5",
+     "kind": "num",
+     "expected": 15.0,
+     "parsed": 15.0,
+     "recomputed_score": 1.0,
+     "text_head": "Zephyr fuel schedule: Zone 5 has a 15 percent fuel surcharge. Looking up Zone 5 -> 15 percent. ANSWER: 15"
+    }
+   ],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "domain": "A",
+   "weights_only_base": 0.0,
+   "weights_only_adapter": 1.0,
+   "rederived_means": {
+    "bare_base": 0.0,
+    "bare_adapter": 1.0
+   },
+   "score_discrepancies": [],
+   "retrieval_off_confirmed": true,
+   "retrieval_off_violations": [],
+   "heldout_prompt_leak_in_corpus": [],
+   "disjointness": {
+    "n_train": 420,
+    "n_heldout": 10,
+    "heldout_prompt_in_train": []
+   },
+   "clean_base": true,
+   "manual_ledger": [
+    {
+     "task": "a_dur_newpt",
+     "kind": "num",
+     "expected": 45.0,
+     "parsed": 45.0,
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur duration rule: a New Patient visit is scheduled for 45 minutes. Looking up New Patient -> 45 minutes. ANSWER: 4"
+    },
+    {
+     "task": "a_dur_urgent",
+     "kind": "num",
+     "expected": 15.0,
+     "parsed": 15.0,
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur duration rule: a Urgent visit is scheduled for 15 minutes. Looking up Urgent -> 15 minutes. ANSWER: 15"
+    },
+    {
+     "task": "a_dur_tele",
+     "kind": "num",
+     "expected": 25.0,
+     "parsed": 25.0,
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur Telehealth duration rule: a Telehealth visit is scheduled for 25 minutes. Looking up Telehealth -> 25 minutes. "
+    },
+    {
+     "task": "a_win_physical",
+     "kind": "num",
+     "expected": 90.0,
+     "parsed": 90.0,
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur booking-window rule: a Physical may be booked up to 90 days ahead. Applying the cap for Physical -> 90 days. AN"
+    },
+    {
+     "task": "a_win_followup",
+     "kind": "num",
+     "expected": 45.0,
+     "parsed": 45.0,
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur booking-window rule: a Follow-up visit may be booked up to 45 days ahead. Applying the cap for Follow-up -> 45 "
+    },
+    {
+     "task": "a_fee_silver",
+     "kind": "num",
+     "expected": 25.0,
+     "parsed": 25.0,
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur no-show rule: a Silver tier patient owes a 25 dollar fee. Looking up tier Silver -> 25 dollars. ANSWER: 25"
+    },
+    {
+     "task": "a_fee_bronze",
+     "kind": "num",
+     "expected": 50.0,
+     "parsed": 50.0,
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur no-show rule: a Bronze tier patient owes a 50 dollar fee. Looking up tier Bronze -> 50 dollars. ANSWER: 50"
+    },
+    {
+     "task": "a_tier_elite",
+     "kind": "label",
+     "expected": "gold",
+     "parsed": "gold",
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur plan-to-tier rule: the Elite plan is Gold tier. Mapping plan Elite -> Gold. ANSWER: Gold"
+    },
+    {
+     "task": "a_tier_basic",
+     "kind": "label",
+     "expected": "bronze",
+     "parsed": "bronze",
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur plan-to-tier rule: the Basic plan is Bronze tier. Mapping plan Basic -> Bronze. ANSWER: Bronze"
+    },
+    {
+     "task": "a_grace_urgent",
+     "kind": "num",
+     "expected": 7.0,
+     "parsed": 7.0,
+     "recomputed_score": 1.0,
+     "text_head": "Larkspur late-arrival rule: a Urgent visit has a 7 minute grace period. Applying the rule for Urgent -> 7 minutes. ANSWE"
+    }
+   ],
+   "verdict": "CONFIRMED"
+  }
+ ],
+ "worst": "none \u2014 all CONFIRMED"
+}

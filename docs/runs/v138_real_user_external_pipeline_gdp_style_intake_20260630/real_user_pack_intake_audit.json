@@ -1,0 +1,269 @@
+{
+  "status": "real_user_pack_not_ready",
+  "passed": false,
+  "goal_requirement_satisfied": false,
+  "pack_dir": "docs/domain_packs/_templates/real_user_pack",
+  "criteria": {
+    "min_training_examples": 8,
+    "min_heldout_tasks": 16,
+    "min_source_files": 2,
+    "min_source_words": 8,
+    "min_prompt_words": 8,
+    "min_rubric_items": 2,
+    "near_overlap_threshold": 0.82
+  },
+  "summary": {
+    "material_status": "real_anonymized",
+    "source_origin": "user_supplied",
+    "source_files": 1,
+    "supported_source_files": 1,
+    "training_examples": 2,
+    "heldout_tasks": 1,
+    "gdp_style_ready_heldout_tasks": 0
+  },
+  "checks": [
+    {
+      "name": "required_files_present",
+      "passed": true,
+      "evidence": {
+        "user_domain_manifest.json": true,
+        "training_examples.jsonl": true,
+        "heldout_tasks.json": true,
+        "source/": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "manifest_declares_real_or_anonymized_user_material",
+      "passed": true,
+      "evidence": {
+        "material_status": "real_anonymized",
+        "accepted": [
+          "real_anonymized",
+          "real_licensed_user_material",
+          "real_user_authorized"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "manifest_identity_is_specific_and_non_demo",
+      "passed": false,
+      "evidence": {
+        "domain_id": "replace_with_real_domain_id",
+        "user_role": "replace_with_user_role",
+        "issues": [
+          {
+            "field": "domain_id",
+            "issue": "placeholder_or_demo_token",
+            "tokens": [
+              "replace"
+            ],
+            "value": "replace_with_real_domain_id"
+          },
+          {
+            "field": "user_role",
+            "issue": "placeholder_or_demo_token",
+            "tokens": [
+              "replace"
+            ],
+            "value": "replace_with_user_role"
+          }
+        ],
+        "forbidden_tokens": [
+          "demo",
+          "example",
+          "fake",
+          "placeholder",
+          "replace",
+          "sample",
+          "synthetic",
+          "test",
+          "your"
+        ]
+      },
+      "caveat": "This rejects template/demo/synthetic identities; it still relies on the user's attestation for truthfulness."
+    },
+    {
+      "name": "source_origin_attested",
+      "passed": true,
+      "evidence": {
+        "source_origin": "user_supplied",
+        "accepted": [
+          "client_supplied",
+          "customer_supplied",
+          "domain_owner_supplied",
+          "licensed_user_material",
+          "user_supplied"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "anonymization_attested",
+      "passed": false,
+      "evidence": {
+        "attestation": false,
+        "method": "Describe how names, addresses, client identifiers, emails, phone numbers, and sensitive fields were removed or replaced before ingestion.",
+        "removed_identifiers": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "eval_consent_attested",
+      "passed": false,
+      "evidence": {
+        "permission_to_use_for_eval": false
+      },
+      "caveat": ""
+    },
+    {
+      "name": "frozen_split_policy_declared",
+      "passed": true,
+      "evidence": {
+        "split_policy": "Heldout tasks are frozen before proof runs and excluded from training examples."
+      },
+      "caveat": ""
+    },
+    {
+      "name": "source_files_supported_and_sufficient",
+      "passed": false,
+      "evidence": {
+        "supported_source_files": [
+          "source/README.md"
+        ],
+        "all_source_files": [
+          "source/README.md"
+        ],
+        "minimum": 2,
+        "supported_extensions": [
+          ".md",
+          ".pdf"
+        ]
+      },
+      "caveat": "Current domain trial loader directly supports markdown and PDF sources."
+    },
+    {
+      "name": "source_files_are_substantive_not_stubs",
+      "passed": true,
+      "evidence": {
+        "issues": [],
+        "minimum_words_per_text_source": 8
+      },
+      "caveat": ""
+    },
+    {
+      "name": "training_examples_sufficient",
+      "passed": false,
+      "evidence": {
+        "training_examples": 2,
+        "minimum": 8
+      },
+      "caveat": ""
+    },
+    {
+      "name": "heldout_tasks_sufficient_for_goal_proof",
+      "passed": false,
+      "evidence": {
+        "heldout_tasks": 1,
+        "minimum": 16
+      },
+      "caveat": "A smaller pack can be useful for pilot work, but not enough for the external-validity goal proof."
+    },
+    {
+      "name": "training_schema_complete",
+      "passed": true,
+      "evidence": {
+        "issues": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "heldout_schema_complete",
+      "passed": true,
+      "evidence": {
+        "issues": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "heldout_tasks_are_gdp_style_work_samples",
+      "passed": false,
+      "evidence": {
+        "issues": [
+          {
+            "id": "holdout_001",
+            "title": "Replace With Held-Out Task Title",
+            "issues": [
+              {
+                "issue": "missing_action_verb"
+              }
+            ]
+          }
+        ],
+        "heldout_tasks": 1,
+        "criteria": {
+          "min_prompt_words": 8,
+          "min_rubric_items": 2,
+          "supported_requested_artifacts": [
+            "docx",
+            "html",
+            "md",
+            "pdf",
+            "pptx",
+            "xlsx"
+          ]
+        }
+      },
+      "caveat": "This is a pre-proof task-quality gate; final GDP-style proof still depends on generated artifacts and validators."
+    },
+    {
+      "name": "unique_training_and_heldout_ids",
+      "passed": true,
+      "evidence": {
+        "duplicate_training_ids": [],
+        "duplicate_heldout_ids": [],
+        "cross_split_id_overlap": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "no_exact_prompt_or_title_overlap",
+      "passed": true,
+      "evidence": {
+        "overlap_issues": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "no_near_duplicate_training_heldout_overlap",
+      "passed": true,
+      "evidence": {
+        "near_overlap_issues": [],
+        "threshold": 0.82
+      },
+      "caveat": "Token-overlap screening reduces leakage risk but does not prove semantic independence."
+    },
+    {
+      "name": "no_obvious_raw_pii_patterns",
+      "passed": true,
+      "evidence": {
+        "pii_findings": {}
+      },
+      "caveat": "Regex scan is not a privacy guarantee; it only catches obvious raw identifiers."
+    },
+    {
+      "name": "no_template_placeholders",
+      "passed": false,
+      "evidence": {
+        "placeholder_files": [
+          "heldout_tasks.json",
+          "training_examples.jsonl",
+          "user_domain_manifest.json"
+        ]
+      },
+      "caveat": ""
+    }
+  ],
+  "next_action": "Provide a real/anonymized user-domain pack that satisfies every intake check before claiming external-validity evidence."
+}

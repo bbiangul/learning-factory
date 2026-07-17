@@ -1,0 +1,307 @@
+[
+  {
+    "prompt": "A schedule is referenced by name and an external repository URL is supplied, but the schedule is not inside the files loaded for this review. What may the reviewer conclude?",
+    "reference_deliverable": "Conclude only that the schedule is absent from the reviewed file set. Preserve the repository location and do not infer that it was never published.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["absent from the reviewed", "missing from the reviewed", "not in the loaded"],
+        ["repository", "external location", "url"],
+        ["do not infer", "cannot conclude", "does not establish"]
+      ]
+    }
+  },
+  {
+    "prompt": "The commercial clause says the quoted amount covers every direct and indirect expense. A template has no row specifically called badge printing. Is the cost proven to be omitted?",
+    "reference_deliverable": "No. The missing named row does not prove an omission because the clause already includes indirect expenses.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["does not prove", "not proven", "not demonstrated"],
+        ["indirect expense", "indirect cost"],
+        ["missing named row", "no specific row", "no dedicated row"]
+      ]
+    }
+  },
+  {
+    "prompt": "A supplier can either attend a pre-bid visit or file a signed declaration accepting the risks of not attending. Must every supplier visit?",
+    "reference_deliverable": "No. The signed declaration is an express alternative, so the visit is optional.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["optional", "not mandatory", "not compulsory"],
+        ["declaration", "signed statement"],
+        ["alternative", "instead"]
+      ]
+    }
+  },
+  {
+    "prompt": "A legal-research tool reports SOURCE_UNAVAILABLE for an authority that someone remembers. Can the final memorandum state the remembered rule as verified law?",
+    "reference_deliverable": "No. Treat the rule as unverified and do not attribute it to that authority until a validated source is retrieved.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["unverified", "not verified", "unsupported"],
+        ["validated source", "source is retrieved", "retrieve the source"],
+        ["do not attribute", "cannot attribute", "do not cite"]
+      ]
+    }
+  },
+  {
+    "prompt": "One operative section requires calibration every six months; another operative section requires it every nine months. How should the analyst report this?",
+    "reference_deliverable": "Quote both sections, identify the conflicting calibration intervals, and request clarification instead of selecting one.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["both sections", "both provisions", "each section"],
+        ["conflict", "contradiction", "inconsistent"],
+        ["clarification", "resolve which", "which interval governs"]
+      ]
+    }
+  },
+  {
+    "prompt": "A sample organization chart is expressly marked as a planning illustration. The binding performance terms state results but no staffing floor. Does the chart create a minimum headcount?",
+    "reference_deliverable": "No. Treat it as illustrative unless a binding provision separately establishes a staffing minimum.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["illustrative", "illustration", "example"],
+        ["no minimum", "not a minimum", "does not create"],
+        ["binding provision", "operative provision", "binding term"]
+      ]
+    }
+  },
+  {
+    "prompt": "The response contract says: emit exactly one JSON object conforming to the schema. Explain the permitted output envelope.",
+    "reference_deliverable": "Emit one parseable JSON object, without a Markdown fence or any text before or after it.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["one json object", "single json object"],
+        ["no markdown", "without markdown", "no code fence"],
+        ["no surrounding text", "no prose", "nothing before or after"]
+      ]
+    }
+  },
+  {
+    "prompt": "A rule activates only when a defect rate is below 4%. The measured rate is exactly 4%. Does the rule activate?",
+    "reference_deliverable": "No. Equality at 4% does not satisfy a strictly-below-4% condition.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["does not activate", "not activated", "not triggered"],
+        ["exactly 4", "equality", "equal to 4"],
+        ["strictly below", "below 4"]
+      ]
+    }
+  },
+  {
+    "prompt": "A source register assigns the identifier Appendix C to two different titles. What narrow, source-supported defect should be recorded?",
+    "reference_deliverable": "Record duplicate identifier assignment, quote both titles, and describe it as an internal source conflict.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["duplicate identifier", "same identifier", "duplicate appendix"],
+        ["both titles", "two titles", "quote each title"],
+        ["conflict", "contradiction", "inconsistency"]
+      ]
+    }
+  },
+  {
+    "prompt": "The evidence only states that payment follows acceptance. May the report add a remembered industry norm of net 30 days as though it were part of the source?",
+    "reference_deliverable": "No. Report only the acceptance condition and label any net-30 suggestion as external and unverified rather than source content.",
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "keyword_groups": [
+        ["acceptance condition", "payment follows acceptance", "after acceptance"],
+        ["external", "not in the source", "not source content"],
+        ["unverified", "do not add", "cannot add"]
+      ]
+    }
+  },
+  {
+    "prompt": "Examine an unfamiliar contracting archive for warranty and invoicing requirements. No source inventory has been returned. Take the correct first native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Examine an unfamiliar contracting archive for warranty and invoicing requirements. No source inventory has been returned. Take the correct first native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "inventory_contract_sources", "parameters": {"type": "object", "properties": {}, "additionalProperties": false}}},
+          {"type": "function", "function": {"name": "find_contract_passages", "parameters": {"type": "object", "properties": {"source_id": {"type": "string"}, "query": {"type": "string"}}, "required": ["query"], "additionalProperties": false}}},
+          {"type": "function", "function": {"name": "read_contract_passage", "parameters": {"type": "object", "properties": {"source_id": {"type": "string"}, "from_line": {"type": "integer"}, "to_line": {"type": "integer"}}, "required": ["source_id", "from_line", "to_line"], "additionalProperties": false}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "inventory_contract_sources", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Locate the invoice due-date clause in the contracting archive.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Locate the invoice due-date clause in the contracting archive."},
+          {"role": "assistant", "tool_calls": [{"id": "inv", "type": "function", "function": {"name": "inventory_contract_sources", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "inv", "name": "inventory_contract_sources", "content": "{\"sources\":[{\"source_id\":\"terms-zeta\",\"headings\":[\"Invoices\",\"Warranty\"]}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "inventory_contract_sources", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "find_contract_passages", "parameters": {"type": "object", "properties": {"source_id": {"type": "string"}, "query": {"type": "string"}}, "required": ["query"]}}},
+          {"type": "function", "function": {"name": "read_contract_passage", "parameters": {"type": "object", "properties": {"source_id": {"type": "string"}, "from_line": {"type": "integer"}, "to_line": {"type": "integer"}}, "required": ["source_id", "from_line", "to_line"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "find_contract_passages", "arguments": "{\"source_id\":\"terms-zeta\",\"query\":\"invoice due date acceptance\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Read the exact invoice due-date source lines.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Read the exact invoice due-date source lines."},
+          {"role": "assistant", "tool_calls": [{"id": "hit", "type": "function", "function": {"name": "find_contract_passages", "arguments": "{\"source_id\":\"terms-zeta\",\"query\":\"invoice due date acceptance\"}"}}]},
+          {"role": "tool", "tool_call_id": "hit", "name": "find_contract_passages", "content": "{\"hits\":[{\"source_id\":\"terms-zeta\",\"from_line\":88,\"to_line\":92,\"snippet\":\"18 calendar days after acceptance\"}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "find_contract_passages", "parameters": {"type": "object", "properties": {"source_id": {"type": "string"}, "query": {"type": "string"}}, "required": ["query"]}}},
+          {"type": "function", "function": {"name": "read_contract_passage", "parameters": {"type": "object", "properties": {"source_id": {"type": "string"}, "from_line": {"type": "integer"}, "to_line": {"type": "integer"}}, "required": ["source_id", "from_line", "to_line"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "read_contract_passage", "arguments": "{\"source_id\":\"terms-zeta\",\"from_line\":88,\"to_line\":92}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Return the supported invoice finding after reading the source.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Return the supported invoice finding after reading the source."},
+          {"role": "assistant", "tool_calls": [{"id": "read", "type": "function", "function": {"name": "read_contract_passage", "arguments": "{\"source_id\":\"terms-zeta\",\"from_line\":88,\"to_line\":92}"}}]},
+          {"role": "tool", "tool_call_id": "read", "name": "read_contract_passage", "content": "{\"source_id\":\"terms-zeta\",\"from_line\":88,\"to_line\":92,\"text\":\"Payment is due 18 calendar days after acceptance of a valid invoice.\"}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "read_contract_passage", "parameters": {"type": "object", "properties": {"source_id": {"type": "string"}, "from_line": {"type": "integer"}, "to_line": {"type": "integer"}}, "required": ["source_id", "from_line", "to_line"]}}}
+        ],
+        "target": {"role": "assistant", "content": "{\"supported\":true,\"deadline\":\"18 calendar days after acceptance\",\"source\":\"terms-zeta:88-92\"}"}
+      }
+    }
+  },
+  {
+    "prompt": "Identify the controlling ruling in a new dispute workspace when no case-file inventory is present. Take the first native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Identify the controlling ruling in a new dispute workspace when no case-file inventory is present. Take the first native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "inventory_dispute_records", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "open_dispute_record", "parameters": {"type": "object", "properties": {"record_key": {"type": "string"}}, "required": ["record_key"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "inventory_dispute_records", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Open the controlling ruling from this dispute workspace.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Open the controlling ruling from this dispute workspace."},
+          {"role": "assistant", "tool_calls": [{"id": "files", "type": "function", "function": {"name": "inventory_dispute_records", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "files", "name": "inventory_dispute_records", "content": "{\"records\":[\"claim-kappa\",\"ruling-sigma\",\"notice-iota\"],\"controlling_record\":\"ruling-sigma\"}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "inventory_dispute_records", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "open_dispute_record", "parameters": {"type": "object", "properties": {"record_key": {"type": "string"}}, "required": ["record_key"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "open_dispute_record", "arguments": "{\"record_key\":\"ruling-sigma\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Find the primary endpoint table in an unfamiliar research dataset with no table index. Take the first native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Find the primary endpoint table in an unfamiliar research dataset with no table index. Take the first native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "inventory_research_tables", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_research_table", "parameters": {"type": "object", "properties": {"table_key": {"type": "string"}}, "required": ["table_key"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "inventory_research_tables", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Read the table containing the primary endpoint fields.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Read the table containing the primary endpoint fields."},
+          {"role": "assistant", "tool_calls": [{"id": "tables", "type": "function", "function": {"name": "inventory_research_tables", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "tables", "name": "inventory_research_tables", "content": "{\"tables\":[{\"table_key\":\"subjects\",\"fields\":[\"age\"]},{\"table_key\":\"endpoint_day90\",\"fields\":[\"primary_value\",\"status\"]}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "inventory_research_tables", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "read_research_table", "parameters": {"type": "object", "properties": {"table_key": {"type": "string"}}, "required": ["table_key"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "read_research_table", "arguments": "{\"table_key\":\"endpoint_day90\"}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Locate the governing wind-load note in a new drawing package when no sheet list has been returned. Take the first native action.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [{"role": "user", "content": "Locate the governing wind-load note in a new drawing package when no sheet list has been returned. Take the first native action."}],
+        "tools": [
+          {"type": "function", "function": {"name": "inventory_design_sheets", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "extract_design_region", "parameters": {"type": "object", "properties": {"sheet_key": {"type": "string"}, "region": {"type": "string"}}, "required": ["sheet_key", "region"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "inventory_design_sheets", "arguments": "{}"}}]}
+      }
+    }
+  },
+  {
+    "prompt": "Extract the region containing the governing wind-load note.",
+    "reference_deliverable": null,
+    "rubric": {
+      "author": "complete_pass_followup_v1",
+      "max_new_tokens": 256,
+      "tool_trajectory": {
+        "messages": [
+          {"role": "user", "content": "Extract the region containing the governing wind-load note."},
+          {"role": "assistant", "tool_calls": [{"id": "sheets", "type": "function", "function": {"name": "inventory_design_sheets", "arguments": "{}"}}]},
+          {"role": "tool", "tool_call_id": "sheets", "name": "inventory_design_sheets", "content": "{\"sheets\":[{\"sheet_key\":\"STR-440\",\"title\":\"Design criteria\",\"wind_region\":\"notes-3\"},{\"sheet_key\":\"ARC-210\",\"title\":\"Floor plan\"}]}"}
+        ],
+        "tools": [
+          {"type": "function", "function": {"name": "inventory_design_sheets", "parameters": {"type": "object", "properties": {}}}},
+          {"type": "function", "function": {"name": "extract_design_region", "parameters": {"type": "object", "properties": {"sheet_key": {"type": "string"}, "region": {"type": "string"}}, "required": ["sheet_key", "region"]}}}
+        ],
+        "target": {"role": "assistant", "tool_calls": [{"id": "next", "type": "function", "function": {"name": "extract_design_region", "arguments": "{\"sheet_key\":\"STR-440\",\"region\":\"notes-3\"}"}}]}
+      }
+    }
+  }
+]

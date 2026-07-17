@@ -1,0 +1,282 @@
+{
+  "aggregate": {
+    "n_runs": 5,
+    "n_cases": 20,
+    "base_mean": 0.358,
+    "user_selected_mean": 0.952,
+    "user_selected_delta_vs_base": 0.595,
+    "user_selected_wins_vs_base": 20,
+    "production_clean_runs": 3,
+    "production_clean_cases": 12,
+    "production_clean_base_mean": 0.358,
+    "production_clean_user_selected_mean": 1.0,
+    "production_clean_delta_vs_base": 0.642,
+    "weights_promoted_runs": 0
+  },
+  "runs": [
+    {
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v2_repair",
+      "domain": "architect_studio_v1",
+      "n_cases": 4,
+      "lane_means": {
+        "base": 0.406,
+        "source_grounded": 0.649,
+        "skill_only": 0.521,
+        "tools_only": 0.426,
+        "adapter_only": 0.418,
+        "adapter_tools": 0.359,
+        "full": 0.729,
+        "full_repaired": 0.677,
+        "full_selected": 0.786,
+        "full_with_adapter_selected": 0.773
+      },
+      "user_selected_mean": 0.786,
+      "user_selected_delta_vs_base": 0.38,
+      "user_selected_wins_vs_base": 4,
+      "user_selected_strict_passes": 0,
+      "user_selected_strict_pass_rate": 0.0,
+      "selected_from_counts": {
+        "full": 2,
+        "full_repaired": 2
+      },
+      "adapter_selected_from_counts": {
+        "full_with_adapter": 1,
+        "full_with_adapter_repaired": 3
+      },
+      "layer_deltas": {
+        "source_vs_base": 0.243,
+        "skill_vs_base": 0.115,
+        "tools_vs_base": 0.02,
+        "adapter_only_vs_base": 0.012,
+        "adapter_tools_vs_tools": -0.067,
+        "full_vs_base": 0.323,
+        "user_selected_vs_full": 0.057,
+        "full_adapter_selected_vs_full_selected": -0.013
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": false,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 4,
+        "production_strict_failure_tasks": 4,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.38,
+        "mean_production_delta_vs_base": 0.38,
+        "mean_adapter_tools_delta_vs_tools": -0.067,
+        "mean_full_with_adapter_delta_vs_full": -0.013
+      }
+    },
+    {
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v4_mlp_weights",
+      "domain": "analytics_sql_v1",
+      "n_cases": 4,
+      "lane_means": {
+        "base": 0.309,
+        "tools_only": 0.408,
+        "adapter_only": 0.326,
+        "adapter_tools": 0.383,
+        "full": 0.714,
+        "full_repaired": 0.815,
+        "full_selected": 0.976,
+        "full_with_adapter_selected": 0.94
+      },
+      "user_selected_mean": 0.976,
+      "user_selected_delta_vs_base": 0.667,
+      "user_selected_wins_vs_base": 4,
+      "user_selected_strict_passes": 2,
+      "user_selected_strict_pass_rate": 0.5,
+      "selected_from_counts": {
+        "full_sql_tool": 4
+      },
+      "adapter_selected_from_counts": {
+        "full_with_adapter_sql_tool": 3,
+        "full_with_adapter_repaired": 1
+      },
+      "layer_deltas": {
+        "source_vs_base": null,
+        "skill_vs_base": null,
+        "tools_vs_base": 0.099,
+        "adapter_only_vs_base": 0.017,
+        "adapter_tools_vs_tools": -0.025,
+        "full_vs_base": 0.405,
+        "user_selected_vs_full": 0.262,
+        "full_adapter_selected_vs_full_selected": -0.036
+      },
+      "gate": {
+        "system_learning_gate_passed": false,
+        "production_quality_gate_passed": false,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 4,
+        "production_strict_failure_tasks": 4,
+        "meta_failure_tasks": 2,
+        "mean_system_delta_full_vs_base": 0.667,
+        "mean_production_delta_vs_base": 0.667,
+        "mean_adapter_tools_delta_vs_tools": -0.025,
+        "mean_full_with_adapter_delta_vs_full": -0.036
+      }
+    },
+    {
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "domain": "member_benefits_v4_noisy_manual",
+      "n_cases": 4,
+      "lane_means": {
+        "base": 0.318,
+        "source_grounded": 0.615,
+        "skill_only": 0.545,
+        "tools_only": 0.353,
+        "adapter_only": 0.282,
+        "adapter_tools": 0.369,
+        "full": 0.76,
+        "full_repaired": 0.731,
+        "full_selected": 1.0,
+        "full_with_adapter_selected": 1.0
+      },
+      "user_selected_mean": 1.0,
+      "user_selected_delta_vs_base": 0.682,
+      "user_selected_wins_vs_base": 4,
+      "user_selected_strict_passes": 4,
+      "user_selected_strict_pass_rate": 1.0,
+      "selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      },
+      "adapter_selected_from_counts": {
+        "full_with_adapter_extracted_decision_tool": 4
+      },
+      "layer_deltas": {
+        "source_vs_base": 0.297,
+        "skill_vs_base": 0.227,
+        "tools_vs_base": 0.035,
+        "adapter_only_vs_base": -0.036,
+        "adapter_tools_vs_tools": 0.016,
+        "full_vs_base": 0.442,
+        "user_selected_vs_full": 0.24,
+        "full_adapter_selected_vs_full_selected": 0.0
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.682,
+        "mean_production_delta_vs_base": 0.682,
+        "mean_adapter_tools_delta_vs_tools": 0.016,
+        "mean_full_with_adapter_delta_vs_full": 0.0
+      }
+    },
+    {
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "n_cases": 4,
+      "lane_means": {
+        "base": 0.271,
+        "source_grounded": 0.53,
+        "skill_only": 0.324,
+        "tools_only": 0.295,
+        "adapter_only": 0.258,
+        "adapter_tools": 0.269,
+        "full": 0.591,
+        "full_repaired": 0.617,
+        "full_selected": 1.0,
+        "full_with_adapter_selected": 1.0
+      },
+      "user_selected_mean": 1.0,
+      "user_selected_delta_vs_base": 0.729,
+      "user_selected_wins_vs_base": 4,
+      "user_selected_strict_passes": 4,
+      "user_selected_strict_pass_rate": 1.0,
+      "selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      },
+      "adapter_selected_from_counts": {
+        "full_with_adapter_extracted_decision_tool": 4
+      },
+      "layer_deltas": {
+        "source_vs_base": 0.259,
+        "skill_vs_base": 0.053,
+        "tools_vs_base": 0.024,
+        "adapter_only_vs_base": -0.013,
+        "adapter_tools_vs_tools": -0.026,
+        "full_vs_base": 0.32,
+        "user_selected_vs_full": 0.409,
+        "full_adapter_selected_vs_full_selected": 0.0
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 0,
+        "production_strict_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.729,
+        "mean_production_delta_vs_base": 0.729,
+        "mean_adapter_tools_delta_vs_tools": -0.026,
+        "mean_full_with_adapter_delta_vs_full": 0.0
+      }
+    },
+    {
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "domain": "founder_comms_v2_augmented_style",
+      "n_cases": 4,
+      "lane_means": {
+        "base": 0.485,
+        "source_grounded": 0.705,
+        "skill_only": 0.662,
+        "tools_only": 0.491,
+        "adapter_only": 0.485,
+        "adapter_tools": 0.548,
+        "full": 0.791,
+        "full_repaired": 0.792,
+        "full_constrained_repaired": 0.971,
+        "full_selected": 0.971,
+        "full_with_adapter_selected": 0.993,
+        "production_selected": 1.0
+      },
+      "user_selected_mean": 1.0,
+      "user_selected_delta_vs_base": 0.515,
+      "user_selected_wins_vs_base": 4,
+      "user_selected_strict_passes": 4,
+      "user_selected_strict_pass_rate": 1.0,
+      "selected_from_counts": {
+        "full_with_adapter_selected": 2,
+        "full_selected": 2
+      },
+      "adapter_selected_from_counts": {
+        "full_with_adapter_constrained_repaired": 4
+      },
+      "layer_deltas": {
+        "source_vs_base": 0.22,
+        "skill_vs_base": 0.177,
+        "tools_vs_base": 0.006,
+        "adapter_only_vs_base": 0.0,
+        "adapter_tools_vs_tools": 0.057,
+        "full_vs_base": 0.306,
+        "user_selected_vs_full": 0.209,
+        "full_adapter_selected_vs_full_selected": 0.022
+      },
+      "gate": {
+        "system_learning_gate_passed": true,
+        "production_quality_gate_passed": true,
+        "weights_gate_passed": false,
+        "artifact_failure_tasks": 0,
+        "executable_failure_tasks": 0,
+        "strict_domain_failure_tasks": 3,
+        "production_strict_failure_tasks": 0,
+        "meta_failure_tasks": 0,
+        "mean_system_delta_full_vs_base": 0.486,
+        "mean_production_delta_vs_base": 0.515,
+        "mean_adapter_tools_delta_vs_tools": 0.058,
+        "mean_full_with_adapter_delta_vs_full": 0.021
+      }
+    }
+  ]
+}

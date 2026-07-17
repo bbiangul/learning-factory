@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T4-SEBRAE-QUALIFICATION",
+  "source_family": "sebrae_pe09",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Preserve alternativas e não invente equipe. Use exatamente indices_financeiros, capital_ou_pl_minimo, habilitacao_tecnica_resumo, equipe_chave, certificacoes_exigidas e fontes. Responda só JSON válido."},
+    {"role":"user","content":"Resuma a qualificação financeira e técnica do SEBRAE no schema solicitado."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"LG SG LC patrimônio CMMI MPS microserviços equipe\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[sebrae-edital L5-L20 §6.3 p.5] CMMI nível 3 ou superior OU MPS.Br nível C ou superior OU equivalente; atestados de integração com microserviços/APIs e Docker/Kubernetes.\n[sebrae-edital L21-L45 §6.5 p.6] LG, SG e LC >=1; patrimônio líquido mínimo de 10% do valor estimado de gastos anual. O recorte não lista equipe-chave."},
+    {"role":"assistant","content":"{\"indices_financeiros\":[{\"indice\":\"LG\",\"valor_minimo\":\">=1\"},{\"indice\":\"SG\",\"valor_minimo\":\">=1\"},{\"indice\":\"LC\",\"valor_minimo\":\">=1\"}],\"capital_ou_pl_minimo\":\"patrimônio líquido mínimo de 10% do valor estimado de gastos anual\",\"habilitacao_tecnica_resumo\":\"atestados de integração com microserviços/APIs e experiência com Docker/Kubernetes\",\"equipe_chave\":\"não encontrada no recorte\",\"certificacoes_exigidas\":[\"CMMI nível 3 ou superior OU MPS.Br nível C ou superior OU certificação equivalente\"],\"fontes\":{\"tecnica\":\"sebrae-edital §6.3, p.5, L5-L20\",\"financeira\":\"sebrae-edital §6.5, p.6, L21-L45\"}}"}
+  ]
+}

@@ -1,0 +1,42 @@
+# Learning Core config (PRD §7.3). Copy to config.yaml and point $LEARNING_CORE_CONFIG at it.
+# The ONLY swap-by-config surface is the model + embedder. Everything else is fixed for v1.
+
+db_path: data/learning_core.db
+
+model:
+  runtime: stub            # stub (no download, for dev/CI) | transformers (real)
+  # Model-agnostic — any HF causal-LM. Gemma 12B is the DEFAULT; swap freely, e.g.:
+  #   name: Qwen/Qwen3-8B-Instruct
+  #   name: meta-llama/Llama-3.1-8B-Instruct
+  #   name: mistralai/Mistral-7B-Instruct-v0.3
+  name: google/gemma-3-12b-it
+  device: auto             # auto -> cuda | mps | cpu
+  quantization: auto       # auto -> 4bit(QLoRA) on cuda | bf16 on mps
+  context_window: 32768
+  temperature: 0.2
+  lora_target_modules: null   # null -> PEFT auto-infers per architecture (Gemma/Qwen/Llama)
+
+adapter:
+  enabled: true            # day-0
+  active: null             # currently hot-swapped adapter name, or null (base)
+  registry_dir: adapters
+  train_epochs: 3          # LoRA SFT epochs
+  train_lr: 0.001          # LoRA learning rate (gentler = less overfit/forgetting)
+  lora_r: 8                # LoRA rank
+  # forgetting mitigation (PRD §17b):
+  replay_anchors: 0        # mix N general anchor examples into training (0=off)
+  ortho_lambda: 0.0        # O-LoRA: keep new adapter orthogonal to prior champions (0=off)
+
+embedding:
+  runtime: stub            # stub | sentence-transformers
+  name: nomic-ai/nomic-embed-text-v1.5
+  dim: 768
+  query_prefix: "search_query: "
+  document_prefix: "search_document: "
+
+grader:                    # GDPval North-Star judge (PRD §12) — ideally a stronger model
+  runtime: stub            # stub | transformers
+  judge_model: google/gemma-3-12b-it
+
+inference_preempts_training: true   # PRD §6.6 — live chat always wins the GPU
+adapter_train_threshold_n: 20       # ≥N approved examples trigger a training run

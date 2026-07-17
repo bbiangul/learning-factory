@@ -1,0 +1,201 @@
+{
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "expected_registered_min": 1,
+      "induced_slots": 10,
+      "registered_after_learning": 1,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "architect_studio_v1",
+        "learned_playbooks": 1,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "architect_studio_v1",
+        "learned_playbooks": 1,
+        "question_count": 5,
+        "task": "Act as an architect studio and prepare the right client deliverable."
+      }
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "expected_registered_min": 2,
+      "induced_slots": 10,
+      "registered_after_learning": 2,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "analytics_sql_v1",
+        "learned_playbooks": 2,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "analytics_sql_v1",
+        "learned_playbooks": 2,
+        "question_count": 5,
+        "task": "Write the analytics SQL for the metric."
+      }
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "expected_registered_min": 3,
+      "induced_slots": 10,
+      "registered_after_learning": 3,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "member_benefits_v4_noisy_manual",
+        "learned_playbooks": 3,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "member_benefits_v4_noisy_manual",
+        "learned_playbooks": 3,
+        "question_count": 5,
+        "task": "Tell me if this benefits claim is covered."
+      }
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "expected_registered_min": 4,
+      "induced_slots": 10,
+      "registered_after_learning": 4,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+        "learned_playbooks": 4,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+        "learned_playbooks": 4,
+        "question_count": 5,
+        "task": "Prepare the field ops plan for this situation."
+      }
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "expected_registered_min": 5,
+      "induced_slots": 10,
+      "registered_after_learning": 5,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "founder_comms_v2_augmented_style",
+        "learned_playbooks": 5,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "founder_comms_v2_augmented_style",
+        "learned_playbooks": 5,
+        "question_count": 5,
+        "task": "Write the founder brief."
+      }
+    },
+    {
+      "domain": "finance_recon_v1",
+      "expected_registered_min": 6,
+      "induced_slots": 10,
+      "registered_after_learning": 6,
+      "sufficient_context": {
+        "decision": "answer",
+        "domain": "finance_recon_v1",
+        "learned_playbooks": 6,
+        "question_count": 0
+      },
+      "underspecified": {
+        "decision": "ask_clarifying_questions",
+        "domain": "finance_recon_v1",
+        "learned_playbooks": 6,
+        "question_count": 5,
+        "task": "Help reconcile the finance records."
+      }
+    }
+  ],
+  "checks": [
+    {
+      "caveat": "",
+      "evidence": {
+        "domain_count": 6,
+        "registered_by_domain": {
+          "analytics_sql_v1": 2,
+          "architect_studio_v1": 1,
+          "field_ops_v5_adversarial_scanned_pdf_sources": 4,
+          "finance_recon_v1": 6,
+          "founder_comms_v2_augmented_style": 5,
+          "member_benefits_v4_noisy_manual": 3
+        },
+        "registered_playbooks": 6
+      },
+      "name": "learned_playbooks_registered",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "cases": 6,
+        "underspecified_correct": 6
+      },
+      "name": "ordinary_diagnosis_uses_learned_playbooks",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "cases": 6,
+        "sufficient_context_correct": 6
+      },
+      "name": "ordinary_diagnosis_does_not_overask_when_slots_present",
+      "passed": true
+    },
+    {
+      "caveat": "",
+      "evidence": {
+        "min_induced_slots": 10
+      },
+      "name": "learned_playbooks_are_domain_rich",
+      "passed": true
+    },
+    {
+      "caveat": "This proves product-path activation of induced policy playbooks, not LoRA/weights internalization.",
+      "evidence": {
+        "weights_claimed": false
+      },
+      "name": "no_weights_overclaim",
+      "passed": true
+    }
+  ],
+  "forbidden_claims": [
+    "Learned playbooks are persisted across process restarts.",
+    "Weights learned the question policy.",
+    "The full external learning-factory goal is complete."
+  ],
+  "goal_complete": false,
+  "passed": true,
+  "safe_claims": [
+    "Induced domain playbooks are registered and used by the ordinary knowledge-gap diagnosis path.",
+    "The product path asks learned domain questions when context is missing and does not over-ask when learned slots are present."
+  ],
+  "status": "playbook_activation_verified",
+  "summary": {
+    "api_surface": "POST /knowledge-gap/playbooks -> POST /knowledge-gap",
+    "domain_count": 6,
+    "domains": [
+      "analytics_sql_v1",
+      "architect_studio_v1",
+      "field_ops_v5_adversarial_scanned_pdf_sources",
+      "finance_recon_v1",
+      "founder_comms_v2_augmented_style",
+      "member_benefits_v4_noisy_manual"
+    ],
+    "min_induced_slots": 10,
+    "product_surface": "Engine.learn_knowledge_gap_playbook -> Engine.diagnose_knowledge_gap",
+    "registered_playbooks": 6,
+    "sufficient_context_correct": 6,
+    "underspecified_correct": 6,
+    "weights_claimed": false
+  }
+}

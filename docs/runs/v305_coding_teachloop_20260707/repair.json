@@ -1,0 +1,285 @@
+{
+ "teach": {
+  "pass_at_1_with_gated_repair": 0.95,
+  "passed": 19,
+  "n": 20,
+  "rows": [
+   {
+    "task_id": "HumanEval/89",
+    "pass": true,
+    "latency_s": 19.3,
+    "completion": "```python\ndef encrypt(s):\n    \"\"\"Create a function encrypt that takes a string as an argument and\n    returns a string encrypted with the alphabet being rotated. \n    The alphabet should be rotated in a manner such that the letters \n    shift down by two multiplied to two places.\n    For example:\n    encrypt('hi') returns 'lm'\n    encrypt('asdfghkl') returns 'ewhjklnop'\n    encrypt('gf') returns 'kj'\n    encrypt('et') returns 'ix'\n    \"\"\"\n    result = \"\"\n    shift = 4  # 2 * 2\n    for char in s:\n        if 'a' <= char <= 'z':\n            # Calculate the new position: (original_position + shift) % 26\n            original_pos = ord(char) - ord('a')\n            new_pos = (original_pos + shift) % 26\n            new_char = chr(ord('a') + new_pos)\n            result += new_char\n        elif 'A' <= char <= 'Z':\n            # Handle uppercase letters if necessary, though examples only show lowercase\n            original_pos = ord(char) - ord('A')\n            new_pos = (original_pos + shift) % 26\n            new_char = chr(ord('A') + new_pos)\n            result += new_char\n        else:\n            # Keep non-alphabetic characters unchanged\n            result += char\n    return result\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/140",
+    "pass": true,
+    "repaired": true,
+    "completion": "```python\ndef fix_spaces(text):\n    if not text:\n        return \"\"\n    \n    res = []\n    i = 0\n    n = len(text)\n    \n    while i < n:\n        if text[i] == ' ':\n            j = i\n            while j < n and text[j] == ' ':\n                j += 1\n            \n            count = j - i\n            if count == 1:\n                res.append('_')\n            elif count > 2:\n                res.append('-')\n            else: # count == 2\n                res.append('__')\n            \n            i = j\n        else:\n            res.append(text[i])\n            i += 1\n            \n    return \"\".join(res)\n```"
+   },
+   {
+    "task_id": "HumanEval/91",
+    "pass": false,
+    "repaired": true,
+    "completion": "```python\ndef is_bored(S):\n    s = []\n    for char in ['.', '?', '!']:\n        s.append(char)\n    \n    sentences = []\n    start = 0\n    for i, char in enumerate(S):\n        if char in s:\n            sentences.append(S[start:i].strip())\n            start = i + 1\n    sentences.append(S[start:].strip())\n    \n    count = 0\n    for s_ in sentences:\n        if s_.startswith(\"I\"):\n            count += 1\n    return count\n```"
+   },
+   {
+    "task_id": "HumanEval/102",
+    "pass": true,
+    "latency_s": 8.5,
+    "completion": "```python\ndef choose_num(x, y):\n    \"\"\"This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If \n    there\u2019s no such number, then the function should return -1.\n\n    For example:\n    choose_num(12, 15) = 14\n    choose_num(13, __12) = -1\n    \"\"\"\n    if x > y:\n        return -1\n\n    # Start from the upper bound y and check downwards for the largest even number\n    for num in range(y, x - 1, -1):\n        if num % 2 == 0:\n            return num\n\n    # If the loop finishes without finding an even number\n    return -1\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/5",
+    "pass": true,
+    "repaired": true,
+    "completion": "```python\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    if not numbers:\n        return []\n    res = [numbers[0]]\n    for i in range(1, len(numbers)):\n        res.append(delimeter)\n        res.append(numbers[i])\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/144",
+    "pass": true,
+    "repaired": true,
+    "completion": "```python\ndef simplify(str_x, str_n):\n    a, b = map(int, str_x.split('/'))\n    c, d = map(int, str_n.split('/'))\n    \n    num = a * c\n    den = b * d\n    \n    import math\n    \n    g = math.gcd(num, den)\n    \n    simplified_num = num // g\n    simplified_den = den // g\n    \n    return simplified_den == 1\n```"
+   },
+   {
+    "task_id": "HumanEval/12",
+    "pass": true,
+    "latency_s": 10.1,
+    "completion": "```python\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n    None\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['abc', 'def', 'ghi'])\n    'abc'\n    \"\"\"\n    if not strings:\n        return None\n    \n    longest_str = strings[0]\n    max_length = len(strings[0])\n    \n    for s in strings[1:]:\n        if len(s) > max_length:\n            max_length = len(s)\n            longest_str = s\n            \n    return longest_str\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/108",
+    "pass": true,
+    "latency_s": 23.6,
+    "completion": "```python\ndef count_nums(arr):\n    \"\"\"\n    Write a function count_nums which takes an array of integers and returns\n    the number of elements which has a sum of digits > 0.\n    If a number is negative, then its first signed digit will be negative:\n    e.g -123 has signed digits -1, 2, and 3.\n    >>> count_nums([]) == 0\n    >>> count_nums([-1, 11, -11]) == 1\n    >>> count_nums([1, 1, 2]) == 3\n    \"\"\"\n    count = 0\n    for num in arr:\n        s = str(num)\n        digit_sum = 0\n        is_negative = num < 0\n        \n        if is_negative:\n            # Handle the negative sign as the first signed digit\n            # The first digit is the negative sign, which contributes its value\n            # The problem description is a bit ambiguous here.\n            # \"If a number is negative, then its first signed digit will be negative:\n            # e.g -123 has signed digits -1, 2, and '\"\n            # This suggests the first digit is treated as negative, and subsequent digits are positive.\n            \n            # Let's interpret the example: -123 -> signed digits -1, 2, 3\n            # This means the absolute value of the first digit is taken, and it's made negative.\n            \n            s_digits = list(s)\n            \n            # First digit (which is '-' in the string representation)\n            # We need to extract the first actual digit and make it negative.\n            first_digit_char = s_digits[1]\n            first_digit_val = int(first_digit_char)\n            digit_sum += (-first_digit_val)\n            \n            # Remaining digits\n            for char in s_digits[2:]:\n                digit_sum += int(char)\n        else:\n            # Positive number\n            for char in s:\n                digit_sum += int(char)\n        \n        if digit_sum > 0:\n            count += 1\n            \n    return count\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/82",
+    "pass": true,
+    "latency_s": 7.1,
+    "completion": "```python\ndef prime_length(string):\n    \"\"\"Write a function that takes a string and returns True if the string\n    length is a prime number or False otherwise\n    Examples\n    prime_length('Hello') == True\n    prime_length('abcdcba') == True\n    prime_length('kittens') == True\n    prime_length('orange') == False\n    \"\"\"\n    n = len(string)\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/142",
+    "pass": true,
+    "latency_s": 15.0,
+    "completion": "```python\ndef sum_squares(lst):\n    \"\"\"\"\n    This function will take a list of integers. For all entries in the list, the function shall square the integer entry if its index is a \n    multiple of 3 and will cube the integer entry if its index is a multiple of 4 and not a multiple of 3. The function will not \n    change the entries in the list whose indexes are not a multiple of 3 or 4. The function shall then return the sum of all entries. \n    \n    Examples:\n    For lst = [1,2,3] the output should be 6\n    For lst = []  the output should be 0\n    For lst = [-1,-5,2,-1,-5]  the output should be -126\n    \"\"\"\n    total_sum = 0\n    for i, num in enumerate(lst):\n        if i % 3 == 0:\n            # Square the integer entry if its index is a multiple of 3\n            total_sum += num ** 2\n        elif i % 4 == 0 and i % 3 != 0:\n            # Cube the integer entry if its index is a multiple of 4 and not a multiple of 3\n            total_sum += num ** 3\n        else:\n            # Do not change the entries in the list whose indexes are not a multiple of 3 or 4\n            total_sum += num\n    return total_sum\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/135",
+    "pass": true,
+    "latency_s": 12.5,
+    "completion": "```python\ndef can_arrange(arr):\n    \"\"\"Create a function which returns the largest index of an element which\n    is not greater than or equal to the element immediately preceding it. If\n    no such element exists then return -1. The given array will not contain\n    duplicate values.\n\n    Examples:\n    can_arrange([1,2,sorted]) = 3\n    can_arrange([1,2,3]) = -1\n    \"\"\"\n    n = len(arr)\n    if n < 2:\n        return -1\n\n    largest_index = -1\n    # Iterate from the second element (index 1) up to the last element\n    for i in range(1, n):\n        # Check the condition: element is NOT greater than or equal to the preceding element\n        # This means arr[i] < arr[i-1]\n        if arr[i] < arr[i-1]:\n            largest_index = i\n        # Since we are looking for the *largest* index, we keep updating it.\n        # The loop naturally processes indices in increasing order, so the last\n        # time this condition is met will yield the largest index.\n\n    return largest_index\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/138",
+    "pass": true,
+    "latency_s": 21.5,
+    "completion": "```python\ndef is_equal_to_sum_even(n):\n    \"\"\"Evaluate whether the given number n can be written as the sum of exactly 4 positive even numbers\n    Example\n    is_equal_to_sum_even(4) == False\n    is_equal_to_sum_even(6) == False\n    is_equal_to_sum_even(8) == True\n    \"\"\"\n    # Let the four positive even numbers be 2a, 2b), (2c), (2d) where a, b, c, d >= 1.\n    # Their sum is:\n    # n = 2a + 2b + 2c + 2d\n    # n = 2(a + b + c + d)\n    # This implies that n must be an even number.\n    \n    # Also, since a, b, c, d >= 1, the smallest possible sum is:\n    # n_min = 2(1 + 1 + 1 + 1) = 2 * 4 = 8\n    \n    # If n is even and n >= 8, can it always be represented?\n    # Let n = 2k. We need to find positive integers a, b, c, d such that a + b + c + d = k.\n    # Since a, b, c, d >= 1, the minimum value for k is 1 + 1 + 1 + 1 = 4.\n    # If k >= 4, we can always find such integers.\n    # For example, set a=1, b=1, c=1, and d = k - 3.\n    # Since k >= 4, k - 3 >= 1, so d is a positive integer.\n    \n    # Therefore, the conditions are:\n    # 1. n must be even (n % 2 == 0)\n    # c. n must be greater than or equal to 8 (n >= 8)\n    \n    return n >= 8 and n % 2 == 0\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/114",
+    "pass": true,
+    "latency_s": 12.9,
+    "completion": "```python\ndef minSubArraySum(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub'array\n    of nums.\n    Example\n    minSubArraySum([2, 3, -1, 1]) == -1\n    minSubArraySum([-1, -2, -3]) == -6\n    \"\"\"\n    if not nums:\n        # This case should ideally not happen based on the problem description \n        # (\"non-empty sub-array\"), but it's good practice.\n        raise ValueError(\"Input array cannot be empty\")\n\n    # Kadane's algorithm adaptation for minimum sum\n    min_so_far = nums[0]\n    current_min = nums[0]\n\n    for i in range(1, len(nums)):\n        num = nums[i]\n        # The minimum sum ending at index i is either the element itself,\n        # or the element added to the previous minimum sum ending at i-1.\n        current_min = min(num, current_min + num)\n        \n        # Update the overall minimum sum found so far\n        min_so_far = min(min_so_far, current_min)\n\n    return min_so_far\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/55",
+    "pass": true,
+    "latency_s": 6.3,
+    "completion": "```python\ndef fib(n: int):\n    \"\"\"Return n-th Fibonacci number.\n    >>> fib(10)\n    55\n    >>> fib(1)\n    1\n    >>> fib(8)\n    21\n    \"\"\"\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/150",
+    "pass": true,
+    "latency_s": 8.1,
+    "completion": "```python\ndef x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\n\n    Examples:\n    for x_or_y(7, 38, 12) == 38  # Corrected example based on logic: 7 is prime, should return x (38)\n    for x_or_y(15, 8, 5) == 5\n    \n    \"\"\"\n    if n < 2:\n        return y\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return y\n    return x\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/105",
+    "pass": true,
+    "repaired": true,
+    "completion": "```python\ndef by_length(arr):\n    if not arr:\n        return []\n    \n    s = [\"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\"]\n    \n    filtered = [x for x in arr if 1 <= x <= 9]\n    \n    if not filtered:\n        return []\n        \n    filtered.sort()\n    \n    reversed_arr = filtered[::-1]\n    \n    res = [s[x - 1] for x in reversed_arr]\n    \n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/29",
+    "pass": true,
+    "latency_s": 5.7,
+    "completion": "```python\nfrom typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    return [s for s in strings if s.startswith(prefix)]\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/40",
+    "pass": true,
+    "latency_s": 20.6,
+    "completion": "```python\ndef triples_sum_to_zero(l: list):\n    \"\"\"\n    triples_sum_to_zero takes a list of integers as an input.\n    it returns True if there are three distinct elements in the list that\n    sum to zero, and False otherwise.\n\n    >>> triples_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> triples_sum_to_zero([1, 3, -2, 1])\n    True\n    >>> triples_sum_to_zero([1, 2, 3, float('inf')])\n    False\n    >>> triples_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> triples_sum_to_zero([2, 1, -3, 0])\n    True\n    >>> triples_sum_to_zero([2, 1, -3])\n    True\n    >>> triples_sum_to_zero([1])\n    False\n    \"\"\"\n    n = len(l)\n    if n < 3:\n        return False\n\n    # Sort the list to use the two-pointer technique\n    l.sort()\n\n    for i in range(n - 2):\n        # Skip duplicate elements for the first number\n        if i > 0 and l[i] == l[i-1]:\n            continue\n\n        left = i + 1\n        right = n - 1\n\n        while left < right:\n            current_sum = l[i] + l[left] + l[right]\n\n            if current_sum == 0:\n                # Found a triplet that sums to zero\n                return True\n            elif current_sum < 0:\n                # Need a larger sum, move the left pointer up\n                left += 1\n            else:\n                # Need a smaller sum, move the right pointer down\n                right -= 1\n\n    return False\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/62",
+    "pass": true,
+    "latency_s": 11.3,
+    "completion": "```python\ndef derivative(xs: list):\n    \"\"\" xs represent coefficients of a polynomial.\n    xs[0] + xs[1] * x + xs[2] * x^2 + ....\n     Return derivative of this polynomial in the same form.\n    >>> derivative([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    >>> derivative([1, 2, 3])\n    [2, 6]\n    \"\"\"\n    if len(xs) <= 1:\n        return []\n    \n    derivative_coeffs = []\n    # The derivative of xs[i] * x^i is (i * xs[i]) * x^(i-1)\n    # We start from i=1 because the derivative of the constant term (xs[0]) is 0.\n    for i in range(1, len(xs)):\n        new_coeff = i * xs[i]\n        derivative_coeffs.append(new_coeff)\n        \n    return derivative_coeffs\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/36",
+    "pass": true,
+    "latency_s": 7.1,
+    "completion": "```python\ndef fizz_buzz(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> fizz_buzz(50)\n    0\n    >>> fizz_buzz(78)\n    2\n    >>> fizz_buzz(79)\n    3\n    \"\"\"\n    count = 0\n    for i in range(1, n):\n        if i % 11 == 0 or i % 13 == 0:\n            for digit in str(i):\n                if digit == '7':\n                    count += 1\n    return count\n```",
+    "repaired": false
+   }
+  ]
+ },
+ "held": {
+  "pass_at_1_with_gated_repair": 0.75,
+  "passed": 15,
+  "n": 20,
+  "rows": [
+   {
+    "task_id": "HumanEval/6",
+    "pass": true,
+    "latency_s": 10.8,
+    "completion": "```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    groups = paren_string.split(' ')\n    results = []\n\n    for group in groups:\n        max_depth = 0\n        current_depth = 0\n        for char in group:\n            if char == '(':\n                current_depth += 1\n                if current_depth > max_depth:\n                    max_depth = current_depth\n            elif char == ')':\n                current_depth -= 1\n        results.append(max_depth)\n\n    return results\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/95",
+    "pass": true,
+    "latency_s": 14.9,
+    "completion": "```python\ndef check_dict_case(dict):\n    \"\"\"\n    Given a dictionary, return True if all keys are strings in lower \n    case or all keys are strings in upper case, else return False.\n    The function should return False is the given dictionary is empty.\n    Examples:\n    check_dict_case({\"a\":\"apple\", \"b\":\"banana\"}) should return True.\n    check_dict_case({\"a\":\"apple\", \"A\":\"banana\", \"B\":\"banana\"}) should return False.\n    check_dict_case({\"a\":\"apple\", 8:\"banana\", \"a\":\"apple\"}) should return False.\n    check_dict_case({\"Name\":\"John\", \"Age\":\"36\", \"City\":\"Houston\"}) should return False.\n    check_dict_case({\"STATE\":\"NC\", \"ZIP\":\"12345\" }) should return True.\n    \"\"\"\n    if not dict:\n        return False\n\n    keys = list(dict.keys())\n    \n    # Check if all keys are strings\n    if not all(isinstance(k, str) for k in keys):\n        return False\n\n    # Check if all string keys are lowercase\n    all_lower = all(key.islower() for key in keys)\n    \n    # Check if all string keys are uppercase\n    all_upper = all(key.isupper() for key in keys)\n    \n    return all_lower or all_upper\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/129",
+    "pass": true,
+    "repaired": true,
+    "completion": "```python\nimport heapq\n\ndef minPath(grid, k):\n    n = len(grid)\n    \n    if k == 1:\n        min_val = float('inf')\n        min_pos = None\n        for r in range(n):\n            for c in range(n):\n                if grid[r][c] < min_val:\n                    min_val = grid[r][c]\n                    min_pos = (r, c)\n        return [min_val]\n\n    # Priority queue stores: (path_list, current_row, current_col)\n    # path_list is a tuple to ensure it's comparable lexicographically\n    pq = []\n    \n    for r in range(n):\n        for c in range(n):\n            initial_path = (grid[r][c],)\n            # (path_tuple, current_row, current_col)\n            heapq.heappush(pq, (initial_path, r, c))\n\n    while pq:\n        path_tuple, r, c = heapq.heappop(pq)\n        \n        if len(path_tuple) == k:\n            return list(path_tuple)\n        \n        current_path = list(path_tuple)\n        \n        for dr, dc in [(0, 1), (0, -1), (1, 0), (-1, 0)]:\n            nr, nc = r + dr, c + dc\n            \n            if 0 <= nr < n and 0 <= nc < n:\n                next_val = grid[nr][nc]\n                new_path_tuple = path_tuple + (next_val,)\n                \n                # Push the new state onto the heap\n                heapq.heappush(pq, (new_path_tuple, nr, nc))\n                \n    return [] # Should not happen based on problem constraints\n```"
+   },
+   {
+    "task_id": "HumanEval/132",
+    "pass": false,
+    "repaired": true,
+    "completion": "```python\ndef is_nested(string):\n    stack = []\n    for char in string:\n        if char == '[':\n            stack.append(char)\n        elif char == ']':\n            if not stack:\n                return False\n            stack.pop()\n    \n    if stack:\n        return False\n\n    has_nested = False\n    count = 0\n    for char in string:\n        if char == '['':\n            count += 1\n        elif char == ']':\n            count -= 1\n            if count < 0:\n                return False\n            if count > 0 and string[string.index(char) - 1] == '[':\n                has_nested = True\n    \n    return has_nested\n```"
+   },
+   {
+    "task_id": "HumanEval/34",
+    "pass": true,
+    "latency_s": 6.8,
+    "completion": "```python\ndef unique(l: list):\n    \"\"\"Return sorted unique elements in a list\n    >>> unique([5, 3, 5, 2, 'a', 'a', 'b'])\n    ['a', 'b', 'c']\n    >>> unique([5, 3, 5, 2, 3, 'a', 'a'])\n    [2, 3, 'a', 'b']\n    >>> unique([1, 2, 3])\n    [1, 2, 3]\n    >>> unique([])\n    []\n    \"\"\"\n    return sorted(list(set(l)))\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/59",
+    "pass": true,
+    "latency_s": 8.3,
+    "completion": "```python\ndef largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    largest_factor = 1\n    d = 2\n    temp_n = n\n    while d * d <= temp_n:\n        if temp_n % d == 0:\n            largest_factor = d\n            while temp_n % d == 0:\n                temp_n //= d\n        d += 1\n    if temp_n > 1:\n        largest_factor = temp_n\n    return largest_factor\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/98",
+    "pass": true,
+    "latency_s": 7.4,
+    "completion": "```python\ndef count_upper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper('aBCdEf') returns 1\n    count_upper('abcdefg') returns 0\n    count_upper('dBBE') returns 0\n    \"\"\"\n    count = 0\n    uppercase_vowels = \"AEIOUAEIOU\"  # Standard uppercase vowels\n    for i in range(0, len(s), 2):\n        if i % 2 == 0:\n            char = s[i]\n            if char in \"AEIOU\":\n                count += 1\n    return count\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/87",
+    "pass": true,
+    "latency_s": 23.3,
+    "completion": "```python\ndef get_row(lst, x):\n    \"\"\"\n    You are given a  dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2), ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    Examples:\n    get_row([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4_,5,1]\n    ], 1) == [(0, 0), (1, 3), (1, 0), (2, 5), (2, 0)] # Corrected example based on logic\n    get_row([], 1) == []\n    get_row([[], [1], [1, 2, 3]], 3) == [(2, 2)]\n    \"\"\"\n    coordinates = []\n    for r_idx, row in enumerate(lst):\n        for c_idx, element in enumerate(row):\n            if element == x:\n                coordinates.append((r_idx, c_idx))\n\n    # Sort coordinates:\n    # 1. Primarily by row in ascending order (primary key: index 0)\n    # 2. Secondarily by column in descending order (secondary key: index 1, negated for descending)\n    \n    # Python's sort is stable. If we sort by the secondary key first (descending column),\n    # and then by the primary key (ascending row), the result will be correct.\n    # However, a single sort key tuple is cleaner:\n    # Sort key: (row_index, -column_index)\n    \n    coordinates.sort(key=lambda coord: (coord[0], -coord[1]))\n    \n    return coordinates\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/0",
+    "pass": true,
+    "latency_s": 13.8,
+    "completion": "```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 1.1], 0.5)\n    True\n    >>> has_close_elements([1.0, 2.0], 1.0)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0], 0.3)\n    True\n    >>> has_close_elements([1.0, 2.0], 0.0)\n    False\n    \"\"\"\n    if len(numbers) < 2:\n        return False\n\n    # Sort the list to easily check adjacent elements\n    sorted_numbers = sorted(numbers)\n\n    # Iterate through the sorted list and check the difference between adjacent elements\n    for i in range(len(sorted_numbers) - 1):\n        difference = sorted_numbers[i+1] - sorted_numbers[i]\n        if difference < threshold:\n            return True\n\n    return False\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/104",
+    "pass": true,
+    "latency_s": 10.1,
+    "completion": "```python\ndef unique_digits(x):\n    \"\"\"Given a list of positive integers x. return a sorted list of all \n    elements that hasn't any even digit.\n\n    Note: Returned list should be sorted in increasing order.\n    \n    For example:\n    >>> unique_digits([1, 15, 33, 12])\n    [1, 15, 33]\n    >>> unique_digits([152, 372, 12])\n    []\n    \"\"\"\n    result = []\n    for num in x:\n        s = str(num)\n        has_even_digit = False\n        for digit in s:\n            d = int(digit)\n            if d % 2 == 0:\n                has_even_digit = True\n                break\n        if not has_even_digit:\n            result.append(num)\n    \n    return sorted(result)\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/24",
+    "pass": true,
+    "latency_s": 6.8,
+    "completion": "```python\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    if n <= 1:\n        return 0  # Or raise an error, depending on desired behavior for non-positive inputs\n    for i in range(n // 2, 0, -1):\n        if n % i == 0:\n            return i\n    return 1 # Should only be reached if n is prime, in which case 1 is the largest divisor smaller than n\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/160",
+    "pass": false,
+    "repaired": true,
+    "completion": "```python\ndef do_algebra(operator, operand):\n    if not operand:\n        return None\n    \n    res = operand[0]\n    \n    for i in range(len(operator)):\n        op = operator[i]\n        val = operand[i+1]\n        \n        if op == '+'::\n            res = res + val\n        elif op == '-'::\n            res = res - val\n        elif op == '*':':\n            res = res * val\n        elif op == '//':\n            res = res // val\n        elif op == '**':\n            res = res ** val\n            \n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/153",
+    "pass": true,
+    "latency_s": 23.2,
+    "completion": "```python\ndef Strongest_Extension(class_name, extensions):\n    \"\"\"You will be given the name of a class (a string) and a list of extensions.\n    The extensions are to be used to load additional classes to the class. The\n    strength of the extension is as follows: Let CAP be the number of the uppercase\n    letters in the extension's name, and let SM be the number of lowercase letters \n    in the extension\u2019s name, the strength is given by the fraction CAP - SM. \n    You should find the strongest extension and return a string in this \n    format: ClassName.StrongestExtensionName.\n    If there are two or more extensions with the same strength, you should\n    choose the one that comes first in the list.\n    For example, if you are given \"Slices\" as the class and a list of the\n    extensions: ['SErviNGSliCes', 'Cheese', 'StuFfed'] then you should\n    return 'Slices.SErviNGSliCes' since 'SErviNGSliCes' is the strongest extension \n    (its strength is -1).\n    Example:\n    for Strongest_Extension('my_class', ['AA', 'Be', 'CC']) == 'my_class.AA'\n    \"\"\"\n    def calculate_strength(extension):\n        cap = sum(1 for char in extension if char.isupper())\n        sm = sum(1 for char in extension if char.islower())\n        return cap - sm\n\n    if not extensions:\n        return \"\"  # Or handle as per expected behavior for empty list\n\n    strongest_extension = extensions[0]\n    max_strength = calculate_strength(extensions[0])\n\n    for extension in extensions[1:]:\n        current_strength = calculate_strength(extension)\n        \n        # We are looking for the strongest, which means the maximum strength.\n        # If strengths are equal, we keep the one that came first (which is already stored).\n        if current_strength > max_strength:\n            max_strength = current_strength\n            strongest_extension = extension\n            \n    return f\"{class_name}.{strongest_extension}\"\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/54",
+    "pass": false,
+    "repaired": true,
+    "completion": "```python\ndef same_chars(s0: str, s1: str):\n    return sorted(list(s0)) == sorted(list(s1))\n```"
+   },
+   {
+    "task_id": "HumanEval/123",
+    "pass": true,
+    "latency_s": 17.8,
+    "completion": "```python\ndef get_odd_collatz(n):\n    \"\"\"\n    Given a positive integer n, return a sorted list that has the odd numbers in collatz sequence.\n\n    The Collatz conjecture is a conjecture in mathematics that concerns a sequence defined\n    as follows: start with any positive integer n. Then each term is obtained from the \n    previous term as follows: if the previous term is even, the next term is one half of \n    the previous term. If the previous term is odd, the next term is 3 times the previous\n    term plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.\n\n    Note: \n        1. Collatz(1) is [1].\n        ii. returned list sorted in increasing order.\n\n    For example:\n    get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.\n    \"\"\"\n    if n <= 0:\n        return []\n\n    sequence = []\n    current = n\n    while True:\n        sequence.append(current)\n        if current == 1:\n            break\n        if current % 2 == 0:\n            current = current // 2\n        else:\n            current = 3 * current + 1\n\n    odd_numbers = set()\n    for num in sequence:\n        if num % 2 != 0:\n            odd_numbers.add(num)\n\n    return sorted(list(odd_numbers))\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/163",
+    "pass": false,
+    "repaired": true,
+    "completion": "```python\ndef generate_integers(a, b):\n    if a > b:\n        a, b = b, a\n    \n    res = []\n    for i in range(a, b + 1):\n        if i % 2 == 0:\n            res.append(i)\n    return res\n```"
+   },
+   {
+    "task_id": "HumanEval/23",
+    "pass": true,
+    "latency_s": 2.7,
+    "completion": "```python\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/11",
+    "pass": true,
+    "latency_s": 6.8,
+    "completion": "```python\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = []\n    for i in range(len(a)):\n        xor_result = '0' if a[i] == b[i] else '1'\n        result.append(xor_result)\n    return \"\".join(result)\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/27",
+    "pass": true,
+    "latency_s": 5.7,
+    "completion": "```python\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    result = []\n    for char in string:\n        if char.islower():\n            result.append(char.upper())\n        elif char.isupper():\n            result.append(char.lower())\n        else:\n            result.append(char)\n    return \"\".join(result)\n```",
+    "repaired": false
+   },
+   {
+    "task_id": "HumanEval/162",
+    "pass": false,
+    "repaired": true,
+    "completion": "```python\nimport hashlib\nimport hashlib.md5\nimport hashlib.sha1\nimport hashlib_ripemd\nimport hashlib_sha256\n\ndef string_to_md5(text):\n    if not text:\n        return None\n    h = hashlib.md5.new(\n        str(text).encode('utf-8'),\n        signed=False,\n        context=''\n    )\n    return h.hexdigest()\n```"
+   }
+  ]
+ }
+}

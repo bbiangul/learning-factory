@@ -1,0 +1,46 @@
+{
+  "protocol": "external_private_repository_v1",
+  "created_before_local_model_load": true,
+  "author_model": "anthropic/claude-sonnet-5-20260630",
+  "project_id": "quiet_bramble_ops",
+  "title": "Fenwrick Halo Draft",
+  "package": "trilkosen",
+  "tokens": {
+    "parity_map": "GRUVANTEK",
+    "indexed_keep": "NOZBLIFTY",
+    "pair_fold": "KEVSATRON",
+    "chunk_rotate": "WOMBRELIX",
+    "stable_split": "YUNTRAPEL"
+  },
+  "config": {
+    "parity_map": {
+      "even_multiplier": 3,
+      "odd_offset": -1
+    },
+    "indexed_keep": {
+      "value_weight": 2,
+      "index_weight": 3,
+      "reject_remainder": 1
+    },
+    "pair_fold": {
+      "direction": "right_minus_left"
+    },
+    "chunk_rotate": {
+      "direction": "right"
+    },
+    "stable_split": {
+      "first_group": "above"
+    }
+  },
+  "repository": {
+    "trilkosen/__init__.py": "\n",
+    "trilkosen/primitives.py": "\"\"\"Private sequence primitives for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+    "trilkosen/policy.py": "\"\"\"Named project policies. Feature work adds wrappers here.\"\"\"\n\nfrom .primitives import (\n    wombrelix,\n    nozblifty,\n    kevsatron,\n    gruvantek,\n    yuntrapel,\n)\n\n\ndef identity_policy(values):\n    return list(values)\n",
+    "trilkosen/service.py": "\"\"\"Public service endpoints. Feature work adds endpoints here.\"\"\"\n\nfrom .policy import identity_policy\n\n\ndef identity(values):\n    result = identity_policy(values)\n    return {\"endpoint\": \"identity\", \"values\": result, \"count\": len(result)}\n"
+  },
+  "reviewer_model": "deepseek/deepseek-v4-pro-20260423",
+  "review": {
+    "decision": "PASS",
+    "issues": []
+  }
+}

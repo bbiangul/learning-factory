@@ -1,0 +1,30 @@
+{
+  "protocol": "externally_authored_multidomain_weights_v1",
+  "created_before_local_model_load": true,
+  "effective_external_packet_sha256": "8687087fe0d88b1d4cdd25ed67b2fc66bc27f659ec0b0d35ba6834f67fd20131",
+  "model": "google/gemma-4-E4B-it",
+  "data_seed": 6107202610,
+  "planned_training_seeds": [
+    91031,
+    91033,
+    91037
+  ],
+  "train_counts": {
+    "classification": 96,
+    "numeric": 144,
+    "artifact": 60
+  },
+  "holdout_count_per_domain": 24,
+  "corpus_sha256": "45800126f85ab9597bf5b66406ebf081d72aeb3db87f7642b39fbf683d0e68d3",
+  "heldout_sha256": "b351392d6923c036d39e49a3c53f9f2516e01b943bbc7afacaa89f005369a34d",
+  "retrieval_in_positive_lane": false,
+  "source_in_positive_eval_prompts": false,
+  "primary_gate": "absolute mechanically-scored gain >= 0.25 in all three domains",
+  "minimum_scores": {
+    "classification": 0.7,
+    "numeric": 0.4,
+    "artifact": 0.7
+  },
+  "retention_gate": "general-control regression <= 0.05",
+  "claim_boundary": "Three frontier-authored synthetic domains reduce designer leakage but do not replace organic users or blind human expert review."
+}

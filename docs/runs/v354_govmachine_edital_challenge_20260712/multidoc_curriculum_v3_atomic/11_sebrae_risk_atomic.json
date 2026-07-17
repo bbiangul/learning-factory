@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-SEBRAE-RISK-ATOMIC",
+  "source_family": "sebrae_pe09",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"A literal conflict requires clarification, not an automatic illegality claim. Use exactly flag_esclarecimento, tratamento_seguro and fontes. JSON only."},
+    {"role":"user","content":"Safely classify the 24-month versus 12-month contract conflict."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"vigência contrato 24 meses 12 meses\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[sebrae-edital L46-L55 §15.6-15.8 p.14] contrato 24 meses.\n[sebrae-tr L33-L38 §12.1 p.17] contrato 12 meses."},
+    {"role":"assistant","content":"{\"flag_esclarecimento\":[{\"item\":\"vigência inicial do contrato\",\"descricao\":\"edital informa 24 meses e termo de referência informa 12 meses\"}],\"tratamento_seguro\":\"preservar ambas as versões e pedir esclarecimento antes de precificar\",\"fontes\":{\"edital\":\"sebrae-edital §15.6-15.8, p.14, L46-L55\",\"termo_referencia\":\"sebrae-tr §12.1, p.17, L33-L38\"}}"}
+  ]
+}

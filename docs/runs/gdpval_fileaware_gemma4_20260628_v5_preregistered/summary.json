@@ -1,0 +1,150 @@
+{
+  "manifest": "docs/runs/gdpval_fileaware_gemma4_20260628_v5_preregistered/manifest_snapshot.json",
+  "model": "google/gemma-4-E4B-it",
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "n_cases_run": 2,
+  "n_cases_manifest": 30,
+  "lane_structural_means": {
+    "base": 0.185,
+    "attachment_only": 0.463,
+    "attachment_artifact": 0.933,
+    "full_fileaware": 0.734
+  },
+  "structural_deltas_vs_base": {
+    "attachment_only": 0.278,
+    "attachment_artifact": 0.748,
+    "full_fileaware": 0.548
+  },
+  "artifact_failures_by_lane": {
+    "base": 0,
+    "attachment_only": 0,
+    "attachment_artifact": 1,
+    "full_fileaware": 1
+  },
+  "artifact_gate_passed_by_lane": {
+    "attachment_artifact": false,
+    "full_fileaware": false
+  },
+  "cases": [
+    {
+      "occupation": "Industrial Engineers",
+      "held_out_task_id": "be830ca0-b352-4658-a5bd-57139d6780ba",
+      "requested_artifacts": [
+        "pptx"
+      ],
+      "lane_structural": {
+        "base": 0.333,
+        "attachment_only": 0.333,
+        "attachment_artifact": 0.867,
+        "full_fileaware": 0.467
+      },
+      "artifact_validation": {
+        "attachment_artifact": {
+          "requested_artifacts": [
+            "pptx"
+          ],
+          "issues": [],
+          "passed": true,
+          "inspection": {
+            "pptx": {
+              "kind": "pptx",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v5_preregistered/artifacts/industrial_engineers_be830ca0_attachment_artifact.pptx",
+              "exists": true,
+              "bytes": 32858,
+              "ok": true,
+              "error": "",
+              "slides": 5,
+              "text_chars": 2169
+            }
+          }
+        },
+        "full_fileaware": {
+          "requested_artifacts": [
+            "pptx"
+          ],
+          "issues": [],
+          "passed": true,
+          "inspection": {
+            "pptx": {
+              "kind": "pptx",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v5_preregistered/artifacts/industrial_engineers_be830ca0_full_fileaware.pptx",
+              "exists": true,
+              "bytes": 30309,
+              "ok": true,
+              "error": "",
+              "slides": 2,
+              "text_chars": 2280
+            }
+          }
+        }
+      }
+    },
+    {
+      "occupation": "First-Line Supervisors of Retail Sales Workers",
+      "held_out_task_id": "cecac8f9-8203-4ebd-ad49-54436a8c4171",
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "lane_structural": {
+        "base": 0.037,
+        "attachment_only": 0.593,
+        "attachment_artifact": 1.0,
+        "full_fileaware": 1.0
+      },
+      "artifact_validation": {
+        "attachment_artifact": {
+          "requested_artifacts": [
+            "pdf"
+          ],
+          "issues": [
+            "missing_inline_source_or_image_url"
+          ],
+          "passed": false,
+          "inspection": {
+            "pdf": {
+              "kind": "pdf",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v5_preregistered/artifacts/first_line_supervisors_of_retail_sales_workers_cecac8f9_attachment_artifact.pdf",
+              "exists": true,
+              "bytes": 3873,
+              "ok": true,
+              "error": "",
+              "pages": 2,
+              "text_chars": 3429
+            }
+          }
+        },
+        "full_fileaware": {
+          "requested_artifacts": [
+            "pdf"
+          ],
+          "issues": [
+            "missing_inline_source_or_image_url"
+          ],
+          "passed": false,
+          "inspection": {
+            "pdf": {
+              "kind": "pdf",
+              "path": "docs/runs/gdpval_fileaware_gemma4_20260628_v5_preregistered/artifacts/first_line_supervisors_of_retail_sales_workers_cecac8f9_full_fileaware.pdf",
+              "exists": true,
+              "bytes": 3752,
+              "ok": true,
+              "error": "",
+              "pages": 2,
+              "text_chars": 3452
+            }
+          }
+        }
+      }
+    }
+  ],
+  "base_structural_mean": 0.185,
+  "full_structural_mean": 0.734,
+  "structural_delta": 0.548,
+  "artifact_failures": 1,
+  "artifact_gate_passed": false
+}

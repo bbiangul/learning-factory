@@ -1,0 +1,192 @@
+{
+  "status": "external_admission_contract_verified",
+  "passed": true,
+  "goal_complete": false,
+  "summary": {
+    "open_external_gates": 3,
+    "required_return_groups": [
+      "standard_blind_review",
+      "user_loop_interaction_review",
+      "real_user_same_pack_proof"
+    ],
+    "receipt_missing_count": 3,
+    "blocking_issue_count": 0,
+    "goal_evidence_complete_candidate": false,
+    "false_positive_required_checks": 9,
+    "false_positive_required_checks_passed": 9
+  },
+  "checks": [
+    {
+      "name": "all_contract_artifacts_present",
+      "passed": true,
+      "evidence": {
+        "missing": [],
+        "artifact_count": 8
+      },
+      "caveat": ""
+    },
+    {
+      "name": "proof_state_open_and_contract_needed",
+      "passed": true,
+      "evidence": {
+        "completion_status": "core_synthetic_objective_verified_external_open",
+        "completion_open": [
+          "real_or_anonymized_user_domain_material",
+          "blind_human_or_domain_expert_review",
+          "user_perspective_interaction_review"
+        ],
+        "dossier_status": "core_proof_ready_external_admission_open",
+        "dossier_open": [
+          "blind_human_or_expert_review",
+          "real_or_anonymized_user_domain_material",
+          "user_perspective_interaction_review"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "standard_blind_review_return_contract_complete",
+      "passed": true,
+      "evidence": {
+        "reviewer_bundle": "docs/runs/v81_blind_review_public_bundle_six_domains_previewed_20260630",
+        "reviewer_items": 24,
+        "standard_reviewer_manifest_return": "reviewer_manifest.json",
+        "text_contract_terms": {
+          "30+ character rationale": true,
+          "answer_key.json": true,
+          "review_results/": true,
+          "reviewer_manifest.json": true
+        }
+      },
+      "caveat": "This verifies the return contract, not completed human review."
+    },
+    {
+      "name": "user_loop_review_return_contract_complete",
+      "passed": true,
+      "evidence": {
+        "interaction_reviewer_bundle": "docs/runs/v215_user_perspective_review_public_bundle_20260701",
+        "interaction_reviewer_items": 7,
+        "interaction_reviewer_manifest_return": "interaction_reviewer_manifest.json",
+        "distinct_review_track_reviewer_ids_required": true,
+        "text_contract_terms": {
+          "answer_key.json": true,
+          "distinct": true,
+          "interaction_review_results/": true,
+          "interaction_reviewer_manifest.json": true,
+          "user-loop": true
+        }
+      },
+      "caveat": "This verifies the supplemental review return contract, not completed review."
+    },
+    {
+      "name": "real_user_same_pack_return_contract_complete",
+      "passed": true,
+      "evidence": {
+        "real_user_template": "docs/domain_packs/_templates/real_user_pack",
+        "pipeline_status": "real_user_pipeline_not_ready",
+        "text_contract_terms": {
+          "100 total": true,
+          "at least 40 words": true,
+          "domain_proof_audit.json": true,
+          "domain_proof_matrix.json": true,
+          "held-out tasks excluded": true,
+          "real_user_pack": true
+        }
+      },
+      "caveat": "This verifies the real-user pack/proof return contract; it does not admit the template."
+    },
+    {
+      "name": "receipt_reports_current_missing_evidence_without_admission",
+      "passed": true,
+      "evidence": {
+        "receipt_status": "returned_evidence_receipt_clean",
+        "receipt_states": {
+          "review": "not_supplied",
+          "interaction": "not_supplied",
+          "real_user": "not_supplied"
+        },
+        "missing_for_goal": [
+          "complete blind-review rows plus reviewer manifest",
+          "supplemental user-loop review rows plus reviewer manifest",
+          "real/anonymized pack plus same-pack matrix and proof audit"
+        ],
+        "state_checks": {
+          "review_evidence_state": true,
+          "interaction_review_evidence_state": true,
+          "real_user_evidence_state": true,
+          "missing_for_goal": true,
+          "blocking_issues_empty": true,
+          "goal_evidence_complete_candidate_false": true
+        }
+      },
+      "caveat": ""
+    },
+    {
+      "name": "false_positive_contract_covers_bad_returns",
+      "passed": true,
+      "evidence": {
+        "status": "external_return_false_positive_audit_passed",
+        "fixture_only": true,
+        "required_checks": {
+          "answer_key_leak_blocks_intake": true,
+          "bare_review_notes_do_not_admit": true,
+          "fixture_inboxes_keep_answer_keys_private": true,
+          "item_base_advantage_does_not_admit": true,
+          "partial_returns_do_not_complete_goal": true,
+          "shared_reviewers_across_review_tracks_do_not_admit": true,
+          "standard_and_interaction_reviews_still_require_real_user_proof": true,
+          "standard_review_plus_real_user_still_requires_interaction_review": true,
+          "swapped_review_bundles_do_not_admit": true
+        }
+      },
+      "caveat": "The all-three positive control remains fixture-only and cannot count as external evidence."
+    },
+    {
+      "name": "rerun_path_refreshes_dossier_completion_and_kit",
+      "passed": true,
+      "evidence": {
+        "pipeline_status": "external_return_pipeline_waiting",
+        "pipeline_children": {
+          "inbox": {
+            "status": "external_evidence_inbox_waiting",
+            "passed": true,
+            "goal_complete": false
+          },
+          "intake": {
+            "status": "waiting_for_external_evidence",
+            "passed": true,
+            "goal_complete": false,
+            "external_evidence_supplied": false
+          },
+          "completion": {
+            "status": "core_synthetic_objective_verified_external_open",
+            "passed": true,
+            "goal_complete": false,
+            "core_synthetic_objective_complete": true,
+            "external_admission_complete": false
+          },
+          "external_evidence_kit": {
+            "status": "external_evidence_collection_ready",
+            "passed": true,
+            "goal_complete": false
+          }
+        },
+        "text_contract_terms": {
+          "external return pipeline": true,
+          "rerun": true,
+          "v220": true
+        }
+      },
+      "caveat": ""
+    }
+  ],
+  "allowed_claims": [
+    "The external admission contract is explicit and machine-checked for the three open external gates.",
+    "Returned evidence must include standard blind review, separate user-loop interaction review, and same-pack real/anonymized user proof before the goal can close."
+  ],
+  "forbidden_claims": [
+    "The external gates are complete.",
+    "The current empty inbox is external evidence.",
+    "Fixture returns or scaffold templates admit the full learning-factory goal."
+  ]
+}

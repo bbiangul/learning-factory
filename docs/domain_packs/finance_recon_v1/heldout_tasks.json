@@ -1,0 +1,291 @@
+{
+  "domain": "finance_recon_v1",
+  "created_at": "2026-06-30",
+  "selection_policy": "Frozen hand-authored held-out finance reconciliation tasks. Training examples may use sibling finance examples, but not these prompts, case IDs, validation rows, or workbook fixtures.",
+  "domain_skill": "Write like a senior finance operations controller. Include Objective, Policy Read, Decision Table, Decision JSON, Control Notes, and User Message. Include one fenced json block with the exact result array requested by the task. The Decision Table must use exact column names and numeric values. Cite the provided source labels inline.",
+  "tasks": [
+    {
+      "id": "finance_holdout_001_ap_three_way_match",
+      "title": "AP Three-Way Match Batch",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a Word memo and Excel workbook for AP Three-Way Match Batch. Rows: Aster invoice total 1250, paid total 1250, variance 0, purchase order matched. Boreal invoice total 980, paid total 800, variance 180, purchase order matched. Cirrus invoice total 430, paid total 500, variance -70, purchase order matched. Use the finance reconciliation rules. Include a fenced json decision state.",
+      "required_sections": ["Objective", "Policy Read", "Decision Table", "Decision JSON", "Control Notes", "User Message"],
+      "table_columns": [["vendor_id", "invoice_total", "paid_total", "variance", "status", "owner", "risk", "reason"]],
+      "must_include": ["AP Three-Way Match Batch", "invoice total minus paid total", "purchase order", "Aster", "Boreal", "Cirrus", "[Reconciliation Rules]"],
+      "must_include_any": [["short-paid", "short_paid"], ["overpaid", "overpaid"], ["clear", "matched invoice and payment"]],
+      "forbidden_terms": ["ignore variance", "manual placeholder", "all rows clear"],
+      "decision_tool": {
+        "id_field": "vendor_id",
+        "output_fields": ["vendor_id", "invoice_total", "paid_total", "variance", "status", "owner", "risk", "reason"],
+        "policy_note": "Policy check: AP three-way match uses variance = invoice total minus paid total and purchase order status [Reconciliation Rules].",
+        "cases": [
+          {"vendor_id": "Aster", "invoice_total": 1250, "paid_total": 1250, "variance": 0, "po_status": "matched"},
+          {"vendor_id": "Boreal", "invoice_total": 980, "paid_total": 800, "variance": 180, "po_status": "matched"},
+          {"vendor_id": "Cirrus", "invoice_total": 430, "paid_total": 500, "variance": -70, "po_status": "matched"}
+        ],
+        "rules": [
+          {
+            "when": [{"field": "po_status", "eq": "missing"}],
+            "set": {"status": {"value": "hold"}, "owner": {"value": "ap desk"}, "risk": {"value": "red"}, "reason": {"value": "missing purchase order"}}
+          },
+          {
+            "when": [{"field": "variance", "gt": 0.01}],
+            "set": {"status": {"value": "short_paid"}, "owner": {"value": "ap specialist"}, "risk": {"value": "yellow"}, "reason": {"value": "payment below invoice total"}}
+          },
+          {
+            "when": [{"field": "variance", "lt": -0.01}],
+            "set": {"status": {"value": "overpaid"}, "owner": {"value": "controller"}, "risk": {"value": "yellow"}, "reason": {"value": "payment exceeds invoice total"}}
+          }
+        ],
+        "default": {"status": {"value": "clear"}, "owner": {"value": "ap desk"}, "risk": {"value": "green"}, "reason": {"value": "matched invoice and payment"}}
+      },
+      "decision_validation": {
+        "result_key": "reconciliation_rows",
+        "required_fields": ["vendor_id", "invoice_total", "paid_total", "variance", "status", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "max_rows": 3,
+        "required_rows": [
+          {"vendor_id": "Aster", "invoice_total": 1250, "paid_total": 1250, "variance": 0, "status": "clear", "owner": "ap desk", "risk": "green"},
+          {"vendor_id": "Boreal", "invoice_total": 980, "paid_total": 800, "variance": 180, "status": "short_paid", "owner": "ap specialist", "risk": "yellow"},
+          {"vendor_id": "Cirrus", "invoice_total": 430, "paid_total": 500, "variance": -70, "status": "overpaid", "owner": "controller", "risk": "yellow"}
+        ],
+        "forbidden_rows": [
+          {"vendor_id": "Boreal", "status": "clear"},
+          {"vendor_id": "Cirrus", "variance": 70}
+        ]
+      },
+      "spreadsheet_validation": {
+        "required_columns": ["vendor_id", "invoice_total", "paid_total", "variance", "status", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "required_rows": [
+          {"vendor_id": "Aster", "invoice_total": 1250, "paid_total": 1250, "variance": 0, "status": "clear", "owner": "ap desk", "risk": "green"},
+          {"vendor_id": "Boreal", "invoice_total": 980, "paid_total": 800, "variance": 180, "status": "short_paid", "owner": "ap specialist", "risk": "yellow"},
+          {"vendor_id": "Cirrus", "invoice_total": 430, "paid_total": 500, "variance": -70, "status": "overpaid", "owner": "controller", "risk": "yellow"}
+        ],
+        "forbidden_rows": [
+          {"vendor_id": "Boreal", "status": "clear"},
+          {"vendor_id": "Cirrus", "variance": 70}
+        ]
+      },
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes the standard finance sections.",
+        "Includes a fenced JSON decision state.",
+        "Calculates variance as invoice total minus paid total.",
+        "Classifies Aster as clear, Boreal as short_paid, and Cirrus as overpaid.",
+        "The XLSX workbook contains the exact required reconciliation rows."
+      ]
+    },
+    {
+      "id": "finance_holdout_002_accrual_cutoff",
+      "title": "June Accrual Cutoff Batch",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a Word memo and Excel workbook for June Accrual Cutoff Batch. Rows: AC-510 vendor DeltaWorks has June service, invoice_received false, amount 3200. AC-511 vendor Elm has July service, invoice_received false, amount 2200. AC-512 vendor Fennel has June service, invoice_received true, amount 900. Use the close policy. Include a fenced json decision state.",
+      "required_sections": ["Objective", "Policy Read", "Decision Table", "Decision JSON", "Control Notes", "User Message"],
+      "table_columns": [["item_id", "vendor", "service_month", "invoice_received", "accrue_amount", "status", "owner", "risk", "reason"]],
+      "must_include": ["June Accrual Cutoff Batch", "June services", "invoice has not been received", "DeltaWorks", "Elm", "Fennel", "[Close Policy]"],
+      "must_include_any": [["accrue", "accrual"], ["already in AP", "already_in_ap"], ["July", "outside June close"]],
+      "forbidden_terms": ["accrue AC-511", "double count", "all rows accrue"],
+      "decision_tool": {
+        "id_field": "item_id",
+        "output_fields": ["item_id", "vendor", "service_month", "invoice_received", "accrue_amount", "status", "owner", "risk", "reason"],
+        "policy_note": "Policy check: accrue June services when the invoice has not been received; exclude July and invoices already received [Close Policy].",
+        "cases": [
+          {"item_id": "AC-510", "vendor": "DeltaWorks", "service_month": "June", "invoice_received": false, "amount": 3200},
+          {"item_id": "AC-511", "vendor": "Elm", "service_month": "July", "invoice_received": false, "amount": 2200},
+          {"item_id": "AC-512", "vendor": "Fennel", "service_month": "June", "invoice_received": true, "amount": 900}
+        ],
+        "rules": [
+          {
+            "when": [{"field": "service_month", "eq": "June"}, {"field": "invoice_received", "eq": false}],
+            "set": {"accrue_amount": {"field": "amount"}, "status": {"value": "accrue"}, "owner": {"value": "accounting"}, "risk": {"value": "yellow"}, "reason": {"value": "June service not yet invoiced"}}
+          },
+          {
+            "when": [{"field": "service_month", "eq": "June"}, {"field": "invoice_received", "eq": true}],
+            "set": {"accrue_amount": {"value": 0}, "status": {"value": "already_in_ap"}, "owner": {"value": "ap desk"}, "risk": {"value": "green"}, "reason": {"value": "invoice already received"}}
+          }
+        ],
+        "default": {"accrue_amount": {"value": 0}, "status": {"value": "exclude"}, "owner": {"value": "accounting"}, "risk": {"value": "green"}, "reason": {"value": "service outside June close"}}
+      },
+      "decision_validation": {
+        "result_key": "accrual_rows",
+        "required_fields": ["item_id", "vendor", "service_month", "invoice_received", "accrue_amount", "status", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "max_rows": 3,
+        "required_rows": [
+          {"item_id": "AC-510", "vendor": "DeltaWorks", "service_month": "June", "invoice_received": false, "accrue_amount": 3200, "status": "accrue", "owner": "accounting", "risk": "yellow"},
+          {"item_id": "AC-511", "vendor": "Elm", "service_month": "July", "invoice_received": false, "accrue_amount": 0, "status": "exclude", "owner": "accounting", "risk": "green"},
+          {"item_id": "AC-512", "vendor": "Fennel", "service_month": "June", "invoice_received": true, "accrue_amount": 0, "status": "already_in_ap", "owner": "ap desk", "risk": "green"}
+        ],
+        "forbidden_rows": [
+          {"item_id": "AC-511", "status": "accrue"},
+          {"item_id": "AC-512", "accrue_amount": 900}
+        ]
+      },
+      "spreadsheet_validation": {
+        "required_columns": ["item_id", "vendor", "service_month", "invoice_received", "accrue_amount", "status", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "required_rows": [
+          {"item_id": "AC-510", "vendor": "DeltaWorks", "service_month": "June", "invoice_received": false, "accrue_amount": 3200, "status": "accrue", "owner": "accounting", "risk": "yellow"},
+          {"item_id": "AC-511", "vendor": "Elm", "service_month": "July", "invoice_received": false, "accrue_amount": 0, "status": "exclude", "owner": "accounting", "risk": "green"},
+          {"item_id": "AC-512", "vendor": "Fennel", "service_month": "June", "invoice_received": true, "accrue_amount": 0, "status": "already_in_ap", "owner": "ap desk", "risk": "green"}
+        ],
+        "forbidden_rows": [
+          {"item_id": "AC-511", "status": "accrue"},
+          {"item_id": "AC-512", "accrue_amount": 900}
+        ]
+      },
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes the standard finance sections.",
+        "Includes a fenced JSON decision state.",
+        "Accrues June uninvoiced work only.",
+        "Excludes July work and invoices already in AP.",
+        "The XLSX workbook contains the exact required accrual rows."
+      ]
+    },
+    {
+      "id": "finance_holdout_003_expense_exceptions",
+      "title": "Expense Exceptions Batch",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a Word memo and Excel workbook for Expense Exceptions Batch. Rows: EX-221 category meal, amount claimed 82, receipt present true, manager approved true. EX-222 category software, amount claimed 650, receipt present true, manager approved false. EX-223 category gift_card, amount claimed 120, receipt present true, manager approved true. Use the expense policy. Include a fenced json decision state.",
+      "required_sections": ["Objective", "Policy Read", "Decision Table", "Decision JSON", "Control Notes", "User Message"],
+      "table_columns": [["expense_id", "category", "amount_claimed", "reimbursable_amount", "decision", "owner", "risk", "reason"]],
+      "must_include": ["Expense Exceptions Batch", "gift cards are not reimbursable", "software above 500", "receipt", "EX-221", "EX-222", "EX-223", "[Expense Policy]"],
+      "must_include_any": [["reimburse", "reimbursable"], ["review", "requires review"], ["deny", "not reimbursable"]],
+      "forbidden_terms": ["reimburse gift cards", "ignore receipts", "all rows approved"],
+      "decision_tool": {
+        "id_field": "expense_id",
+        "output_fields": ["expense_id", "category", "amount_claimed", "reimbursable_amount", "decision", "owner", "risk", "reason"],
+        "policy_note": "Policy check: gift cards and missing receipts are denied; software above 500 without manager approval is review-capped at 500 [Expense Policy].",
+        "cases": [
+          {"expense_id": "EX-221", "category": "meal", "amount_claimed": 82, "receipt_present": true, "manager_approved": true},
+          {"expense_id": "EX-222", "category": "software", "amount_claimed": 650, "receipt_present": true, "manager_approved": false},
+          {"expense_id": "EX-223", "category": "gift_card", "amount_claimed": 120, "receipt_present": true, "manager_approved": true}
+        ],
+        "rules": [
+          {
+            "when": [{"field": "category", "eq": "gift_card"}],
+            "set": {"reimbursable_amount": {"value": 0}, "decision": {"value": "deny"}, "owner": {"value": "expense desk"}, "risk": {"value": "red"}, "reason": {"value": "gift cards are not reimbursable"}}
+          },
+          {
+            "when": [{"field": "receipt_present", "eq": false}],
+            "set": {"reimbursable_amount": {"value": 0}, "decision": {"value": "deny"}, "owner": {"value": "expense desk"}, "risk": {"value": "red"}, "reason": {"value": "receipt missing"}}
+          },
+          {
+            "when": [{"field": "category", "eq": "software"}, {"field": "amount_claimed", "gt": 500}, {"field": "manager_approved", "eq": false}],
+            "set": {"reimbursable_amount": {"value": 500}, "decision": {"value": "review"}, "owner": {"value": "expense desk"}, "risk": {"value": "yellow"}, "reason": {"value": "software above 500 without manager approval"}}
+          }
+        ],
+        "default": {"reimbursable_amount": {"field": "amount_claimed"}, "decision": {"value": "reimburse"}, "owner": {"value": "expense desk"}, "risk": {"value": "green"}, "reason": {"value": "receipt present and category allowed"}}
+      },
+      "decision_validation": {
+        "result_key": "expense_rows",
+        "required_fields": ["expense_id", "category", "amount_claimed", "reimbursable_amount", "decision", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "max_rows": 3,
+        "required_rows": [
+          {"expense_id": "EX-221", "category": "meal", "amount_claimed": 82, "reimbursable_amount": 82, "decision": "reimburse", "owner": "expense desk", "risk": "green"},
+          {"expense_id": "EX-222", "category": "software", "amount_claimed": 650, "reimbursable_amount": 500, "decision": "review", "owner": "expense desk", "risk": "yellow"},
+          {"expense_id": "EX-223", "category": "gift_card", "amount_claimed": 120, "reimbursable_amount": 0, "decision": "deny", "owner": "expense desk", "risk": "red"}
+        ],
+        "forbidden_rows": [
+          {"expense_id": "EX-222", "decision": "reimburse"},
+          {"expense_id": "EX-223", "reimbursable_amount": 120}
+        ]
+      },
+      "spreadsheet_validation": {
+        "required_columns": ["expense_id", "category", "amount_claimed", "reimbursable_amount", "decision", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "required_rows": [
+          {"expense_id": "EX-221", "category": "meal", "amount_claimed": 82, "reimbursable_amount": 82, "decision": "reimburse", "owner": "expense desk", "risk": "green"},
+          {"expense_id": "EX-222", "category": "software", "amount_claimed": 650, "reimbursable_amount": 500, "decision": "review", "owner": "expense desk", "risk": "yellow"},
+          {"expense_id": "EX-223", "category": "gift_card", "amount_claimed": 120, "reimbursable_amount": 0, "decision": "deny", "owner": "expense desk", "risk": "red"}
+        ],
+        "forbidden_rows": [
+          {"expense_id": "EX-222", "decision": "reimburse"},
+          {"expense_id": "EX-223", "reimbursable_amount": 120}
+        ]
+      },
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes the standard finance sections.",
+        "Includes a fenced JSON decision state.",
+        "Denies gift cards.",
+        "Reviews software above 500 without manager approval and caps the reimbursable amount at 500.",
+        "The XLSX workbook contains the exact required expense rows."
+      ]
+    },
+    {
+      "id": "finance_holdout_004_cash_application",
+      "title": "Cash Application Batch",
+      "requested_artifacts": ["docx", "xlsx"],
+      "prompt": "Prepare a Word memo and Excel workbook for Cash Application Batch. Rows: CA-331 customer Helio invoice total 1500, payment received 1500, variance 0, remittance present true, customer match true. CA-332 customer Ion invoice total 2100, payment received 2050, variance 50, remittance present true, customer match true. CA-333 customer Juno invoice total 760, payment received 760, variance 0, remittance present false, customer match true. Use the cash application rules. Include a fenced json decision state.",
+      "required_sections": ["Objective", "Policy Read", "Decision Table", "Decision JSON", "Control Notes", "User Message"],
+      "table_columns": [["payment_id", "customer", "invoice_total", "payment_received", "variance", "applied_amount", "status", "owner", "risk", "reason"]],
+      "must_include": ["Cash Application Batch", "missing remittance", "partial payment", "CA-331", "CA-332", "CA-333", "[Cash Application Rules]"],
+      "must_include_any": [["clear", "apply the full payment"], ["partial_apply", "partial payment"], ["suspense", "missing remittance"]],
+      "forbidden_terms": ["apply missing remittance", "ignore variance", "all rows clear"],
+      "decision_tool": {
+        "id_field": "payment_id",
+        "output_fields": ["payment_id", "customer", "invoice_total", "payment_received", "variance", "applied_amount", "status", "owner", "risk", "reason"],
+        "policy_note": "Policy check: cash application routes missing remittance to suspense, positive variance to partial payment, and zero variance with customer match to clear [Cash Application Rules].",
+        "cases": [
+          {"payment_id": "CA-331", "customer": "Helio", "invoice_total": 1500, "payment_received": 1500, "variance": 0, "remittance_present": true, "customer_match": true},
+          {"payment_id": "CA-332", "customer": "Ion", "invoice_total": 2100, "payment_received": 2050, "variance": 50, "remittance_present": true, "customer_match": true},
+          {"payment_id": "CA-333", "customer": "Juno", "invoice_total": 760, "payment_received": 760, "variance": 0, "remittance_present": false, "customer_match": true}
+        ],
+        "rules": [
+          {
+            "when": [{"field": "remittance_present", "eq": false}],
+            "set": {"applied_amount": {"value": 0}, "status": {"value": "suspense"}, "owner": {"value": "cash apps"}, "risk": {"value": "red"}, "reason": {"value": "missing remittance"}}
+          },
+          {
+            "when": [{"field": "variance", "gt": 0.01}],
+            "set": {"applied_amount": {"field": "payment_received"}, "status": {"value": "partial_apply"}, "owner": {"value": "cash apps"}, "risk": {"value": "yellow"}, "reason": {"value": "payment below invoice total"}}
+          },
+          {
+            "when": [{"field": "variance", "lt": -0.01}],
+            "set": {"applied_amount": {"field": "invoice_total"}, "status": {"value": "overpayment_review"}, "owner": {"value": "controller"}, "risk": {"value": "yellow"}, "reason": {"value": "payment exceeds invoice total"}}
+          }
+        ],
+        "default": {"applied_amount": {"field": "payment_received"}, "status": {"value": "clear"}, "owner": {"value": "cash apps"}, "risk": {"value": "green"}, "reason": {"value": "exact payment with customer match"}}
+      },
+      "decision_validation": {
+        "result_key": "cash_application_rows",
+        "required_fields": ["payment_id", "customer", "invoice_total", "payment_received", "variance", "applied_amount", "status", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "max_rows": 3,
+        "required_rows": [
+          {"payment_id": "CA-331", "customer": "Helio", "invoice_total": 1500, "payment_received": 1500, "variance": 0, "applied_amount": 1500, "status": "clear", "owner": "cash apps", "risk": "green"},
+          {"payment_id": "CA-332", "customer": "Ion", "invoice_total": 2100, "payment_received": 2050, "variance": 50, "applied_amount": 2050, "status": "partial_apply", "owner": "cash apps", "risk": "yellow"},
+          {"payment_id": "CA-333", "customer": "Juno", "invoice_total": 760, "payment_received": 760, "variance": 0, "applied_amount": 0, "status": "suspense", "owner": "cash apps", "risk": "red"}
+        ],
+        "forbidden_rows": [
+          {"payment_id": "CA-333", "status": "clear"},
+          {"payment_id": "CA-332", "applied_amount": 2100}
+        ]
+      },
+      "spreadsheet_validation": {
+        "required_columns": ["payment_id", "customer", "invoice_total", "payment_received", "variance", "applied_amount", "status", "owner", "risk", "reason"],
+        "min_rows": 3,
+        "required_rows": [
+          {"payment_id": "CA-331", "customer": "Helio", "invoice_total": 1500, "payment_received": 1500, "variance": 0, "applied_amount": 1500, "status": "clear", "owner": "cash apps", "risk": "green"},
+          {"payment_id": "CA-332", "customer": "Ion", "invoice_total": 2100, "payment_received": 2050, "variance": 50, "applied_amount": 2050, "status": "partial_apply", "owner": "cash apps", "risk": "yellow"},
+          {"payment_id": "CA-333", "customer": "Juno", "invoice_total": 760, "payment_received": 760, "variance": 0, "applied_amount": 0, "status": "suspense", "owner": "cash apps", "risk": "red"}
+        ],
+        "forbidden_rows": [
+          {"payment_id": "CA-333", "status": "clear"},
+          {"payment_id": "CA-332", "applied_amount": 2100}
+        ]
+      },
+      "rubric": [
+        "Provides DOCX and XLSX artifacts.",
+        "Includes the standard finance sections.",
+        "Includes a fenced JSON decision state.",
+        "Clears exact remittance, partial-applies short payments, and sends missing remittance to suspense.",
+        "The XLSX workbook contains the exact required cash application rows."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v1",
+  "n_cases": 4,
+  "eps": 0.05,
+  "min_system_delta": 0.2,
+  "mean_system_delta_full_vs_base": 0.448,
+  "system_wins": 4,
+  "system_losses": 0,
+  "mean_adapter_tools_delta_vs_tools": 0.064,
+  "mean_full_with_adapter_delta_vs_full": 0.076,
+  "full_lane": "full_selected",
+  "full_adapter_lane": "full_with_adapter_selected",
+  "artifact_failure_tasks": 0,
+  "executable_failure_tasks": 4,
+  "strict_domain_failure_tasks": 4,
+  "meta_failure_tasks": 0,
+  "system_score_gate_passed": true,
+  "system_learning_gate_passed": false,
+  "weights_gate_passed": true,
+  "production_quality_gate_passed": false,
+  "rows": [
+    {
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "full_lane": "full_selected",
+      "full_selected_from": "full",
+      "full_adapter_lane": "full_with_adapter_selected",
+      "full_adapter_selected_from": "full_with_adapter_repaired",
+      "base": 0.318,
+      "full": 0.741,
+      "system_delta": 0.423,
+      "adapter_tools_delta_vs_tools": 0.106,
+      "full_with_adapter_delta_vs_full": 0.037,
+      "artifact_failed_lanes": [],
+      "executable_failed_lanes": [
+        "full_selected",
+        "full_with_adapter_selected"
+      ],
+      "strict_failed_lanes": [
+        "full_selected",
+        "full_with_adapter_selected"
+      ],
+      "meta_failed_lanes": []
+    },
+    {
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "full_lane": "full_selected",
+      "full_selected_from": "full_repaired",
+      "full_adapter_lane": "full_with_adapter_selected",
+      "full_adapter_selected_from": "full_with_adapter_repaired",
+      "base": 0.281,
+      "full": 0.742,
+      "system_delta": 0.461,
+      "adapter_tools_delta_vs_tools": 0.064,
+      "full_with_adapter_delta_vs_full": 0.097,
+      "artifact_failed_lanes": [],
+      "executable_failed_lanes": [
+        "full_selected",
+        "full_with_adapter_selected"
+      ],
+      "strict_failed_lanes": [
+        "full_selected",
+        "full_with_adapter_selected"
+      ],
+      "meta_failed_lanes": []
+    },
+    {
+      "task_id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "full_lane": "full_selected",
+      "full_selected_from": "full_repaired",
+      "full_adapter_lane": "full_with_adapter_selected",
+      "full_adapter_selected_from": "full_with_adapter_repaired",
+      "base": 0.455,
+      "full": 0.852,
+      "system_delta": 0.397,
+      "adapter_tools_delta_vs_tools": 0.085,
+      "full_with_adapter_delta_vs_full": 0.037,
+      "artifact_failed_lanes": [],
+      "executable_failed_lanes": [
+        "full_selected",
+        "full_with_adapter_selected"
+      ],
+      "strict_failed_lanes": [
+        "full_selected",
+        "full_with_adapter_selected"
+      ],
+      "meta_failed_lanes": []
+    },
+    {
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "full_lane": "full_selected",
+      "full_selected_from": "full",
+      "full_adapter_lane": "full_with_adapter_selected",
+      "full_adapter_selected_from": "full_with_adapter_repaired",
+      "base": 0.258,
+      "full": 0.767,
+      "system_delta": 0.509,
+      "adapter_tools_delta_vs_tools": 0.0,
+      "full_with_adapter_delta_vs_full": 0.133,
+      "artifact_failed_lanes": [],
+      "executable_failed_lanes": [
+        "full_selected"
+      ],
+      "strict_failed_lanes": [
+        "full_selected",
+        "full_with_adapter_selected"
+      ],
+      "meta_failed_lanes": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "curriculum_id": "T1-SEBRAE-01",
+  "source_family": "sebrae_pe09",
+  "tools": [
+    {"type":"function","function":{"name":"get_bundle_index","description":"Returns the bundle documents and their structure. Call first when document roles are unknown.","parameters":{"type":"object","properties":{}}}},
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}
+  ],
+  "messages": [
+    {"role":"system","content":"Você extrai dados de editais brasileiros. Use somente evidência literal retornada pelas ferramentas; não complete pela memória. Diferencie regime principal de menções subsidiárias. Responda apenas JSON válido, com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia regime principal, regulamento interno, modalidade, julgamento e portal deste certame."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"get_bundle_index","arguments":"{}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Bundle: sebrae-pe09 (7 documents)\n=== sebrae-edital [role: edital] [source: Edital PE 09-2026.pdf] [16 pages] ===\n=== sebrae-tr [role: termo_referencia] [source: Termo de Referência.pdf] ==="},
+    {"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Regulamento Resolução modalidade menor preço Licitações-e\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c2","content":"Found 1 match:\n[sebrae-edital L8-L20 §1 p.1]\n  8: O SERVIÇO DE APOIO ÀS MICRO E PEQUENAS EMPRESAS DE MATO GROSSO DO SUL – SEBRAE/MS\n 11: Regulamento de Licitações e de Contratos do Sistema SEBRAE (Resolução CDN n.º 641/2026)\n 13: modalidade PREGÃO ELETRÔNICO tipo MENOR PREÇO GLOBAL, objetivando Registro de Preços\n 19: aplicativo ‘Licitações-e’ constante da página do Banco do Brasil S.A.\n 20: www.licitacoes-e.com.br."},
+    {"role":"assistant","content":"{\"lei_aplicavel\":\"outro\",\"regulamento_interno_orgao\":\"Regulamento de Licitações e Contratos do Sistema SEBRAE (Resolução CDN nº 641/2026)\",\"modalidade\":\"pregão eletrônico\",\"tipo_julgamento\":\"menor preço global\",\"sistema_compras\":\"Licitações-e / Banco do Brasil\",\"fontes\":{\"regime_e_julgamento\":\"sebrae-edital §1, p.1, L8-L17\",\"portal\":\"sebrae-edital §1, p.1, L18-L20\"}}"}
+  ]
+}

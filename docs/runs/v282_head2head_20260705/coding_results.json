@@ -1,0 +1,654 @@
+{
+ "snake_to_camel": {
+  "id": "snake_to_camel",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def snake_to_camel(s: str) -> str:\n    \"\"\"\n    Convert a snake_case identifier to camelCase.\n\n    Splits on underscores (consecutive underscores act as a single separator),\n    leaves the first word in its original case, capitalizes the first letter\n    of each subsequent word, and joins them without underscores.\n    \"\"\"\n    if not s:\n        return \"\"\n    words = [word for word in s.split('_') if word]\n    if not words:\n        return \"\"\n    first = words[0]\n    rest = [word[0].upper() + word[1:] for word in words[1:]]\n    return first + ''.join(rest)",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 26.5,
+     "usage": {
+      "prompt_tokens": 90,
+      "completion_tokens": 1570,
+      "total_tokens": 1660,
+      "cost": 0.0013909995,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.00140505,
+       "upstream_inference_prompt_cost": 3.915e-05,
+       "upstream_inference_completions_cost": 0.0013659
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1423,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def snake_to_camel(s: str) -> str:\n    \"\"\"\n    Converts a snake_case identifier to camelCase.\n    Splits on underscores, keeps the first word as-is, capitalizes the first letter of each later word,\n    and drops the underscores. Consecutive underscores act as one separator.\n    \"\"\"\n    if not s:\n        return \"\"\n    \n    # Split by one or more underscores\n    parts = [part for part in s.split('_') if part]\n    \n    if not parts:\n        return \"\"\n    \n    # First word as is, subsequent words capitalized\n    return parts[0] + \"\".join(word.capitalize() for word in parts[1:])",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 12.8,
+     "usage": null
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  }
+ },
+ "flatten": {
+  "id": "flatten",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def flatten(nested):\n    \"\"\"\n    Recursively flattens an arbitrarily nested list into a single list containing\n    all non-list elements in left-to-right order.\n    \"\"\"\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 4.3,
+     "usage": {
+      "prompt_tokens": 59,
+      "completion_tokens": 228,
+      "total_tokens": 287,
+      "cost": 0.000387740925,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.0003916575,
+       "upstream_inference_prompt_cost": 4.48695e-05,
+       "upstream_inference_completions_cost": 0.000346788
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 147,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def flatten(nested):\n    \"\"\"\n    Flattens a list which may contain arbitrarily nested lists into a single list.\n    \"\"\"\n    result = []\n    for element in nested:\n        if isinstance(element, list):\n            result.extend(flatten(element))\n        else:\n            result.append(element)\n    return result",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 6.0,
+     "usage": null
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  }
+ },
+ "word_frequencies": {
+  "id": "word_frequencies",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "import re\nfrom collections import Counter\n\ndef word_frequencies(text: str) -> dict[str, int]:\n    \"\"\"\n    Lowercases the text, extracts all maximal runs of ASCII letters, \n    and returns a dict mapping each word to its count.\n    \"\"\"\n    words = re.findall(r'[a-zA-Z]+', text.lower())\n    return dict(Counter(words))",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 7.7,
+     "usage": {
+      "prompt_tokens": 73,
+      "completion_tokens": 472,
+      "total_tokens": 545,
+      "cost": 0.000765694215,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.0007734285,
+       "upstream_inference_prompt_cost": 5.55165e-05,
+       "upstream_inference_completions_cost": 0.000717912
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 387,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "import re\n\ndef word_frequencies(text: str) -> dict:\n    \"\"\"\n    Lowercases the text, extracts words (maximal runs of ASCII letters; digits and punctuation are separators), \n    and returns a dict mapping each word to its count.\n    \"\"\"\n    # Split the text by any sequence of non-ascii letters\n    words = re.findall(r'[a-zA-Z]+', text.lower())\n    \n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n        \n    return counts",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 9.3,
+     "usage": null
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  }
+ },
+ "merge_dicts_sum": {
+  "id": "merge_dicts_sum",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def merge_dicts_sum(a: dict, b: dict) -> dict:\n    \"\"\"\n    Return a new dict combining keys from a and b.\n    For keys present in both, values are summed (a[k] + b[k]).\n    For keys present in only one dict, the value from that dict is kept.\n    Inputs are not modified.\n    \"\"\"\n    result = a.copy()\n    for key, value in b.items():\n        if key in result:\n            result[key] += value\n        else:\n            result[key] = value\n    return result",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 9.3,
+     "usage": {
+      "prompt_tokens": 83,
+      "completion_tokens": 536,
+      "total_tokens": 619,
+      "cost": 0.00129324195,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.001306305,
+       "upstream_inference_prompt_cost": 9.3873e-05,
+       "upstream_inference_completions_cost": 0.001212432
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 414,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def merge_dicts_sum(a: dict, b: dict) -> dict:\n    result = {}\n    all_keys = set(a.keys()) | set(b.keys())\n    for key in all_keys:\n        val_a = a.get(key, 0)\n        val_b = b.get(key, 0)\n        result[key] = val_a + val_b\n    return result",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 7.3,
+     "usage": null
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  }
+ },
+ "chunk_list": {
+  "id": "chunk_list",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def chunk_list(lst: list, n: int) -> list:\n    \"\"\"\n    Splits lst into consecutive chunks of size n (the last chunk may be shorter).\n    n is a positive integer.\n    chunk_list([], n) returns [].\n    \"\"\"\n    return [lst[i:i + n] for i in range(0, len(lst), n)]",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 3.8,
+     "usage": {
+      "prompt_tokens": 73,
+      "completion_tokens": 262,
+      "total_tokens": 335,
+      "cost": 0.00025709805,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.000259695,
+       "upstream_inference_prompt_cost": 3.1755e-05,
+       "upstream_inference_completions_cost": 0.00022794
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 182,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def chunk_list(lst: list, n: int) -> list:\n    \"\"\"\n    Splits lst into consecutive chunks of size n (the last chunk may be shorter).\n    n is a positive integer.\n    \"\"\"\n    if not lst:\n        return []\n    return [lst[i:(i+n - 1) % len(lst) + 1] for i in range(0, len(lst), n)]",
+     "tests": {
+      "passed": 2,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp07n9dgnj/t0.py\", line 2, in <module>\n    assert sol.chunk_list([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": false,
+        "err": "Traceback (most recent call last):\n  File \"/private/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/tmp07n9dgnj/t3.py\", line 2, in <module>\n    assert sol.chunk_list([1, 2], 5) == [[1, 2]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+       }
+      ]
+     },
+     "latency_s": 7.1,
+     "usage": null
+    },
+    {
+     "code": "def chunk_list(lst: list, n: int) -> list:\n    \"\"\"\n    Splits lst into consecutive chunks of size n (the last chunk may be shorter).\n    n is a positive integer.\n    \"\"\"\n    if not lst:\n        return []\n    \n    result = []\n    for i in range(0, len(lst), n):\n        result.append(lst[i:i + n])\n    return result",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 14.4,
+     "usage": null
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  }
+ },
+ "invert_dict": {
+  "id": "invert_dict",
+  "frontier": {
+   "attempts": [
+    {
+     "code": "def invert_dict(d: dict) -> dict:\n    \"\"\"\n    Invert a dictionary mapping keys to (possibly duplicated) hashable values.\n\n    The returned dictionary maps each original value to a sorted list of keys\n    that were associated with it.\n    \"\"\"\n    from collections import defaultdict\n\n    inverted = defaultdict(list)\n    for key, value in d.items():\n        inverted[value].append(key)\n\n    return {value: sorted(keys) for value, keys in inverted.items()}",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 11.1,
+     "usage": {
+      "prompt_tokens": 68,
+      "completion_tokens": 670,
+      "total_tokens": 738,
+      "cost": 0.0006063552,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0.00061248,
+       "upstream_inference_prompt_cost": 2.958e-05,
+       "upstream_inference_completions_cost": 0.0005829
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 565,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     }
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  },
+  "factory": {
+   "attempts": [
+    {
+     "code": "def invert_dict(d: dict) -> dict:\n    \"\"\"\n    Inverts a dictionary mapping keys to values.\n    The result maps each value to a sorted list of keys that had it.\n    \"\"\"\n    inverted = {}\n    for key, value in d.items():\n        if value not in inverted:\n            inverted[value] = []\n        inverted[value].append(key)\n    \n    result = {}\n    for value, keys in inverted.items():\n        result[value] = sorted(keys)\n    return result",
+     "tests": {
+      "passed": 4,
+      "total": 4,
+      "details": [
+       {
+        "test": 0,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 1,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 2,
+        "passed": true,
+        "err": ""
+       },
+       {
+        "test": 3,
+        "passed": true,
+        "err": ""
+       }
+      ]
+     },
+     "latency_s": 8.6,
+     "usage": null
+    }
+   ],
+   "final_passed": 4,
+   "final_total": 4,
+   "task_pass": true
+  }
+ },
+ "_summary": {
+  "frontier_model": "deepseek/deepseek-v4-pro",
+  "n": 6,
+  "frontier": {
+   "tasks_passed": 6,
+   "unit_tests_passed": 24,
+   "unit_tests_total": 24
+  },
+  "factory": {
+   "tasks_passed": 6,
+   "unit_tests_passed": 24,
+   "unit_tests_total": 24
+  },
+  "frontier_cost_usd": 0.0047
+ }
+}

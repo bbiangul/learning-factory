@@ -1,0 +1,117 @@
+pack id=1
+ingestion verified: chunks_added=3
+champion adapters in fresh DB: []
+sanity ask retrieved 3 chunks; answer differs from v283 bug-run output: True
+v282_verdict_1: clean=1.0 failed=[] (bugrun stored old-scorer=1.0, differs=True) [29.8s]
+v282_verdict_2: clean=1.0 failed=[] (bugrun stored old-scorer=0.667, differs=True) [21.5s]
+v282_verdict_3: clean=1.0 failed=[] (bugrun stored old-scorer=1.0, differs=True) [22.7s]
+v282_verdict_4: clean=1.0 failed=[] (bugrun stored old-scorer=1.0, differs=True) [13.8s]
+v282_verdict_5: clean=1.0 failed=[] (bugrun stored old-scorer=1.0, differs=True) [19.5s]
+v282_verdict_6: clean=1.0 failed=[] (bugrun stored old-scorer=1.0, differs=True) [16.9s]
+heldout_review_memo: clean=1.0 failed=[] (bugrun stored old-scorer=0.9, differs=True) [24.8s]
+heldout_limitations_memo: clean=0.875 failed=['time_barred'] (bugrun stored old-scorer=1.0, differs=True) [15.8s]
+{
+ "clean_run": 0.984,
+ "bugrun_corrected_fixedscorers": 0.93,
+ "audit_predicted_clean_base": 0.984
+}
+{
+ "v282_verdict_1": {
+  "expected": {
+   "compliant": true,
+   "violations": []
+  },
+  "clean": 1.0,
+  "clean_failed": [],
+  "bugrun_corrected": 1.0,
+  "bugrun_score_oldscorer": 1.0,
+  "clean_differs_from_bugrun": true
+ },
+ "v282_verdict_2": {
+  "expected": {
+   "compliant": false,
+   "violations": [
+    "non_compete"
+   ]
+  },
+  "clean": 1.0,
+  "clean_failed": [],
+  "bugrun_corrected": 0.667,
+  "bugrun_score_oldscorer": 0.667,
+  "clean_differs_from_bugrun": true
+ },
+ "v282_verdict_3": {
+  "expected": {
+   "compliant": false,
+   "violations": [
+    "mutuality",
+    "carve_outs",
+    "governing_law",
+    "damages_cap"
+   ]
+  },
+  "clean": 1.0,
+  "clean_failed": [],
+  "bugrun_corrected": 1.0,
+  "bugrun_score_oldscorer": 1.0,
+  "clean_differs_from_bugrun": true
+ },
+ "v282_verdict_4": {
+  "expected": {
+   "compliant": false,
+   "violations": [
+    "term_limit",
+    "damages_cap"
+   ]
+  },
+  "clean": 1.0,
+  "clean_failed": [],
+  "bugrun_corrected": 1.0,
+  "bugrun_score_oldscorer": 1.0,
+  "clean_differs_from_bugrun": true
+ },
+ "v282_verdict_5": {
+  "expected": {
+   "compliant": false,
+   "violations": [
+    "carve_outs"
+   ]
+  },
+  "clean": 1.0,
+  "clean_failed": [],
+  "bugrun_corrected": 1.0,
+  "bugrun_score_oldscorer": 1.0,
+  "clean_differs_from_bugrun": true
+ },
+ "v282_verdict_6": {
+  "expected": {
+   "compliant": false,
+   "violations": [
+    "governing_law"
+   ]
+  },
+  "clean": 1.0,
+  "clean_failed": [],
+  "bugrun_corrected": 1.0,
+  "bugrun_score_oldscorer": 1.0,
+  "clean_differs_from_bugrun": true
+ },
+ "heldout_review_memo": {
+  "expected": "memo",
+  "clean": 1.0,
+  "clean_failed": [],
+  "bugrun_corrected": 0.9,
+  "bugrun_score_oldscorer": 0.9,
+  "clean_differs_from_bugrun": true
+ },
+ "heldout_limitations_memo": {
+  "expected": "memo",
+  "clean": 0.875,
+  "clean_failed": [
+   "time_barred"
+  ],
+  "bugrun_corrected": 0.875,
+  "bugrun_score_oldscorer": 1.0,
+  "clean_differs_from_bugrun": true
+ }
+}

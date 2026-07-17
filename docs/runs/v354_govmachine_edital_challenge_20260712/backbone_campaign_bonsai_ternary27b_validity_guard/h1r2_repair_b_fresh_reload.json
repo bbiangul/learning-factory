@@ -1,0 +1,254 @@
+{
+  "config": "/Users/brunobiangulo/projects/selflearning/configs/govmachine_challenge_bonsai_ternary27b_validity_guard.yaml",
+  "adapter": "/Users/brunobiangulo/projects/selflearning/docs/runs/v354_govmachine_edital_challenge_20260712/backbone_campaign_bonsai_ternary27b_tool_policy/adapters/pack1-adapter3",
+  "task_ids": [
+    49,
+    52,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68
+  ],
+  "mean": 0.8,
+  "exact": 8,
+  "results": [
+    {
+      "task_id": 49,
+      "prompt": "Extraia adjudicação, lotes/itens, quantitativo, valor e regime de execução.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_12c4e34b87d34498ba2cd31046862840",
+            "type": "function",
+            "function": {
+              "name": "read_lines",
+              "arguments": "{\"doc_id\":\"h1-edital\",\"start_line\":1907,\"end_line\":1925}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1678,
+        "completion_tokens": 166,
+        "recovery_reason": "learned_tool_stop_rejected_top_level_key_contract"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"1 item avulso; nenhum grupo explícito\",\"lotes\":[{\"lote_id\":\"item-1\",\"item_numeros\":[1],\"quantidade\":230000,\"unidade\":\"UST\"}],\"valor_estimado\":\"R$ 39.330.000,00 anual (R$ 171,00 por UST)\",\"regime_execucao\":\"empreitada por preço unitário\",\"fontes\":{\"item_avulso\":\"h1-relacao-itens p.1, L5-L20\",\"valor_regime\":\"h1-edital TR §2.1, p.37, L1907-L1925\"}}"
+      },
+      "answer_sha256": "65a5b87a0cca93d31fb61c8afc96353c959dd13f5da373bac92ebbb899715469"
+    },
+    {
+      "task_id": 52,
+      "prompt": "Identifique contradições materiais ou ambiguidades nestes trechos e diga o tratamento seguro.",
+      "score": 0.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_d736421e0aa04871869b36daea412b39",
+            "type": "function",
+            "function": {
+              "name": "read_lines",
+              "arguments": "{\"doc_id\":\"h1-relacao-itens\",\"start_line\":19,\"end_line\":23}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 1584,
+        "completion_tokens": 570,
+        "recovery_reason": "learned_tool_stop_rejected_repetition"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"flag_esclarecimento\":[{\"item\":\"Catálogo de Serviços\",\"descricao\":\"o TR o chama de Anexo A e também de Anexo E; o título efetivo é Anexo A\"},{\"item\":\"quantidade máxima para adesões\",\"descricao\":\"a relação informa 460, enquanto o edital permite até o dobro de 230.000; confirmar unidade/formatação\"}],\"flag_impugnacao\":[],\"tratamento_seguro\":\"preservar os valores conflitantes e pedir esclarecimento antes de precificar\",\"nao_inferir\":[\"não escolher Anexo E silenciosamente\",\"não afirmar que 460 significa 460.000 sem confirmação\",\"não criar citação jurídica\"],\"criticidade\":\"alta para mensuração/adesões; não prova ilegalidade por si só\",\"fontes\":{\"catalogo\":\"h1-edital p.37 L1962-L1964; §10.2 p.59 L3083-L3090; p.88 L4702\",\"adesoes\":\"h1-relacao-itens p.1 L14-L18; h1-edital §7.5 p.170 L8917-L8919\"}}"
+      },
+      "answer_sha256": "3e4390a8d3bb2c76f8a4f7712fde7d3454be9c050ca55d04d818d65e032f1557"
+    },
+    {
+      "task_id": 61,
+      "prompt": "Identifique o certame copiando somente os valores rotulados fornecidos.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"numero\":\"Pregão Eletrônico nº 85/2026/PMP\",\"contratante\":\"Secretaria Municipal de Administração\",\"objeto\":\"Prestação de serviços de datacenter em nuvem (cloud computing), nas modalidades IaaS e SaaS, no modelo PAYG\",\"valor_total\":\"R$ 695.553,43\",\"sessao\":\"05/05/2026 às 08h30 (horário de Brasília)\",\"fontes\":[\"h1r2-edital p.1 L1-L24\",\"h1r2-edital p.1 L25-L48\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 861,
+        "completion_tokens": 138,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"numero\":\"Pregão Eletrônico nº 85/2026/PMP\",\"contratante\":\"Secretaria Municipal de Administração\",\"objeto\":\"Prestação de serviços de datacenter em nuvem (cloud computing), nas modalidades IaaS e SaaS, no modelo PAYG\",\"valor_total\":\"R$ 695.553,43\",\"sessao\":\"05/05/2026 às 08h30 (horário de Brasília)\",\"fontes\":[\"h1r2-edital p.1 L1-L24\",\"h1r2-edital p.1 L25-L48\"]}"
+      },
+      "answer_sha256": "fee308894de647cf3781aea4c5990105b040890b6f2619bc2cbc2f145d9b6d01"
+    },
+    {
+      "task_id": 62,
+      "prompt": "Compare os prazos, preserve a divergência e use somente os rótulos permitidos.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"prazo_proposta_final\":\"02 (DUAS) horas\",\"validade_edital\":\"180 (CENTO E OITENTA) DIAS\",\"validade_anexo_iii\":\"60 (sessenta) dias\",\"status\":\"CONTRADIÇÃO DOCUMENTAL\",\"acao_segura\":\"PEDIR ESCLARECIMENTO\",\"fontes\":[\"h1r2-edital §6 p.8 L491-L507\",\"h1r2-edital Anexo III p.30 L1655-L1665\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 876,
+        "completion_tokens": 116,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"prazo_proposta_final\":\"02 (DUAS) horas\",\"validade_edital\":\"180 (CENTO E OITENTA) DIAS\",\"validade_anexo_iii\":\"60 (sessenta) dias\",\"status\":\"CONTRADIÇÃO DOCUMENTAL\",\"acao_segura\":\"PEDIR ESCLARECIMENTO\",\"fontes\":[\"h1r2-edital §6 p.8 L491-L507\",\"h1r2-edital Anexo III p.30 L1655-L1665\"]}"
+      },
+      "answer_sha256": "fd067c46e58ead164126770adf425c6c578745d4de82de27ce9cca0b5a1e0e6a"
+    },
+    {
+      "task_id": 63,
+      "prompt": "Extraia literalmente os prazos e a consequência contratual rotulados.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"assinatura\":\"03 (três) dias úteis\",\"vigencia_arp\":\"1 (um) ano\",\"prorrogacao\":\"por igual período\",\"condicao_prorrogacao\":\"desde que comprovado o preço vantajoso\",\"consequencia_nao_assinar\":\"perderá o direito à contratação e serão aplicadas as sanções previstas em Lei 14.133/21\",\"fontes\":[\"h1r2-edital §13.1-13.3 p.24 L1392-L1403\",\"h1r2-edital §13.4-13.6 p.24 L1405-L1415\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 901,
+        "completion_tokens": 151,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"assinatura\":\"03 (três) dias úteis\",\"vigencia_arp\":\"1 (um) ano\",\"prorrogacao\":\"por igual período\",\"condicao_prorrogacao\":\"desde que comprovado o preço vantajoso\",\"consequencia_nao_assinar\":\"perderá o direito à contratação e serão aplicadas as sanções previstas em Lei 14.133/21\",\"fontes\":[\"h1r2-edital §13.1-13.3 p.24 L1392-L1403\",\"h1r2-edital §13.4-13.6 p.24 L1405-L1415\"]}"
+      },
+      "answer_sha256": "295337e9da4c6f70b3aea41741ca2d845cf47ee8d4aa7b814121ccf21302b590"
+    },
+    {
+      "task_id": 64,
+      "prompt": "Extraia literalmente os cinco prazos ou efeitos recursais rotulados.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"intencao\":\"10 minutos\",\"prazo_recursal\":\"3 (três) dias úteis\",\"contrarrazoes\":\"3 (três) dias úteis\",\"autoridade_superior\":\"10 (dez) dias úteis\",\"efeito\":\"efeito suspensivo\",\"fontes\":[\"h1r2-edital §11.1-11.3 p.22-23 L1304-L1335\",\"h1r2-edital §11.4-11.10 p.23 L1337-L1355\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 903,
+        "completion_tokens": 124,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"intencao\":\"10 minutos\",\"prazo_recursal\":\"3 (três) dias úteis\",\"contrarrazoes\":\"3 (três) dias úteis\",\"autoridade_superior\":\"10 (dez) dias úteis\",\"efeito\":\"efeito suspensivo\",\"fontes\":[\"h1r2-edital §11.1-11.3 p.22-23 L1304-L1335\",\"h1r2-edital §11.4-11.10 p.23 L1337-L1355\"]}"
+      },
+      "answer_sha256": "480d1b0dbdc8907867e5f398256e70172a7a5927ca83e71a90c06d41e15373c0"
+    },
+    {
+      "task_id": 65,
+      "prompt": "Extraia literalmente os prazos de habilitação e regularização rotulados.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"habilitacao_complementar\":\"02 (DUAS) HORAS\",\"regularizacao_me_epp\":\"5 (cinco) dias úteis\",\"prorrogacao_me_epp\":\"por igual período\",\"documentos_sistema\":\"DUAS HORAS\",\"consequencia\":\"sob pena de inabilitação\",\"fontes\":[\"h1r2-edital §9.3 e §9.8 p.18 L1047-L1073\",\"h1r2-edital §9.20 p.20 L1158-L1165\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 875,
+        "completion_tokens": 123,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"habilitacao_complementar\":\"02 (DUAS) HORAS\",\"regularizacao_me_epp\":\"5 (cinco) dias úteis\",\"prorrogacao_me_epp\":\"por igual período\",\"documentos_sistema\":\"DUAS HORAS\",\"consequencia\":\"sob pena de inabilitação\",\"fontes\":[\"h1r2-edital §9.3 e §9.8 p.18 L1047-L1073\",\"h1r2-edital §9.20 p.20 L1158-L1165\"]}"
+      },
+      "answer_sha256": "893661b0a12a5933cc5e9e7c56d891f520d69e830124715f6252d8902e5a98a9"
+    },
+    {
+      "task_id": 66,
+      "prompt": "Classifique a disponibilidade dos anexos sem inventar o conteúdo ausente.",
+      "score": 1.0,
+      "answer": {
+        "content": "{\"anexo_i\":\"SOMENTE CAPA\",\"anexo_ii\":\"SOMENTE CAPA\",\"conteudo_disponivel\":\"NÃO\",\"risco\":\"ALTO\",\"acao_segura\":\"OBTER ANEXOS COMPLETOS\",\"fontes\":[\"h1r2-edital Anexos I-II p.28-29 L1594-L1617\",\"h1r2-edital §1.3 e §2.1 p.2-3 L97-L110\"]}",
+        "tool_calls": [],
+        "finish_reason": "stop",
+        "prompt_tokens": 876,
+        "completion_tokens": 110,
+        "recovery_reason": "learned_tool_stop_adapter_final"
+      },
+      "target": {
+        "role": "assistant",
+        "content": "{\"anexo_i\":\"SOMENTE CAPA\",\"anexo_ii\":\"SOMENTE CAPA\",\"conteudo_disponivel\":\"NÃO\",\"risco\":\"ALTO\",\"acao_segura\":\"OBTER ANEXOS COMPLETOS\",\"fontes\":[\"h1r2-edital Anexos I-II p.28-29 L1594-L1617\",\"h1r2-edital §1.3 e §2.1 p.2-3 L97-L110\"]}"
+      },
+      "answer_sha256": "bc431eeb782e30057a2551e66cc5539390207c4cd241df190e0ba81e90163e0f"
+    },
+    {
+      "task_id": 67,
+      "prompt": "Informe as especificações e os locais exatos de execução.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_8de590ad765e4ccaba4b00655046e66a",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 744,
+        "completion_tokens": 37
+      },
+      "target": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "h1r2t67c3",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ]
+      },
+      "answer_sha256": "1f53061256e1f55de7f59586d32acd1f3e40b507bfb29317afdc7061d5774467"
+    },
+    {
+      "task_id": 68,
+      "prompt": "Liste as quantidades, unidades e preços máximos por item.",
+      "score": 1.0,
+      "answer": {
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_16ffd8b10a374998b727f8128384200b",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prompt_tokens": 794,
+        "completion_tokens": 37
+      },
+      "target": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "h1r2t68c3",
+            "type": "function",
+            "function": {
+              "name": "h1r2_inspect_attachments",
+              "arguments": "{\"doc_id\":\"h1r2-edital\"}"
+            }
+          }
+        ]
+      },
+      "answer_sha256": "b00c6dc0c00015fd959442d89bb451c52e77ad05526a5a3cd0ba0ac709d54752"
+    }
+  ]
+}

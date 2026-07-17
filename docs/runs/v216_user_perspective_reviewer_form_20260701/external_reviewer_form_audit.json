@@ -1,0 +1,96 @@
+{
+  "status": "external_reviewer_form_ready",
+  "passed": true,
+  "goal_complete": false,
+  "form_dir": "docs/runs/v216_user_perspective_reviewer_form_20260701",
+  "review_form": "docs/runs/v216_user_perspective_reviewer_form_20260701/review_form.html",
+  "review_form_manifest": "docs/runs/v216_user_perspective_reviewer_form_20260701/REVIEW_FORM_MANIFEST.json",
+  "review_form_readme": "docs/runs/v216_user_perspective_reviewer_form_20260701/REVIEW_FORM_README.md",
+  "checks": [
+    {
+      "name": "required_files_present",
+      "passed": true,
+      "evidence": {
+        "review_form.html": true,
+        "REVIEW_FORM_MANIFEST.json": true,
+        "REVIEW_FORM_README.md": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "form_item_coverage_matches_manifest",
+      "passed": true,
+      "evidence": {
+        "form_items": 7,
+        "manifest_items": 7,
+        "duplicate_form_items": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "form_is_key_free",
+      "passed": true,
+      "evidence": {
+        "leaked_markers": []
+      },
+      "caveat": "The form is built only from the public review items and must not include answer-key labels or scores."
+    },
+    {
+      "name": "downloads_expected_files",
+      "passed": true,
+      "evidence": {
+        "required_output_fields": [
+          "choice",
+          "confidence",
+          "item_id",
+          "notes",
+          "reviewer_id"
+        ],
+        "required_manifest_fields": [
+          "blind_to_answer_key",
+          "conflict_of_interest",
+          "domain_expertise",
+          "independent",
+          "reviewer_id",
+          "reviewer_type"
+        ],
+        "has_review_results_download": true,
+        "has_reviewer_manifest_download": true
+      },
+      "caveat": ""
+    },
+    {
+      "name": "form_requires_substantive_review_notes",
+      "passed": true,
+      "evidence": {
+        "minlength_attribute_present": true,
+        "download_validation_present": true,
+        "reviewer_guidance_present": true
+      },
+      "caveat": "Aligns the reviewer form with the consensus gate's substantive-rationale requirement."
+    },
+    {
+      "name": "manifest_checksum_matches_form",
+      "passed": true,
+      "evidence": {
+        "manifest_checksum": "ce126de8108636ee89dd6c965b3c52493ef2175e6cea95dba3aa451746d42848",
+        "actual_checksum": "ce126de8108636ee89dd6c965b3c52493ef2175e6cea95dba3aa451746d42848"
+      },
+      "caveat": ""
+    }
+  ],
+  "summary": {
+    "item_count": 7,
+    "inbox_target": "docs/runs/v51_external_evidence_inbox_20260630/inbox",
+    "return_files_expected": [
+      "review_results_<reviewer_id>.jsonl",
+      "reviewer_manifest_<reviewer_id>.json"
+    ]
+  },
+  "next_action": "Send review_form.html to independent reviewers; place downloaded review results and manifest files in the V51 inbox.",
+  "forbidden_claims": [
+    "The generated form is completed human review.",
+    "Downloaded blank form outputs satisfy the review gate.",
+    "The form includes or reveals the answer key."
+  ]
+}

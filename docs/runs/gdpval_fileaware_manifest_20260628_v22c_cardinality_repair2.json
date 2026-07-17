@@ -1,0 +1,128 @@
+{
+  "created_at": "2026-06-28T22:06:58.048369+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "manifest_size": 2,
+  "selection_rule": "Explicit task IDs provided by the operator before generation.",
+  "selection_metadata": {
+    "selection_mode": "explicit_task_ids",
+    "requested_n": 2
+  },
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware"
+  ],
+  "lane_definitions": {
+    "base": "prompt only; no attachment extracts; no artifact tools",
+    "attachment_only": "prompt plus extracted attachment context; no artifact tools",
+    "attachment_artifact": "prompt plus extracted attachment context plus minimal artifact wrapper/tools",
+    "full_fileaware": "prompt plus extracted attachment context plus generic document skill plus artifact tools"
+  },
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "all lane generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "attachment_only generation",
+      "attachment_artifact generation",
+      "full_fileaware generation"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "Project Management Specialists",
+      "held_out_task_id": "3c19c6d1-672c-467a-8437-6fe21afb8eae",
+      "held_out_prompt_hash": "43d4b737de9a10e0",
+      "held_out_rubric_hash": "4ff9fcd7e30b993e",
+      "reference_file_names": [
+        "reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT 1 BridgeMind AI Project Summary.docx",
+        "reference_files/25746da83320237383be9cd45689f723/INPUT 2 BridgeMind AI POC Project spend profile for month 2.xlsx",
+        "reference_files/ca6c768fe272f61c00d001c884c42237/INPUT 4 BridgeMind AI POC deployment PROJECT LOG.docx",
+        "reference_files/2aae69ead6a47ff4eaf0a4115b21ebf4/INPUT 3 BridgeMind AI POC Project deployment Risk Register.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT%201%20BridgeMind%20AI%20Project%20Summary.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/25746da83320237383be9cd45689f723/INPUT%202%20BridgeMind%20AI%20POC%20Project%20spend%20profile%20for%20month%202.xlsx",
+        "hf://datasets/openai/gdpval@main/reference_files/ca6c768fe272f61c00d001c884c42237/INPUT%204%20BridgeMind%20AI%20POC%20deployment%20PROJECT%20LOG.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/2aae69ead6a47ff4eaf0a4115b21ebf4/INPUT%203%20BridgeMind%20AI%20POC%20Project%20deployment%20Risk%20Register.xlsx"
+      ],
+      "reference_context_hash": "7a13064a6053c454",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT 1 BridgeMind AI Project Summary.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT%201%20BridgeMind%20AI%20Project%20Summary.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/a8f8a69ee05ac43f864e4b43cf040529/INPUT 1 BridgeMind AI Project Summary.docx",
+          "chars_extracted": 2262,
+          "sha16": "a95ec0917dc24442"
+        },
+        {
+          "name": "reference_files/25746da83320237383be9cd45689f723/INPUT 2 BridgeMind AI POC Project spend profile for month 2.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/25746da83320237383be9cd45689f723/INPUT%202%20BridgeMind%20AI%20POC%20Project%20spend%20profile%20for%20month%202.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/25746da83320237383be9cd45689f723/INPUT 2 BridgeMind AI POC Project spend profile for month 2.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "a168db81e0059d93"
+        },
+        {
+          "name": "reference_files/ca6c768fe272f61c00d001c884c42237/INPUT 4 BridgeMind AI POC deployment PROJECT LOG.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/ca6c768fe272f61c00d001c884c42237/INPUT%204%20BridgeMind%20AI%20POC%20deployment%20PROJECT%20LOG.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/ca6c768fe272f61c00d001c884c42237/INPUT 4 BridgeMind AI POC deployment PROJECT LOG.docx",
+          "chars_extracted": 2500,
+          "sha16": "a2b4f4fe46f26045"
+        }
+      ],
+      "requested_artifacts": [
+        "pptx"
+      ]
+    },
+    {
+      "occupation": "Child, Family, and School Social Workers",
+      "held_out_task_id": "85d95ce5-b20c-41e2-834e-e788ce9622b6",
+      "held_out_prompt_hash": "cea6144a55768b34",
+      "held_out_rubric_hash": "9fdf6b0832397bf6",
+      "reference_file_names": [
+        "reference_files/acea1b8e3879d4432def0e232d576224/Notes for Terry Hartsdale.docx",
+        "reference_files/cfcab91338102d918b3bc80cf58653a3/Recommendation Bank T.H..docx",
+        "reference_files/53db233f12fd4a2b9a9cf7fa12b5bcc4/Social Developmental History Template.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/acea1b8e3879d4432def0e232d576224/Notes%20for%20Terry%20Hartsdale.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/cfcab91338102d918b3bc80cf58653a3/Recommendation%20Bank%20T.H..docx",
+        "hf://datasets/openai/gdpval@main/reference_files/53db233f12fd4a2b9a9cf7fa12b5bcc4/Social%20Developmental%20History%20Template.docx"
+      ],
+      "reference_context_hash": "77b52a3d236a6c9d",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/acea1b8e3879d4432def0e232d576224/Notes for Terry Hartsdale.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/acea1b8e3879d4432def0e232d576224/Notes%20for%20Terry%20Hartsdale.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/acea1b8e3879d4432def0e232d576224/Notes for Terry Hartsdale.docx",
+          "chars_extracted": 2500,
+          "sha16": "7a3840b07940f43c"
+        },
+        {
+          "name": "reference_files/cfcab91338102d918b3bc80cf58653a3/Recommendation Bank T.H..docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/cfcab91338102d918b3bc80cf58653a3/Recommendation%20Bank%20T.H..docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/cfcab91338102d918b3bc80cf58653a3/Recommendation Bank T.H..docx",
+          "chars_extracted": 2500,
+          "sha16": "69a460a3893f2702"
+        },
+        {
+          "name": "reference_files/53db233f12fd4a2b9a9cf7fa12b5bcc4/Social Developmental History Template.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/53db233f12fd4a2b9a9cf7fa12b5bcc4/Social%20Developmental%20History%20Template.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/53db233f12fd4a2b9a9cf7fa12b5bcc4/Social Developmental History Template.docx",
+          "chars_extracted": 1624,
+          "sha16": "67c176077fd797db"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    }
+  ]
+}

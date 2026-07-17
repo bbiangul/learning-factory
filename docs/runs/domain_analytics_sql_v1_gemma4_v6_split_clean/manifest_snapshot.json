@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-06-29T15:52:53.255914+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "pack": "docs/domain_packs/analytics_sql_v1",
+  "domain": "analytics_sql_v1",
+  "selection_policy": "Frozen hand-authored held-out SQL tasks. Training examples may use the same source documents, but not these prompts or validation fixtures.",
+  "train_example_ids": [
+    "analytics_train_001_activation",
+    "analytics_train_002_revenue",
+    "analytics_train_003_sla",
+    "analytics_train_004_inventory"
+  ],
+  "source_hashes": {
+    "metric_handbook.md": "88fb3ee2f1a84eaa",
+    "warehouse_schema.md": "cd1664a48980de3c"
+  },
+  "lanes": [
+    "base",
+    "source_grounded",
+    "skill_only",
+    "tools_only",
+    "adapter_only",
+    "adapter_tools",
+    "full",
+    "full_repaired",
+    "full_selected",
+    "full_with_adapter",
+    "full_with_adapter_repaired",
+    "full_with_adapter_selected"
+  ],
+  "leakage_policy": {
+    "train_on_heldout_prompts": false,
+    "train_on_heldout_rubrics": false,
+    "heldout_tasks_used_for": [
+      "generation",
+      "validation",
+      "judging"
+    ]
+  },
+  "cases": [
+    {
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "prompt_hash": "22ea78ecfe39472c",
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "prompt_hash": "a47a072df2535e9a",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "task_id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "prompt_hash": "2129344100554c44",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "prompt_hash": "089acda53e3ceeea",
+      "requested_artifacts": [
+        "docx",
+        "xlsx"
+      ]
+    }
+  ]
+}

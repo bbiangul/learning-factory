@@ -1,0 +1,90 @@
+{
+  "status": "external_return_pipeline_waiting",
+  "passed": true,
+  "goal_complete": false,
+  "external_evidence_supplied": false,
+  "checks": [
+    {
+      "name": "inbox_ran",
+      "passed": true,
+      "evidence": {
+        "inbox_status": "external_evidence_inbox_waiting",
+        "inbox_goal_complete": false,
+        "receipt_path": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/inbox_run/external_evidence_receipt.json",
+        "intake_path": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/inbox_run/intake_run/external_evidence_intake.json"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "completion_refreshed_from_return_dossier",
+      "passed": true,
+      "evidence": {
+        "completion_status": "core_synthetic_objective_verified_external_open",
+        "completion_goal_complete": false,
+        "dossier_path": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/inbox_run/intake_run/external_proof_dossier.json",
+        "completion_path": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/completion/learning_factory_completion_audit.json"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "kit_refreshed_or_not_needed",
+      "passed": true,
+      "evidence": {
+        "goal_complete": false,
+        "kit_path": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/external_evidence_kit/external_evidence_collection_kit_audit.json",
+        "kit_status": "external_evidence_collection_ready",
+        "kit_goal_complete": false
+      },
+      "caveat": ""
+    },
+    {
+      "name": "goal_completion_follows_completion_audit",
+      "passed": true,
+      "evidence": {
+        "pipeline_goal_complete": false,
+        "completion_goal_complete": false,
+        "completion_external_admission_complete": false
+      },
+      "caveat": ""
+    }
+  ],
+  "child_statuses": {
+    "inbox": {
+      "status": "external_evidence_inbox_waiting",
+      "passed": true,
+      "goal_complete": false
+    },
+    "intake": {
+      "status": "waiting_for_external_evidence",
+      "passed": true,
+      "goal_complete": false,
+      "external_evidence_supplied": false
+    },
+    "completion": {
+      "status": "core_synthetic_objective_verified_external_open",
+      "passed": true,
+      "goal_complete": false,
+      "core_synthetic_objective_complete": true,
+      "external_admission_complete": false
+    },
+    "external_evidence_kit": {
+      "status": "external_evidence_collection_ready",
+      "passed": true,
+      "goal_complete": false
+    }
+  },
+  "artifacts": {
+    "pipeline": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/external_return_pipeline.json",
+    "pipeline_markdown": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/external_return_pipeline.md",
+    "inbox": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/inbox_run/external_evidence_inbox_audit.json",
+    "receipt": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/inbox_run/external_evidence_receipt.json",
+    "receipt_markdown": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/inbox_run/external_evidence_receipt.md",
+    "intake": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/inbox_run/intake_run/external_evidence_intake.json",
+    "return_dossier": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/inbox_run/intake_run/external_proof_dossier.json",
+    "completion": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/completion/learning_factory_completion_audit.json",
+    "completion_markdown": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/completion/learning_factory_completion_audit.md",
+    "external_evidence_kit": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/external_evidence_kit/external_evidence_collection_kit_audit.json",
+    "external_evidence_field_guide": "docs/runs/v187_external_return_pipeline_unified_learning_surface_20260630/external_evidence_kit/FIELD_GUIDE.md"
+  },
+  "next_action": "Collect the missing external review rows and real/anonymized same-pack proof artifacts, then rerun this pipeline."
+}

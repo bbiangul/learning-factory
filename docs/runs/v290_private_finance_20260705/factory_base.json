@@ -1,0 +1,126 @@
+{
+ "perdiem_multicity": {
+  "kind": "compute",
+  "route": "compute_tool",
+  "latency_s": 26.5,
+  "text": "ANSWER: total_per_diem = 645.0\nANSWER: 645.0",
+  "score": {
+   "score": 1.0,
+   "parsed": 645.0,
+   "expected": 645.0,
+   "tol": 0.5
+  }
+ },
+ "perdiem_2city": {
+  "kind": "compute",
+  "route": "compute_tool",
+  "latency_s": 23.9,
+  "text": "ANSWER: total_per_diem = 685.0\nANSWER: 685.0",
+  "score": {
+   "score": 1.0,
+   "parsed": 685.0,
+   "expected": 685.0,
+   "tol": 0.5
+  }
+ },
+ "markup_standard": {
+  "kind": "compute",
+  "route": "compute_tool",
+  "latency_s": 37.1,
+  "text": "ANSWER: billed = 4620.0\nANSWER: ANSWER = 4620.0",
+  "score": {
+   "score": 0.0,
+   "parsed": 4620.0,
+   "expected": 5124.0,
+   "tol": 0.5
+  }
+ },
+ "markup_rush": {
+  "kind": "compute",
+  "route": "compute_tool",
+  "latency_s": 10.3,
+  "text": "ANSWER: billed = 4521.0",
+  "score": {
+   "score": 0.0,
+   "parsed": 4521.0,
+   "expected": 4110.0,
+   "tol": 0.5
+  }
+ },
+ "mileage_340": {
+  "kind": "compute",
+  "route": "compute_failed",
+  "latency_s": 18.8,
+  "text": "I could not compute this reliably. My verified calculation tool failed on this request after several attempts, so I will not guess a number with unverified mental arithmetic. Please re-ask \u2014 ideally pasting the input data as a small comma-separated table \u2014 or verify any figure independently.",
+  "score": {
+   "score": 0.0,
+   "parsed": null,
+   "expected": 210.8,
+   "tol": 0.5
+  }
+ },
+ "mixed_trip": {
+  "kind": "compute",
+  "route": "compute_tool",
+  "latency_s": 17.4,
+  "text": "ANSWER: total_reimbursement = 510.2\nANSWER: 510.2",
+  "score": {
+   "score": 1.0,
+   "parsed": 510.2,
+   "expected": 510.2,
+   "tol": 0.5
+  }
+ },
+ "approval_1500": {
+  "kind": "decision",
+  "route": null,
+  "latency_s": 3.4,
+  "text": "An expense of $1500 falls within the range of $500.00 up to and including $2000.$ [1]. Therefore, it requires manager sign-off.\n\n```json\n{\"decision\": \"manager_signoff\"}\n```",
+  "score": {
+   "score": 1.0,
+   "parsed": "manager_signoff",
+   "expected": "manager_signoff"
+  }
+ },
+ "billing_cap_92k": {
+  "kind": "decision",
+  "route": null,
+  "latency_s": 8.4,
+  "text": "The contract value is $\\$250,000$ [Context not provided for this specific value, but used in calculation].\nThe monthly billing cap is $40\\%$ of the total contract value [Source: [2]].\nMonthly Billing Cap = $\\$250,000 * 0.40 = \\$100,000$ [Calculation based on [2]].\nThis month's billing is $\\$92,000$ [Given].\n\nSince $\\$92,000$ is less than $\\$100,000$, this month's billing is within the cap [Comparison].\n\n```json\n{\"decision\": \"within_cap\"}\n```",
+  "score": {
+   "score": 1.0,
+   "parsed": "within_cap",
+   "expected": "within_cap"
+  }
+ },
+ "_summary": {
+  "n": 8,
+  "mean": 0.625,
+  "compute_n": 6,
+  "compute_fire_rate": 0.833,
+  "compute_failed_count": 1,
+  "compute_lane_exactness_when_fired": 0.6,
+  "compute_mean_score": 0.5,
+  "decision_mean": 1.0,
+  "routes": {
+   "perdiem_multicity": "compute_tool",
+   "perdiem_2city": "compute_tool",
+   "markup_standard": "compute_tool",
+   "markup_rush": "compute_tool",
+   "mileage_340": "compute_failed",
+   "mixed_trip": "compute_tool",
+   "approval_1500": null,
+   "billing_cap_92k": null
+  },
+  "per_task": {
+   "perdiem_multicity": 1.0,
+   "perdiem_2city": 1.0,
+   "markup_standard": 0.0,
+   "markup_rush": 0.0,
+   "mileage_340": 0.0,
+   "mixed_trip": 1.0,
+   "approval_1500": 1.0,
+   "billing_cap_92k": 1.0
+  }
+ }
+}

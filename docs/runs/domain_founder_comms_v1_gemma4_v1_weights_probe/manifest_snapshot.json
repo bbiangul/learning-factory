@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-06-30T00:49:29.445358+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "pack": "docs/domain_packs/founder_comms_v1",
+  "domain": "founder_comms_v1",
+  "selection_policy": "Frozen hand-authored held-out founder-communication tasks. Training examples may use the Lantern style guide and operating notes, but not these prompts, task titles, or rubrics.",
+  "train_example_ids": [
+    "founder_train_001_pricing",
+    "founder_train_002_onboarding",
+    "founder_train_003_enterprise",
+    "founder_train_004_incident",
+    "founder_train_005_hiring",
+    "founder_train_006_retention"
+  ],
+  "source_hashes": {
+    "lantern_style_guide.md": "8ff923b27f89f510",
+    "operating_notes.md": "ec838c8e7c5442eb"
+  },
+  "lanes": [
+    "base",
+    "source_grounded",
+    "skill_only",
+    "tools_only",
+    "adapter_only",
+    "adapter_tools",
+    "full",
+    "full_repaired",
+    "full_selected",
+    "full_with_adapter",
+    "full_with_adapter_repaired",
+    "full_with_adapter_selected"
+  ],
+  "leakage_policy": {
+    "train_on_heldout_prompts": false,
+    "train_on_heldout_rubrics": false,
+    "heldout_tasks_used_for": [
+      "generation",
+      "validation",
+      "judging"
+    ]
+  },
+  "cases": [
+    {
+      "task_id": "founder_holdout_001_churn_spike",
+      "title": "Churn Spike Board Brief",
+      "prompt_hash": "8d814a786e20d2fa",
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "task_id": "founder_holdout_002_pricing_pilot",
+      "title": "Enterprise Pilot Pricing Brief",
+      "prompt_hash": "1031b39cd62e7a2c",
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "task_id": "founder_holdout_003_mobile_reliability",
+      "title": "Mobile Reliability Customer Update",
+      "prompt_hash": "a2dc2083d5210e5c",
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "task_id": "founder_holdout_004_hiring_tradeoff",
+      "title": "Hiring Tradeoff Operating Brief",
+      "prompt_hash": "b920c2eb694813d0",
+      "requested_artifacts": [
+        "docx"
+      ]
+    }
+  ]
+}

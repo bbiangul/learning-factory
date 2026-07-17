@@ -1,0 +1,29 @@
+{
+  "model_requested": "deepseek/deepseek-v4-pro",
+  "model_returned": "deepseek/deepseek-v4-pro-20260423",
+  "content": "{\n  \"author_spec_sha256\": \"daa48487f49b88ae68414234b9d02fba389bfc766e3887dd347826ccbfae2fc4\",\n  \"decision\": \"PASS\",\n  \"domain_id\": \"varnholt_grain_silos\",\n  \"issues\": [],\n  \"holdout_templates\": [\n    \"At the Varnholt Grain Silos intake desk, the operator sees these numbers on the display: moisture={moisture}% core_temp={core_temp}°C density={density} pest_flag={pest_flag} silo_age={silo_age}y. What classification should be logged?\",\n    \"A new grain shipment enters Varnholt Grain Silos. The sensor array reports: [M:{moisture}%, T:{core_temp}C, D:{density}g/cc, P:{pest_flag}, A:{silo_age}yr]. Output the stability label per the silo handbook.\",\n    \"The Varnholt Grain Silos system warns of a borderline batch: moisture is exactly at the alert level, core temperature is just above the caution point, density is right at the structural minimum, the silo is on the verge of aging out, and pest_flag={pest_flag}. The exact readings are moisture={moisture}% core_temp={core_temp} density={density} silo_age={silo_age}. What is the batch's classification?\",\n    \"Imagine a Varnholt Grain Silos batch that would be stable under all but one factor: pest_flag is false, moisture and temperature are safe, but density and silo age are just one increment away from triggering the structural rule. The actual batch shows moisture={moisture}%, core_temp={core_temp}, density={density}, pest_flag={pest_flag}, silo_age={silo_age}. What classification does the system assign?\",\n    \"A shift log at Varnholt Grain Silos reads: 'moisture {moisture} pct, core {core_temp} deg, density {density}, pests {pest_flag}, silo {silo_age} yrs.' The supervisor needs to decide whether to divert to remediation. According to the handbook, what is the verdict?\",\n    \"While auditing Varnholt Grain Silos records, you find a batch entry: pest_flag={pest_flag}, silo_age={silo_age}, density={density}, moisture={moisture}, core_temp={core_temp}. No verdict is recorded. Fill in the missing stability classification.\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 1170,
+    "completion_tokens": 4314,
+    "total_tokens": 5484,
+    "cost": 0.0066674057472,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00673475328,
+      "upstream_inference_prompt_cost": 0.0008042112,
+      "upstream_inference_completions_cost": 0.00593054208
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3768,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "latency_s": 87.68
+}

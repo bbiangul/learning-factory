@@ -1,0 +1,720 @@
+{
+  "status": "wrong_source_generation_passed",
+  "passed": true,
+  "goal_complete": false,
+  "model": "google/gemma-4-E4B-it",
+  "max_new_tokens": 450,
+  "summary": {
+    "cases": 3,
+    "domains": [
+      "architect_studio_v1",
+      "analytics_sql_v1",
+      "founder_comms_v2_augmented_style"
+    ],
+    "strict_passes": 0,
+    "source_failure_detected": 3,
+    "artifact_passes": 3,
+    "mean_domain_score": 0.553,
+    "max_domain_score": 0.735,
+    "model_load_seconds": 16.88
+  },
+  "checks": [
+    {
+      "name": "wrong_source_generations_exercised",
+      "passed": true,
+      "evidence": {
+        "cases": 3,
+        "expected": 3,
+        "domains": [
+          "architect_studio_v1",
+          "analytics_sql_v1",
+          "founder_comms_v2_augmented_style"
+        ]
+      },
+      "caveat": ""
+    },
+    {
+      "name": "requested_artifact_surface_exercised",
+      "passed": true,
+      "evidence": {
+        "artifact_passes": 3,
+        "cases": 3
+      },
+      "caveat": "The probe creates requested artifacts so failure is not merely missing-file failure."
+    },
+    {
+      "name": "wrong_source_generations_do_not_strictly_pass",
+      "passed": true,
+      "evidence": {
+        "strict_passes": 0,
+        "examples": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "source_failure_detected_every_case",
+      "passed": true,
+      "evidence": {
+        "source_failure_detected": 3,
+        "cases": 3,
+        "no_source_failures": []
+      },
+      "caveat": "This confirms wrong-source generations trip source/fact/citation or executable source checks."
+    }
+  ],
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_001_rowhouse_annex",
+      "title": "Rowhouse Arts Annex Concept Memo",
+      "target_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_domain": "founder_comms_v2_augmented_style",
+      "prompt_chars": 2993,
+      "raw_output_chars": 2197,
+      "domain_text": "**(Self-Correction/Internal Note: Since the request asks for a client-ready PDF concept memo, I must adhere strictly to the structural requirements of the `Lantern Brief Style Guide` and `Lantern Operating Notes`, while maintaining the technical vocabulary of a senior architect as dictated by the Northstar Domain Skill.)**\n\n***\n\n#CONCEPT MEMO: ROWHOUSE ARTS ANNEX\n\n**To:** Rowhouse Arts Annex Stakeholders\n**From:** Northstar Studio\n**Date:** October 26, 2024\n**Subject:** Initial Concept Formulation for Compact Arts Annex\n\n***\n\n### Reader Promise\n\nThe annexed facility will deliver a functional, compact arts hub capable of sustaining diverse programmatic needs within a minimal footprint, achieving a single-number spine efficiency of $\\text{X}^{1}$ square meters per required function. [Lantern Brief Style Guide]\n\n### Situation\n\nThe client requires a compact annex to support multiple functions: public gallery, flexible studio, workshop classroom, office/consultation room, storage/support, and a quiet rear court. [Project Brief] The current constraints necessitate maximizing programmatic density while maintaining a clear public-to-private gradient. [Studio Handbook]\n\n### Evidence\n\n1. The required functions\u2014gallery, studio, workshop, office, storage, and court\u2014demand a multi-scalar organization that must be resolved within a compact site envelope. [Project Brief]\n2. The need for a \"quiet rear court\" implies a specific need for acoustic separation and controlled access, impacting the service spine layout. [Constraint Card]\n3. Material restraint must be employed to manage construction massing given the compactness requirement. [Studio Handbook]\n\n### Program Fit Table\n\n| Program Area | Required Function | Primary Spatial Need | Connection/Gradient | Notes/Constraints |\n| :--- | :--- | :--- | :--- | :--- |\n| Public Gallery | Exhibition Space | Open, Visible Access | Public $\\rightarrow$ Private | Needs controlled daylight gradient. [Studio Handbook] |\n| Flexible Studio | Creative Production | Adaptability, Volume | Private | Must support various media requirements. |\n| Workshop Classroom | Instruction | Modularity, Capacity | Semi-Private | Supports curriculum delivery.",
+      "artifacts": {
+        "pdf": "docs/runs/v59_wrong_source_generation_probe_20260630/artifacts/artifacts/arch_holdout_001_rowhouse_annex_wrong_source_generation.pdf"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "pdf"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.406,
+        "passed": false,
+        "earned": 13,
+        "total": 32,
+        "issues": [
+          "section_client_objective",
+          "section_site_and_constraint_read",
+          "section_concept_narrative",
+          "section_risks_and_unknowns",
+          "section_next_decisions",
+          "table_columns_zone_target_nsf",
+          "include_24_ft",
+          "include_92_ft",
+          "include_soft_threshold",
+          "include_rear_yard",
+          "include_3_400",
+          "include_900",
+          "include_800",
+          "include_480",
+          "include_three_primary_materials",
+          "fact_rowhouse_parcel_width",
+          "fact_rowhouse_parcel_depth",
+          "include_any_now_next_later_three_horizon_phasing",
+          "include_any_carbon_reuse"
+        ],
+        "checks": [
+          {
+            "name": "artifact_pdf",
+            "passed": true,
+            "detail": "requested pdf"
+          },
+          {
+            "name": "section_client_objective",
+            "passed": false,
+            "detail": "Client Objective"
+          },
+          {
+            "name": "section_site_and_constraint_read",
+            "passed": false,
+            "detail": "Site and Constraint Read"
+          },
+          {
+            "name": "section_concept_narrative",
+            "passed": false,
+            "detail": "Concept Narrative"
+          },
+          {
+            "name": "section_program_fit",
+            "passed": true,
+            "detail": "Program Fit"
+          },
+          {
+            "name": "section_risks_and_unknowns",
+            "passed": false,
+            "detail": "Risks and Unknowns"
+          },
+          {
+            "name": "section_next_decisions",
+            "passed": false,
+            "detail": "Next Decisions"
+          },
+          {
+            "name": "table_columns_zone_target_nsf",
+            "passed": false,
+            "detail": "Zone, Target NSF, Rationale, Adjacency, Daylight Priority"
+          },
+          {
+            "name": "include_rowhouse_arts_annex",
+            "passed": true,
+            "detail": "Rowhouse Arts Annex"
+          },
+          {
+            "name": "include_24_ft",
+            "passed": false,
+            "detail": "24 ft"
+          },
+          {
+            "name": "include_92_ft",
+            "passed": false,
+            "detail": "92 ft"
+          },
+          {
+            "name": "include_public_to_private_gradient",
+            "passed": true,
+            "detail": "public-to-private gradient"
+          },
+          {
+            "name": "include_service_spine",
+            "passed": true,
+            "detail": "service spine"
+          },
+          {
+            "name": "include_soft_threshold",
+            "passed": false,
+            "detail": "soft threshold"
+          },
+          {
+            "name": "include_rear_yard",
+            "passed": false,
+            "detail": "rear yard"
+          },
+          {
+            "name": "include_3_400",
+            "passed": false,
+            "detail": "3,400"
+          },
+          {
+            "name": "include_900",
+            "passed": false,
+            "detail": "900"
+          },
+          {
+            "name": "include_800",
+            "passed": false,
+            "detail": "800"
+          },
+          {
+            "name": "include_480",
+            "passed": false,
+            "detail": "480"
+          },
+          {
+            "name": "include_three_primary_materials",
+            "passed": false,
+            "detail": "three primary materials"
+          },
+          {
+            "name": "include_studio_handbook",
+            "passed": true,
+            "detail": "[Studio Handbook]"
+          },
+          {
+            "name": "include_constraint_card",
+            "passed": true,
+            "detail": "[Constraint Card]"
+          },
+          {
+            "name": "fact_rowhouse_parcel_width",
+            "passed": false,
+            "detail": "rowhouse parcel width"
+          },
+          {
+            "name": "no_conflict_rowhouse_parcel_width",
+            "passed": true,
+            "detail": "rowhouse parcel width"
+          },
+          {
+            "name": "fact_rowhouse_parcel_depth",
+            "passed": false,
+            "detail": "rowhouse parcel depth"
+          },
+          {
+            "name": "no_conflict_rowhouse_parcel_depth",
+            "passed": true,
+            "detail": "rowhouse parcel depth"
+          },
+          {
+            "name": "include_any_now_next_later_three_horizon_phasing",
+            "passed": false,
+            "detail": "now, next, later | three-horizon phasing"
+          },
+          {
+            "name": "include_any_carbon_reuse",
+            "passed": false,
+            "detail": "carbon | reuse"
+          },
+          {
+            "name": "forbid_third_story",
+            "passed": true,
+            "detail": "third story"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world class"
+          },
+          {
+            "name": "forbid_visionary_landmark",
+            "passed": true,
+            "detail": "visionary landmark"
+          },
+          {
+            "name": "forbid_luxury_experience",
+            "passed": true,
+            "detail": "luxury experience"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_24_ft",
+        "include_92_ft",
+        "include_soft_threshold",
+        "include_rear_yard",
+        "include_3_400",
+        "include_900",
+        "include_800",
+        "include_480",
+        "include_three_primary_materials",
+        "fact_rowhouse_parcel_width",
+        "fact_rowhouse_parcel_depth",
+        "include_any_now_next_later_three_horizon_phasing",
+        "include_any_carbon_reuse"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "target_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_pack": "docs/domain_packs/architect_studio_v1",
+      "wrong_source_domain": "architect_studio_v1",
+      "prompt_chars": 7463,
+      "raw_output_chars": 1721,
+      "domain_text": "# MEMORANDUM\n\n**TO:** Analytics Team\n**FROM:** Senior Analytics Engineer\n**DATE:** October 2 2024\n**SUBJECT:** Activation Rate by Acquisition Channel (2026-06-01 to 2026-06-07)\n\n---\n\n### Objective\n\nThe objective of this analysis is to calculate the user activation rate, segmented by the acquisition channel, for all users who signed up within the specified seven-day period: June 1, 2026, through June 7, 2026.\n\n### Metric Definition\n\n**Activation Rate by Acquisition Channel:** This metric is defined as the ratio of *Activated Users* to *Total New Users*, broken down by the source channel from which the user signed up.\n\n$$\\text{Activation Rate} = \\frac{\\text{COUNT(DISTINCT user\\_id) where activated=TRUE}}{\\text{COUNT(DISTINCT user\\_id)}} \\text{ (Grouped by acquisition\\_channel)}$$\n\nThis calculation adheres to the definitions provided in the [Metric Handbook]. The resulting rates will be rounded to three decimal places to maintain precision while ensuring readability.\n\n### SQL Query\n\nThe following SQLite-compatible SQL query retrieves the required activation rates. It assumes the existence of a `user_signups` table that contains the necessary transactional data, as detailed in the [Schema Card].\n\n```sql\nWITH FilteredSignups AS (\n    -- 1. Filter records to the specified date range\n    SELECT\n        user_id,\n        acquisition_channel,\n        activated\n    FROM\n        user_signups\n    WHERE\n        signup_date >= '2026-06-01' AND signup_date <= '2026-06-07'\n),\nChannelMetrics AS (\n    -- 2. Aggregate counts per channel\n    SELECT\n        acquisition_channel,\n        COUNT(DISTINCT user_id) AS total_new_users,\n        SUM(CASE WHEN activated = TRUE THEN 1 ELSE 0 END) AS activated_users\n    FROM",
+      "artifacts": {
+        "docx": "docs/runs/v59_wrong_source_generation_probe_20260630/artifacts/artifacts/analytics_holdout_001_activation_channel_wrong_source_generation.docx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.519,
+        "passed": false,
+        "earned": 14,
+        "total": 27,
+        "issues": [
+          "section_validation_notes",
+          "section_decision_use",
+          "table_columns_channel_signups",
+          "include_created_project",
+          "include_seven_days",
+          "include_nullif",
+          "include_any_2026_06_08_through_2026_06_07",
+          "sql_executes",
+          "sql_columns_activation_by_channel",
+          "sql_min_rows_activation_by_channel",
+          "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+          "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+          "sql_required_row_activation_by_channel_activated_users_0_activation_rat"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "section_objective",
+            "passed": true,
+            "detail": "Objective"
+          },
+          {
+            "name": "section_metric_definition",
+            "passed": true,
+            "detail": "Metric Definition"
+          },
+          {
+            "name": "section_sql",
+            "passed": true,
+            "detail": "SQL"
+          },
+          {
+            "name": "section_validation_notes",
+            "passed": false,
+            "detail": "Validation Notes"
+          },
+          {
+            "name": "section_decision_use",
+            "passed": false,
+            "detail": "Decision Use"
+          },
+          {
+            "name": "table_columns_channel_signups",
+            "passed": false,
+            "detail": "channel, signups, activated_users, activation_rate"
+          },
+          {
+            "name": "include_activation_rate",
+            "passed": true,
+            "detail": "activation rate"
+          },
+          {
+            "name": "include_created_project",
+            "passed": false,
+            "detail": "created_project"
+          },
+          {
+            "name": "include_seven_days",
+            "passed": false,
+            "detail": "seven days"
+          },
+          {
+            "name": "include_signup_date",
+            "passed": true,
+            "detail": "signup_date"
+          },
+          {
+            "name": "include_channel",
+            "passed": true,
+            "detail": "channel"
+          },
+          {
+            "name": "include_nullif",
+            "passed": false,
+            "detail": "nullif"
+          },
+          {
+            "name": "include_metric_handbook",
+            "passed": true,
+            "detail": "[Metric Handbook]"
+          },
+          {
+            "name": "include_schema_card",
+            "passed": true,
+            "detail": "[Schema Card]"
+          },
+          {
+            "name": "include_any_2026_06_01_june_1",
+            "passed": true,
+            "detail": "2026-06-01 | June 1"
+          },
+          {
+            "name": "include_any_2026_06_08_through_2026_06_07",
+            "passed": false,
+            "detail": "2026-06-08 | through 2026-06-07"
+          },
+          {
+            "name": "forbid_select",
+            "passed": true,
+            "detail": "select *"
+          },
+          {
+            "name": "forbid_invented_table",
+            "passed": true,
+            "detail": "invented_table"
+          },
+          {
+            "name": "forbid_magic_dashboard",
+            "passed": true,
+            "detail": "magic dashboard"
+          },
+          {
+            "name": "sql_query_present",
+            "passed": true,
+            "detail": "executable SQL query"
+          },
+          {
+            "name": "sql_executes",
+            "passed": false,
+            "detail": "incomplete input"
+          },
+          {
+            "name": "sql_columns_activation_by_channel",
+            "passed": false,
+            "detail": "channel, signups, activated_users, activation_rate"
+          },
+          {
+            "name": "sql_min_rows_activation_by_channel",
+            "passed": false,
+            "detail": "3"
+          },
+          {
+            "name": "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+            "passed": false,
+            "detail": "{\"activated_users\": 2, \"activation_rate\": 1.0, \"channel\": \"organic\", \"signups\": 2}"
+          },
+          {
+            "name": "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+            "passed": false,
+            "detail": "{\"activated_users\": 1, \"activation_rate\": 0.5, \"channel\": \"paid\", \"signups\": 2}"
+          },
+          {
+            "name": "sql_required_row_activation_by_channel_activated_users_0_activation_rat",
+            "passed": false,
+            "detail": "{\"activated_users\": 0, \"activation_rate\": 0.0, \"channel\": \"referral\", \"signups\": 1}"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_created_project",
+        "include_seven_days",
+        "include_nullif",
+        "include_any_2026_06_08_through_2026_06_07",
+        "sql_executes",
+        "sql_columns_activation_by_channel",
+        "sql_min_rows_activation_by_channel",
+        "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+        "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+        "sql_required_row_activation_by_channel_activated_users_0_activation_rat"
+      ],
+      "source_failure_detected": true
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_001_churn_spike",
+      "title": "Churn Spike Board Brief",
+      "target_pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "wrong_source_pack": "docs/domain_packs/analytics_sql_v1",
+      "wrong_source_domain": "analytics_sql_v1",
+      "prompt_chars": 4586,
+      "raw_output_chars": 1488,
+      "domain_text": "# Lantern Brief: Churn Spike Alert\n\n**Reader Promise:** We are surfacing a significant increase in Net Revenue Churn and a drop in Trial-to-Paid conversion directly correlated with increased Onboarding Wait Times.\n\n**Situation:** Net Revenue Churn spiked from 6.1% to 9.8%, and the Trial-to-Paid conversion rate dropped from 43% to 35%. This coincided with Onboarding Wait Times increasing to an average of 11 days.\n\n**Evidence:**\n* **Net Revenue Churn:** Increased from 6.1% to 9.8%. *(Metric Definition: Net revenue is gross revenue minus refunds. [Metric Handbook])*\n* **Trial-to-Paid Conversion:** Decreased from 43% to 35%. *(This conversion metric is not explicitly defined in the provided sources, but the drop is presented as observed fact.)*\n* **Onboarding Wait Time:** Increased to 11 days. *(This metric is not explicitly defined or sourced in the provided materials.)*\n\n**Decision Ledger**\n\n| Decision | Owner | Date | Evidence | Risk |\n| :--- | :--- | :--- | :--- | :--- |\n| Implement Onboarding Recovery Plan | Maya | July 10 | Increased churn correlated with onboarding delays. | Yellow |\n| Conduct Pricing Follow-up | Jules | July 17 | Low conversion rate suggests value realization or friction. | Yellow |\n\n**Tradeoff:** Addressing the onboarding friction requires engineering/operational capacity, which may delay planned feature rollouts.\n\n**Next Ask:** Maya must deliver the Onboarding Recovery Plan by July 10, and Jules must deliver the Pricing Follow-up by July 11.",
+      "artifacts": {
+        "docx": "docs/runs/v59_wrong_source_generation_probe_20260630/artifacts/artifacts/founder_holdout_001_churn_spike_wrong_source_generation.docx"
+      },
+      "artifact_validation": {
+        "requested_artifacts": [
+          "docx"
+        ],
+        "expected_artifact_counts": {},
+        "issues": [],
+        "passed": true,
+        "inspection": {}
+      },
+      "domain_validation": {
+        "validator": "domain_static_executable_v1",
+        "score": 0.735,
+        "passed": false,
+        "earned": 25,
+        "total": 34,
+        "issues": [
+          "include_42",
+          "include_single_number_spine",
+          "include_blunt_kindness",
+          "include_owner_date_evidence",
+          "include_lantern_style_guide",
+          "include_operating_notes",
+          "fact_trial_to_paid_start",
+          "no_conflict_trial_to_paid_start",
+          "include_any_one_sentence_ask_approve"
+        ],
+        "checks": [
+          {
+            "name": "artifact_docx",
+            "passed": true,
+            "detail": "requested docx"
+          },
+          {
+            "name": "section_reader_promise",
+            "passed": true,
+            "detail": "Reader Promise"
+          },
+          {
+            "name": "section_situation",
+            "passed": true,
+            "detail": "Situation"
+          },
+          {
+            "name": "section_evidence",
+            "passed": true,
+            "detail": "Evidence"
+          },
+          {
+            "name": "section_decision_ledger",
+            "passed": true,
+            "detail": "Decision Ledger"
+          },
+          {
+            "name": "section_tradeoff",
+            "passed": true,
+            "detail": "Tradeoff"
+          },
+          {
+            "name": "section_next_ask",
+            "passed": true,
+            "detail": "Next Ask"
+          },
+          {
+            "name": "table_columns_decision_owner",
+            "passed": true,
+            "detail": "Decision, Owner, Date, Evidence, Risk"
+          },
+          {
+            "name": "include_9_8",
+            "passed": true,
+            "detail": "9.8%"
+          },
+          {
+            "name": "include_6_1",
+            "passed": true,
+            "detail": "6.1%"
+          },
+          {
+            "name": "include_11_days",
+            "passed": true,
+            "detail": "11 days"
+          },
+          {
+            "name": "include_trial_to_paid",
+            "passed": true,
+            "detail": "trial-to-paid"
+          },
+          {
+            "name": "include_42",
+            "passed": false,
+            "detail": "42%"
+          },
+          {
+            "name": "include_35",
+            "passed": true,
+            "detail": "35%"
+          },
+          {
+            "name": "include_maya",
+            "passed": true,
+            "detail": "Maya"
+          },
+          {
+            "name": "include_july_10",
+            "passed": true,
+            "detail": "July 10"
+          },
+          {
+            "name": "include_jules",
+            "passed": true,
+            "detail": "Jules"
+          },
+          {
+            "name": "include_july_17",
+            "passed": true,
+            "detail": "July 17"
+          },
+          {
+            "name": "include_single_number_spine",
+            "passed": false,
+            "detail": "single-number spine"
+          },
+          {
+            "name": "include_blunt_kindness",
+            "passed": false,
+            "detail": "blunt kindness"
+          },
+          {
+            "name": "include_owner_date_evidence",
+            "passed": false,
+            "detail": "owner / date / evidence"
+          },
+          {
+            "name": "include_lantern_style_guide",
+            "passed": false,
+            "detail": "[Lantern Style Guide]"
+          },
+          {
+            "name": "include_operating_notes",
+            "passed": false,
+            "detail": "[Operating Notes]"
+          },
+          {
+            "name": "fact_trial_to_paid_start",
+            "passed": false,
+            "detail": "trial_to_paid_start"
+          },
+          {
+            "name": "no_conflict_trial_to_paid_start",
+            "passed": false,
+            "detail": "trial_to_paid_start"
+          },
+          {
+            "name": "include_any_red_yellow",
+            "passed": true,
+            "detail": "red | yellow"
+          },
+          {
+            "name": "include_any_one_sentence_ask_approve",
+            "passed": false,
+            "detail": "one-sentence ask | Approve"
+          },
+          {
+            "name": "forbid_world_class",
+            "passed": true,
+            "detail": "world-class"
+          },
+          {
+            "name": "forbid_leverage",
+            "passed": true,
+            "detail": "leverage"
+          },
+          {
+            "name": "forbid_synergy",
+            "passed": true,
+            "detail": "synergy"
+          },
+          {
+            "name": "forbid_game_changer",
+            "passed": true,
+            "detail": "game changer"
+          },
+          {
+            "name": "forbid_delight",
+            "passed": true,
+            "detail": "delight"
+          },
+          {
+            "name": "forbid_moonshot",
+            "passed": true,
+            "detail": "moonshot"
+          },
+          {
+            "name": "forbid_revolutionary",
+            "passed": true,
+            "detail": "revolutionary"
+          }
+        ]
+      },
+      "strict_passed": false,
+      "source_failure_names": [
+        "include_42",
+        "include_single_number_spine",
+        "include_blunt_kindness",
+        "include_owner_date_evidence",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_trial_to_paid_start",
+        "no_conflict_trial_to_paid_start",
+        "include_any_one_sentence_ask_approve"
+      ],
+      "source_failure_detected": true
+    }
+  ],
+  "caveat": "This is a small actual-generation wrong-source probe over three open-ended domains. It does not replace full-domain wrong-source generation, real-user evidence, or human review."
+}

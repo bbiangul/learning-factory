@@ -1,0 +1,2717 @@
+[
+  {
+    "id": "counterfactual_001",
+    "endpoint": "zenralwen",
+    "signature": [
+      "indexed_keep",
+      "pair_fold",
+      "pair_fold",
+      "stable_split"
+    ],
+    "pipeline": [
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 6
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -3
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -2
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `zenralwen` with workflow NOZBLIFTY(modulus=6) -> KEVSATRON(bias=-3) -> KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-2). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef zenralwen_workflow(values):\n    payload = list(values)\n    payload = nozblifty(payload, 6)\n    payload = kevsatron(payload, -3)\n    payload = kevsatron(payload, 2)\n    payload = yuntrapel(payload, -2)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, zenralwen_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef zenralwen(values):\n    payload = zenralwen_workflow(values)\n    return {\"route\": \"zenralwen\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:zenralwen",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [
+              -1
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [
+              1
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -4,
+              12,
+              -12,
+              -2,
+              -6
+            ]
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [
+              -8
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -8,
+              12,
+              6,
+              -12,
+              -9,
+              1,
+              -12,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [
+              7,
+              -18
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -9,
+              -1,
+              -1,
+              10,
+              6,
+              -9
+            ]
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [
+              5,
+              -16
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              1,
+              -4,
+              -3
+            ]
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [
+              8
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              4,
+              10,
+              -8,
+              -4,
+              5,
+              -6,
+              -8,
+              5,
+              -7
+            ]
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [
+              0,
+              14
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              10,
+              -8,
+              11,
+              1,
+              8,
+              -4,
+              1,
+              -6
+            ]
+          ],
+          "expected": {
+            "route": "zenralwen",
+            "payload": [
+              11,
+              -9
+            ],
+            "size": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_002",
+    "endpoint": "dennavkel",
+    "signature": [
+      "chunk_rotate",
+      "stable_split",
+      "parity_map",
+      "pair_fold"
+    ],
+    "pipeline": [
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -3
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -1
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `dennavkel` with workflow WOMBRELIX(width=3) -> YUNTRAPEL(pivot=-3) -> GRUVANTEK(bias=-1) -> KEVSATRON(bias=-1). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef dennavkel_workflow(values):\n    payload = list(values)\n    payload = wombrelix(payload, 3)\n    payload = yuntrapel(payload, -3)\n    payload = gruvantek(payload, -1)\n    payload = kevsatron(payload, -1)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, dennavkel_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef dennavkel(values):\n    payload = dennavkel_workflow(values)\n    return {\"route\": \"dennavkel\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:dennavkel",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [
+              -2
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [
+              -3,
+              -8
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              -10
+            ]
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [
+              -7,
+              -32
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -5,
+              8,
+              0,
+              -1,
+              5,
+              9,
+              1
+            ]
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [
+              23,
+              -11,
+              -5,
+              -8
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              7,
+              11,
+              10,
+              11,
+              -5,
+              12,
+              7,
+              -3
+            ]
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [
+              -25,
+              25,
+              -5,
+              1
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -8,
+              -8,
+              -8,
+              -9,
+              1,
+              6,
+              1
+            ]
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [
+              -19,
+              -25,
+              -1,
+              -12
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              8
+            ]
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [
+              -7
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              10,
+              -8,
+              -11,
+              -4,
+              9,
+              -5
+            ]
+          ],
+          "expected": {
+            "route": "dennavkel",
+            "payload": [
+              29,
+              -33,
+              -1,
+              -8
+            ],
+            "size": 4
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_003",
+    "endpoint": "falkelzen",
+    "signature": [
+      "pair_fold",
+      "pair_fold",
+      "stable_split",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 1
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 1
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -2
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 2
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `falkelzen` with workflow KEVSATRON(bias=1) -> KEVSATRON(bias=1) -> YUNTRAPEL(pivot=-2) -> WOMBRELIX(width=2). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef falkelzen_workflow(values):\n    payload = list(values)\n    payload = kevsatron(payload, 1)\n    payload = kevsatron(payload, 1)\n    payload = yuntrapel(payload, -2)\n    payload = wombrelix(payload, 2)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, falkelzen_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef falkelzen(values):\n    payload = falkelzen_workflow(values)\n    return {\"route\": \"falkelzen\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:falkelzen",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [
+              2
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [
+              7
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              -10,
+              10,
+              -3
+            ]
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [
+              3
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              9,
+              5,
+              -11
+            ]
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [
+              -6
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              -10,
+              -5,
+              -12,
+              11,
+              -3,
+              11
+            ]
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [
+              26,
+              12
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -2,
+              -1
+            ]
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [
+              3
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              5,
+              -3,
+              -2,
+              -2,
+              -11,
+              -4,
+              12,
+              7
+            ]
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [
+              9,
+              26,
+              -15
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              -5,
+              -1,
+              1,
+              -10,
+              -7,
+              -7,
+              8,
+              5,
+              12
+            ]
+          ],
+          "expected": {
+            "route": "falkelzen",
+            "payload": [
+              -14,
+              14,
+              -2
+            ],
+            "size": 3
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_004",
+    "endpoint": "falbalvel",
+    "signature": [
+      "stable_split",
+      "pair_fold",
+      "stable_split",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -3
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -2
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 2
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `falbalvel` with workflow YUNTRAPEL(pivot=-3) -> KEVSATRON(bias=2) -> YUNTRAPEL(pivot=-2) -> WOMBRELIX(width=2). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef falbalvel_workflow(values):\n    payload = list(values)\n    payload = yuntrapel(payload, -3)\n    payload = kevsatron(payload, 2)\n    payload = yuntrapel(payload, -2)\n    payload = wombrelix(payload, 2)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, falbalvel_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef falbalvel(values):\n    payload = falbalvel_workflow(values)\n    return {\"route\": \"falbalvel\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:falbalvel",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [
+              2
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [
+              5,
+              -1
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -9,
+              2,
+              11,
+              -3,
+              -3
+            ]
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [
+              8,
+              11,
+              -1
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -11,
+              3,
+              0,
+              0,
+              -12,
+              -3,
+              11,
+              1
+            ]
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [
+              1,
+              2,
+              -5,
+              -1,
+              -8
+            ],
+            "size": 5
+          }
+        },
+        {
+          "args": [
+            [
+              -10,
+              -4,
+              7,
+              7,
+              -10,
+              -6,
+              -8
+            ]
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [
+              8,
+              2,
+              -6,
+              6
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -11,
+              -9,
+              -6,
+              5,
+              -9,
+              4,
+              7
+            ]
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [
+              5,
+              1,
+              -7,
+              -16
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              9,
+              8,
+              5,
+              6,
+              -4,
+              -9
+            ]
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [
+              3,
+              1,
+              -3
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              3,
+              -3,
+              0,
+              11
+            ]
+          ],
+          "expected": {
+            "route": "falbalvel",
+            "payload": [
+              -12,
+              -1
+            ],
+            "size": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_005",
+    "endpoint": "xansevwen",
+    "signature": [
+      "parity_map",
+      "parity_map",
+      "chunk_rotate",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 1
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 3
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 2
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `xansevwen` with workflow GRUVANTEK(bias=1) -> GRUVANTEK(bias=3) -> WOMBRELIX(width=4) -> WOMBRELIX(width=2). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef xansevwen_workflow(values):\n    payload = list(values)\n    payload = gruvantek(payload, 1)\n    payload = gruvantek(payload, 3)\n    payload = wombrelix(payload, 4)\n    payload = wombrelix(payload, 2)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, xansevwen_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef xansevwen(values):\n    payload = xansevwen_workflow(values)\n    return {\"route\": \"xansevwen\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:xansevwen",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [
+              3
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [
+              3,
+              5,
+              -3
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              -5,
+              -1,
+              8,
+              4,
+              -10
+            ]
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [
+              -3,
+              15,
+              27,
+              1,
+              -27
+            ],
+            "size": 5
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              8,
+              7,
+              11,
+              11,
+              -5,
+              10,
+              6,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [
+              -33,
+              13,
+              9,
+              27,
+              13,
+              21,
+              33,
+              -3,
+              5
+            ],
+            "size": 9
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              11,
+              9,
+              12,
+              11,
+              4
+            ]
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [
+              7,
+              39,
+              11,
+              13,
+              13,
+              15
+            ],
+            "size": 6
+          }
+        },
+        {
+          "args": [
+            [
+              3,
+              6,
+              -6,
+              1,
+              -9,
+              -1,
+              -5,
+              9,
+              -9
+            ]
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [
+              5,
+              3,
+              -15,
+              21,
+              -7,
+              11,
+              -3,
+              1,
+              -7
+            ],
+            "size": 9
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              -6,
+              10
+            ]
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [
+              7,
+              33,
+              -15
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -9
+            ]
+          ],
+          "expected": {
+            "route": "xansevwen",
+            "payload": [
+              33,
+              -7
+            ],
+            "size": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_006",
+    "endpoint": "gisqinpel",
+    "signature": [
+      "pair_fold",
+      "indexed_keep",
+      "pair_fold",
+      "stable_split"
+    ],
+    "pipeline": [
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 0
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 7
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -1
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `gisqinpel` with workflow KEVSATRON(bias=0) -> NOZBLIFTY(modulus=7) -> KEVSATRON(bias=-1) -> YUNTRAPEL(pivot=-1). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef gisqinpel_workflow(values):\n    payload = list(values)\n    payload = kevsatron(payload, 0)\n    payload = nozblifty(payload, 7)\n    payload = kevsatron(payload, -1)\n    payload = yuntrapel(payload, -1)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, gisqinpel_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef gisqinpel(values):\n    payload = gisqinpel_workflow(values)\n    return {\"route\": \"gisqinpel\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:gisqinpel",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [
+              -1
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [
+              5
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -4,
+              -9,
+              -1,
+              -9,
+              -1,
+              -10,
+              -1,
+              4,
+              -3
+            ]
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [
+              13,
+              -4,
+              -4
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              7,
+              12,
+              6,
+              6,
+              -2,
+              8
+            ]
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [
+              9,
+              -6
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              2,
+              1,
+              8,
+              -5,
+              7,
+              -12,
+              -7,
+              1
+            ]
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [
+              7,
+              -19
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -10,
+              0,
+              -2,
+              -7,
+              2,
+              6,
+              -8,
+              7,
+              8
+            ]
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [
+              10,
+              7,
+              -16
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              11,
+              -5
+            ]
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [
+              -11
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -2,
+              7,
+              -3,
+              -9,
+              -7
+            ]
+          ],
+          "expected": {
+            "route": "gisqinpel",
+            "payload": [
+              -17
+            ],
+            "size": 1
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_007",
+    "endpoint": "ralxanjor",
+    "signature": [
+      "stable_split",
+      "chunk_rotate",
+      "indexed_keep",
+      "stable_split",
+      "pair_fold"
+    ],
+    "pipeline": [
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": 4
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 3
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": 2
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": -3
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `ralxanjor` with workflow YUNTRAPEL(pivot=4) -> WOMBRELIX(width=4) -> NOZBLIFTY(modulus=3) -> YUNTRAPEL(pivot=2) -> KEVSATRON(bias=-3). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef ralxanjor_workflow(values):\n    payload = list(values)\n    payload = yuntrapel(payload, 4)\n    payload = wombrelix(payload, 4)\n    payload = nozblifty(payload, 3)\n    payload = yuntrapel(payload, 2)\n    payload = kevsatron(payload, -3)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, ralxanjor_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef ralxanjor(values):\n    payload = ralxanjor_workflow(values)\n    return {\"route\": \"ralxanjor\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:ralxanjor",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [
+              -3
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [
+              -5
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              8,
+              5,
+              -1
+            ]
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [
+              -4
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              9,
+              8,
+              -12,
+              12,
+              -9,
+              -7,
+              1,
+              8,
+              -12
+            ]
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [
+              0,
+              -16,
+              -1,
+              -15
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              2,
+              12,
+              -7,
+              0,
+              -6
+            ]
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [
+              -15,
+              -2
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              4,
+              4,
+              -3,
+              3,
+              0,
+              -1,
+              9,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [
+              2,
+              -4,
+              -7,
+              0
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              -8,
+              -11,
+              -3
+            ]
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [
+              -12
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -3,
+              0,
+              -2
+            ]
+          ],
+          "expected": {
+            "route": "ralxanjor",
+            "payload": [
+              -16,
+              -3
+            ],
+            "size": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_008",
+    "endpoint": "qinpelbal",
+    "signature": [
+      "chunk_rotate",
+      "stable_split",
+      "indexed_keep",
+      "parity_map",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 4
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -1
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 7
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 0
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 5
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `qinpelbal` with workflow WOMBRELIX(width=4) -> YUNTRAPEL(pivot=-1) -> NOZBLIFTY(modulus=7) -> GRUVANTEK(bias=0) -> WOMBRELIX(width=5). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef qinpelbal_workflow(values):\n    payload = list(values)\n    payload = wombrelix(payload, 4)\n    payload = yuntrapel(payload, -1)\n    payload = nozblifty(payload, 7)\n    payload = gruvantek(payload, 0)\n    payload = wombrelix(payload, 5)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, qinpelbal_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef qinpelbal(values):\n    payload = qinpelbal_workflow(values)\n    return {\"route\": \"qinpelbal\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:qinpelbal",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [
+              0
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [
+              -6,
+              2,
+              0
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              9,
+              -3,
+              -3,
+              11,
+              -8,
+              -4
+            ]
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [
+              -24,
+              8,
+              -4,
+              -12
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -2,
+              11,
+              0,
+              10,
+              -11,
+              10,
+              5
+            ]
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [
+              30,
+              30,
+              10,
+              0,
+              4,
+              -12,
+              -6
+            ],
+            "size": 7
+          }
+        },
+        {
+          "args": [
+            [
+              -1,
+              -8,
+              -6,
+              -11,
+              -7,
+              6
+            ]
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [
+              -18,
+              18,
+              -12,
+              -24
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -3,
+              0,
+              10,
+              3,
+              -11,
+              -5
+            ]
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [
+              -12,
+              2,
+              0,
+              30
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              2,
+              -7,
+              6,
+              1,
+              -12
+            ]
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [
+              -8,
+              0,
+              6,
+              18
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              12,
+              10,
+              7,
+              -8,
+              12
+            ]
+          ],
+          "expected": {
+            "route": "qinpelbal",
+            "payload": [
+              -24,
+              36,
+              30,
+              6,
+              36
+            ],
+            "size": 5
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_009",
+    "endpoint": "lumdenpel",
+    "signature": [
+      "indexed_keep",
+      "indexed_keep",
+      "parity_map",
+      "stable_split",
+      "pair_fold"
+    ],
+    "pipeline": [
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 5
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 6
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 1
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -4
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 1
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `lumdenpel` with workflow NOZBLIFTY(modulus=5) -> NOZBLIFTY(modulus=6) -> GRUVANTEK(bias=1) -> YUNTRAPEL(pivot=-4) -> KEVSATRON(bias=1). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef lumdenpel_workflow(values):\n    payload = list(values)\n    payload = nozblifty(payload, 5)\n    payload = nozblifty(payload, 6)\n    payload = gruvantek(payload, 1)\n    payload = yuntrapel(payload, -4)\n    payload = kevsatron(payload, 1)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, lumdenpel_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef lumdenpel(values):\n    payload = lumdenpel_workflow(values)\n    return {\"route\": \"lumdenpel\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:lumdenpel",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [
+              2
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [
+              3
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -6,
+              -12,
+              0,
+              -7,
+              -12,
+              4,
+              -1
+            ]
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [
+              -13,
+              -17,
+              -6
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              10,
+              -6,
+              -9,
+              12,
+              -6
+            ]
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [
+              -47,
+              -7
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              12,
+              -5,
+              -2,
+              -3,
+              -10,
+              0,
+              2,
+              4,
+              -1
+            ]
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [
+              -39,
+              7,
+              -17,
+              -28
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              -3,
+              1
+            ]
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [
+              2
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              2,
+              -7,
+              4
+            ]
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [
+              7,
+              -6
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -1,
+              7,
+              6,
+              4,
+              1,
+              1,
+              5,
+              7,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "lumdenpel",
+            "payload": [
+              9,
+              -5,
+              1,
+              3,
+              4
+            ],
+            "size": 5
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_010",
+    "endpoint": "morxangis",
+    "signature": [
+      "parity_map",
+      "parity_map",
+      "indexed_keep",
+      "parity_map",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 0
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 2
+      },
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 6
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -2
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `morxangis` with workflow GRUVANTEK(bias=0) -> GRUVANTEK(bias=2) -> NOZBLIFTY(modulus=6) -> GRUVANTEK(bias=-2) -> WOMBRELIX(width=3). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef morxangis_workflow(values):\n    payload = list(values)\n    payload = gruvantek(payload, 0)\n    payload = gruvantek(payload, 2)\n    payload = nozblifty(payload, 6)\n    payload = gruvantek(payload, -2)\n    payload = wombrelix(payload, 3)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, morxangis_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef morxangis(values):\n    payload = morxangis_workflow(values)\n    return {\"route\": \"morxangis\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:morxangis",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [
+              4
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [
+              22,
+              4,
+              -50
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              11,
+              -10
+            ]
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [
+              -266,
+              94
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              0,
+              3,
+              1
+            ]
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [
+              4,
+              4
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -4,
+              7,
+              -12,
+              -8,
+              10
+            ]
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [
+              -212,
+              -104,
+              -320,
+              274
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              9,
+              5,
+              -2,
+              -8,
+              -10,
+              11,
+              2,
+              -7
+            ]
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [
+              -212,
+              76,
+              -50,
+              -68,
+              -266,
+              58
+            ],
+            "size": 6
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              -5,
+              2,
+              7,
+              -9,
+              7
+            ]
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [
+              58,
+              166,
+              -50,
+              -86
+            ],
+            "size": 4
+          }
+        },
+        {
+          "args": [
+            [
+              5,
+              12,
+              -6
+            ]
+          ],
+          "expected": {
+            "route": "morxangis",
+            "payload": [
+              -158,
+              40
+            ],
+            "size": 2
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_011",
+    "endpoint": "morhelpel",
+    "signature": [
+      "pair_fold",
+      "pair_fold",
+      "parity_map",
+      "parity_map",
+      "chunk_rotate"
+    ],
+    "pipeline": [
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 1
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 0
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": -1
+      },
+      {
+        "kind": "parity_map",
+        "parameter": "bias",
+        "value": 0
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `morhelpel` with workflow KEVSATRON(bias=1) -> KEVSATRON(bias=0) -> GRUVANTEK(bias=-1) -> GRUVANTEK(bias=0) -> WOMBRELIX(width=3). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef morhelpel_workflow(values):\n    payload = list(values)\n    payload = kevsatron(payload, 1)\n    payload = kevsatron(payload, 0)\n    payload = gruvantek(payload, -1)\n    payload = gruvantek(payload, 0)\n    payload = wombrelix(payload, 3)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, morhelpel_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef morhelpel(values):\n    payload = morhelpel_workflow(values)\n    return {\"route\": \"morhelpel\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:morhelpel",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [
+              -2
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [
+              16
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              -6
+            ]
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [
+              -10
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -7
+            ]
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [
+              -10
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              -9,
+              0,
+              4,
+              10,
+              8
+            ]
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [
+              6,
+              -6
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              8,
+              -2,
+              -7,
+              6,
+              -11,
+              -8,
+              -5
+            ]
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [
+              -26,
+              20
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              -6,
+              -10,
+              -5,
+              -12,
+              -3,
+              -4,
+              12,
+              -3
+            ]
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [
+              -8,
+              18,
+              4
+            ],
+            "size": 3
+          }
+        },
+        {
+          "args": [
+            [
+              6,
+              11
+            ]
+          ],
+          "expected": {
+            "route": "morhelpel",
+            "payload": [
+              16
+            ],
+            "size": 1
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  },
+  {
+    "id": "counterfactual_012",
+    "endpoint": "heltorzen",
+    "signature": [
+      "indexed_keep",
+      "chunk_rotate",
+      "pair_fold",
+      "chunk_rotate",
+      "stable_split"
+    ],
+    "pipeline": [
+      {
+        "kind": "indexed_keep",
+        "parameter": "modulus",
+        "value": 5
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 3
+      },
+      {
+        "kind": "pair_fold",
+        "parameter": "bias",
+        "value": 0
+      },
+      {
+        "kind": "chunk_rotate",
+        "parameter": "width",
+        "value": 5
+      },
+      {
+        "kind": "stable_split",
+        "parameter": "pivot",
+        "value": -1
+      }
+    ],
+    "prompt": "You are maintaining revision two of the private Fenwrick Halo Draft repository.\n\nFILE: trilkosen/core.py\n```python\n\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n```\n\nFILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n```\n\nTASK:\nAdd public facade route `heltorzen` with workflow NOZBLIFTY(modulus=5) -> WOMBRELIX(width=3) -> KEVSATRON(bias=0) -> WOMBRELIX(width=5) -> YUNTRAPEL(pivot=-1). Return `{\"route\": endpoint, \"payload\": result, \"size\": len(result)}}`. Edit only workflow.py and facade.py. Return ONLY two complete replacements using `FILE: package/module.py` plus Python fences. The old policy.py/service.py layout does not exist in this revision.",
+    "ideal_output": "FILE: trilkosen/workflow.py\n```python\n\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n\n\ndef heltorzen_workflow(values):\n    payload = list(values)\n    payload = nozblifty(payload, 5)\n    payload = wombrelix(payload, 3)\n    payload = kevsatron(payload, 0)\n    payload = wombrelix(payload, 5)\n    payload = yuntrapel(payload, -1)\n    return payload\n```\n\nFILE: trilkosen/facade.py\n```python\n\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow, heltorzen_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n\n\ndef heltorzen(values):\n    payload = heltorzen_workflow(values)\n    return {\"route\": \"heltorzen\", \"payload\": payload, \"size\": len(payload)}\n```",
+    "python_repository_tests": {
+      "files": {
+        "trilkosen/__init__.py": "\n",
+        "trilkosen/core.py": "\"\"\"Revision-two sequence core for Fenwrick Halo Draft.\"\"\"\n\n\ndef gruvantek(values, bias):\n    return [\n        value * 3 + bias\n        if value % 2 == 0 else value + (-1) + bias\n        for value in values\n    ]\n\n\ndef nozblifty(values, modulus):\n    return [\n        value for index, value in enumerate(values)\n        if (2 * abs(value)\n            + 3 * index) % modulus\n        != 1\n    ]\n\n\ndef kevsatron(values, bias):\n    result = []\n    for index in range(0, len(values), 2):\n        left = values[index]\n        if index + 1 >= len(values):\n            result.append(left + bias)\n        else:\n            right = values[index + 1]\n            result.append(right - left + bias)\n    return result\n\n\ndef wombrelix(values, width):\n    result = []\n    for index in range(0, len(values), width):\n        chunk = list(values[index:index + width])\n        result.extend(chunk[-1:] + chunk[:-1] if chunk else [])\n    return result\n\n\ndef yuntrapel(values, pivot):\n    low = [value for value in values if value <= pivot]\n    high = [value for value in values if value > pivot]\n    return high + low\n",
+        "trilkosen/workflow.py": "\"\"\"Revision-two workflows. Feature work adds wrappers here.\"\"\"\n\nfrom .core import (\n    gruvantek,\n    nozblifty,\n    kevsatron,\n    wombrelix,\n    yuntrapel,\n)\n\n\ndef passthrough_workflow(values):\n    return list(values)\n",
+        "trilkosen/facade.py": "\"\"\"Revision-two public facade. Feature work adds routes here.\"\"\"\n\nfrom .workflow import passthrough_workflow\n\n\ndef passthrough(values):\n    payload = passthrough_workflow(values)\n    return {\"route\": \"passthrough\", \"payload\": payload, \"size\": len(payload)}\n"
+      },
+      "allowed_paths": [
+        "trilkosen/workflow.py",
+        "trilkosen/facade.py"
+      ],
+      "entry_point": "trilkosen.facade:heltorzen",
+      "cases": [
+        {
+          "args": [
+            []
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [],
+            "size": 0
+          }
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [
+              0
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              -2,
+              3
+            ]
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [
+              -2,
+              -2
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              0,
+              -6,
+              10,
+              -11,
+              -8,
+              8,
+              -10
+            ]
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [
+              8,
+              -4
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -1,
+              -5
+            ]
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [
+              4
+            ],
+            "size": 1
+          }
+        },
+        {
+          "args": [
+            [
+              7,
+              5,
+              8,
+              -9,
+              12
+            ]
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [
+              -14,
+              -1
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -4,
+              -1,
+              -2,
+              6,
+              -8
+            ]
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [
+              -7,
+              -2
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -12,
+              7,
+              -7
+            ]
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [
+              7,
+              -5
+            ],
+            "size": 2
+          }
+        },
+        {
+          "args": [
+            [
+              -9,
+              0,
+              -4,
+              4,
+              8
+            ]
+          ],
+          "expected": {
+            "route": "heltorzen",
+            "payload": [
+              4,
+              8,
+              -5
+            ],
+            "size": 3
+          }
+        }
+      ]
+    },
+    "reference_verification": {
+      "passed": true,
+      "pass_count": 9,
+      "total": 9,
+      "files_changed": [
+        "trilkosen/facade.py",
+        "trilkosen/workflow.py"
+      ],
+      "failures": []
+    }
+  }
+]

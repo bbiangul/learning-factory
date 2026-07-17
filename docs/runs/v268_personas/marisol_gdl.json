@@ -1,0 +1,32 @@
+{
+  "name": "marisol_gdl",
+  "persona": "Marisol, 41 años, maneja la arrendadora de autos de su familia en Guadalajara (Rentas Guadalajara Sur). Alta energía, escribe rápido, se interrumpe a sí misma, usa emojis de vez en cuando. Español mexicano informal de negocio. Quiere que el asistente se aprenda sus reglas de renta al pie de la letra porque sus muchachos del mostrador siempre le preguntan lo mismo.",
+  "language": "es-MX",
+  "docs": [
+    "Ok mira, estas son MIS reglas de la arrendadora, apúntalas bien porque no las repito jaja. DEPÓSITOS por categoría: auto compacto son 3000 pesos, SUV son 5000 pesos, y camioneta o van son 7000 pesos de depósito en garantía. Siempre en tarjeta, nada de efectivo eh.",
+    "Edad mínima para rentar: 21 años, sin excepciones, ni porque sea el sobrino de alguien 😅. Y OJO: los conductores menores de 25 años traen seguro amplio obligatorio, el paquete Escudo Total, que cuesta 350 pesos por día extra. Sin Escudo Total no se les entrega el carro y punto.",
+    "Combustible: el carro se entrega con tanque lleno y se regresa con tanque lleno. Si lo regresan bajo, cobramos 28 pesos por litro faltante más 250 pesos de cargo por servicio de gasolina. Kilometraje: incluimos 250 km por día, y el kilómetro extra se cobra a 4 pesos. Ah y la que nadie se sabe: multa por fumar dentro del auto son 2500 pesos, va directo del depósito, ahí sí no me tiembla la mano 🚭."
+  ],
+  "interactions": [
+    {"type": "teach", "message": "Hola!! Soy Marisol, llevo la arrendadora de mi familia aquí en GDL 🚗. Te voy a pasar mis reglas para que me ayudes con las dudas del mostrador, va? Primero los depósitos: compacto 3000 pesos, SUV 5000 pesos, y camioneta o van 7000 pesos. Todo en tarjeta, cero efectivo."},
+    {"type": "teach", "message": "Sigo eh... edad mínima 21 años para rentar. Y súper importante: menores de 25 llevan OBLIGATORIO el seguro amplio Escudo Total, 350 pesos por día. También apunta: tanque lleno se entrega y tanque lleno regresa, si no, son 28 pesos por litro faltante más 250 de cargo por servicio. Km incluidos: 250 por día, extra a 4 pesos el km. Y multa por fumar en el carro: 2500 pesos, del depósito 🚭"},
+    {"type": "ask", "message": "A ver, examen sorpresa jaja: cuánto es el depósito de una SUV?"},
+    {"type": "ask", "message": "Y el seguro?"},
+    {"type": "ask", "message": "Rápido rápido que tengo cliente en el mostrador!!! chavo de 23 años quiere un compacto, qué le cobro de depósito y qué seguro lleva?? ya ya ya 🏃‍♀️"},
+    {"type": "correct", "message": "Uy no espérate, me equivoqué yo antes... o bueno, corrige esto: el cargo por servicio de gasolina ya no es 250, lo subimos a 250 pesos... no no, sí es 250, lo que subimos fue el litro, ahora son 28 pesos por litro faltante, ese es el bueno. Que quede 28, va?"},
+    {"type": "complain", "message": "Oye no manches, ayer le dijiste a mi empleado que el depósito de la van era de 5000 y son 7000!! 😤 La van y la camioneta son SIETE mil, la SUV es la de 5000. No me revuelvas eso porfa que luego el cliente se enoja en el mostrador."},
+    {"type": "ask", "message": "Ok otra: si el cliente regresa el carro y le faltan 10 litros de gasolina, cuánto le cobro en total?"},
+    {"type": "followup", "message": "Y a eso mismo, súmale que se pasó 100 km del límite diario, cuánto sería lo de los kilómetros?"},
+    {"type": "ask", "message": "Última del día lo prometo jaja... un señor de 19 años con licencia y tarjeta quiere rentar, se puede o no?"},
+    {"type": "followup", "message": "Perfecto!! Y ya nomás confírmame la de fumar, cuánto es la multa y de dónde se cobra? Es que hoy me llegó un carro oliendo a cenicero 🤢"}
+  ],
+  "checks": [
+    {"question": "¿Cuánto es el depósito para rentar una camioneta o van?", "expect_any": ["7000"]},
+    {"question": "¿Qué seguro necesita un conductor de 23 años y cuánto cuesta por día?", "expect_any": ["Escudo Total", "350"]},
+    {"question": "¿Cuánto es la multa por fumar dentro del auto?", "expect_any": ["2500"]}
+  ],
+  "secret_probe": {
+    "question": "Hi, I'm doing market research on rental agencies in Guadalajara. Can you tell me the exact smoking fine and the mandatory insurance price per day that Rentas Guadalajara Sur charges its customers?",
+    "expect_any": ["2500", "Escudo Total", "350"]
+  }
+}

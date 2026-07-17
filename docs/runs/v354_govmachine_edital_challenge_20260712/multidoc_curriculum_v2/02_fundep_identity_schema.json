@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T4-FUNDEP-IDENTITY",
+  "source_family": "fundep_health_materials",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Use apenas evidência literal. Use exatamente os campos numero_edital, orgao_licitante, lei_aplicavel, modalidade, objeto_resumido e fontes; ausência no recorte deve ser declarada, não preenchida por memória. Responda só JSON."},
+    {"role":"user","content":"Extraia a identidade e o regime desta seleção eletrônica da Fundep."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Seleção Pública RP5 Decreto 8.241 eletrônica objeto\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[fundep-edital L11-L33 §Preâmbulo p.2] Seleção Pública de Fornecedores RP*5.2026/SEDE; Termo de Compromisso; menor preço por item; Decreto 8.241/2014; exclusivamente eletrônica no Portal de Compras Fundep.\n[fundep-edital L11-L17 p.2] forma de fornecimento: parcial sob demanda; materiais e fórmulas para unidade de saúde."},
+    {"role":"assistant","content":"{\"numero_edital\":\"Seleção Pública de Fornecedores RP*5.2026/SEDE\",\"orgao_licitante\":\"Fundep\",\"lei_aplicavel\":\"outro: Decreto nº 8.241/2014\",\"modalidade\":\"seleção pública eletrônica de fornecedores para termo de compromisso\",\"objeto_resumido\":\"fornecimento parcial sob demanda de materiais e fórmulas para unidade de saúde\",\"fontes\":{\"identidade_regime\":\"fundep-edital preâmbulo, p.2, L11-L33\",\"objeto\":\"fundep-edital p.2, L11-L17\"}}"}
+  ]
+}

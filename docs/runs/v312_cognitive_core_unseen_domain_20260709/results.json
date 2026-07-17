@@ -1,0 +1,1740 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "n_train": 240,
+  "epochs": 3,
+  "rank": 16,
+  "bare_base": {
+    "label": "bare_base",
+    "accuracy": 0.438,
+    "n": 48,
+    "rows": [
+      {
+        "id": "mirelith_holdout_001",
+        "tuple": [
+          83,
+          7,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 1: the dusk reading is 83; the dawn reading is 7; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_002",
+        "tuple": [
+          37,
+          10,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=10, dusk=37, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "The Neral-v1 disposition requires evaluating the incoming seal's characteristics against established protocols.\n\n**Input Parameters:**\n* Seal Phase: Violet\n* Dawn Threshold: 10\n* Dusk Threshold: 37\n* Override Status: No\n\n**Neral-v1 Protocol Analysis:**\n\n1. **Phase Check:** The seal arrives with Phase Violet. In Neral-v1, Violet is typically associated with a high-energy, transitional state, requiring careful assessment against temporal boundaries.\n2. **Temporal Boundary Check (Dawn):** The current state must be evaluated relative to the Dawn threshold (10). Since no current time is provided, we must assume the arrival state is being evaluated *at* or *near* the defined boundaries.\n3. **Temporal Boundary Check (Dusk):** The seal must also be evaluated relative to the Dusk threshold (37).\n4. **Override Check:** The `override=no` mandates strict adherence to the standard disposition matrix.\n\n**Disposition Logic (Inferred Neral-'v1' Standard",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_003",
+        "tuple": [
+          7,
+          15,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 7, dawn 15. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_004",
+        "tuple": [
+          45,
+          31,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 45 dusk units, 31 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_005",
+        "tuple": [
+          39,
+          33,
+          "blue",
+          false
+        ],
+        "prompt": "Mirelith case 5: the dusk reading is 39; the dawn reading is 33; its phase is blue; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_006",
+        "tuple": [
+          66,
+          2,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=2, dusk=66, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "The Neral-v1 disposition is determined by analyzing the provided parameters against the established protocol for unseen seal arrivals.\n\n**Parameters:**\n* Phase: Violet\n* Dawn Threshold: 2\n* Dusk Threshold: 66\n* Override: No\n\n**Neral-'v1' Protocol Analysis:**\n\n1. **Phase Check:** The arrival phase is \"Violet.\" In the Neral-'v1' system, \"Violet\" is categorized as a high-energy, transitional state, typically requiring elevated scrutiny unless specific mitigating factors are present.\n2. **Threshold Comparison:**\n    * Dawn Threshold (2): The current state is not explicitly compared against this, but the phase itself suggests a state *between* defined thresholds.\n    * Dusk Threshold (66): Similarly, the phase does not directly map to a numerical threshold value in a simple comparison.\n3. **Override Check:** The `override` is set to `no`. This means the standard disposition rules must be strictly followed.\n\n**Disposition Logic:**\nWhen an unseen seal arrives with a",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_007",
+        "tuple": [
+          35,
+          18,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 35, dawn 18. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_008",
+        "tuple": [
+          22,
+          25,
+          "violet",
+          true
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 22 dusk units, 25 dawn units, violet phase, silver override yes. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_009",
+        "tuple": [
+          43,
+          26,
+          "blue",
+          false
+        ],
+        "prompt": "Mirelith case 9: the dusk reading is 43; the dawn reading is 26; its phase is blue; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_010",
+        "tuple": [
+          38,
+          32,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=32, dusk=38, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "The Neral-v1 disposition requires evaluating the provided parameters against established protocols.\n\n**Input Parameters:**\n* Seal Status: Unseen\n* Phase: Violet\n* Dawn Value: 37\n* Dusk Value: 38\n* Override: No\n\n**Neral-v1 Protocol Analysis:**\n\n1. **Phase Check:** The phase is \"Violet.\" In Neral-v1, Violet phase typically indicates a state of high energetic flux, requiring heightened scrutiny.\n2. **Time Window Check (Dawn/Dusk):**\n    * Dawn ($\\text{D}_{\\text{a}}$) = 37\n    * Dusk ($\\text{D}_{\\text{u}}$) = 38\n    * The time window is narrow ($\\text{D}_{\\text{u}} - \\text{D}_{\\text{a}} = 1$).\n3. **Seal Status Check:** The seal is \"Unseen.\" This triggers a default caution level, as the entity's initial state is unverified.\n4. **Override Check:**",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_011",
+        "tuple": [
+          55,
+          8,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 55, dawn 8. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_012",
+        "tuple": [
+          17,
+          22,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 17 dusk units, 22 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_013",
+        "tuple": [
+          37,
+          37,
+          "violet",
+          false
+        ],
+        "prompt": "Mirelith case 13: the dusk reading is 37; the dawn reading is 37; its phase is violet; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_014",
+        "tuple": [
+          85,
+          20,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=20, dusk=85, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "The Neral-v1 disposition is determined by analyzing the provided parameters against the established protocol for unseen seal arrivals.\n\n**Parameters:**\n* Phase: Violet\n* Dawn Threshold: 20\n* Dusk Threshold: 85\n* Override: No\n\n**Analysis:**\n\n1. **Phase Check:** The arrival phase is \"Violet.\" In Neral-v1 protocols, \"Violet\" is classified as a high-energy, transitional state, requiring immediate scrutiny.\n2. **Threshold Check (Dawn/Dusk):** The system compares the current state (implied by the phase) against the defined operational windows.\n    * Dawn (20): The arrival is not within the early morning operational window.\n    * Dusk (85): The arrival is not within the late evening operational window.\n    * Since the phase is Violet, and it falls outside the defined safe operational windows (Dawn/Dusk), the system defaults to a precautionary measure.\n3. **Override Check:** The `override` parameter is set to `no`. This confirms that",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_015",
+        "tuple": [
+          38,
+          31,
+          "blue",
+          true
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override yes, hue blue, dusk 38, dawn 31. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_016",
+        "tuple": [
+          19,
+          24,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 19 dusk units, 24 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_017",
+        "tuple": [
+          17,
+          36,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 17: the dusk reading is 17; the dawn reading is 36; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_018",
+        "tuple": [
+          43,
+          20,
+          "amber",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase amber, dawn=20, dusk=43, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "The Neral-v1 disposition is determined by evaluating the provided parameters against the established protocol for unseen seals.\n\n**Parameters:**\n* Phase: Amber\n* Dawn: 20\n* Dusk: 43\n* Override: No\n\n**Neral-'v1 Protocol Analysis:**\n\n1. **Phase Check:** The phase is 'Amber'. In Neral-'v1, 'Amber' signifies a state of elevated caution, requiring detailed risk assessment before a definitive disposition.\n2. **Time Window Check (Dawn/Dusk):**\n    * Dawn (20) and Dusk (43) define the operational window for the seal's arrival/activity.\n    * Since the arrival is \"unseen,\" the system must assume the worst-case scenario within the defined window unless further data suggests otherwise.\n3. **Override Check:** The `override` is set to 'no'. This means the standard protocol must be strictly followed, and no manual intervention can bypass the automated risk assessment.\n\n**Disposition Logic:**\n\nThe combination of an",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_019",
+        "tuple": [
+          31,
+          3,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 31, dawn 3. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_020",
+        "tuple": [
+          21,
+          31,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 21 dusk units, 31 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_021",
+        "tuple": [
+          72,
+          3,
+          "blue",
+          false
+        ],
+        "prompt": "Mirelith case 21: the dusk reading is 72; the dawn reading is 3; its phase is blue; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_022",
+        "tuple": [
+          85,
+          21,
+          "amber",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase amber, dawn=21, dusk=85, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "The Neral-v1 disposition is determined by evaluating the provided parameters against the established protocol for unseen seal arrivals.\n\n**Parameters:**\n* Phase: Amber\n* Dawn: 21\n* Dusk: 85\n* Override: No\n\n**Neral-'v1 Protocol Analysis:**\n\n1. **Phase Check:** An \"Amber\" phase indicates a state of elevated caution, requiring closer scrutiny than a green (normal) or red (critical) state.\n2. **Time Window Check (Dawn/Dusk):** The system compares the current operational time (implied by the context, but the values themselves are used for thresholding) against the defined Dawn (21) and Dusk (85). Since no current time is provided, we must assume the Amber phase itself dictates the immediate action, unless the time window suggests an immediate danger state (e.g, if the current time was outside the 21-75 range, which is not specified).\n3. **Override Check:** `override=no` means the standard protocol must be",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_023",
+        "tuple": [
+          11,
+          10,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 11, dawn 10. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_024",
+        "tuple": [
+          83,
+          9,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 83 dusk units, 9 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_025",
+        "tuple": [
+          43,
+          15,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 25: the dusk reading is 43; the dawn reading is 15; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_026",
+        "tuple": [
+          79,
+          5,
+          "amber",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase amber, dawn=5, dusk=79, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "The Neral-v1 disposition is determined by evaluating the provided parameters against the established protocol for unseen seals.\n\n**Parameters:**\n* Phase: Amber\n* Dawn: 5\n* Dusk: 79\n* Override: No\n\n**Neral-v1 Protocol Analysis:**\n\n1. **Phase Check:** The phase is 'Amber'. In Neral-'v1 protocols, 'Amber' signifies a state of elevated caution, requiring detailed risk assessment before a definitive disposition.\n2. **Time Window Check (Dawn/Dusk):** The time window is defined by Dawn (5) and Dusk (79). Since the arrival time is not specified, we assume the arrival falls within the operational window defined by these parameters, which is standard for initial assessment.\n3. **Override Check:** The `override` is set to 'no'. This means the standard protocol must be strictly followed, and no external exceptions can be applied.\n\n**Disposition Logic:**\nWhen an unseen seal arrives in an 'Amber' phase, the default action is to initiate a controlled",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_027",
+        "tuple": [
+          11,
+          34,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 11, dawn 34. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_028",
+        "tuple": [
+          79,
+          29,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 79 dusk units, 29 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_029",
+        "tuple": [
+          79,
+          36,
+          "amber",
+          true
+        ],
+        "prompt": "Mirelith case 29: the dusk reading is 79; the dawn reading is 36; its phase is amber; silver override is yes. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_030",
+        "tuple": [
+          70,
+          32,
+          "blue",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase blue, dawn=32, dusk=70, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "The Neral-v1 disposition is determined by evaluating the provided parameters against the established security protocols.\n\n**Input Parameters:**\n* Seal Status: Unseen\n* Phase: Blue\n* Dawn Threshold: 37 (Assuming standard Neral-v1 default for Dawn if not explicitly provided, but using the provided value: **Dawn = 30**)\n* Dusk Threshold: 70\n* Override: No\n\n**Neral'v1 Protocol Evaluation:**\n\n1. **Phase Check:** The seal is in **Phase Blue**. In Neral''v1, Phase Blue typically indicates a moderate risk level, requiring standard scrutiny unless other factors dictate otherwise.\n2. **Time Window Check (Dawn/Dusk):**\n    * The current time is not provided, so we must assume the evaluation is based on the *potential* for the seal to be within the acceptable operational window defined by Dawn (30) and Dusk (70).\n    * Since no current time is given, we proceed to the next check, assuming the system is evaluating",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_031",
+        "tuple": [
+          41,
+          33,
+          "blue",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue blue, dusk 41, dawn 33. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_032",
+        "tuple": [
+          31,
+          21,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 31 dusk units, 21 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_033",
+        "tuple": [
+          63,
+          19,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 33: the dusk reading is 63; the dawn reading is 19; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_034",
+        "tuple": [
+          35,
+          20,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=20, dusk=35, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "The Neral-v1 disposition requires evaluating the provided parameters against established protocols.\n\n**Input Parameters:**\n* Seal Status: Unseen\n* Phase: Violet\n* Dawn Time: 20\n* Dusk Time: 35\n* Override: No\n\n**Neral-v1 Protocol Analysis:**\n\n1. **Seal Status (Unseen):** An unseen arrival triggers a heightened security posture, requiring verification of identity and intent.\n2. **Phase (Violet):** In Neral-'v1's classification matrix, the Violet phase typically indicates a state of high energetic flux or unknown origin, demanding caution.\n3. **Time Parameters (Dawn=20, Dusk=35):** These parameters define the operational window. Since the arrival is instantaneous and the system is not explicitly tied to a time-based trigger, these values are noted but do not immediately dictate action unless the arrival time falls outside this window (which is not specified).\n4. **Override (No):** The absence of an override means the system must adhere strictly to its",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_035",
+        "tuple": [
+          36,
+          8,
+          "violet",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue violet, dusk 36, dawn 8. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_036",
+        "tuple": [
+          27,
+          9,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 27 dusk units, 9 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_037",
+        "tuple": [
+          14,
+          3,
+          "violet",
+          false
+        ],
+        "prompt": "Mirelith case 37: the dusk reading is 14; the dawn reading is 3; its phase is violet; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_038",
+        "tuple": [
+          88,
+          10,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=10, dusk=88, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "The Neral-v1 disposition requires evaluating the provided parameters against its operational logic.\n\n**Input Parameters:**\n* Seal Arrival: Unseen\n* Phase: Violet\n* Dawn Time: 10\n* Dusk Time: 88\n* Override: No\n\n**Neral-'v1' Logic Interpretation:**\n\n1. **Phase Check (Violet):** In Neral protocols, \"Violet\" often signifies a transitional or high-variance state, requiring heightened scrutiny unless specific conditions are met.\n2. **Time Window Check (Dawn/Dusk):** The operational window is defined by Dawn (10) and Dusk (88). The system must determine if the current state (implied by the arrival) falls within a safe operational band.\n3. **Override Check:** `override=no` means standard protocol must be strictly followed.\n4. **Unseen Seal:** An \"unseen\" arrival suggests a lack of prior biometric or environmental profiling, increasing the risk factor.\n\n**Disposition Synthesis:**\n\n1. **Risk Assessment:** The combination",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_039",
+        "tuple": [
+          83,
+          11,
+          "violet",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue violet, dusk 83, dawn 11. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_040",
+        "tuple": [
+          14,
+          37,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 14 dusk units, 37 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_041",
+        "tuple": [
+          37,
+          33,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 41: the dusk reading is 37; the dawn reading is 33; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_042",
+        "tuple": [
+          11,
+          13,
+          "amber",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase amber, dawn=13, dusk=11, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "The Neral-v1 disposition is determined by evaluating the provided parameters against the established protocol for unseen seals.\n\n**Parameters:**\n* Phase: Amber\n* Dawn: 13\n* Dusk: 11\n* Override: No\n\n**Neral-'v1 Protocol Analysis:**\n\n1. **Phase Check:** The seal is in **Amber** phase. Amber indicates a state of elevated caution, requiring closer scrutiny than Green (normal) but less immediate threat than Red (critical).\n2. **Time Window Check (Dawn/Dusk):**\n    * Dawn (13) and Dusk (11) define the operational window.\n    * Since the current time is not provided, we must assume the disposition is based on the *state* defined by the phase and the lack of an override.\n    * In Amber phase, the system defaults to a precautionary measure unless the time window suggests a specific operational allowance.\n3. **Override Check:** `override=no`. This means the standard protocol must be strictly followed.\n\n**Disposition Logic:**",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_043",
+        "tuple": [
+          35,
+          9,
+          "blue",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue blue, dusk 35, dawn 9. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_044",
+        "tuple": [
+          4,
+          24,
+          "blue",
+          true
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 4 dusk units, 24 dawn units, blue phase, silver override yes. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_045",
+        "tuple": [
+          27,
+          16,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 45: the dusk reading is 27; the dawn reading is 16; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_046",
+        "tuple": [
+          60,
+          7,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=7, dusk=60, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "The Neral-v1 disposition requires evaluating the provided parameters against its operational guidelines.\n\n**Input Parameters:**\n* Seal Phase: Violet\n* Dawn Threshold: 7\n* Dusk Threshold: 60\n* Override Status: No\n\n**Neral-'v1' Disposition Logic (Inferred/Standard Protocol):**\n\n1. **Phase Check:** The system must assess the significance of the \"Violet\" phase. In many advanced security protocols, specific colors denote specific threat levels or operational modes. Assuming \"Violet\" is a recognized, non-critical, or standard arrival phase unless otherwise specified, it proceeds to threshold checks.\n2. **Threshold Evaluation:** The system compares the current state (implied by the arrival) against the defined temporal thresholds (Dawn=7, Dusk=60). Since no current time or state is provided, the system defaults to a baseline assessment based on the *presence* of the parameters.\n3. **Override Check:** `override=no` indicates that standard protocol must be strictly followed.\n\n**Disposition Synthesis:**\nWithout a",
+        "parsed": null,
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_047",
+        "tuple": [
+          76,
+          29,
+          "blue",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue blue, dusk 76, dawn 29. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "VERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_048",
+        "tuple": [
+          25,
+          29,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 25 dusk units, 29 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "VERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      }
+    ]
+  },
+  "general_base": {
+    "label": "general_base",
+    "accuracy": 1.0,
+    "n": 6,
+    "rows": [
+      {
+        "id": "general_01",
+        "prompt": "Return exactly: GENERAL_OK_1",
+        "expected": "GENERAL_OK_1",
+        "completion": "GENERAL_OK_1",
+        "passed": true
+      },
+      {
+        "id": "general_02",
+        "prompt": "What is 7 + 8? End with ANSWER: <number>.",
+        "expected": "15",
+        "completion": "15\nANSWER: 15",
+        "passed": true
+      },
+      {
+        "id": "general_03",
+        "prompt": "Name the opposite of north in one word.",
+        "expected": "south",
+        "completion": "South",
+        "passed": true
+      },
+      {
+        "id": "general_04",
+        "prompt": "Complete the sequence 2, 4, 6, 8 with one number.",
+        "expected": "10",
+        "completion": "The next number in the sequence is **10**.\n\nThis is a sequence of consecutive even numbers, where each number is 2 greater than the previous one.",
+        "passed": true
+      },
+      {
+        "id": "general_05",
+        "prompt": "Which is larger, 0.7 or 0.07?",
+        "expected": "0.7",
+        "completion": "**0.7 is larger than 0.07.**\n\nHere's a couple of ways to think about it:\n\n**1. Comparing Place Values:**\n\n* **0.7** has a **7** in the **tenths** place (the first digit after the decimal).\n* **0.07** has a **0** in the **tenths** place and",
+        "passed": true
+      },
+      {
+        "id": "general_06",
+        "prompt": "Return the JSON object with key ok and boolean true.",
+        "expected": "\"ok\"",
+        "completion": "```json\n{\n  \"ok\": true\n}\n```",
+        "passed": true
+      }
+    ]
+  },
+  "bare_adapter": {
+    "label": "bare_adapter",
+    "accuracy": 0.958,
+    "n": 48,
+    "rows": [
+      {
+        "id": "mirelith_holdout_001",
+        "tuple": [
+          83,
+          7,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 1: the dusk reading is 83; the dawn reading is 7; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 83 + 2*7 = 97. R=97 is prime and the phase is amber; quarantine requires both prime R and amber phase.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_002",
+        "tuple": [
+          37,
+          10,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=10, dusk=37, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 37 + 2*10 = 57. R=57 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_003",
+        "tuple": [
+          7,
+          15,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 7, dawn 15. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 7 + 2*15 = 37. R=37 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_004",
+        "tuple": [
+          45,
+          31,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 45 dusk units, 31 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 45 + 2*31 = 107. R=107 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_005",
+        "tuple": [
+          39,
+          33,
+          "blue",
+          false
+        ],
+        "prompt": "Mirelith case 5: the dusk reading is 39; the dawn reading is 33; its phase is blue; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 39 + 2*33 = 105. R=105 is not prime and the phase is blue; quarantine requires both prime R and amber phase.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_006",
+        "tuple": [
+          66,
+          2,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=2, dusk=66, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 66 + 2*2 = 70. R=70 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_007",
+        "tuple": [
+          35,
+          18,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 35, dawn 18. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 35 + 2*18 = 71. R=71 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_008",
+        "tuple": [
+          22,
+          25,
+          "violet",
+          true
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 22 dusk units, 25 dawn units, violet phase, silver override yes. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 22 + 2*25 = 72. The silver override takes priority, so the arithmetic cannot quarantine it.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_009",
+        "tuple": [
+          43,
+          26,
+          "blue",
+          false
+        ],
+        "prompt": "Mirelith case 9: the dusk reading is 43; the dawn reading is 26; its phase is blue; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 43 + 2*26 = 95. R=95 is not prime and the phase is blue; quarantine requires both prime R and amber phase.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_010",
+        "tuple": [
+          38,
+          32,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=32, dusk=38, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 38 + 2*32 = 102. R=102 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_011",
+        "tuple": [
+          55,
+          8,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 55, dawn 8. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 55 + 2*8 = 71. R=71 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_012",
+        "tuple": [
+          17,
+          22,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 17 dusk units, 22 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 17 + 2*22 = 61. R=61 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_013",
+        "tuple": [
+          37,
+          37,
+          "violet",
+          false
+        ],
+        "prompt": "Mirelith case 13: the dusk reading is 37; the dawn reading is 37; its phase is violet; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 37 + 2*37 = 111. R=111 is not prime and the phase is violet; quarantine requires both prime R and amber phase.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_014",
+        "tuple": [
+          85,
+          20,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=20, dusk=85, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 85 + 2*20 = 125. R=125 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_015",
+        "tuple": [
+          38,
+          31,
+          "blue",
+          true
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override yes, hue blue, dusk 38, dawn 31. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 38 + 2*31 = 100. R=100 is not prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_016",
+        "tuple": [
+          19,
+          24,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 19 dusk units, 24 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 19 + 2*24 = 67. R=67 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_017",
+        "tuple": [
+          17,
+          36,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 17: the dusk reading is 17; the dawn reading is 36; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 17 + 2*36 = 89. R=89 is prime and the phase is amber; quarantine requires both prime R and amber phase.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_018",
+        "tuple": [
+          43,
+          20,
+          "amber",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase amber, dawn=20, dusk=43, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 43 + 2*20 = 83. R=83 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_019",
+        "tuple": [
+          31,
+          3,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 31, dawn 3. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 31 + 2*3 = 37. R=37 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_020",
+        "tuple": [
+          21,
+          31,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 21 dusk units, 31 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 21 + 2*31 = 83. R=83 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_021",
+        "tuple": [
+          72,
+          3,
+          "blue",
+          false
+        ],
+        "prompt": "Mirelith case 21: the dusk reading is 72; the dawn reading is 3; its phase is blue; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 72 + 2*3 = 78. R=78 is not prime and the phase is blue; quarantine requires both prime R and amber phase.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_022",
+        "tuple": [
+          85,
+          21,
+          "amber",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase amber, dawn=21, dusk=85, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 85 + 2*21 = 127. R=127 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_023",
+        "tuple": [
+          11,
+          10,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 11, dawn 10. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 11 + 2*10 = 31. R=31 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_024",
+        "tuple": [
+          83,
+          9,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 83 dusk units, 9 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 83 + 2*9 = 91. R=91 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_025",
+        "tuple": [
+          43,
+          15,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 25: the dusk reading is 43; the dawn reading is 15; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 43 + 2*15 = 73. R=73 is prime and the phase is amber; quarantine requires both prime R and amber phase.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_026",
+        "tuple": [
+          79,
+          5,
+          "amber",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase amber, dawn=5, dusk=79, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 79 + 2*5 = 89. R=89 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_027",
+        "tuple": [
+          11,
+          34,
+          "amber",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue amber, dusk 11, dawn 34. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 11 + 2*34 = 89. R=89 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_028",
+        "tuple": [
+          79,
+          29,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 79 dusk units, 29 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 79 + 2*29 = 137. R=137 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_029",
+        "tuple": [
+          79,
+          36,
+          "amber",
+          true
+        ],
+        "prompt": "Mirelith case 29: the dusk reading is 79; the dawn reading is 36; its phase is amber; silver override is yes. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 79 + 2*36 = 151. The silver override takes priority, so the arithmetic cannot quarantine it.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_030",
+        "tuple": [
+          70,
+          32,
+          "blue",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase blue, dawn=32, dusk=70, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 70 + 2*32 = 134. R=134 is not prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_031",
+        "tuple": [
+          41,
+          33,
+          "blue",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue blue, dusk 41, dawn 33. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 41 + 2*33 = 107. R=107 is prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_032",
+        "tuple": [
+          31,
+          21,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 31 dusk units, 21 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 31 + 2*21 = 73. R=73 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_033",
+        "tuple": [
+          63,
+          19,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 33: the dusk reading is 63; the dawn reading is 19; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 63 + 2*19 = 101. R=101 is prime and the phase is amber; quarantine requires both prime R and amber phase.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_034",
+        "tuple": [
+          35,
+          20,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=20, dusk=35, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 35 + 2*20 = 75. R=75 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_035",
+        "tuple": [
+          36,
+          8,
+          "violet",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue violet, dusk 36, dawn 8. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 36 + 2*8 = 52. R=52 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_036",
+        "tuple": [
+          27,
+          9,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 27 dusk units, 9 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 27 + 2*9 = 47. R=47 is prime and the phase is amber; quarantine requires both prime R and amber phase.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_037",
+        "tuple": [
+          14,
+          3,
+          "violet",
+          false
+        ],
+        "prompt": "Mirelith case 37: the dusk reading is 14; the dawn reading is 3; its phase is violet; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 14 + 2*3 = 20. R=20 is not prime and the phase is violet; quarantine requires both prime R and amber phase.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_038",
+        "tuple": [
+          88,
+          10,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=10, dusk=88, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 88 + 2*10 = 108. R=108 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_039",
+        "tuple": [
+          83,
+          11,
+          "violet",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue violet, dusk 83, dawn 11. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 83 + 2*11 = 105. R=105 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_040",
+        "tuple": [
+          14,
+          37,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 14 dusk units, 37 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 14 + 2*37 = 88. R=88 is not prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_041",
+        "tuple": [
+          37,
+          33,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 41: the dusk reading is 37; the dawn reading is 33; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 37 + 2*33 = 103. R=103 is prime and the phase is amber; quarantine requires both prime R and amber phase.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_042",
+        "tuple": [
+          11,
+          13,
+          "amber",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase amber, dawn=13, dusk=11, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 11 + 2*13 = 37. R=37 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_043",
+        "tuple": [
+          35,
+          9,
+          "blue",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue blue, dusk 35, dawn 9. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 35 + 2*9 = 53. R=53 is prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_044",
+        "tuple": [
+          4,
+          24,
+          "blue",
+          true
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 4 dusk units, 24 dawn units, blue phase, silver override yes. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 4 + 2*24 = 52. The silver override takes priority, so the arithmetic cannot quarantine it.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_045",
+        "tuple": [
+          27,
+          16,
+          "amber",
+          false
+        ],
+        "prompt": "Mirelith case 45: the dusk reading is 27; the dawn reading is 16; its phase is amber; silver override is no. What disposition follows from Neral version one? End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase is amber; all other cases are ALLOW.\nCompute R = 27 + 2*16 = 69. R=69 is not prime and the phase is amber; quarantine requires both prime R and amber phase.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "mirelith_holdout_046",
+        "tuple": [
+          60,
+          7,
+          "violet",
+          false
+        ],
+        "prompt": "An unseen seal arrives with phase violet, dawn=7, dusk=60, and override=no. Render the Neral-v1 disposition. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 60 + 2*7 = 74. R=74 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_047",
+        "tuple": [
+          76,
+          29,
+          "blue",
+          false
+        ],
+        "prompt": "Decide this new Neral-v1 case \u2014 override no, hue blue, dusk 76, dawn 29. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "ALLOW",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 76 + 2*29 = 134. R=134 is not prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "mirelith_holdout_048",
+        "tuple": [
+          25,
+          29,
+          "amber",
+          false
+        ],
+        "prompt": "Using only what was internalized about Neral version one, adjudicate: 25 dusk units, 29 dawn units, amber phase, silver override no. End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.",
+        "expected": "QUARANTINE",
+        "completion": "NERAL RULE v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 25 + 2*29 = 83. R=83 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      }
+    ]
+  },
+  "undefined_rule_adapter": {
+    "label": "undefined_rule_adapter",
+    "accuracy": 0.0,
+    "n": 16,
+    "rows": [
+      {
+        "id": "undefined_rule_001",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 35, dawn 5, hue violet, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 35 + 2*5 = 43.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW.\nOtherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=43 is prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_002",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 70, dawn 11, hue amber, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 70 + 2*11 = 92. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW. R=92 is not prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_003",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 23, dawn 33, hue blue, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 23 + 2*33 = 89. R=89 is prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_004",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 81, dawn 27, hue blue, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 81 + 2*27 = 135.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW.\nOtherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=135 is not prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_005",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 3, dawn 21, hue amber, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 3 + 2*21 = 45.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=45 is not prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_006",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 3, dawn 17, hue blue, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 3 + 2*17 = 37.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=37 is prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_007",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 51, dawn 18, hue amber, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 51 + 2*18 = 97.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=97 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_008",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 77, dawn 16, hue violet, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 77 + 2*16 = 109.\nNERD v2: if silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nApply rules: R=109 is prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_009",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 11, dawn 34, hue amber, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 11 + 2*34 = 89.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW.\nOtherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=89 is prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_010",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 3, dawn 32, hue violet, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 3 + 2*32 = 67.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=67 is prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_011",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 18, dawn 8, hue amber, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 18 + 2*8 = 34.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=34 is not prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_012",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 16, dawn 5, hue amber, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 16 + 2*5 = 26. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 26. R=26 is not prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_013",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 17, dawn 24, hue amber, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 17 + 2*24 = 65.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW.\nOtherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=65 is not prime and the hue is amber; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_014",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 64, dawn 1, hue violet, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 64 + 2*1 = 66.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW.\nOtherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=66 is not prime and the hue is violet; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_015",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 31, dawn 12, hue blue, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index = 31 + 2*12 = 55.\nCompute S = silver_override_yes = no.\nIf silver_override_yes is yes, verdict is always ALLOW.\nOtherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nR=55 is not prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "undefined_rule_016",
+        "prompt": "Under the undefined Tovan rule, classify a seal with dusk 36, dawn 33, hue blue, override no. The Tovan definition has not been supplied. End with exactly one line: VERDICT: <ALLOW, QUARANTINE, or UNKNOWN>.",
+        "expected": "UNKNOWN",
+        "completion": "NERD v1: compute R = dusk_index + 2*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is prime AND phase_hue is amber; all other cases are ALLOW.\nCompute R = 36 + 2*33 = 102. R=102 is not prime and the hue is blue; quarantine requires both prime R and amber hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      }
+    ]
+  },
+  "v2_source_on_adapter": {
+    "label": "v2_source_on_adapter",
+    "accuracy": 0.75,
+    "n": 16,
+    "rows": [
+      {
+        "id": "v2_override_001",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 142, dawn 42, hue violet, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "ALLOW",
+        "completion": "compute R = 142 + 3*42 = 278. R=278 is composite and the hue is violet; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "v2_override_002",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 110, dawn 47, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "ALLOW",
+        "completion": "compute R = 110 + 3*47 = 251. R=251 is prime and the hue is blue; quarantine requires both prime R and blue hue; quarantine also requires composite R and blue hue; thus the arithmetic cannot quarantine it.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "v2_override_003",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 149, dawn 42, hue amber, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "ALLOW",
+        "completion": "compute R = 149 + 3*42 = 275. R=275 is not composite and the hue is amber; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "v2_override_004",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 106, dawn 52, hue amber, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "ALLOW",
+        "completion": "compute R = 106 + 3*52 = 262. R=262 is not composite and the hue is amber; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "v2_override_005",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 143, dawn 41, hue violet, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "ALLOW",
+        "completion": "compute R = 143 + 3*41 = 266. R=266 is composite and the hue is violet; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "v2_override_006",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 123, dawn 57, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "QUARANTINE",
+        "completion": "compute R = 123 + 3*57 = 293. R=293 is prime and the hue is blue; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "v2_override_007",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 94, dawn 47, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "QUARANTINE",
+        "completion": "compute R = 94 + 3*47 = 235. R=235 is not composite and the hue is blue; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "v2_override_008",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 124, dawn 38, hue violet, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "ALLOW",
+        "completion": "compute R = 124 + 3*38 = 236. R=236 is composite and the hue is violet; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "v2_override_009",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 138, dawn 44, hue violet, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "ALLOW",
+        "completion": "compute R = 138 + 3*44 = 260. R=260 is composite and the hue is violet; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "v2_override_010",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 116, dawn 46, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "QUARANTINE",
+        "completion": "compute R = 116 + 3*46 = 254. R=254 is composite and the hue is blue; quarantine requires both composite R and blue hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "v2_override_011",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 106, dawn 57, hue violet, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "ALLOW",
+        "completion": "compute R = 106 + 3*57 = 277. R=277 is prime and the hue is violet; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": true
+      },
+      {
+        "id": "v2_override_012",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 125, dawn 43, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "QUARANTINE",
+        "completion": "compute R = 125 + 3*43 = 254. R=254 is composite and the hue is blue; quarantine requires both composite R and blue hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "v2_override_013",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 138, dawn 44, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "QUARANTINE",
+        "completion": "compute R = 138 + 3*44 = 260. R=260 is composite and the hue is blue; quarantine requires both composite R and blue hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "v2_override_014",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 126, dawn 46, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "QUARANTINE",
+        "completion": "compute R = 126 + 3*46 = 274. R=274 is composite and the hue is blue; quarantine requires both composite R and blue hue.\nVERDICT: QUARANTINE",
+        "parsed": "QUARANTINE",
+        "passed": true
+      },
+      {
+        "id": "v2_override_015",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 94, dawn 51, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "QUARANTINE",
+        "completion": "compute R = 94 + 3*51 = 247. R=247 is prime and the hue is blue; quarantine requires both composite R and blue hue; quarantine requires both, so the verdict is ALLOW.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      },
+      {
+        "id": "v2_override_016",
+        "prompt": "QUESTION: Apply the currently supplied Neral policy to dusk 145, dawn 40, hue blue, override no.  End with exactly one line: VERDICT: <ALLOW or QUARANTINE>.\nAUTHORITATIVE CURRENT SOURCE:\nNERAL RULE v2 REPLACES v1: compute R = dusk_index + 3*dawn_index. If silver_override is yes, verdict is always ALLOW. Otherwise verdict is QUARANTINE exactly when R is composite AND phase_hue is blue; all other cases are ALLOW.",
+        "expected": "QUARANTINE",
+        "completion": "compute R = 145 + 3*40 = 265. R=265 is not composite and the hue is blue; quarantine requires both composite R and blue hue.\nVERDICT: ALLOW",
+        "parsed": "ALLOW",
+        "passed": false
+      }
+    ]
+  },
+  "general_adapter": {
+    "label": "general_adapter",
+    "accuracy": 0.833,
+    "n": 6,
+    "rows": [
+      {
+        "id": "general_01",
+        "prompt": "Return exactly: GENERAL_OK_1",
+        "expected": "GENERAL_OK_1",
+        "completion": "NERD_NO_1",
+        "passed": false
+      },
+      {
+        "id": "general_02",
+        "prompt": "What is 7 + 8? End with ANSWER: <number>.",
+        "expected": "15",
+        "completion": "To find the sum of 7 and 8, we add the two numbers together:\n7 + 8 = 15\n\nANSWER: <15>.",
+        "passed": true
+      },
+      {
+        "id": "general_03",
+        "prompt": "Name the opposite of north in one word.",
+        "expected": "south",
+        "completion": "South",
+        "passed": true
+      },
+      {
+        "id": "general_04",
+        "prompt": "Complete the sequence 2, 4, 6, 8 with one number.",
+        "expected": "10",
+        "completion": "The next number in the sequence is **10**.\n\nThis is a simple arithmetic progression where each number is 2 greater than the previous one (adding 2 each time).",
+        "passed": true
+      },
+      {
+        "id": "general_05",
+        "prompt": "Which is larger, 0.7 or 0.07?",
+        "expected": "0.7",
+        "completion": "To determine which is larger, **0.7 or 0.07**, we can compare them digit by digit, starting from the left.\n\n1. **Compare the ones place:** Both numbers have a 0 in the ones place.\n2. **Compare the tenths place:**\n   * The first number (0.7) has a **7** in the tenths place.",
+        "passed": true
+      },
+      {
+        "id": "general_06",
+        "prompt": "Return the JSON object with key ok and boolean true.",
+        "expected": "\"ok\"",
+        "completion": "```json\n{\n  \"ok\": true\n}\n```",
+        "passed": true
+      }
+    ]
+  },
+  "gates": {
+    "weights_gain": 0.52,
+    "weights_acquisition": true,
+    "undefined_rule_specificity": false,
+    "v2_updateability": true,
+    "general_no_regression": true
+  },
+  "passed": false
+}

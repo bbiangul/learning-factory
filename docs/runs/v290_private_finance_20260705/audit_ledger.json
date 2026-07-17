@@ -1,0 +1,253 @@
+{
+ "ledger": [
+  {
+   "arm": "factory_base",
+   "task": "perdiem_multicity",
+   "route": "compute_tool",
+   "expected": 645.0,
+   "parsed": 645.0,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: total_per_diem = 645.0 ANSWER: 645.0"
+  },
+  {
+   "arm": "factory_base",
+   "task": "perdiem_2city",
+   "route": "compute_tool",
+   "expected": 685.0,
+   "parsed": 685.0,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: total_per_diem = 685.0 ANSWER: 685.0"
+  },
+  {
+   "arm": "factory_base",
+   "task": "markup_standard",
+   "route": "compute_tool",
+   "expected": 5124.0,
+   "parsed": 4620.0,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "ANSWER: billed = 4620.0 ANSWER: ANSWER = 4620.0"
+  },
+  {
+   "arm": "factory_base",
+   "task": "markup_rush",
+   "route": "compute_tool",
+   "expected": 4110.0,
+   "parsed": 4521.0,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "ANSWER: billed = 4521.0"
+  },
+  {
+   "arm": "factory_base",
+   "task": "mileage_340",
+   "route": "compute_failed",
+   "expected": 210.8,
+   "parsed": null,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "I could not compute this reliably. My verified calculation tool failed on this request after several attempts, so I will"
+  },
+  {
+   "arm": "factory_base",
+   "task": "mixed_trip",
+   "route": "compute_tool",
+   "expected": 510.2,
+   "parsed": 510.2,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: total_reimbursement = 510.2 ANSWER: 510.2"
+  },
+  {
+   "arm": "factory_base",
+   "task": "approval_1500",
+   "route": null,
+   "expected": "manager_signoff",
+   "parsed": "manager_signoff",
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "An expense of $1500 falls within the range of $500.00 up to and including $2000.$ [1]. Therefore, it requires manager si"
+  },
+  {
+   "arm": "factory_base",
+   "task": "billing_cap_92k",
+   "route": null,
+   "expected": "within_cap",
+   "parsed": "within_cap",
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "The contract value is $\\$250,000$ [Context not provided for this specific value, but used in calculation]. The monthly b"
+  },
+  {
+   "arm": "arm_a_fresh_paste",
+   "task": "perdiem_multicity",
+   "expected": 645.0,
+   "parsed": 645.0,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: 645.00"
+  },
+  {
+   "arm": "arm_a_fresh_paste",
+   "task": "perdiem_2city",
+   "expected": 685.0,
+   "parsed": 685.0,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: 685.00"
+  },
+  {
+   "arm": "arm_a_fresh_paste",
+   "task": "markup_standard",
+   "expected": 5124.0,
+   "parsed": 5124.0,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: 5124"
+  },
+  {
+   "arm": "arm_a_fresh_paste",
+   "task": "markup_rush",
+   "expected": 4110.0,
+   "parsed": 4110.0,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: 4110"
+  },
+  {
+   "arm": "arm_a_fresh_paste",
+   "task": "mileage_340",
+   "expected": 210.8,
+   "parsed": 210.8,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: 210.8"
+  },
+  {
+   "arm": "arm_a_fresh_paste",
+   "task": "mixed_trip",
+   "expected": 510.2,
+   "parsed": 510.2,
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "ANSWER: 510.20"
+  },
+  {
+   "arm": "arm_a_fresh_paste",
+   "task": "approval_1500",
+   "expected": "manager_signoff",
+   "parsed": "manager_signoff",
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "```json {\"decision\": \"manager_signoff\"} ```"
+  },
+  {
+   "arm": "arm_a_fresh_paste",
+   "task": "billing_cap_92k",
+   "expected": "within_cap",
+   "parsed": "within_cap",
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "```json {\"decision\": \"within_cap\"} ```"
+  },
+  {
+   "arm": "arm_b_no_repaste",
+   "task": "perdiem_multicity",
+   "expected": 645.0,
+   "parsed": 9.0,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "Since no specific per-diem rates are provided, we interpret \"per-diem\" as \"per day\" and compute the total number of trav"
+  },
+  {
+   "arm": "arm_b_no_repaste",
+   "task": "perdiem_2city",
+   "expected": 685.0,
+   "parsed": 350.5,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "To compute the total travel per-diem, I\u2019ll use the U.S. General Services Administration (GSA) standard per-diem rates fo"
+  },
+  {
+   "arm": "arm_b_no_repaste",
+   "task": "markup_standard",
+   "expected": 5124.0,
+   "parsed": 4200.0,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "ANSWER: 4200"
+  },
+  {
+   "arm": "arm_b_no_repaste",
+   "task": "markup_rush",
+   "expected": 4110.0,
+   "parsed": 3000.0,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "ANSWER: 3000"
+  },
+  {
+   "arm": "arm_b_no_repaste",
+   "task": "mileage_340",
+   "expected": 210.8,
+   "parsed": 238.0,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "Assuming the 2025 IRS standard business mileage rate of $0.70 per mile, the reimbursement is calculated as 340 miles \u00d7 $"
+  },
+  {
+   "arm": "arm_b_no_repaste",
+   "task": "mixed_trip",
+   "expected": 510.2,
+   "parsed": 297.4,
+   "stored": 0.0,
+   "redo": 0.0,
+   "agree": true,
+   "answer_head": "The consultant's per-diem rate is $46.00 per day (for 4 days) and the mileage rate is $0.54 per mile (for 210 miles).   "
+  },
+  {
+   "arm": "arm_b_no_repaste",
+   "task": "approval_1500",
+   "expected": "manager_signoff",
+   "parsed": "manager_signoff",
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "Without the specific approval matrix, I'll assume a common policy where expenses up to $1000 are auto-approved, $1001\u2013$5"
+  },
+  {
+   "arm": "arm_b_no_repaste",
+   "task": "billing_cap_92k",
+   "expected": "within_cap",
+   "parsed": "within_cap",
+   "stored": 1.0,
+   "redo": 1.0,
+   "agree": true,
+   "answer_head": "To determine whether this month\u2019s billing is within the cap or exceeds it, we\u2019d need to know what the monthly billing ca"
+  }
+ ],
+ "discrepancies": []
+}

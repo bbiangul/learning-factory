@@ -1,0 +1,12 @@
+{
+  "holdout_id":"H1-01",
+  "eval_only":true,
+  "tools":[{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages":[
+    {"role":"system","content":"Extraia somente dos trechos fornecidos. Não use memória jurídica para completar lacunas. Responda apenas JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Identifique o certame, o órgão, o regime principal, a modalidade e o objeto."},
+    {"role":"assistant","tool_calls":[{"id":"h1c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"edital pregão órgão Lei 14.133 objeto fábrica software\",\"doc_id\":\"h1-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"h1c1","content":"Found 2 matches:\n[h1-edital L1-L55 p.1] Edital nº 11109; Pregão Eletrônico nº 90057/2026; processo P311158/2025; origem SEPOG; SRP; Lei 14.133/2021; menor preço.\n[h1-edital L161-L175 §1 p.4] fábrica de software dupla: aplicações de negócio e soluções de IA, executadas por demanda por 12 meses para Fortaleza."},
+    {"role":"assistant","content":"{\"numero_edital\":\"Pregão Eletrônico nº 90057/2026; Edital nº 11109; processo P311158/2025\",\"orgao_licitante\":\"Secretaria Municipal do Planejamento, Orçamento e Gestão de Fortaleza – SEPOG\",\"lei_aplicavel\":\"lei_14133\",\"modalidade\":\"pregão eletrônico para registro de preços\",\"objeto_resumido\":\"fábrica de software dupla para aplicações de negócio e soluções de IA, executada por demanda\",\"fontes\":{\"identidade_regime\":\"h1-edital p.1, L1-L55\",\"objeto\":\"h1-edital §1.1, p.4, L161-L175\"}}"}
+  ]
+}

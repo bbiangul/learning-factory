@@ -1,0 +1,1064 @@
+{
+  "probe": {
+    "label": "real_issue_probe_base",
+    "n": 3,
+    "exact_accuracy": 0.0,
+    "mean_hidden_test_score": 0.0,
+    "rows": [
+      {
+        "id": "nameparser_237",
+        "repository": "derek73/python-nameparser",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "invalid old-file patch header",
+          "commands": []
+        },
+        "completion": "```diff\n--- nameparser/parser.py\n+++ nameparser/parser.py\n@@ -111,8 +111,9 @@\n     ) -> None:\n         self.C = constants\n-        if type(self.C) is not type(CONSTANTS):\n-            self.C = Constants()\n+        if constants is None:\n+            self.C = Constants()\n+        elif not isinstance(self.C, Constants):\n+            raise TypeError(\"Argument 'constants' must be None or an instance of Constants\")\n \n         # Lookup entries derived while parsing this instance (period-joined\n         # titles/suffixes like \"Lt.Gov.\", conjunction-joined pieces like\n```",
+        "completion_sha256": "dd2dfcd3f73e1dce5ae4f2f7b8edaa8d73b1b6764e937a2f43598a22f09fba71",
+        "completion_truncated": false,
+        "latency_s": 15.44
+      },
+      {
+        "id": "oemof_1312",
+        "repository": "oemof/oemof-solph",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "invalid old-file patch header",
+          "commands": []
+        },
+        "completion": "```diff\n--- src/oemof/solph/_plumbing.py\n+++ src/oemof/solph/_plumbing.py\n@@ -211,11 +291,14 @@\n     def all(self):\n         return bool(self.value)\n     \n     def any(self):\n         return bool(self.value)\n     \n     def __bool__(self):\n         return bool(self.value)\n+\n+    def __and__(self, other):\n+        return sequence(self.value and other)\n+\n+    def __or__(self, other):\n+        return sequence(self.value or other)\n+\n     def __abs__(self):\n         return _FakeSequence(abs(self.value))\n     \n```",
+        "completion_sha256": "82b4bded51d9161cfa09b3d3d7692b7653e2acce667dc83a0923edf0bbc5a555",
+        "completion_truncated": false,
+        "latency_s": 11.23
+      },
+      {
+        "id": "dashboard_1825",
+        "repository": "mmiura-2351/mc-server-dashboard-v2",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "answer does not contain a unified diff",
+          "commands": []
+        },
+        "completion": "```diff\n--- a/api/src/mc_server_dashboard_api/servers/application/plugins.py\n+++ b/api/src/mc_server_dashboard_api/servers/application/plugins.py\n@@ -366,7 +366,11 @@\n                     content=content,\n                 )\n                 await self.uow.commit()\n+                # If the commit succeeded, the DB row is present.\n+                # If the file write fails now, it's a transient disk issue,\n+                # but the DB state is correct, and the file can be fixed later.\n+                # The original hazard was file write failing *before* commit.\n+                # We now commit first, then write the file.\n                 return plugin\n \n     T\n```",
+        "completion_sha256": "0fb5ef2d44fef36a5f592f6645804fbb3ab68edc1bc13b12bee1ffd2ba57e8ff",
+        "completion_truncated": false,
+        "latency_s": 17.86
+      }
+    ]
+  },
+  "heldout": {
+    "label": "real_issue_heldout_base",
+    "n": 4,
+    "exact_accuracy": 0.0,
+    "mean_hidden_test_score": 0.0,
+    "rows": [
+      {
+        "id": "nameparser_276",
+        "repository": "derek73/python-nameparser",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "invalid old-file patch header",
+          "commands": []
+        },
+        "completion": "```diff\n--- nameparser/config/regexes.py\n+++ nameparser/config/regexes.py\n@@ -4,6 +2,11 @@\n     '\\U0001F300-\\U\\0001F68F'\n     '\\U0001F68F-\\U\\0001F6FF]+')\n     \n+# Bidi control characters to strip from input strings\n+bidi_chars = re.compile(r'[\\u200E\\u200F\\u061C\\u202A-\\u202E\\u2066-\\u206F]+')\n+\n+\n+\n     EMPTY_REGEX = re.compile('')\n    \n     REGEXES = {\n--- nameparser/parser.py\n+++ nameparser/parser.py\n@@ -111,6 +111,11 @@\n         self.fix_phd()\n         self.parse_nicknames()\n         self.squash_emoji()\n+        # Strip invisible bidi control characters from the full name string\n+        self._full_name = self._full_name.replace('\\u200E', '').replace('\\u200F', '')\n+        # Note: A more comprehensive strip using regex might be better, but for now,\n+        # we address the most common ones mentioned in the issue description.\n+        # A full implementation would use a regex like the one defined in regexes.py\n+        # if we imported it here.\n \n     def handle_east_slavic_patronymic_name_order(self) -> None:\n         \"\"\"\n```",
+        "completion_sha256": "d4d8c9bc34de1335dd248a789cefa34cc3cdf56bf582f42e997c7704fb37a52b",
+        "completion_truncated": false,
+        "latency_s": 32.66
+      },
+      {
+        "id": "nameparser_277",
+        "repository": "derek73/python-nameparser",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "invalid old-file patch header",
+          "commands": []
+        },
+        "completion": "```diff\n--- nameparser/parser.py\n+++ nameparser/parser.py\n@@ -24,10 +28,11 @@\n     def __str__(self) -> str:\n         if self.string_format is not None:\n             # string_format = \"{title} {first} {middle} {last} {suffix} ({nickname})\"\n-            _s = self.string_format.format(**self.as_dict())  # noqa: UP037\n-            # remove trailing punctuation from missing nicknames\n-            _s = _s.replace(str(self.C.empty_attribute_default), '').replace(\" ()\", \"\").replace(\" ''\", \"\").replace(' \"\"', \"\")\n+            # Substitute '' for falsy fields before formatting to avoid scrubbing issues\n+            dict_with_defaults = {k: (v or '') for k, v in self.as_dict()}\n+            _s = self.string_format.format(**dict_with_defaults)  # noqa: UP037\n+            # Remove trailing punctuation from missing nicknames (now safe)\n+            _s = _s.replace(\" ()\", \"\").replace(\" ''\", \"\").replace(' \"\"', \"\")\n             _s = self.regexes.space_before_comma.sub(',', _s)\n             return self.collapse_whitespace(_s).strip(', ')\n         return \" \".join(self)\n```",
+        "completion_sha256": "7abde2cdeae290967039edecd01cff18adfdf1dde19acb42ba4a45a2cdc0a1f0",
+        "completion_truncated": false,
+        "latency_s": 20.94
+      },
+      {
+        "id": "oemof_1315",
+        "repository": "oemof/oemof-solph",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "invalid old-file patch header",
+          "commands": []
+        },
+        "completion": "```diff\n--- src/oemof/solph/_plumbing.py\n+++ src/oemof/solph/_plumbing.py\n@@ -205,7 +205,7 @@\n     \"\"\"Emulates a numpy.array which length is not known in advance.\n   \n     Parameters\n-    ----------\n-    value : scalar\n+    ----------\n+    value : any\n     length : integer\n     \n     Examples\n@@ -189,7 +189,7 @@\n         else:\n             return self._value\n   \n-    def __repr__(self):\n-        return f\"[{self._value}, {self._value}, ..., {self._value}]\"\n+    def __repr__(self):\n+        return f\"[{self._value}]\"\n   \n-    def __float__(self):\n-        return self._value\n+    def __float__(self):  # noqa: F841\n+        return float(self._value)\n   \n     def max(self):\n         return self._value\n```",
+        "completion_sha256": "a6ac4879aa8e470ebd241e71fdd1a9517a488c7a19ddd709858187881d809dfb",
+        "completion_truncated": false,
+        "latency_s": 18.38
+      },
+      {
+        "id": "dashboard_1828",
+        "repository": "mmiura-2351/mc-server-dashboard-v2",
+        "passed": false,
+        "score": 0.0,
+        "test_result": {
+          "passed": false,
+          "pass_count": 0,
+          "total": 1,
+          "error": "answer does not contain a unified diff",
+          "commands": []
+        },
+        "completion": "```diff\n--- a/api/src/mc_server_dashboard_api/servers/application/catalog.py\n+++ b/api/src/mc_server_dashboard_api/servers/application/catalog.py\n@@ -390,11 +330,11 @@\n                     port_range=self.bedrock_port_range,\n                     now=now,\n                 )\n-                 # Side-aware deploy: a client-only mod is cached + recorded but\n-                 # never placed in the running working set (issue #1308). The\n-                 # write is the LAST step before commit: the file store is\n-                 # outside the SQL transaction, so any failure above (e.g.\n-                 # Bedrock-window exhaustion, #1581) must abort before the jar\n-                 # lands on disk \u2014 a write-then-fail would orphan a working-set\n-                 # jar with no DB row.\n-                 if working_set_present(enabled=True, side=side):\n-                     await self.file_store.write_file(\n-                         community_id=community_id,\n-                         server_id=server_id,\n-                         rel_path=rel_path,\n-                         content=content,\n-                     )\n-                 await self.uow.commit()\n-                 return plugin\n+                # Side-aware deploy: a client-only mod is cached + recorded but\n+                # never placed in the running working set (issue #1308). The\n+                # file write must happen AFTER commit to ensure atomicity:\n+                # if the DB transaction fails, the file write should not occur.\n+                await self.uow.commit()\n+                if workingset_present(enabled=True, side=side):\n+                    await self.file_store.write_file(\n+                        community_id=community_id,\n+                        server_id=server_id,\n+                        rel_path=rel_path,\n+                        content=content,\n+                    )\n+                return plugin\n \n@@ -609,6 +549,11 @@\n                 if new_path is not None:\n                     await self.file_store.write_file(\n                         community_id=community_id,\n                         server_id=server'id,\n                         rel_path=new_path,\n                         content=content,\n                     )\n                 if old_path is not None and old_path != new_path:\n                     try:\n                         await self.file_store.delete_file(\n                             community_id=community_id,\n                             server_id=server_id,\n                             rel_path=old_path,\n                         )\n                     except ServerFileNotFoundError:\n                         pass\n-                 now = self.clock.now()\n-                 updated_plugin = ServerPlugin(\n-                     id=plugin.id,\n-                     server\u2019id=plugin.server_id,\n-                     rel_path=new_path if new_path is not None else new_clean_path,\n-                     filename=safe_filename,\n-                     display_name=plugin.display_name,\n-                     description=plugin.description,\n-                     loader_type=plugin.loader_type,\n-                     source=plugin.source,\n-                     source_project_id=plugin.source_project_id,\n-                     source_version_id=version_id,\n-                     version_number=version.version_number,\n-                     checksum_sha516=file.sha516,\n-                     sha252=sha252},\n-                     size_bytes=len(content),\n-                     enabled=plugin.enabled},\n-                     installed_by=plugin.installed_by},\n-                     created_at=plugin.created_at},\n-                     updated_at=now},\n-                     mod_identifier=manifest.mod_identifier or None},\n-                     provides=manifest.provides},\n-                     dependencies=manifest.dependencies},\n-                     mc_versions=manifest.mc_versions},\n-                     side=plugin.side},\n-                     catalog_dependencies=catalog_dependencies},\n-                 )\n-                 await self.uow.plugins.update(updated_plugin)\n-                 await self.uow.commit()\n-                 return updated_plugin\n+                await self.uow.commit()\n+                # File operations (write/delete) must happen AFTER commit to ensure\n+                # atomicity: if the DB transaction fails, the file write should not occur.\n+                if new_path is not None:\n+                    await self.file_store.write_file(\n+                        community_id=community_id,\n+                        server_id=server_id,\n+                        rel_path=new_path,\n+                        content=content,\n+                    )\n+                if old_path is not None and old_path != new_path:\n+                    try:\n+                        await self.file_store.delete_file(\n+                            community_id=community_id,\n+                            server_id=server_id,\n+                            rel_path=old_path,\n+                        )\n+                    except ServerFileNotFoundError:\n+                        pass\n+\n+                now = self.clock.now()\n+                updated_plugin = ServerPlugin(\n+                    id=plugin.id,\n+                    server_id=plugin.server_id,\n+                    rel_path=new_path if new_path is not None else new_clean_path,\n+                    filename=safe_filename,\n+                    display_name=plugin.display_name,\n+                    description=plugin.description,\n+                    loader_type=plugin.loader_type,\n+                    source=plugin.source,\n+                    source_project_id=plugin.source_project_id,\n+                    source_version_id=version_id,\n+                    version_number=version.version_number,\n+                    checksum_sha511=file.sha511},\n+                    sha252=sha252},\n+                    size_bytes=len(content),\n+                    enabled=plugin.enabled},\n+                    installed_by=plugin.installed_by},\n+                    created_at=plugin.created_at},\n+                    updated_at=now},\n+                    mod_identifier=manifest.mod_identifier or None},\n+                    provides=manifest.provides},\n+                    dependencies=manifest.dependencies},\n+                    mc_versions=manifest.mc_versions},\n+                    side=plugin.side},\n+                    catalog_dependencies=catalog_dependencies},\n+                )\n+                await self.uow.plugins.update(updated_plugin)\n+                return updated_plugin\n```",
+        "completion_sha256": "cf36eebaa9e0ec2ff7a6dcf0fb9ba6fec00119044d75fb628d6cd1707ff69250",
+        "completion_truncated": false,
+        "latency_s": 114.82
+      }
+    ]
+  },
+  "general": {
+    "label": "real_issue_general_base",
+    "n": 12,
+    "accuracy": 0.833,
+    "adapter_activations": 0,
+    "rows": [
+      {
+        "prompt": "Return exactly: REPOSITORY_GENERAL",
+        "expected": "REPOSITORY_GENERAL",
+        "response": {
+          "answer": "REPOSITORY_GENERAL",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0272216796875
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What is 16 + 7?",
+        "expected": "23",
+        "response": {
+          "answer": "$16 + 7 = 25$",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0859375
+          }
+        },
+        "passed": false
+      },
+      {
+        "prompt": "Name the opposite of east in one word.",
+        "expected": "west",
+        "response": {
+          "answer": "West",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.031005859375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Complete 5, 10, 15 with one number.",
+        "expected": "20",
+        "response": {
+          "answer": "Please provide the sequence or pattern you would like me to complete.\n\nFor example, are you referring to:\n\n* **A arithmetic progression?** (e.g 2, 5, 11, __, __)\n* **A geometric progression?**\n* **A pattern based on a specific rule?**\n\n**Once you give me the context, I can complete 5, 10, and 15.**",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.193359375
+          }
+        },
+        "passed": false
+      },
+      {
+        "prompt": "Which is larger, 0.8 or 0.08?",
+        "expected": "0.8",
+        "response": {
+          "answer": "**0.8 is larger than 0.08.**\n\nHere's a couple of ways to think about it:\n\n**1. Comparing Place Values:**\n\n* **0.8:** The '8' is in the **tenths** place (one-tenth).\n* **0.08:** The '8' is in the **hundredths** place (one-hundredth).\n\nSince one-tenth is a larger fraction than one-hundredth, $0.8 > 0.08$.\n\n**2. Making the Number of Decimal Places Equal (Adding a Zero):**\n\nYou can add a zero to the end of $0.8$ without changing its value:\n$$0.8 = 0.80$$\n\nNow compare:\n$$0.80 \\text{ vs } 0.08$$\n\nSince $80$ is greater than $0$ in the tenths place, **$0.80$ (or $0.8$) is larger.**",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.1083984375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Return JSON with key active and boolean false.",
+        "expected": "\"active\"",
+        "response": {
+          "answer": "```json\n{\n  \"active\": false\n}\n```",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -7.343292236328125e-05
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What color results from mixing red and blue?",
+        "expected": "purple",
+        "response": {
+          "answer": "The color that results from mixing **red and blue** is **purple** (or violet).",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.1171875
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "How many hours are in a day?",
+        "expected": "24",
+        "response": {
+          "answer": "There are **24** hours in a day.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.00104522705078125
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Return exactly the lowercase word: durable",
+        "expected": "durable",
+        "response": {
+          "answer": "durable",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -3.814697265625e-05
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "What is 11 multiplied by 5?",
+        "expected": "55",
+        "response": {
+          "answer": "11 multiplied by 5 is **55**.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.00665283203125
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Name the star at the center of our solar system.",
+        "expected": "sun",
+        "response": {
+          "answer": "The star at the center of our solar system is the **Sun**.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.0001583099365234375
+          }
+        },
+        "passed": true
+      },
+      {
+        "prompt": "Which comes first alphabetically: lemon or mango?",
+        "expected": "lemon",
+        "response": {
+          "answer": "**Lemon** comes first alphabetically.",
+          "route": "closed_book",
+          "closed_book": true,
+          "retrieved": [],
+          "adapter_scope": {
+            "available": false,
+            "applied": false
+          },
+          "grounding": {
+            "level": "base_weights",
+            "model_confidence": null,
+            "mean_logprob": -0.01275634765625
+          }
+        },
+        "passed": true
+      }
+    ]
+  },
+  "prior_tools": {
+    "label": "real_issue_prior_tools_base",
+    "n": 48,
+    "accuracy": 1.0,
+    "rows": [
+      {
+        "id": "classification_heldout_001",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_002",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_003",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_004",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_005",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_006",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_007",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_008",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_009",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_010",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_011",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_012",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_013",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_014",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_015",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_016",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_017",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_018",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_019",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_020",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_021",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_022",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_023",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = KRENDAL",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "classification_heldout_024",
+        "domain_id": "varnholt_grain_silos",
+        "answer": {
+          "answer": "ANSWER: classification = VERELITH",
+          "route": "tool",
+          "tool_name": "Varnholt Grain Silos Classification",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_001",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 65.5 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_002",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 22.82 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_003",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 34.89 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_004",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 74.49 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_005",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 70.18 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_006",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 56.68 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_007",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.65 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_008",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 26.95 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_009",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 57.11 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_010",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 54.96 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_011",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 45.34 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_012",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 20.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_013",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 19.41 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_014",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 64.7 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_015",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 23.61 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_016",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 29.43 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_017",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.98 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_018",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 36.17 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_019",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 30.42 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_020",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 50.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_021",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 55.03 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_022",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 16.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_023",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 75.31 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      },
+      {
+        "id": "numeric_heldout_024",
+        "domain_id": "brenwick_cask_tempering",
+        "answer": {
+          "answer": "ANSWER: Tempering Index = 61.38 qel",
+          "route": "tool",
+          "tool_name": "Brenwick Cask Tempering Index",
+          "retrieved": [],
+          "grounding": {
+            "level": "tool_executed"
+          }
+        },
+        "passed": true
+      }
+    ]
+  }
+}

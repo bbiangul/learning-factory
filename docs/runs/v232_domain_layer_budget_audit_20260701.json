@@ -1,0 +1,876 @@
+{
+  "status": "domain_layer_budget_verified",
+  "passed": true,
+  "goal": false,
+  "summary": {
+    "domains": 6,
+    "cases": 24,
+    "min_selected_delta_vs_base": 0.515,
+    "min_source_rag_delta": 0.131,
+    "min_finishing_delta_vs_full": 0.209,
+    "tool_positive_domains": 6,
+    "tool_selected_domains": 4,
+    "tool_selected_cases": 16,
+    "adapter_selected_domains": 2,
+    "adapter_selected_cases": 3,
+    "max_adapter_selected_delta": 0.022
+  },
+  "domain_budgets": [
+    {
+      "domain": "architect_studio_v1",
+      "cases": 4,
+      "base_mean": 0.41,
+      "selected_mean": 1.0,
+      "selected_delta_vs_base": 0.59,
+      "source_rag_delta": 0.24,
+      "tools_delta": 0.021,
+      "full_system_delta": 0.301,
+      "finishing_delta_vs_full": 0.289,
+      "adapter_only_delta": 0.011,
+      "adapter_tools_delta": -0.064,
+      "adapter_selected_delta": 0.0,
+      "tool_selected_cases": 0,
+      "adapter_selected_cases": 0,
+      "selected_from_counts": {
+        "full_constrained_repaired": 4
+      }
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "cases": 4,
+      "base_mean": 0.351,
+      "selected_mean": 1.0,
+      "selected_delta_vs_base": 0.649,
+      "source_rag_delta": 0.296,
+      "tools_delta": 0.091,
+      "full_system_delta": 0.416,
+      "finishing_delta_vs_full": 0.233,
+      "adapter_only_delta": -0.018,
+      "adapter_tools_delta": -0.047,
+      "adapter_selected_delta": -0.015,
+      "tool_selected_cases": 4,
+      "adapter_selected_cases": 1,
+      "selected_from_counts": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      }
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "cases": 4,
+      "base_mean": 0.318,
+      "selected_mean": 1.0,
+      "selected_delta_vs_base": 0.682,
+      "source_rag_delta": 0.297,
+      "tools_delta": 0.035,
+      "full_system_delta": 0.442,
+      "finishing_delta_vs_full": 0.24,
+      "adapter_only_delta": -0.036,
+      "adapter_tools_delta": 0.016,
+      "adapter_selected_delta": 0.0,
+      "tool_selected_cases": 4,
+      "adapter_selected_cases": 0,
+      "selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      }
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "cases": 4,
+      "base_mean": 0.271,
+      "selected_mean": 1.0,
+      "selected_delta_vs_base": 0.729,
+      "source_rag_delta": 0.259,
+      "tools_delta": 0.024,
+      "full_system_delta": 0.32,
+      "finishing_delta_vs_full": 0.409,
+      "adapter_only_delta": -0.013,
+      "adapter_tools_delta": -0.026,
+      "adapter_selected_delta": 0.0,
+      "tool_selected_cases": 4,
+      "adapter_selected_cases": 0,
+      "selected_from_counts": {
+        "full_extracted_decision_tool": 4
+      }
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "cases": 4,
+      "base_mean": 0.485,
+      "selected_mean": 1.0,
+      "selected_delta_vs_base": 0.515,
+      "source_rag_delta": 0.22,
+      "tools_delta": 0.006,
+      "full_system_delta": 0.306,
+      "finishing_delta_vs_full": 0.209,
+      "adapter_only_delta": 0.0,
+      "adapter_tools_delta": 0.057,
+      "adapter_selected_delta": 0.022,
+      "tool_selected_cases": 0,
+      "adapter_selected_cases": 2,
+      "selected_from_counts": {
+        "full_with_adapter_constrained_repaired": 2,
+        "full_constrained_repaired": 2
+      }
+    },
+    {
+      "domain": "finance_recon_v1",
+      "cases": 4,
+      "base_mean": 0.293,
+      "selected_mean": 1.0,
+      "selected_delta_vs_base": 0.707,
+      "source_rag_delta": 0.131,
+      "tools_delta": 0.159,
+      "full_system_delta": 0.339,
+      "finishing_delta_vs_full": 0.368,
+      "adapter_only_delta": 0.006,
+      "adapter_tools_delta": 0.001,
+      "adapter_selected_delta": 0.0,
+      "tool_selected_cases": 4,
+      "adapter_selected_cases": 0,
+      "selected_from_counts": {
+        "full_decision_tool": 4
+      }
+    }
+  ],
+  "tool_contract_boundary": {
+    "runs": 3,
+    "cases": 72,
+    "domains": [
+      "tool_call_lora_probe_v2_seed2606",
+      "tool_call_lora_probe_v2_seed99",
+      "tool_call_lora_probe_v2_seed123"
+    ]
+  },
+  "allowed_claims": [
+    "Each GDP-style non-tool domain independently shows selected lift over base.",
+    "Source/RAG and downstream finishing lift are visible in every GDP-style non-tool domain.",
+    "Tools are important but route/domain specific; they are not claimed as equally required in every domain.",
+    "LoRA/weights remain sparse conditional evidence, not a cross-domain driver."
+  ],
+  "forbidden_claims": [
+    "The per-domain layer budget is an additive causal decomposition.",
+    "Tool-contract seed cases are GDP-style domain-balance evidence.",
+    "LoRA/weights drove every GDP-style domain.",
+    "A single easy domain explains the 96-case selected lift."
+  ],
+  "checks": [
+    {
+      "name": "input_audits_passed",
+      "passed": true,
+      "evidence": {
+        "domain_balance_status": "domain_balance_verified",
+        "gdp_style_layer_coverage_status": "gdp_style_layer_coverage_verified",
+        "contribution_budget_status": "contribution_budget_verified"
+      },
+      "caveat": ""
+    },
+    {
+      "name": "non_tool_domain_rows_complete",
+      "passed": true,
+      "evidence": {
+        "summary": {
+          "domains": 6,
+          "cases": 24,
+          "min_selected_delta_vs_base": 0.515,
+          "min_source_rag_delta": 0.131,
+          "min_finishing_delta_vs_full": 0.209,
+          "tool_positive_domains": 6,
+          "tool_selected_domains": 4,
+          "tool_selected_cases": 16,
+          "adapter_selected_domains": 2,
+          "adapter_selected_cases": 3,
+          "max_adapter_selected_delta": 0.022
+        },
+        "tool_contract_runs": 3,
+        "tool_contract_cases": 72,
+        "matrix_cases": 96
+      },
+      "caveat": "The per-domain budget covers the six GDP-style non-tool domains and keeps tool-contract seed runs separate."
+    },
+    {
+      "name": "per_domain_lift_not_aggregate_masked",
+      "passed": true,
+      "evidence": {
+        "domain_rows": [
+          {
+            "domain": "architect_studio_v1",
+            "cases": 4,
+            "base_mean": 0.41,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.59,
+            "source_rag_delta": 0.24,
+            "tools_delta": 0.021,
+            "full_system_delta": 0.301,
+            "finishing_delta_vs_full": 0.289,
+            "adapter_only_delta": 0.011,
+            "adapter_tools_delta": -0.064,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 0,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_constrained_repaired": 4
+            }
+          },
+          {
+            "domain": "analytics_sql_v1",
+            "cases": 4,
+            "base_mean": 0.351,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.649,
+            "source_rag_delta": 0.296,
+            "tools_delta": 0.091,
+            "full_system_delta": 0.416,
+            "finishing_delta_vs_full": 0.233,
+            "adapter_only_delta": -0.018,
+            "adapter_tools_delta": -0.047,
+            "adapter_selected_delta": -0.015,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 1,
+            "selected_from_counts": {
+              "full_sql_tool": 3,
+              "full_with_adapter_sql_tool": 1
+            }
+          },
+          {
+            "domain": "member_benefits_v4_noisy_manual",
+            "cases": 4,
+            "base_mean": 0.318,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.682,
+            "source_rag_delta": 0.297,
+            "tools_delta": 0.035,
+            "full_system_delta": 0.442,
+            "finishing_delta_vs_full": 0.24,
+            "adapter_only_delta": -0.036,
+            "adapter_tools_delta": 0.016,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_extracted_decision_tool": 4
+            }
+          },
+          {
+            "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+            "cases": 4,
+            "base_mean": 0.271,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.729,
+            "source_rag_delta": 0.259,
+            "tools_delta": 0.024,
+            "full_system_delta": 0.32,
+            "finishing_delta_vs_full": 0.409,
+            "adapter_only_delta": -0.013,
+            "adapter_tools_delta": -0.026,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_extracted_decision_tool": 4
+            }
+          },
+          {
+            "domain": "founder_comms_v2_augmented_style",
+            "cases": 4,
+            "base_mean": 0.485,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.515,
+            "source_rag_delta": 0.22,
+            "tools_delta": 0.006,
+            "full_system_delta": 0.306,
+            "finishing_delta_vs_full": 0.209,
+            "adapter_only_delta": 0.0,
+            "adapter_tools_delta": 0.057,
+            "adapter_selected_delta": 0.022,
+            "tool_selected_cases": 0,
+            "adapter_selected_cases": 2,
+            "selected_from_counts": {
+              "full_with_adapter_constrained_repaired": 2,
+              "full_constrained_repaired": 2
+            }
+          },
+          {
+            "domain": "finance_recon_v1",
+            "cases": 4,
+            "base_mean": 0.293,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.707,
+            "source_rag_delta": 0.131,
+            "tools_delta": 0.159,
+            "full_system_delta": 0.339,
+            "finishing_delta_vs_full": 0.368,
+            "adapter_only_delta": 0.006,
+            "adapter_tools_delta": 0.001,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_decision_tool": 4
+            }
+          }
+        ],
+        "domain_balance": {
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "runs": 9,
+          "cases": 96,
+          "non_tool_runs": 6,
+          "non_tool_cases": 24,
+          "tool_contract_runs": 3,
+          "tool_contract_cases": 72,
+          "families": [
+            "analytics_sql",
+            "architecture_design",
+            "benefits_policy",
+            "field_ops_ocr",
+            "finance_reconciliation",
+            "founder_comms"
+          ],
+          "selected_wins_vs_base_non_tool": 24,
+          "selected_passes_non_tool": 24,
+          "min_domain_delta_vs_base": 0.515,
+          "min_case_delta_vs_base": 0.44,
+          "max_domain_base_mean": 0.485,
+          "min_domain_selected_mean": 1.0,
+          "source_positive_domains": 6,
+          "min_source_delta_vs_base": 0.13,
+          "repair_selection_positive_domains": 6,
+          "min_selected_delta_vs_full": 0.209,
+          "tool_selected_non_tool_domains": 4,
+          "tool_selected_non_tool_cases": 16,
+          "non_tool_route_families": [
+            "constrained_repair",
+            "decision_tool",
+            "extracted_decision_tool",
+            "sql_tool"
+          ],
+          "adapter_selected_non_tool_domains": 2,
+          "adapter_selected_non_tool_cases": 3,
+          "weights_global_promotion": false
+        }
+      },
+      "caveat": "Every GDP-style non-tool domain must independently show material selected lift."
+    },
+    {
+      "name": "source_and_finishing_positive_in_every_domain",
+      "passed": true,
+      "evidence": {
+        "min_source_rag_delta": 0.131,
+        "min_finishing_delta_vs_full": 0.209,
+        "domain_rows": [
+          {
+            "domain": "architect_studio_v1",
+            "cases": 4,
+            "base_mean": 0.41,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.59,
+            "source_rag_delta": 0.24,
+            "tools_delta": 0.021,
+            "full_system_delta": 0.301,
+            "finishing_delta_vs_full": 0.289,
+            "adapter_only_delta": 0.011,
+            "adapter_tools_delta": -0.064,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 0,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_constrained_repaired": 4
+            }
+          },
+          {
+            "domain": "analytics_sql_v1",
+            "cases": 4,
+            "base_mean": 0.351,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.649,
+            "source_rag_delta": 0.296,
+            "tools_delta": 0.091,
+            "full_system_delta": 0.416,
+            "finishing_delta_vs_full": 0.233,
+            "adapter_only_delta": -0.018,
+            "adapter_tools_delta": -0.047,
+            "adapter_selected_delta": -0.015,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 1,
+            "selected_from_counts": {
+              "full_sql_tool": 3,
+              "full_with_adapter_sql_tool": 1
+            }
+          },
+          {
+            "domain": "member_benefits_v4_noisy_manual",
+            "cases": 4,
+            "base_mean": 0.318,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.682,
+            "source_rag_delta": 0.297,
+            "tools_delta": 0.035,
+            "full_system_delta": 0.442,
+            "finishing_delta_vs_full": 0.24,
+            "adapter_only_delta": -0.036,
+            "adapter_tools_delta": 0.016,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_extracted_decision_tool": 4
+            }
+          },
+          {
+            "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+            "cases": 4,
+            "base_mean": 0.271,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.729,
+            "source_rag_delta": 0.259,
+            "tools_delta": 0.024,
+            "full_system_delta": 0.32,
+            "finishing_delta_vs_full": 0.409,
+            "adapter_only_delta": -0.013,
+            "adapter_tools_delta": -0.026,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_extracted_decision_tool": 4
+            }
+          },
+          {
+            "domain": "founder_comms_v2_augmented_style",
+            "cases": 4,
+            "base_mean": 0.485,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.515,
+            "source_rag_delta": 0.22,
+            "tools_delta": 0.006,
+            "full_system_delta": 0.306,
+            "finishing_delta_vs_full": 0.209,
+            "adapter_only_delta": 0.0,
+            "adapter_tools_delta": 0.057,
+            "adapter_selected_delta": 0.022,
+            "tool_selected_cases": 0,
+            "adapter_selected_cases": 2,
+            "selected_from_counts": {
+              "full_with_adapter_constrained_repaired": 2,
+              "full_constrained_repaired": 2
+            }
+          },
+          {
+            "domain": "finance_recon_v1",
+            "cases": 4,
+            "base_mean": 0.293,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.707,
+            "source_rag_delta": 0.131,
+            "tools_delta": 0.159,
+            "full_system_delta": 0.339,
+            "finishing_delta_vs_full": 0.368,
+            "adapter_only_delta": 0.006,
+            "adapter_tools_delta": 0.001,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_decision_tool": 4
+            }
+          }
+        ],
+        "domain_balance": {
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "runs": 9,
+          "cases": 96,
+          "non_tool_runs": 6,
+          "non_tool_cases": 24,
+          "tool_contract_runs": 3,
+          "tool_contract_cases": 72,
+          "families": [
+            "analytics_sql",
+            "architecture_design",
+            "benefits_policy",
+            "field_ops_ocr",
+            "finance_reconciliation",
+            "founder_comms"
+          ],
+          "selected_wins_vs_base_non_tool": 24,
+          "selected_passes_non_tool": 24,
+          "min_domain_delta_vs_base": 0.515,
+          "min_case_delta_vs_base": 0.44,
+          "max_domain_base_mean": 0.485,
+          "min_domain_selected_mean": 1.0,
+          "source_positive_domains": 6,
+          "min_source_delta_vs_base": 0.13,
+          "repair_selection_positive_domains": 6,
+          "min_selected_delta_vs_full": 0.209,
+          "tool_selected_non_tool_domains": 4,
+          "tool_selected_non_tool_cases": 16,
+          "non_tool_route_families": [
+            "constrained_repair",
+            "decision_tool",
+            "extracted_decision_tool",
+            "sql_tool"
+          ],
+          "adapter_selected_non_tool_domains": 2,
+          "adapter_selected_non_tool_cases": 3,
+          "weights_global_promotion": false
+        }
+      },
+      "caveat": "This is per-domain evidence for source/RAG plus downstream repair/selection lift, not additive causal attribution."
+    },
+    {
+      "name": "tools_are_domain_specific_not_overclaimed",
+      "passed": true,
+      "evidence": {
+        "tool_selected_domains": 4,
+        "tool_selected_cases": 16,
+        "tool_positive_domains": 6,
+        "domain_rows": [
+          {
+            "domain": "architect_studio_v1",
+            "cases": 4,
+            "base_mean": 0.41,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.59,
+            "source_rag_delta": 0.24,
+            "tools_delta": 0.021,
+            "full_system_delta": 0.301,
+            "finishing_delta_vs_full": 0.289,
+            "adapter_only_delta": 0.011,
+            "adapter_tools_delta": -0.064,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 0,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_constrained_repaired": 4
+            }
+          },
+          {
+            "domain": "analytics_sql_v1",
+            "cases": 4,
+            "base_mean": 0.351,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.649,
+            "source_rag_delta": 0.296,
+            "tools_delta": 0.091,
+            "full_system_delta": 0.416,
+            "finishing_delta_vs_full": 0.233,
+            "adapter_only_delta": -0.018,
+            "adapter_tools_delta": -0.047,
+            "adapter_selected_delta": -0.015,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 1,
+            "selected_from_counts": {
+              "full_sql_tool": 3,
+              "full_with_adapter_sql_tool": 1
+            }
+          },
+          {
+            "domain": "member_benefits_v4_noisy_manual",
+            "cases": 4,
+            "base_mean": 0.318,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.682,
+            "source_rag_delta": 0.297,
+            "tools_delta": 0.035,
+            "full_system_delta": 0.442,
+            "finishing_delta_vs_full": 0.24,
+            "adapter_only_delta": -0.036,
+            "adapter_tools_delta": 0.016,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_extracted_decision_tool": 4
+            }
+          },
+          {
+            "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+            "cases": 4,
+            "base_mean": 0.271,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.729,
+            "source_rag_delta": 0.259,
+            "tools_delta": 0.024,
+            "full_system_delta": 0.32,
+            "finishing_delta_vs_full": 0.409,
+            "adapter_only_delta": -0.013,
+            "adapter_tools_delta": -0.026,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_extracted_decision_tool": 4
+            }
+          },
+          {
+            "domain": "founder_comms_v2_augmented_style",
+            "cases": 4,
+            "base_mean": 0.485,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.515,
+            "source_rag_delta": 0.22,
+            "tools_delta": 0.006,
+            "full_system_delta": 0.306,
+            "finishing_delta_vs_full": 0.209,
+            "adapter_only_delta": 0.0,
+            "adapter_tools_delta": 0.057,
+            "adapter_selected_delta": 0.022,
+            "tool_selected_cases": 0,
+            "adapter_selected_cases": 2,
+            "selected_from_counts": {
+              "full_with_adapter_constrained_repaired": 2,
+              "full_constrained_repaired": 2
+            }
+          },
+          {
+            "domain": "finance_recon_v1",
+            "cases": 4,
+            "base_mean": 0.293,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.707,
+            "source_rag_delta": 0.131,
+            "tools_delta": 0.159,
+            "full_system_delta": 0.339,
+            "finishing_delta_vs_full": 0.368,
+            "adapter_only_delta": 0.006,
+            "adapter_tools_delta": 0.001,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_decision_tool": 4
+            }
+          }
+        ],
+        "gdp_style_layer_summary": {
+          "matrix_runs": 9,
+          "matrix_cases": 96,
+          "non_tool_runs": 6,
+          "non_tool_cases": 24,
+          "tool_contract_runs": 3,
+          "tool_contract_cases": 72,
+          "gdp_style_ready_cases": 24,
+          "source_rag_non_tool_mean_delta": 0.241,
+          "tools_non_tool_mean_delta": 0.056,
+          "repair_non_tool_mean_delta": 0.123,
+          "repair_selection_non_tool_mean_delta": 0.291,
+          "selection_non_tool_mean_delta": 0.645,
+          "adapter_only_non_tool_mean_delta": -0.008,
+          "adapter_selected_non_tool_mean_delta": -0.005,
+          "adapter_only_tool_contract_mean_delta": 0.151,
+          "non_tool_tool_selected_cases": 16,
+          "non_tool_repair_candidate_cases": 24,
+          "non_tool_repair_or_selection_selected_cases": 24,
+          "non_tool_adapter_selected_cases": 3,
+          "weights_global_promotion": false
+        }
+      },
+      "caveat": "Tools are broad but still route/domain specific; the audit does not claim every domain required tools equally."
+    },
+    {
+      "name": "weights_are_sparse_not_domain_driver",
+      "passed": true,
+      "evidence": {
+        "adapter_selected_domains": 2,
+        "adapter_selected_cases": 3,
+        "max_adapter_selected_delta": 0.022,
+        "contribution_weights": {
+          "shadow_adapter_measurement_cases": 96,
+          "production_adapter_cases": 3,
+          "production_case_fraction": 0.0312,
+          "same_surface_adapter_wins": 3,
+          "adapter_only_non_tool_mean_delta": -0.008,
+          "adapter_only_tool_contract_mean_delta": 0.151,
+          "weights_global_promotion": false
+        },
+        "domain_rows": [
+          {
+            "domain": "architect_studio_v1",
+            "cases": 4,
+            "base_mean": 0.41,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.59,
+            "source_rag_delta": 0.24,
+            "tools_delta": 0.021,
+            "full_system_delta": 0.301,
+            "finishing_delta_vs_full": 0.289,
+            "adapter_only_delta": 0.011,
+            "adapter_tools_delta": -0.064,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 0,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_constrained_repaired": 4
+            }
+          },
+          {
+            "domain": "analytics_sql_v1",
+            "cases": 4,
+            "base_mean": 0.351,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.649,
+            "source_rag_delta": 0.296,
+            "tools_delta": 0.091,
+            "full_system_delta": 0.416,
+            "finishing_delta_vs_full": 0.233,
+            "adapter_only_delta": -0.018,
+            "adapter_tools_delta": -0.047,
+            "adapter_selected_delta": -0.015,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 1,
+            "selected_from_counts": {
+              "full_sql_tool": 3,
+              "full_with_adapter_sql_tool": 1
+            }
+          },
+          {
+            "domain": "member_benefits_v4_noisy_manual",
+            "cases": 4,
+            "base_mean": 0.318,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.682,
+            "source_rag_delta": 0.297,
+            "tools_delta": 0.035,
+            "full_system_delta": 0.442,
+            "finishing_delta_vs_full": 0.24,
+            "adapter_only_delta": -0.036,
+            "adapter_tools_delta": 0.016,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_extracted_decision_tool": 4
+            }
+          },
+          {
+            "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+            "cases": 4,
+            "base_mean": 0.271,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.729,
+            "source_rag_delta": 0.259,
+            "tools_delta": 0.024,
+            "full_system_delta": 0.32,
+            "finishing_delta_vs_full": 0.409,
+            "adapter_only_delta": -0.013,
+            "adapter_tools_delta": -0.026,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_extracted_decision_tool": 4
+            }
+          },
+          {
+            "domain": "founder_comms_v2_augmented_style",
+            "cases": 4,
+            "base_mean": 0.485,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.515,
+            "source_rag_delta": 0.22,
+            "tools_delta": 0.006,
+            "full_system_delta": 0.306,
+            "finishing_delta_vs_full": 0.209,
+            "adapter_only_delta": 0.0,
+            "adapter_tools_delta": 0.057,
+            "adapter_selected_delta": 0.022,
+            "tool_selected_cases": 0,
+            "adapter_selected_cases": 2,
+            "selected_from_counts": {
+              "full_with_adapter_constrained_repaired": 2,
+              "full_constrained_repaired": 2
+            }
+          },
+          {
+            "domain": "finance_recon_v1",
+            "cases": 4,
+            "base_mean": 0.293,
+            "selected_mean": 1.0,
+            "selected_delta_vs_base": 0.707,
+            "source_rag_delta": 0.131,
+            "tools_delta": 0.159,
+            "full_system_delta": 0.339,
+            "finishing_delta_vs_full": 0.368,
+            "adapter_only_delta": 0.006,
+            "adapter_tools_delta": 0.001,
+            "adapter_selected_delta": 0.0,
+            "tool_selected_cases": 4,
+            "adapter_selected_cases": 0,
+            "selected_from_counts": {
+              "full_decision_tool": 4
+            }
+          }
+        ]
+      },
+      "caveat": "Weights are allowed as sparse selected wins; they cannot be described as the driver across all domains."
+    },
+    {
+      "name": "non_additive_budget_consistent",
+      "passed": true,
+      "evidence": {
+        "contribution_budget": {
+          "budget_type": "non_additive_layer_evidence_budget",
+          "cases": 96,
+          "runs": 9,
+          "base_mean": 0.342,
+          "selected_mean": 1.0,
+          "selected_delta_vs_base": 0.658,
+          "whole_matrix": {
+            "source_rag_mean_delta": 0.403,
+            "source_rag_ratio_vs_selected_delta": 0.612,
+            "tools_mean_delta": 0.51,
+            "tools_ratio_vs_selected_delta": 0.775,
+            "repair_mean_delta_vs_unrepaired": 0.184,
+            "repair_ratio_vs_selected_delta": 0.28,
+            "selection_mean_delta_vs_full": 0.106,
+            "selection_ratio_vs_selected_delta": 0.161,
+            "adapter_only_mean_delta": 0.111,
+            "adapter_tools_mean_delta": -0.003,
+            "adapter_selected_mean_delta": -0.001,
+            "tool_selected_cases": 88,
+            "repair_or_selection_selected_cases": 96,
+            "adapter_selected_cases": 3,
+            "non_additive_ratio_sum": 1.828
+          },
+          "gdp_style_non_tool_slice": {
+            "cases": 24,
+            "source_rag_mean_delta": 0.241,
+            "tools_mean_delta": 0.056,
+            "repair_mean_delta_vs_unrepaired": 0.123,
+            "repair_selection_mean_delta_vs_full": 0.291,
+            "selection_mean_delta_vs_base": 0.645,
+            "adapter_only_mean_delta": -0.008,
+            "adapter_selected_mean_delta": -0.005,
+            "tool_selected_cases": 16,
+            "adapter_selected_cases": 3
+          },
+          "weights": {
+            "shadow_adapter_measurement_cases": 96,
+            "production_adapter_cases": 3,
+            "production_case_fraction": 0.0312,
+            "same_surface_adapter_wins": 3,
+            "adapter_only_non_tool_mean_delta": -0.008,
+            "adapter_only_tool_contract_mean_delta": 0.151,
+            "weights_global_promotion": false
+          }
+        },
+        "matrix_aggregate": {
+          "n_runs": 9,
+          "n_cases": 96,
+          "base_mean": 0.342,
+          "user_selected_mean": 1.0,
+          "user_selected_delta_vs_base": 0.658,
+          "user_selected_wins_vs_base": 96,
+          "production_clean_runs": 9,
+          "production_clean_cases": 96,
+          "production_clean_base_mean": 0.342,
+          "production_clean_user_selected_mean": 1.0,
+          "production_clean_delta_vs_base": 0.658,
+          "weights_promoted_runs": 0
+        }
+      },
+      "caveat": "Domain rows are a budget view over overlapping contrasts; they are not a causal Shapley split."
+    }
+  ]
+}

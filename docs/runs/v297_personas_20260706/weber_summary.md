@@ -1,0 +1,13 @@
+# Weber persona session summary (v297, pack id 6, 2026-07-06)
+
+- Core teach/recall loop works: all 4 taught facts (120 EUR rate, USt-VA on the 10th, 190 EUR Erstberatung, Friday until 13:00) were recalled exactly, in German, with citations and validation support.
+- Acid test PASSED: after teaching "jetzt 130 Euro" the old 120-EUR chunk was explicitly retired (superseded: chunks_retired 1) and the answer was 130 with no number_warning.
+- Contradiction handling mostly works: teaching 200 EUR retired the 190 chunk, but the FIRST ask afterwards answered "Von 100 Euro." — a hallucinated third number. number_warning correctly fired ({numbers:["100"]}); a re-ask returned the correct 200 with support 1.0. For an accountant, one wrong price is one too many, even flagged.
+- Closed-book after training is a clear FAIL: "Was ist mein Stundensatz?" (closed_book) returned "According to your saved docs: jetzt." — no number, a stray word, and the phrase "your saved docs" is misleading when retrieval is off. Weights did not internalize the rate.
+- Training was honest: round 1 weights-only 0.667 deployed, round 2 no improvement and correctly rolled back. But wholesystem showed 0.0 in both rounds while retrieval answers were demonstrably correct — that metric looks broken or mislabeled and would frighten a paying user.
+- Language inconsistency: acks alternate between "Noted." and "Notiert."; the about_product answer to a German question came back entirely in English. Herr Weber expects German throughout.
+- Courtesy routing is half-done: "Guten Tag" got a proper German greeting (but with an English teach_hint bolted on); "Vielen Dank für Ihre Mühe" was parroted back verbatim with 4 irrelevant citations instead of a "Gern geschehen".
+- Lane classification is erratic: opening hours were classified LIVE/agentic_rag, the USt-VA deadline as PROCEDURE/skill, and one teach response literally printed the classifier label "FARTS" instead of "FACTS" in user-visible API output.
+- Answers occasionally mirror first person ("Mein Stundensatz beträgt jetzt 130 Euro." instead of "Ihr Stundensatz...").
+
+**Would Weber keep using it: maybe.** The retrieval memory is exact, updates supersede cleanly, and the training gate is refreshingly honest — that earns trust. But one hallucinated price (100 EUR), an English answer to a German question, a broken-looking wholesystem 0.0 metric, and a vulgar typo in the API output are exactly the kind of sloppiness a Steuerberater does not tolerate. He would keep it for internal notes but not rely on it for client-facing numbers until the first-answer-after-update hallucination is fixed.

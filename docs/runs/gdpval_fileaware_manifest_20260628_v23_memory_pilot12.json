@@ -1,0 +1,417 @@
+{
+  "created_at": "2026-06-28T23:43:19.955669+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": false,
+  "manifest_size": 12,
+  "selection_rule": "Pre-registered stratified-random selection from unused attached-file GDPval tasks. One case per artifact signature is selected first where capacity allows, then the remaining slots are filled by seeded random sampling from the unused attached-file pool.",
+  "selection_metadata": {
+    "selection_mode": "stratified_random",
+    "seed": 20260629,
+    "requested_n": 12,
+    "candidate_count": 27,
+    "excluded_count": 74,
+    "excluded_artifact_kinds": [],
+    "excluded_unsupported_tasks": true,
+    "unsupported_reason_counts": {
+      "requires_external_web": 10,
+      "unsupported_output:audio": 3,
+      "unsupported_output:mp4": 4,
+      "unsupported_output:png": 2,
+      "unsupported_output:zip": 1,
+      "unsupported_reference:.jpg": 3,
+      "unsupported_reference:.mp3": 2,
+      "unsupported_reference:.mp4": 1,
+      "unsupported_reference:.png": 3,
+      "unsupported_reference:.step": 2,
+      "unsupported_reference:.wav": 3,
+      "unsupported_reference:.webp": 2,
+      "unsupported_reference:.zip": 3
+    },
+    "artifact_signature_counts": {
+      "docx": 8,
+      "pdf": 5,
+      "xlsx": 13,
+      "xlsx+pptx": 1
+    },
+    "selected_artifact_signature_counts": {
+      "docx": 4,
+      "pdf": 2,
+      "xlsx": 5,
+      "xlsx+pptx": 1
+    },
+    "selected_occupation_counts": {
+      "Buyers and Purchasing Agents": 1,
+      "Computer and Information Systems Managers": 1,
+      "Editors": 1,
+      "Film and Video Editors": 1,
+      "Financial Managers": 2,
+      "News Analysts, Reporters, and Journalists": 1,
+      "Order Clerks": 1,
+      "Sales Managers": 1,
+      "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products": 2,
+      "Securities, Commodities, and Financial Services Sales Agents": 1
+    }
+  },
+  "lanes": [
+    "base",
+    "attachment_only",
+    "attachment_artifact",
+    "full_fileaware",
+    "memory_fileaware"
+  ],
+  "lane_definitions": {
+    "base": "prompt only; no attachment extracts; no artifact tools",
+    "attachment_only": "prompt plus extracted attachment context; no artifact tools",
+    "attachment_artifact": "prompt plus extracted attachment context plus minimal artifact wrapper/tools",
+    "full_fileaware": "prompt plus extracted attachment context plus generic document skill plus artifact tools",
+    "memory_fileaware": "full_fileaware plus a general learning-factory memory file distilled from prior failure classes; no task-specific prior answers"
+  },
+  "leakage_policy": {
+    "held_out_prompt_used_for": [
+      "all lane generation",
+      "grading"
+    ],
+    "reference_files_used_for": [
+      "attachment_only generation",
+      "attachment_artifact generation",
+      "full_fileaware generation",
+      "memory_fileaware generation"
+    ],
+    "memory_file_used_for": [
+      "memory_fileaware generation"
+    ],
+    "adapter_training": "none",
+    "per_case_prompt_repairs_after_viewing_outputs": false
+  },
+  "cases": [
+    {
+      "occupation": "Computer and Information Systems Managers",
+      "held_out_task_id": "2ea2e5b5-257f-42e6-a7dc-93763f28b19d",
+      "held_out_prompt_hash": "93c975a12dba13dc",
+      "held_out_rubric_hash": "5d3ef8b41a66f089",
+      "reference_file_names": [
+        "reference_files/bb09ca2a9999b404d7fced9202b42949/Work Time Study - Source.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/bb09ca2a9999b404d7fced9202b42949/Work%20Time%20Study%20-%20Source.xlsx"
+      ],
+      "reference_context_hash": "31e27b86f608ac7c",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/bb09ca2a9999b404d7fced9202b42949/Work Time Study - Source.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/bb09ca2a9999b404d7fced9202b42949/Work%20Time%20Study%20-%20Source.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/bb09ca2a9999b404d7fced9202b42949/Work Time Study - Source.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "43da3b8ec23677b0"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx",
+        "pptx"
+      ]
+    },
+    {
+      "occupation": "Securities, Commodities, and Financial Services Sales Agents",
+      "held_out_task_id": "4c4dc603-c21c-4284-8fb1-1b827c1fddf4",
+      "held_out_prompt_hash": "15f743e4594978ee",
+      "held_out_rubric_hash": "2fb13f5f76ae7a11",
+      "reference_file_names": [
+        "reference_files/209be0c0459925665fa2ac9c91f78615/Project Kenonic IM 2.0.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/209be0c0459925665fa2ac9c91f78615/Project%20Kenonic%20IM%202.0.pdf"
+      ],
+      "reference_context_hash": "0c231de68536dd0d",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/209be0c0459925665fa2ac9c91f78615/Project Kenonic IM 2.0.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/209be0c0459925665fa2ac9c91f78615/Project%20Kenonic%20IM%202.0.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/209be0c0459925665fa2ac9c91f78615/Project Kenonic IM 2.0.pdf",
+          "chars_extracted": 2500,
+          "sha16": "e9b58401c9eb957e"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Sales Managers",
+      "held_out_task_id": "74ed1dc7-1468-48a8-9071-58775c0d667a",
+      "held_out_prompt_hash": "4e7c6839ba4db94b",
+      "held_out_rubric_hash": "894bfdf83218aa6b",
+      "reference_file_names": [
+        "reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order%20Types%20%26%20Challenges.docx"
+      ],
+      "reference_context_hash": "ad965de1eee8c7e7",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order%20Types%20%26%20Challenges.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/6ab5f734adc7b9d0aa2c892ccf3250fc/Order Types & Challenges.docx",
+          "chars_extracted": 2500,
+          "sha16": "61143fd8a91a59e7"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Order Clerks",
+      "held_out_task_id": "b5d2e6f1-62a2-433a-bcdd-95b260cdd860",
+      "held_out_prompt_hash": "8d5b8aea3ec5bc0e",
+      "held_out_rubric_hash": "f51fe2fc2670f4fc",
+      "reference_file_names": [
+        "reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly Sales Data.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly%20Sales%20Data.xlsx"
+      ],
+      "reference_context_hash": "f377e5bba4e9246f",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly Sales Data.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly%20Sales%20Data.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/60e80dd2cb7d73c3e4845c5399fb95ce/Weekly Sales Data.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "a6f5902505578e31"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      "held_out_task_id": "19403010-3e5c-494e-a6d3-13594e99f6af",
+      "held_out_prompt_hash": "9d694501c8b1251d",
+      "held_out_rubric_hash": "2bd4c3fb29c4b2e6",
+      "reference_file_names": [
+        "reference_files/83cd6e2233b76f20b6a6643217f9ebb3/DATA XR MU 2023 Final (2).xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/83cd6e2233b76f20b6a6643217f9ebb3/DATA%20XR%20MU%202023%20Final%20%282%29.xlsx"
+      ],
+      "reference_context_hash": "5789d07477daa692",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/83cd6e2233b76f20b6a6643217f9ebb3/DATA XR MU 2023 Final (2).xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/83cd6e2233b76f20b6a6643217f9ebb3/DATA%20XR%20MU%202023%20Final%20%282%29.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/83cd6e2233b76f20b6a6643217f9ebb3/DATA XR MU 2023 Final (2).xlsx",
+          "chars_extracted": 2500,
+          "sha16": "af944715d1ffbaa2"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Editors",
+      "held_out_task_id": "3a4c347c-4aec-43c7-9a54-eb1f816ab1f9",
+      "held_out_prompt_hash": "0a5e64a4909f231a",
+      "held_out_rubric_hash": "04f475d7cb9d35c1",
+      "reference_file_names": [
+        "reference_files/1389fc5af6430c02dd7bd93c7ce05cc7/Boilerplate.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/1389fc5af6430c02dd7bd93c7ce05cc7/Boilerplate.docx"
+      ],
+      "reference_context_hash": "2fb6b58931dd43e6",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/1389fc5af6430c02dd7bd93c7ce05cc7/Boilerplate.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/1389fc5af6430c02dd7bd93c7ce05cc7/Boilerplate.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/1389fc5af6430c02dd7bd93c7ce05cc7/Boilerplate.docx",
+          "chars_extracted": 2456,
+          "sha16": "967c0cf4466bbde4"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "News Analysts, Reporters, and Journalists",
+      "held_out_task_id": "6974adea-8326-43fa-8187-2724b15d9546",
+      "held_out_prompt_hash": "bc555b44424af8b7",
+      "held_out_rubric_hash": "1b4d8aaa0a276421",
+      "reference_file_names": [
+        "reference_files/6cc33dc8b0cf0d51d1cbf3516e0aca9e/What Is RTLS (Real-Time Location Systems).docx",
+        "reference_files/8e89d2cb425fe8c051f9198110c98b84/Anne Smith, Useful Technologies.docx",
+        "reference_files/592a6817833978ff8bb2f9791f1ec660/Lars Andersen.docx",
+        "reference_files/ec6c0724eb5dee99313a4de591d06fef/Jim Dalton.docx",
+        "reference_files/74d8130643a228c9c739feaf89e28dca/Gasper Olafsen.docx",
+        "reference_files/ccc83ac0b01a6b13a27e62ebd5792f70/Fair Farm press release.docx",
+        "reference_files/21f02e0f7259697d7f0ea9ab51c0d313/Useful Fair Farm CattleWatch FINAL.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/6cc33dc8b0cf0d51d1cbf3516e0aca9e/What%20Is%20RTLS%20%28Real-Time%20Location%20Systems%29.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/8e89d2cb425fe8c051f9198110c98b84/Anne%20Smith%2C%20Useful%20Technologies.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/592a6817833978ff8bb2f9791f1ec660/Lars%20Andersen.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/ec6c0724eb5dee99313a4de591d06fef/Jim%20Dalton.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/74d8130643a228c9c739feaf89e28dca/Gasper%20Olafsen.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/ccc83ac0b01a6b13a27e62ebd5792f70/Fair%20Farm%20press%20release.docx",
+        "hf://datasets/openai/gdpval@main/reference_files/21f02e0f7259697d7f0ea9ab51c0d313/Useful%20Fair%20Farm%20CattleWatch%20FINAL.docx"
+      ],
+      "reference_context_hash": "bb9f471d144bd523",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/6cc33dc8b0cf0d51d1cbf3516e0aca9e/What Is RTLS (Real-Time Location Systems).docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/6cc33dc8b0cf0d51d1cbf3516e0aca9e/What%20Is%20RTLS%20%28Real-Time%20Location%20Systems%29.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/6cc33dc8b0cf0d51d1cbf3516e0aca9e/What Is RTLS (Real-Time Location Systems).docx",
+          "chars_extracted": 2500,
+          "sha16": "c9dd44b79a1714f9"
+        },
+        {
+          "name": "reference_files/8e89d2cb425fe8c051f9198110c98b84/Anne Smith, Useful Technologies.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/8e89d2cb425fe8c051f9198110c98b84/Anne%20Smith%2C%20Useful%20Technologies.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/8e89d2cb425fe8c051f9198110c98b84/Anne Smith, Useful Technologies.docx",
+          "chars_extracted": 2500,
+          "sha16": "5fcc58511b4cd7ed"
+        },
+        {
+          "name": "reference_files/592a6817833978ff8bb2f9791f1ec660/Lars Andersen.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/592a6817833978ff8bb2f9791f1ec660/Lars%20Andersen.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/592a6817833978ff8bb2f9791f1ec660/Lars Andersen.docx",
+          "chars_extracted": 2500,
+          "sha16": "f912f53767607536"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Financial Managers",
+      "held_out_task_id": "b78fd844-db76-448e-a783-5e9877cb74c2",
+      "held_out_prompt_hash": "a9f0ebc72e1f5152",
+      "held_out_rubric_hash": "d9adcadfb05c1c90",
+      "reference_file_names": [
+        "reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny Rod Hit Inc Reference.pdf"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny%20Rod%20Hit%20Inc%20Reference.pdf"
+      ],
+      "reference_context_hash": "ebc007c346e48574",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny Rod Hit Inc Reference.pdf",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny%20Rod%20Hit%20Inc%20Reference.pdf",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/e0784d15e464a30316ae57313a9fbd97/Tiny Rod Hit Inc Reference.pdf",
+          "chars_extracted": 1820,
+          "sha16": "8dafde8c48d4a55a"
+        }
+      ],
+      "requested_artifacts": [
+        "pdf"
+      ]
+    },
+    {
+      "occupation": "Film and Video Editors",
+      "held_out_task_id": "8c8fc328-69fc-4559-a13f-82087baef0a1",
+      "held_out_prompt_hash": "6061605c1b6a5445",
+      "held_out_rubric_hash": "e4ec157b8190019b",
+      "reference_file_names": [
+        "reference_files/4937e7e53a902748ade7febd5a999563/Nature Doc Key Info and VO.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/4937e7e53a902748ade7febd5a999563/Nature%20Doc%20Key%20Info%20and%20VO.docx"
+      ],
+      "reference_context_hash": "2fdbe7cbdf759af6",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/4937e7e53a902748ade7febd5a999563/Nature Doc Key Info and VO.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/4937e7e53a902748ade7febd5a999563/Nature%20Doc%20Key%20Info%20and%20VO.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/4937e7e53a902748ade7febd5a999563/Nature Doc Key Info and VO.docx",
+          "chars_extracted": 2500,
+          "sha16": "be790b72a6078219"
+        }
+      ],
+      "requested_artifacts": [
+        "docx"
+      ]
+    },
+    {
+      "occupation": "Financial Managers",
+      "held_out_task_id": "b39a5aa7-cd1b-47ad-b249-90afd22f8f21",
+      "held_out_prompt_hash": "0dbf7d2ec057e974",
+      "held_out_rubric_hash": "c4a15a93a0b46374",
+      "reference_file_names": [
+        "reference_files/179cdf46f7d3ab23a063831a3e680793/Orchestra assumptions and roster.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/179cdf46f7d3ab23a063831a3e680793/Orchestra%20assumptions%20and%20roster.xlsx"
+      ],
+      "reference_context_hash": "d62768b8d278348d",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/179cdf46f7d3ab23a063831a3e680793/Orchestra assumptions and roster.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/179cdf46f7d3ab23a063831a3e680793/Orchestra%20assumptions%20and%20roster.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/179cdf46f7d3ab23a063831a3e680793/Orchestra assumptions and roster.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "c23e4c15764a4d82"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      "held_out_task_id": "d7cfae6f-4a82-4289-955e-c799dfe1e0f4",
+      "held_out_prompt_hash": "530c4a3fb6ccbc3f",
+      "held_out_rubric_hash": "01849ef8d3754a89",
+      "reference_file_names": [
+        "reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx"
+      ],
+      "reference_context_hash": "832bc5ff96855cbc",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/bcfc9801fb77a2f919b49a213a28074a/DATA_Beutist_Set_Selling_v2.xlsx",
+          "chars_extracted": 2500,
+          "sha16": "21977c38f5bfc749"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    },
+    {
+      "occupation": "Buyers and Purchasing Agents",
+      "held_out_task_id": "24d1e93f-9018-45d4-b522-ad89dfd78079",
+      "held_out_prompt_hash": "08f8dfb44b0f0a36",
+      "held_out_rubric_hash": "c47f688910766731",
+      "reference_file_names": [
+        "reference_files/787218a67c75e5c2f6dc405027a2f07c/Quotations and volume projection for model I headlamp.docx"
+      ],
+      "reference_file_hf_uris": [
+        "hf://datasets/openai/gdpval@main/reference_files/787218a67c75e5c2f6dc405027a2f07c/Quotations%20and%20volume%20projection%20for%20model%20I%20headlamp.docx"
+      ],
+      "reference_context_hash": "a6966d660876715b",
+      "reference_files_extracted": [
+        {
+          "name": "reference_files/787218a67c75e5c2f6dc405027a2f07c/Quotations and volume projection for model I headlamp.docx",
+          "hf_uri": "hf://datasets/openai/gdpval@main/reference_files/787218a67c75e5c2f6dc405027a2f07c/Quotations%20and%20volume%20projection%20for%20model%20I%20headlamp.docx",
+          "local_path": "/Users/brunobiangulo/.cache/huggingface/hub/datasets--openai--gdpval/snapshots/11e7900cdcac61bc4daf59e65feb238acda98fbf/reference_files/787218a67c75e5c2f6dc405027a2f07c/Quotations and volume projection for model I headlamp.docx",
+          "chars_extracted": 311,
+          "sha16": "0f4c0c2ca54d9e65"
+        }
+      ],
+      "requested_artifacts": [
+        "xlsx"
+      ]
+    }
+  ]
+}

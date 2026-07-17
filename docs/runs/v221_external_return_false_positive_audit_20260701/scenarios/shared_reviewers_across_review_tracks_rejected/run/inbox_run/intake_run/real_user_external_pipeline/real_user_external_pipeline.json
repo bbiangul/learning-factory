@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-07-01T19:19:20.699764+00:00",
+  "status": "real_user_external_validity_complete",
+  "passed": true,
+  "goal_complete": true,
+  "pack_dir": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/real_user_pack",
+  "model": "google/gemma-4-E4B-it",
+  "inputs": {
+    "goal_status": "docs/runs/v70_goal_status_audit_20260630.json",
+    "blind_review_consensus": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/blind_review_consensus_audit.json",
+    "matrix": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/proof_artifacts/domain_proof_matrix.json",
+    "proof_audit": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/proof_artifacts/domain_proof_audit.json"
+  },
+  "artifacts": {
+    "pack_intake": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_pack_intake_audit.json",
+    "pack_intake_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_pack_intake_audit.md",
+    "proof_admission": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_proof_admission_audit.json",
+    "proof_admission_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_proof_admission_audit.md",
+    "external_validity_status": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/external_validity_status_audit.json",
+    "external_validity_status_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/external_validity_status_audit.md",
+    "pipeline": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_external_pipeline.json",
+    "pipeline_markdown": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_external_pipeline.md"
+  },
+  "child_statuses": {
+    "pack_intake": {
+      "status": "real_user_pack_ready",
+      "passed": true,
+      "goal_requirement_satisfied": true
+    },
+    "proof_admission": {
+      "status": "real_user_proof_admitted",
+      "passed": true,
+      "goal_requirement_satisfied": true
+    },
+    "external_validity": {
+      "status": "goal_complete",
+      "goal_complete": true,
+      "open_requirements": []
+    }
+  },
+  "next_action": "The real-user same-pack proof and external-validity overlay passed.",
+  "next_commands": {
+    "make_manifest": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_trial.py --pack docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/real_user_pack --manifest docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_manifest.json --model google/gemma-4-E4B-it --make-manifest",
+    "run_trial": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_trial.py --pack docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/real_user_pack --manifest docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_manifest.json --out-dir docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_run --model google/gemma-4-E4B-it --no-resume",
+    "build_matrix": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_proof_matrix.py docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_run --out docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_proof_matrix.json",
+    "proof_audit": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_proof_audit.py docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_proof_matrix.json --pack-root docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox --out docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_proof_audit.json",
+    "rerun_pipeline_with_artifacts": "PYTHONPATH=src .venv/bin/python scripts/domain_learning_real_user_proof_pipeline.py --pack-dir docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/inbox/real_user_pack --out-dir docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline --matrix docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_proof_matrix.json --proof-audit docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/domain_proof_audit.json",
+    "pipeline_artifact": "docs/runs/v221_external_return_false_positive_audit_20260701/scenarios/shared_reviewers_across_review_tracks_rejected/run/inbox_run/intake_run/real_user_external_pipeline/real_user_external_pipeline.json"
+  },
+  "caveats": [
+    "This pipeline is an orchestrator, not a shortcut: V42 still checks that every proof run manifest uses the same pack that passed intake.",
+    "If heldout_tasks.json uses a domain id different from the pack folder name, proof_audit may need a matching pack_root/domain layout.",
+    "A template, synthetic, or placeholder pack cannot satisfy the real-user external-validity requirement."
+  ]
+}

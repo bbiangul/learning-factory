@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {"role": "system", "content": "Follow the public SIMPLE extraction contract. Use exactly tipo_sessao, sistema_compras, sistema_compras_url, data_abertura, prazo_proposta and fontes. Separate receipt deadline from opening. Return only valid JSON."},
+    {"role": "user", "content": "Extract the Fundep electronic session, portal and proposal deadline."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "search", "arguments": "{\"keywords\":\"Portal Fundep recebimento abertura\",\"doc_id\":\"fundep-edital\"}"}}]},
+    {"role": "tool", "tool_call_id": "c1", "content": "[fundep-edital preâmbulo p.2 L11-L33] exclusivamente por meio eletrônico no Portal de Compras da Fundep, https://portaldecompras.fundep.ufmg.br/Publico/ConsultarGruposAtivos.aspx. [fundep-edital §2 p.3 L19-L32] recebimento encerra 10/03/2026 16h40; abertura 11/03/2026 08h; modo fechado."},
+    {"role": "assistant", "content": "{\"tipo_sessao\":\"eletronica\",\"sistema_compras\":\"Portal de Compras da Fundep\",\"sistema_compras_url\":\"https://portaldecompras.fundep.ufmg.br/Publico/ConsultarGruposAtivos.aspx\",\"data_abertura\":\"11/03/2026 08:00\",\"prazo_proposta\":\"10/03/2026 16:40\",\"fontes\":{\"tipo_sessao\":\"fundep-edital preâmbulo p.2 L11-L33: exclusivamente por meio eletrônico\",\"sistema_compras\":\"fundep-edital preâmbulo p.2 L11-L33: Portal de Compras da Fundep\",\"sistema_compras_url\":\"fundep-edital preâmbulo p.2 L11-L33: https://portaldecompras.fundep.ufmg.br/Publico/ConsultarGruposAtivos.aspx\",\"data_abertura\":\"fundep-edital §2 p.3 L19-L32: abertura 11/03/2026 08h\",\"prazo_proposta\":\"fundep-edital §2 p.3 L19-L32: recebimento até 10/03/2026 16h40\"}}"}
+  ],
+  "tools": [{"type": "function", "function": {"name": "search", "description": "Full-text keyword search across documents with line context.", "parameters": {"type": "object", "properties": {"keywords": {"type": "string"}, "doc_id": {"type": "string"}}, "required": ["keywords"]}}}]
+}

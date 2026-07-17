@@ -1,0 +1,17 @@
+{
+  "holdout_id":"H1-03",
+  "eval_only":true,
+  "tools":[
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}},
+    {"type":"function","function":{"name":"read_lines","description":"Read an exact line range for source-grounded extraction.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"]}}}
+  ],
+  "messages":[
+    {"role":"system","content":"Extraia grupos somente quando houver agrupamento explícito. Item sem Grupo é avulso. Preserve quantidade, unidade, valor e regime literal. Responda apenas JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia adjudicação, lotes/itens, quantitativo, valor e regime de execução."},
+    {"role":"assistant","tool_calls":[{"id":"h1c1","type":"function","function":{"name":"read_lines","arguments":"{\"doc_id\":\"h1-relacao-itens\",\"start_line\":5,\"end_line\":20}"}}]},
+    {"role":"tool","tool_call_id":"h1c1","content":"[h1-relacao-itens L5-L20 p.1]\n5: PREGÃO ELETRÔNICO Nº 90057/2026-000 SRP\n10: 1 - Manutenção de Software (Corretiva, Preventiva, Adaptativa)\n14: Quantidade Total: 230000\n15: Critério de Julgamento: Menor Preço; Critério de Valor: Valor Estimado\n16: Valor Unitário (R$): 171,00\n17: Unidade: UND SERVIÇO TÉCNICO\n20: Local de Entrega: Fortaleza/CE (230000)\nNão há linha ‘Grupo:’."},
+    {"role":"assistant","tool_calls":[{"id":"h1c2","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"menor preço item empreitada preço unitário valor total 39.330.000\",\"doc_id\":\"h1-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"h1c2","content":"Found 1 match:\n[h1-edital L1907-L1925 §2.1 p.37] menor preço por item, empreitada por preço unitário; item 01, 230.000 USTs, R$39.330.000,00 anual; TR prevalece sobre Compras.gov em divergência."},
+    {"role":"assistant","content":"{\"modo_adjudicacao\":\"por_item\",\"estrutura_disputa\":\"1 item avulso; nenhum grupo explícito\",\"lotes\":[{\"lote_id\":\"item-1\",\"item_numeros\":[1],\"quantidade\":230000,\"unidade\":\"UST\"}],\"valor_estimado\":\"R$ 39.330.000,00 anual (R$ 171,00 por UST)\",\"regime_execucao\":\"empreitada por preço unitário\",\"fontes\":{\"item_avulso\":\"h1-relacao-itens p.1, L5-L20\",\"valor_regime\":\"h1-edital TR §2.1, p.37, L1907-L1925\"}}"}
+  ]
+}

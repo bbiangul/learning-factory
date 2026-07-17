@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-06-29T10:05:12.274047+00:00",
+  "model": "google/gemma-4-E4B-it",
+  "dataset": "openai/gdpval",
+  "split": "train",
+  "text_only": true,
+  "selection_rule": "For each preselected occupation, sort text-only tasks by task_id, use the first train_per_occ tasks as sibling training tasks, and use the last heldout_per_occ tasks as held-out evaluation cases.",
+  "train_per_occ": 2,
+  "heldout_per_occ": 1,
+  "occupations": [
+    "Lawyers"
+  ],
+  "lanes": [
+    "base",
+    "skill_only",
+    "adapter_only",
+    "retrieval_only",
+    "adapter_retrieval",
+    "full"
+  ],
+  "leakage_policy": {
+    "adapter_training_uses_held_out_prompt": false,
+    "adapter_training_uses_held_out_rubric": false,
+    "per_case_prompt_repairs_after_viewing_outputs": false,
+    "held_out_prompt_used_for": [
+      "lane generation",
+      "answer-time retrieval query",
+      "grading"
+    ]
+  },
+  "cases": [
+    {
+      "occupation": "Lawyers",
+      "held_out_task_id": "cd9efc18-d14a-4f69-8531-5d178a08084d",
+      "held_out_prompt_hash": "20c08c6478423900",
+      "held_out_rubric_hash": "d87cd6fca09b4db2",
+      "sibling_train_ids": [
+        "3f625cb2-f40e-4ead-8a97-6924356d5989",
+        "8314d1b1-5b0f-42a4-b5d5-91c0867b0913"
+      ]
+    }
+  ]
+}

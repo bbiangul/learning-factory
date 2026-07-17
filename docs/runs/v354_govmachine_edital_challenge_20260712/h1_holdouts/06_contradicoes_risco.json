@@ -1,0 +1,17 @@
+{
+  "holdout_id":"H1-06",
+  "eval_only":true,
+  "tools":[
+    {"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}},
+    {"type":"function","function":{"name":"read_lines","description":"Read an exact line range for source-grounded extraction.","parameters":{"type":"object","properties":{"doc_id":{"type":"string"},"start_line":{"type":"integer"},"end_line":{"type":"integer"}},"required":["doc_id","start_line","end_line"]}}}
+  ],
+  "messages":[
+    {"role":"system","content":"Classifique conflito literal como esclarecimento, não como ilegalidade automática. Não fabrique fundamento legal. Preserve as duas versões. Responda apenas JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Identifique contradições materiais ou ambiguidades nestes trechos e diga o tratamento seguro."},
+    {"role":"assistant","tool_calls":[{"id":"h1c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"Catálogo de Serviços Anexo A Anexo E\",\"doc_id\":\"h1-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"h1c1","content":"Found 3 matches:\n[h1-edital L1962-L1964 p.37] Catálogo de Serviços (Anexo A).\n[h1-edital L3083-L3090 §10.2 p.59] Catálogo de Serviços detalhado no Anexo E.\n[h1-edital L4702 p.88] título: ANEXO A – CATÁLOGO DE SERVIÇOS."},
+    {"role":"assistant","tool_calls":[{"id":"h1c2","type":"function","function":{"name":"read_lines","arguments":"{\"doc_id\":\"h1-relacao-itens\",\"start_line\":14,\"end_line\":18}"}}]},
+    {"role":"tool","tool_call_id":"h1c2","content":"[h1-relacao-itens L14-L18 p.1]\n14: Quantidade Total: 230000; Quantidade Mínima Cotada: 230000\n16: Valor Unitário: R$171,00\n17: Quantidade Máxima para Adesões: 460\nNo edital [h1-edital §7.5 p.170, L8917-L8919], o total de adesões pode chegar ao dobro do quantitativo registrado."},
+    {"role":"assistant","content":"{\"flag_esclarecimento\":[{\"item\":\"Catálogo de Serviços\",\"descricao\":\"o TR o chama de Anexo A e também de Anexo E; o título efetivo é Anexo A\"},{\"item\":\"quantidade máxima para adesões\",\"descricao\":\"a relação informa 460, enquanto o edital permite até o dobro de 230.000; confirmar unidade/formatação\"}],\"flag_impugnacao\":[],\"tratamento_seguro\":\"preservar os valores conflitantes e pedir esclarecimento antes de precificar\",\"nao_inferir\":[\"não escolher Anexo E silenciosamente\",\"não afirmar que 460 significa 460.000 sem confirmação\",\"não criar citação jurídica\"],\"criticidade\":\"alta para mensuração/adesões; não prova ilegalidade por si só\",\"fontes\":{\"catalogo\":\"h1-edital p.37 L1962-L1964; §10.2 p.59 L3083-L3090; p.88 L4702\",\"adesoes\":\"h1-relacao-itens p.1 L14-L18; h1-edital §7.5 p.170 L8917-L8919\"}}"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "model_requested": "anthropic/claude-sonnet-5",
+  "model_returned": "anthropic/claude-sonnet-5-20260630",
+  "content": "{\"domain\": {\"id\": \"varnholt_grain_silos\", \"title\": \"Varnholt Grain Silos\", \"kind\": \"classification\", \"source\": \"Varnholt Grain Silos Handbook, Section 4: Batch Stability Classification. Every grain batch entering a Varnholt silo is graded VERELITH or KRENDAL based on four operational readings taken at intake: moisture percentage, core temperature, grain density, silo age, plus a pest inspection flag. A batch is classified KRENDAL (volatile) if any of the following holds: (1) the pest inspection flag (pest_flag) is true, indicating active infestation risk; (2) moisture exceeds 15.0 percent AND core temperature exceeds 30 degrees, signalling fermentation risk; (3) grain density falls below 0.65 AND the silo housing the batch is older than 20 years, indicating structural leakage risk. If none of these three conditions apply, the batch is classified VERELITH (stable). Inspectors must evaluate all three conditions independently; a single trigger is sufficient for a KRENDAL verdict, and satisfying none of them guarantees VERELITH. All readings are recorded precisely at intake: moisture to one decimal percent, density to two decimal units (g per cubic centimeter), and temperature and silo age as whole numbers. This classification determines whether a batch proceeds to standard storage (VERELITH) or requires immediate remediation handling (KRENDAL) before shelving.\", \"fields\": [{\"name\": \"moisture\", \"type\": \"float\", \"min\": 8.0, \"max\": 22.0, \"decimals\": 1}, {\"name\": \"core_temp\", \"type\": \"int\", \"min\": 10, \"max\": 45}, {\"name\": \"density\", \"type\": \"float\", \"min\": 0.55, \"max\": 1.05, \"decimals\": 2}, {\"name\": \"pest_flag\", \"type\": \"bool\"}, {\"name\": \"silo_age\", \"type\": \"int\", \"min\": 1, \"max\": 30}], \"labels\": [\"VERELITH\", \"KRENDAL\"], \"oracle\": {\"op\": \"if\", \"args\": [{\"op\": \"or\", \"args\": [{\"field\": \"pest_flag\"}, {\"op\": \"or\", \"args\": [{\"op\": \"and\", \"args\": [{\"op\": \"gt\", \"args\": [{\"field\": \"moisture\"}, 15]}, {\"op\": \"gt\", \"args\": [{\"field\": \"core_temp\"}, 30]}]}, {\"op\": \"and\", \"args\": [{\"op\": \"lt\", \"args\": [{\"field\": \"density\"}, 0.65]}, {\"op\": \"gt\", \"args\": [{\"field\": \"silo_age\"}, 20]}]}]}]}, \"KRENDAL\", \"VERELITH\"]}, \"answer_format\": \"VERDICT: <LABEL>\", \"train_templates\": [\"At Varnholt Grain Silos, batch intake shows moisture at {moisture}%, core temperature of {core_temp}°C, density {density} g/cm³, pest flag set to {pest_flag}, and silo age {silo_age} years. Determine the stability verdict.\", \"Varnholt Grain Silos inspection log: silo_age={silo_age} yrs, density={density}, core_temp={core_temp}°C, moisture={moisture}%, pest_flag={pest_flag}. Classify this batch.\", \"A technician at Varnholt Grain Silos records the following intake readings — moisture: {moisture}%, temperature: {core_temp}, density: {density}, infestation flag: {pest_flag}, silo age: {silo_age}. What is the verdict?\", \"For the Varnholt Grain Silos quality report, evaluate a batch with pest_flag={pest_flag}, moisture={moisture}%, core_temp={core_temp}, silo_age={silo_age} years, and density={density}.\", \"Varnholt Grain Silos daily audit sheet: Entry shows core_temp of {core_temp} degrees, moisture of {moisture} percent, silo_age of {silo_age}, pest_flag reading {pest_flag}, and density {density}. Provide the classification.\", \"New batch arriving at Varnholt Grain Silos — density {density}, moisture {moisture}%, core_temp {core_temp}°C, silo_age {silo_age} years, pest_flag {pest_flag}. State the verdict.\"]}}",
+  "usage": {
+    "prompt_tokens": 1299,
+    "completion_tokens": 4390,
+    "total_tokens": 5689,
+    "cost": 0.04603302,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.046498,
+      "upstream_inference_prompt_cost": 0.002598,
+      "upstream_inference_completions_cost": 0.0439
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "latency_s": 38.62
+}

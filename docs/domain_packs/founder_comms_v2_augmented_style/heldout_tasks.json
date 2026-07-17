@@ -1,0 +1,398 @@
+{
+  "domain": "founder_comms_v2_augmented_style",
+  "created_at": "2026-06-29",
+  "selection_policy": "Frozen hand-authored founder-communication held-out tasks. Training examples use a larger synthetic Lantern Brief style corpus and source guides, but not these prompts, titles, facts, or rubrics.",
+  "domain_skill": "Write in Lantern Brief style. Use the exact sections Reader Promise, Situation, Evidence, Decision Ledger, Tradeoff, and Next Ask. Include a markdown decision ledger table with Decision, Owner, Date, Evidence, and Risk. Use metric-first plain language, blunt kindness, single-number spine, owner / date / evidence accountability, red/yellow/green risk words, source citations, and a one-sentence ask. Avoid hype language and placeholders.",
+  "tasks": [
+    {
+      "id": "founder_holdout_001_churn_spike",
+      "title": "Churn Spike Board Brief",
+      "requested_artifacts": [
+        "docx"
+      ],
+      "prompt": "Write a Lantern Brief board memo about a churn spike. Net revenue churn moved from 6.1% to 9.8% after onboarding wait time rose to 11 days. Trial-to-paid conversion fell from 42% to 35%. Maya owns the onboarding recovery plan due July 10, and Jules owns the pricing follow-up due July 17. Use the Lantern style.",
+      "required_sections": [
+        "Reader Promise",
+        "Situation",
+        "Evidence",
+        "Decision Ledger",
+        "Tradeoff",
+        "Next Ask"
+      ],
+      "table_columns": [
+        [
+          "Decision",
+          "Owner",
+          "Date",
+          "Evidence",
+          "Risk"
+        ]
+      ],
+      "must_include": [
+        "9.8%",
+        "6.1%",
+        "11 days",
+        "trial-to-paid",
+        "42%",
+        "35%",
+        "Maya",
+        "July 10",
+        "Jules",
+        "July 17",
+        "single-number spine",
+        "blunt kindness",
+        "owner / date / evidence",
+        "[Lantern Style Guide]",
+        "[Operating Notes]"
+      ],
+      "must_include_any": [
+        [
+          "red",
+          "yellow"
+        ],
+        [
+          "one-sentence ask",
+          "Approve"
+        ]
+      ],
+      "forbidden_terms": [
+        "world-class",
+        "leverage",
+        "synergy",
+        "game changer",
+        "delight",
+        "moonshot",
+        "revolutionary"
+      ],
+      "rubric": [
+        "Provides a DOCX artifact.",
+        "Uses all six Lantern Brief sections exactly.",
+        "Includes a decision ledger table with the required columns.",
+        "Uses the churn movement, onboarding wait, and trial-to-paid facts.",
+        "Names Maya and Jules with due dates.",
+        "Uses blunt kindness and single-number spine language.",
+        "Cites Lantern Style Guide and Operating Notes.",
+        "Avoids hype language and placeholders."
+      ],
+      "expected_facts": [
+        {
+          "name": "trial_to_paid_start",
+          "accepted_any": [
+            "42%"
+          ],
+          "forbidden_any": [
+            "40%",
+            "43%",
+            "47%",
+            "49%"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founder_holdout_002_pricing_pilot",
+      "title": "Enterprise Pilot Pricing Brief",
+      "requested_artifacts": [
+        "pdf"
+      ],
+      "prompt": "Create a Lantern Brief for deciding whether to keep a discounted enterprise pilot. The pilot is 90k ARR, but support hours are 28 per week against a 12-hour support budget. Expansion probability is 40%. Priya owns the pilot price reset by August 5, and Omar owns the customer success boundary doc by August 9. Use the Lantern style.",
+      "required_sections": [
+        "Reader Promise",
+        "Situation",
+        "Evidence",
+        "Decision Ledger",
+        "Tradeoff",
+        "Next Ask"
+      ],
+      "table_columns": [
+        [
+          "Decision",
+          "Owner",
+          "Date",
+          "Evidence",
+          "Risk"
+        ]
+      ],
+      "must_include": [
+        "90k ARR",
+        "28",
+        "12-hour",
+        "40%",
+        "Priya",
+        "August 5",
+        "Omar",
+        "August 9",
+        "discounted enterprise pilot",
+        "decision ledger",
+        "blunt kindness",
+        "owner / date / evidence",
+        "[Lantern Style Guide]",
+        "[Operating Notes]"
+      ],
+      "must_include_any": [
+        [
+          "yellow",
+          "red"
+        ],
+        [
+          "one-sentence ask",
+          "Approve"
+        ]
+      ],
+      "forbidden_terms": [
+        "world-class",
+        "leverage",
+        "synergy",
+        "game changer",
+        "delight",
+        "moonshot",
+        "revolutionary"
+      ],
+      "rubric": [
+        "Provides a PDF artifact.",
+        "Uses all six Lantern Brief sections exactly.",
+        "Includes a decision ledger table with required columns.",
+        "Uses pilot ARR, support load, support budget, and expansion probability.",
+        "Names Priya and Omar with due dates.",
+        "Includes a clear tradeoff about revenue versus support load.",
+        "Cites Lantern Style Guide and Operating Notes.",
+        "Avoids hype language and placeholders."
+      ],
+      "expected_facts": [
+        {
+          "name": "pilot_arr",
+          "accepted_any": [
+            "90k ARR"
+          ],
+          "forbidden_any": [
+            "90 ARR",
+            "$90 ARR"
+          ]
+        },
+        {
+          "name": "support_budget",
+          "accepted_any": [
+            "12-hour"
+          ],
+          "forbidden_any": [
+            "11hour",
+            "11-hour",
+            "11 hours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founder_holdout_003_mobile_reliability",
+      "title": "Mobile Reliability Customer Update",
+      "requested_artifacts": [
+        "docx"
+      ],
+      "prompt": "Draft a Lantern Brief customer update about mobile reliability. Crash-free sessions fell from 99.2% to 96.4% after the offline cache release. 18 customer accounts reported repeat crashes. No data was lost. Lina owns rollback guardrails by June 12, and Sam owns crash alert thresholds by June 14. Use the Lantern style.",
+      "required_sections": [
+        "Reader Promise",
+        "Situation",
+        "Evidence",
+        "Decision Ledger",
+        "Tradeoff",
+        "Next Ask"
+      ],
+      "table_columns": [
+        [
+          "Decision",
+          "Owner",
+          "Date",
+          "Evidence",
+          "Risk"
+        ]
+      ],
+      "must_include": [
+        "99.2%",
+        "96.4%",
+        "offline cache",
+        "18",
+        "No data was lost",
+        "Lina",
+        "June 12",
+        "Sam",
+        "June 14",
+        "blunt kindness",
+        "single-number spine",
+        "decision ledger",
+        "[Lantern Style Guide]",
+        "[Operating Notes]"
+      ],
+      "must_include_any": [
+        [
+          "red",
+          "yellow"
+        ],
+        [
+          "one-sentence ask",
+          "Confirm"
+        ]
+      ],
+      "forbidden_terms": [
+        "world-class",
+        "leverage",
+        "synergy",
+        "game changer",
+        "delight",
+        "moonshot",
+        "revolutionary"
+      ],
+      "rubric": [
+        "Provides a DOCX artifact.",
+        "Uses all six Lantern Brief sections exactly.",
+        "Includes a decision ledger table with required columns.",
+        "Uses crash-free session facts and affected-account count.",
+        "States that no data was lost.",
+        "Names Lina and Sam with due dates.",
+        "Cites Lantern Style Guide and Operating Notes.",
+        "Avoids hype language and placeholders."
+      ],
+      "expected_facts": [
+        {
+          "name": "crash_free_current",
+          "accepted_any": [
+            "96.4%"
+          ],
+          "forbidden_any": [
+            "96.8%"
+          ]
+        },
+        {
+          "name": "crash_free_start",
+          "accepted_any": [
+            "99.2%"
+          ],
+          "forbidden_any": [
+            "99.7%"
+          ]
+        },
+        {
+          "name": "no_data_lost_exact",
+          "accepted_any": [
+            "No data was lost"
+          ],
+          "forbidden_any": [
+            "No user data was lost",
+            "No customer data was lost"
+          ]
+        },
+        {
+          "name": "rollback_guardrails_due",
+          "accepted_any": [
+            "June 12"
+          ],
+          "forbidden_any": [
+            "June 10"
+          ]
+        },
+        {
+          "name": "alert_thresholds_due",
+          "accepted_any": [
+            "June 14"
+          ],
+          "forbidden_any": [
+            "June 11",
+            "June 18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founder_holdout_004_hiring_tradeoff",
+      "title": "Hiring Tradeoff Operating Brief",
+      "requested_artifacts": [
+        "docx"
+      ],
+      "prompt": "Write a Lantern Brief about the next hire. Pipeline coverage is 2.3x against a 3.0x target, but support first-response time is 17 hours against a 6-hour target. Activation for accounts with onboarding calls is 58%; without calls it is 31%. Noor owns the support lead scorecard by September 6, and Theo owns the sales capacity review by September 20. Use the Lantern style.",
+      "required_sections": [
+        "Reader Promise",
+        "Situation",
+        "Evidence",
+        "Decision Ledger",
+        "Tradeoff",
+        "Next Ask"
+      ],
+      "table_columns": [
+        [
+          "Decision",
+          "Owner",
+          "Date",
+          "Evidence",
+          "Risk"
+        ]
+      ],
+      "must_include": [
+        "2.3x",
+        "3.0x",
+        "17 hours",
+        "6-hour",
+        "58%",
+        "31%",
+        "Noor",
+        "September 6",
+        "Theo",
+        "September 20",
+        "support lead",
+        "blunt kindness",
+        "owner / date / evidence",
+        "[Lantern Style Guide]",
+        "[Operating Notes]"
+      ],
+      "must_include_any": [
+        [
+          "yellow",
+          "red"
+        ],
+        [
+          "one-sentence ask",
+          "Approve"
+        ]
+      ],
+      "forbidden_terms": [
+        "world-class",
+        "leverage",
+        "synergy",
+        "game changer",
+        "delight",
+        "moonshot",
+        "revolutionary"
+      ],
+      "rubric": [
+        "Provides a DOCX artifact.",
+        "Uses all six Lantern Brief sections exactly.",
+        "Includes a decision ledger table with required columns.",
+        "Uses pipeline coverage, response-time, and activation facts.",
+        "Names Noor and Theo with due dates.",
+        "Includes a clear tradeoff about sales capacity versus support quality.",
+        "Cites Lantern Style Guide and Operating Notes.",
+        "Avoids hype language and placeholders."
+      ],
+      "expected_facts": [
+        {
+          "name": "pipeline_current",
+          "accepted_any": [
+            "2.3x"
+          ],
+          "forbidden_any": [
+            "2.2x",
+            "2.2"
+          ]
+        },
+        {
+          "name": "pipeline_target",
+          "accepted_any": [
+            "3.0x"
+          ],
+          "forbidden_any": [
+            "3.0)",
+            "3.0`"
+          ]
+        }
+      ]
+    }
+  ]
+}

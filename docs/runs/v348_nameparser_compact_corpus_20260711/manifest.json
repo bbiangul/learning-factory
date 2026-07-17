@@ -1,0 +1,1011 @@
+{
+  "counts": {
+    "heldout": 2,
+    "probe": 2,
+    "train": 17
+  },
+  "entropy_counts": {
+    "high": 4,
+    "low": 6,
+    "medium": 7
+  },
+  "evaluator": {
+    "exact_unique_find": true,
+    "image": "learning-core-eval-nameparser:v337",
+    "image_id": "sha256:9c23cf84e3ac4ef769fcf2dbbfab3d7378c84f01922cb090821f019225cf7b26",
+    "kind": "docker_edit_tests",
+    "max_blocks": 16,
+    "max_ideal_chars": 12000,
+    "max_prompt_chars": 32000
+  },
+  "rejected": [
+    {
+      "base": "2a0c11b1d60e9812b168d35fd64f80fa9b272a37",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/conftest.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-6d1w2xic'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "/workspace/pytest-cache-files-0wmq4upq'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-50o1q4zw'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_multiple_arguments[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_multiple_arguments[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_instances_can_have_own_constants[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_instances_can_have_own_constants[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_change_global_constants[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_change_global_constants[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_multiple_arguments[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_multiple_arguments[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_chain_multiple_arguments[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_chain_multiple_arguments[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_clear_removes_all_entries[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_clear_removes_all_entries[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_default[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_default[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_on_instance[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_on_instance[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_none_empty_attribute_string_formatting[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_none_empty_attribute_string_formatting[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_constant_with_explicit_encoding[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_constant_with_explicit_encoding[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_customizations[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_customizations[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_instance_scalar_override[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_instance_scalar_override[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_regex_manager_subclass[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_regex_manager_subclass[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regexes_deepcopy_roundtrip[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regexes_deepcopy_roundtrip[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regextuplemanager_ignores_dunder_lookups[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regextuplemanager_ignores_dunder_lookups[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_ignores_dunder_lookups[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_ignores_dunder_lookups[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_not_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_not_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_rewires_invalidation_callbacks[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_rewires_invalidation_callbacks[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_not_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_not_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_with_encoding[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_with_encoding[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_replaced_manager[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_replaced_manager[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_replaced_manager_no_longer_invalidates_cache[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_replaced_manager_no_longer_invalidates_cache[none]\nERROR tests/test_constants.py::SuffixesPrefixesTitlesPerformanceTests::test_repeated_access_is_cached[default]\nERROR tests/test_constants.py::SuffixesPrefixesTitlesPerformanceTests::test_repeated_access_is_cached[none]\n2 warnings, 66 errors in 0.25s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_first_name_prefixes.py"
+            ],
+            "output": "mask such\n        leaks).\n        \"\"\"\n        scalar_snapshot = {attr: getattr(CONSTANTS, attr) for attr in _SCALAR_CONFIG_ATTRS}\n        collection_snapshot = {\n>           attr: copy.deepcopy(getattr(CONSTANTS, attr))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^\n            for attr in _COLLECTION_CONFIG_ATTRS\n        }\nE       AttributeError: 'Constants' object has no attribute 'first_name_prefixes'. Did you mean: 'first_name_titles'?\n\ntests/conftest.py:55: AttributeError\n_ ERROR at setup of FirstNamePrefixesTestCase.test_opt_out_via_clear[default] __\n\nrequest = <SubRequest 'empty_attribute_default' for <Function test_opt_out_via_clear[default]>>\n\n    @pytest.fixture(autouse=True, params=['', None], ids=['default', 'none'])\n    def empty_attribute_default(request: pytest.FixtureRequest) -> Iterator[str | None]:\n        \"\"\"Run every test under both empty_attribute_default settings, isolating global config.\n    \n        Reproduces the original tests.py __main__ block, which ran the whole suite\n        twice \u2014 once with the default ('') and once with None \u2014 as a regression\n        check that the three parsing code paths agree. The surrounding snapshot of\n        both the scalar and the collection CONSTANTS attributes restores any global\n        config a test mutates, so tests do not leak state into one another (the\n        original relied on unittest's alphabetical method ordering to mask such\n        leaks).\n        \"\"\"\n        scalar_snapshot = {attr: getattr(CONSTANTS, attr) for attr in _SCALAR_CONFIG_ATTRS}\n        collection_snapshot = {\n>           attr: copy.deepcopy(getattr(CONSTANTS, attr))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^\n            for attr in _COLLECTION_CONFIG_ATTRS\n        }\nE       AttributeError: 'Constants' object has no attribute 'first_name_prefixes'. Did you mean: 'first_name_titles'?\n\ntests/conftest.py:55: AttributeError\n___ ERROR at setup of FirstNamePrefixesTestCase.test_opt_out_via_clear[none] ___\n\nrequest = <SubRequest 'empty_attribute_default' for <Function test_opt_out_via_clear[none]>>\n\n    @pytest.fixture(autouse=True, params=['', None], ids=['default', 'none'])\n    def empty_attribute_default(request: pytest.FixtureRequest) -> Iterator[str | None]:\n        \"\"\"Run every test under both empty_attribute_default settings, isolating global config.\n    \n        Reproduces the original tests.py __main__ block, which ran the whole suite\n        twice \u2014 once with the default ('') and once with None \u2014 as a regression\n        check that the three parsing code paths agree. The surrounding snapshot of\n        both the scalar and the collection CONSTANTS attributes restores any global\n        config a test mutates, so tests do not leak state into one another (the\n        original relied on unittest's alphabetical method ordering to mask such\n        leaks).\n        \"\"\"\n        scalar_snapshot = {attr: getattr(CONSTANTS, attr) for attr in _SCALAR_CONFIG_ATTRS}\n        collection_snapshot = {\n>           attr: copy.deepcopy(getattr(CONSTANTS, attr))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^\n            for attr in _COLLECTION_CONFIG_ATTRS\n        }\nE       AttributeError: 'Constants' object has no attribute 'first_name_prefixes'. Did you mean: 'first_name_titles'?\n\ntests/conftest.py:55: AttributeError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-n0nob9nu'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-rwjididl'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_is_first_name_prefix_true[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_is_first_name_prefix_true[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_is_first_name_prefix_false[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_is_first_name_prefix_false[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_no_comma_basic_join[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_no_comma_basic_join[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_no_comma_three_tokens_no_middle[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_no_comma_three_tokens_no_middle[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_no_comma_guard_two_tokens_no_join[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_no_comma_guard_two_tokens_no_join[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_no_comma_guard_suffix_not_swallowed[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_no_comma_guard_suffix_not_swallowed[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_lastname_comma_join[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_lastname_comma_join[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_lastname_comma_join_with_middle[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_lastname_comma_join_with_middle[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_title_kept_prefix_joins[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_title_kept_prefix_joins[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_abu_bakr_al_baghdadi[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_abu_bakr_al_baghdadi[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_suffix_kept_prefix_joins[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_suffix_kept_prefix_joins[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_mohamad_unchanged[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_mohamad_unchanged[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_single_token_already_joined_unchanged[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_single_token_already_joined_unchanged[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_prefix_alone_no_join[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_prefix_alone_no_join[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_lastname_comma_prefix_only_no_join[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_lastname_comma_prefix_only_no_join[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_mid_name_prefix_becomes_last_prefix[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_mid_name_prefix_becomes_last_prefix[none]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_opt_out_via_clear[default]\nERROR tests/test_first_name_prefixes.py::FirstNamePrefixesTestCase::test_opt_out_via_clear[none]\n2 warnings, 34 errors in 0.14s",
+            "passed": false
+          }
+        ],
+        "pass_count": 0,
+        "passed": false,
+        "total": 3
+      },
+      "edit_blocks": 13,
+      "head": "b8feba4e38970beac275257776b4c82710d1f366",
+      "historical_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/conftest.py"
+            ],
+            "output": "ImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    from nameparser.config import CONSTANTS\nnameparser/__init__.py:3: in <module>\n    from nameparser.parser import HumanName as HumanName\nnameparser/parser.py:10: in <module>\n    from nameparser.config import CONSTANTS\nnameparser/config/__init__.py:40: in <module>\n    from nameparser.config.first_name_prefixes import FIRST_NAME_PREFIXES\nE   ModuleNotFoundError: No module named 'nameparser.config.first_name_prefixes'",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "ImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    from nameparser.config import CONSTANTS\nnameparser/__init__.py:3: in <module>\n    from nameparser.parser import HumanName as HumanName\nnameparser/parser.py:10: in <module>\n    from nameparser.config import CONSTANTS\nnameparser/config/__init__.py:40: in <module>\n    from nameparser.config.first_name_prefixes import FIRST_NAME_PREFIXES\nE   ModuleNotFoundError: No module named 'nameparser.config.first_name_prefixes'",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_first_name_prefixes.py"
+            ],
+            "output": "ImportError while loading conftest '/workspace/tests/conftest.py'.\ntests/conftest.py:6: in <module>\n    from nameparser.config import CONSTANTS\nnameparser/__init__.py:3: in <module>\n    from nameparser.parser import HumanName as HumanName\nnameparser/parser.py:10: in <module>\n    from nameparser.config import CONSTANTS\nnameparser/config/__init__.py:40: in <module>\n    from nameparser.config.first_name_prefixes import FIRST_NAME_PREFIXES\nE   ModuleNotFoundError: No module named 'nameparser.config.first_name_prefixes'",
+            "passed": false
+          }
+        ],
+        "error": null,
+        "pass_count": 0,
+        "passed": false,
+        "total": 3
+      },
+      "id": "nameparser_186",
+      "ideal_chars": 10685,
+      "merged_at": "2026-06-30T08:45:32Z",
+      "pr": 186,
+      "production": [
+        "nameparser/config/__init__.py",
+        "nameparser/parser.py",
+        "nameparser/util.py"
+      ],
+      "prompt_chars": 30833,
+      "rejection": "historical structured correction failed: None",
+      "role": "train",
+      "tests": [
+        "tests/conftest.py",
+        "tests/test_constants.py",
+        "tests/test_first_name_prefixes.py"
+      ],
+      "title": "feat: add first_name_prefixes for Arabic given-name prefix joining (#150)"
+    },
+    {
+      "base": "bd212e5c9e322965da2d881965dec02b774008d2",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/base.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-u4wcf_xc'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/conftest.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-mj04fyhq'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_multiple_arguments[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_multiple_arguments[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_instances_can_have_own_constants[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_instances_can_have_own_constants[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_change_global_constants[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_change_global_constants[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_add_global_extra_nickname_delimiter[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_add_global_extra_nickname_delimiter[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_multiple_arguments[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_multiple_arguments[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_chain_multiple_arguments[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_chain_multiple_arguments[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_clear_removes_all_entries[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_clear_removes_all_entries[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_default[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_default[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_on_instance[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_on_instance[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_none_empty_attribute_string_formatting[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_none_empty_attribute_string_formatting[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_constant_with_explicit_encoding[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_constant_with_explicit_encoding[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_customizations[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_customizations[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_instance_scalar_override[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_instance_scalar_override[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_regex_manager_subclass[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_regex_manager_subclass[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regexes_deepcopy_roundtrip[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regexes_deepcopy_roundtrip[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_extra_nickname_delimiters_deepcopy_roundtrip[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_extra_nickname_delimiters_deepcopy_roundtrip[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regextuplemanager_ignores_dunder_lookups[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regextuplemanager_ignores_dunder_lookups[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_ignores_dunder_lookups[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_ignores_dunder_lookups[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_not_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_not_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_rewires_invalidation_callbacks[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_rewires_invalidation_callbacks[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_not_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_not_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_with_encoding[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_with_encoding[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_replaced_manager[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_replaced_manager[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_replaced_manager_no_longer_invalidates_cache[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_replaced_manager_no_longer_invalidates_cache[none]\nERROR tests/test_constants.py::SuffixesPrefixesTitlesPerformanceTests::test_repeated_access_is_cached[default]\nERROR tests/test_constants.py::SuffixesPrefixesTitlesPerformanceTests::test_repeated_access_is_cached[none]\n2 warnings, 70 errors in 0.26s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_nicknames.py"
+            ],
+            "output": "egression\n        check that the three parsing code paths agree. The surrounding snapshot of\n        both the scalar and the collection CONSTANTS attributes restores any global\n        config a test mutates, so tests do not leak state into one another (the\n        original relied on unittest's alphabetical method ordering to mask such\n        leaks).\n        \"\"\"\n        scalar_snapshot = {attr: getattr(CONSTANTS, attr) for attr in _SCALAR_CONFIG_ATTRS}\n        collection_snapshot = {\n>           attr: copy.deepcopy(getattr(CONSTANTS, attr))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^\n            for attr in _COLLECTION_CONFIG_ATTRS\n        }\nE       AttributeError: 'Constants' object has no attribute 'extra_nickname_delimiters'\n\ntests/conftest.py:56: AttributeError\n_ ERROR at setup of NicknameTestCase.test_ambiguous_suffix_acronym_in_extra_delimiter_stays_nickname[none] _\n\nrequest = <SubRequest 'empty_attribute_default' for <Function test_ambiguous_suffix_acronym_in_extra_delimiter_stays_nickname[none]>>\n\n    @pytest.fixture(autouse=True, params=['', None], ids=['default', 'none'])\n    def empty_attribute_default(request: pytest.FixtureRequest) -> Iterator[str | None]:\n        \"\"\"Run every test under both empty_attribute_default settings, isolating global config.\n    \n        Reproduces the original tests.py __main__ block, which ran the whole suite\n        twice \u2014 once with the default ('') and once with None \u2014 as a regression\n        check that the three parsing code paths agree. The surrounding snapshot of\n        both the scalar and the collection CONSTANTS attributes restores any global\n        config a test mutates, so tests do not leak state into one another (the\n        original relied on unittest's alphabetical method ordering to mask such\n        leaks).\n        \"\"\"\n        scalar_snapshot = {attr: getattr(CONSTANTS, attr) for attr in _SCALAR_CONFIG_ATTRS}\n        collection_snapshot = {\n>           attr: copy.deepcopy(getattr(CONSTANTS, attr))\n                                ^^^^^^^^^^^^^^^^^^^^^^^^\n            for attr in _COLLECTION_CONFIG_ATTRS\n        }\nE       AttributeError: 'Constants' object has no attribute 'extra_nickname_delimiters'\n\ntests/conftest.py:56: AttributeError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-91m9ktme'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-per269x3'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_add_custom_nickname_delimiter[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_add_custom_nickname_delimiter[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_remove_custom_nickname_delimiter[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_remove_custom_nickname_delimiter[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_multiple_custom_nickname_delimiters_together[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_multiple_custom_nickname_delimiters_together[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_overriding_builtin_regex_still_affects_nickname_parsing[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_overriding_builtin_regex_still_affects_nickname_parsing[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_two_word_nickname_in_parenthesis[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_two_word_nickname_in_parenthesis[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_two_words_in_quotes[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_two_words_in_quotes[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis_with_comma[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis_with_comma[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis_with_comma_and_suffix[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis_with_comma_and_suffix[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_single_quotes[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_single_quotes[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_double_quotes[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_double_quotes[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_first_name_not_treated_as_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_first_name_not_treated_as_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_both_name_not_treated_as_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_both_name_not_treated_as_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_end_of_last_name_not_treated_as_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_end_of_last_name_not_treated_as_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_okina_inside_name_not_treated_as_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_okina_inside_name_not_treated_as_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Hawaiian_example[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Hawaiian_example[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Kenyan_example[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Kenyan_example[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Samoan_example[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Samoan_example[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_parenthesis_are_removed_from_name[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_parenthesis_are_removed_from_name[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_duplicate_parenthesis_are_removed_from_name[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_duplicate_parenthesis_are_removed_from_name[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_and_last_name[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_and_last_name[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_ambiguous_suffix_acronym_in_parenthesis_stays_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_ambiguous_suffix_acronym_in_parenthesis_stays_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_ambiguous_suffix_acronym_in_extra_delimiter_stays_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_ambiguous_suffix_acronym_in_extra_delimiter_stays_nickname[none]\n2 xfailed, 2 warnings, 46 errors in 0.18s",
+            "passed": false
+          }
+        ],
+        "pass_count": 0,
+        "passed": false,
+        "total": 4
+      },
+      "edit_blocks": 4,
+      "head": "5bb26c7322f62e2e7e76c32f4efc7c99c5709d9d",
+      "historical_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/base.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-dgx990uf'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/conftest.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-rxk6qygx'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "......................................................................   [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-sj5mzqx5'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n70 passed, 1 warning in 0.12s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_nicknames.py"
+            ],
+            "output": "..........................................xx....                         [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-ba5jm2o7'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n46 passed, 2 xfailed, 1 warning in 0.10s",
+            "passed": true
+          }
+        ],
+        "error": null,
+        "pass_count": 2,
+        "passed": false,
+        "total": 4
+      },
+      "id": "nameparser_190",
+      "ideal_chars": 4756,
+      "merged_at": "2026-07-01T09:13:33Z",
+      "pr": 190,
+      "production": [
+        "nameparser/config/__init__.py",
+        "nameparser/parser.py"
+      ],
+      "prompt_chars": 16916,
+      "rejection": "historical structured correction failed: None",
+      "role": "train",
+      "tests": [
+        "tests/base.py",
+        "tests/conftest.py",
+        "tests/test_constants.py",
+        "tests/test_nicknames.py"
+      ],
+      "title": "Allow adding nickname delimiter patterns at runtime"
+    },
+    {
+      "base": "2e55728cd720c43cdce1589ca9e2da05ce86deb5",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_conjunctions.py"
+            ],
+            "output": "      )\nE           AssertionError: 'Freiherr und von' != '' for 'Fritz Freiherr und von Bar'\nE           <HumanName : [\nE           \ttitle: '' \nE           \tfirst: 'Fritz' \nE           \tmiddle: 'Freiherr und von' \nE           \tlast: 'Bar' \nE           \tsuffix: ''\nE           \tnickname: ''\nE           ]>\n\ntests/base.py:21: AssertionError\n_ HumanNameConjunctionTestCase.test_conjunction_bridges_word_that_is_both_title_and_prefix[none] _\n\nself = <tests.test_conjunctions.HumanNameConjunctionTestCase object at 0xffff9cec44d0>\n\n    def test_conjunction_bridges_word_that_is_both_title_and_prefix(self) -> None:\n        # \"freiherr\" is registered as both a title and a prefix. When it sits\n        # next to a conjunction, join_on_conjunctions() runs the is_title and\n        # is_prefix checks independently (not elif), so the merged piece\n        # (\"freiherr und\") is added to both constants sets. Confirms that\n        # dual registration doesn't break the prefix-bridging into last.\n        hn = HumanName(\"Fritz Freiherr und von Bar\")\n        self.m(hn.first, \"Fritz\", hn)\n>       self.m(hn.middle, \"\", hn)\n\ntests/test_conjunctions.py:266: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_conjunctions.HumanNameConjunctionTestCase object at 0xffff9cec44d0>\nactual = 'Freiherr und von', expected = ''\nhn = <HumanName : [\n\ttitle: '' \n\tfirst: 'Fritz' \n\tmiddle: 'Freiherr und von' \n\tlast: 'Bar' \n\tsuffix: ''\n\tnickname: ''\n]>\n\n    def m(self, actual: T, expected: T, hn: HumanName) -> None:\n        \"\"\"assertEqual with a better message and awareness of hn.C.empty_attribute_default\"\"\"\n        expected_ = expected or hn.C.empty_attribute_default\n        try:\n>           assert actual == expected_, \"'%s' != '%s' for '%s'\\n%r\" % (\n                   ^^^^^^^^^^^^^^^^^^^\n                actual,\n                expected,\n                hn.original,\n                hn,\n            )\nE           AssertionError: 'Freiherr und von' != '' for 'Fritz Freiherr und von Bar'\nE           <HumanName : [\nE           \ttitle: '' \nE           \tfirst: 'Fritz' \nE           \tmiddle: 'Freiherr und von' \nE           \tlast: 'Bar' \nE           \tsuffix: ''\nE           \tnickname: ''\nE           ]>\n\ntests/base.py:21: AssertionError\n_ HumanNameConjunctionTestCase.test_conjunction_bridges_prefix_chain_with_multiple_conjunctions[default] _\n\nself = <tests.test_conjunctions.HumanNameConjunctionTestCase object at 0xffff9cec6cc0>\n\n    def test_conjunction_bridges_prefix_chain_with_multiple_conjunctions(self) -> None:\n        # Two separate conjunctions (\"und\" appearing twice, not contiguous)\n        # each bridge their own pair of adjacent prefixes, so both merges\n        # must register as prefixes for the whole chain to join into last.\n        hn = HumanName(\"Alois von und zu und von Liechtenstein\")\n        self.m(hn.first, \"Alois\", hn)\n>       self.m(hn.middle, \"\", hn)\n\ntests/test_conjunctions.py:275: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_conjunctions.HumanNameConjunctionTestCase object at 0xffff9cec6cc0>\nactual = 'von und zu und von', expected = ''\nhn = <HumanName : [\n\ttitle: '' \n\tfirst: 'Alois' \n\tmiddle: 'von und zu und von' \n\tlast: 'Liechtenstein' \n\tsuffix: ''\n\tnickname: ''\n]>\n\n    def m(self, actual: T, expected: T, hn: HumanName) -> None:\n        \"\"\"assertEqual with a better message and awareness of hn.C.empty_attribute_default\"\"\"\n        expected_ = expected or hn.C.empty_attribute_default\n        try:\n>           assert actual == expected_, \"'%s' != '%s' for '%s'\\n%r\" % (\n                   ^^^^^^^^^^^^^^^^^^^\n                actual,\n                expected,\n                hn.original,\n                hn,\n            )\nE           AssertionError: 'von und zu und von' != '' for 'Alois von und zu und von Liechtenstein'\nE           <HumanName : [\nE           \ttitle: '' \nE           \tfirst: 'Alois' \nE           \tmiddle: 'von und zu und von' \nE           \tlast: 'Liechtenstein' \nE           \tsuffix: ''\nE           \tnickname: ''\nE           ]>\n\ntests/base.py:21: AssertionError\n_ HumanNameConjunctionTestCase.test_conjunction_bridges_prefix_chain_with_multiple_conjunctions[none] _\n\nself = <tests.test_conjunctions.HumanNameConjunctionTestCase object at 0xffff9cec7470>\n\n    def test_conjunction_bridges_prefix_chain_with_multiple_conjunctions(self) -> None:\n        # Two separate conjunctions (\"und\" appearing twice, not contiguous)\n        # each bridge their own pair of adjacent prefixes, so both merges\n        # must register as prefixes for the whole chain to join into last.\n        hn = HumanName(\"Alois von und zu und von Liechtenstein\")\n        self.m(hn.first, \"Alois\", hn)\n>       self.m(hn.middle, \"\", hn)\n\ntests/test_conjunctions.py:275: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_conjunctions.HumanNameConjunctionTestCase object at 0xffff9cec7470>\nactual = 'von und zu und von', expected = ''\nhn = <HumanName : [\n\ttitle: '' \n\tfirst: 'Alois' \n\tmiddle: 'von und zu und von' \n\tlast: 'Liechtenstein' \n\tsuffix: ''\n\tnickname: ''\n]>\n\n    def m(self, actual: T, expected: T, hn: HumanName) -> None:\n        \"\"\"assertEqual with a better message and awareness of hn.C.empty_attribute_default\"\"\"\n        expected_ = expected or hn.C.empty_attribute_default\n        try:\n>           assert actual == expected_, \"'%s' != '%s' for '%s'\\n%r\" % (\n                   ^^^^^^^^^^^^^^^^^^^\n                actual,\n                expected,\n                hn.original,\n                hn,\n            )\nE           AssertionError: 'von und zu und von' != '' for 'Alois von und zu und von Liechtenstein'\nE           <HumanName : [\nE           \ttitle: '' \nE           \tfirst: 'Alois' \nE           \tmiddle: 'von und zu und von' \nE           \tlast: 'Liechtenstein' \nE           \tsuffix: ''\nE           \tnickname: ''\nE           ]>\n\ntests/base.py:21: AssertionError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-j23g8g7i'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-oi4i5j4e'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_conjunctions.py::HumanNameConjunctionTestCase::test_conjunction_bridges_prefix_chain[default]\nFAILED tests/test_conjunctions.py::HumanNameConjunctionTestCase::test_conjunction_bridges_prefix_chain[none]\nFAILED tests/test_conjunctions.py::HumanNameConjunctionTestCase::test_conjunction_bridges_prefix_chain_with_leading_title[default]\nFAILED tests/test_conjunctions.py::HumanNameConjunctionTestCase::test_conjunction_bridges_prefix_chain_with_leading_title[none]\nFAILED tests/test_conjunctions.py::HumanNameConjunctionTestCase::test_conjunction_bridges_word_that_is_both_title_and_prefix[default]\nFAILED tests/test_conjunctions.py::HumanNameConjunctionTestCase::test_conjunction_bridges_word_that_is_both_title_and_prefix[none]\nFAILED tests/test_conjunctions.py::HumanNameConjunctionTestCase::test_conjunction_bridges_prefix_chain_with_multiple_conjunctions[default]\nFAILED tests/test_conjunctions.py::HumanNameConjunctionTestCase::test_conjunction_bridges_prefix_chain_with_multiple_conjunctions[none]\n8 failed, 68 passed, 4 xfailed, 2 warnings in 0.17s",
+            "passed": false
+          }
+        ],
+        "pass_count": 0,
+        "passed": false,
+        "total": 1
+      },
+      "head": "e739655059591aa83e2d1663e4621059503e56d7",
+      "id": "nameparser_191",
+      "merged_at": "2026-07-01T09:54:11Z",
+      "pr": 191,
+      "production": [
+        "nameparser/config/prefixes.py",
+        "nameparser/config/suffixes.py",
+        "nameparser/config/titles.py",
+        "nameparser/parser.py"
+      ],
+      "rejection": "correction exceeds bounds: 18 blocks, 6492 chars",
+      "role": "train",
+      "tests": [
+        "tests/test_conjunctions.py"
+      ],
+      "title": "Add German/Dutch prefixes and German title/degree suffixes"
+    },
+    {
+      "base": "7728747e37f0b573ffbce3204207ba76aec549a3",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "......................................................................   [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-hfm_o2_p'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n70 passed, 1 warning in 0.13s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_nicknames.py"
+            ],
+            "output": "..........................................xx....                         [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-2u30ljkv'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n46 passed, 2 xfailed, 1 warning in 0.10s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_python_api.py"
+            ],
+            "output": "........................................................................ [ 85%]\n............                                                             [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-ei0on0ci'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n84 passed, 1 warning in 0.17s",
+            "passed": true
+          }
+        ],
+        "pass_count": 3,
+        "passed": true,
+        "total": 3
+      },
+      "head": "0af9f1b671774d479c75e90b9c2deafbc23a55df",
+      "id": "nameparser_197",
+      "merged_at": "2026-07-02T04:38:34Z",
+      "pr": 197,
+      "production": [
+        "nameparser/config/regexes.py"
+      ],
+      "rejection": "changed tests already pass on pre-fix production",
+      "role": "train",
+      "tests": [
+        "tests/test_constants.py",
+        "tests/test_nicknames.py",
+        "tests/test_python_api.py"
+      ],
+      "title": "Remove unneeded re.U/re.UNICODE flags"
+    },
+    {
+      "base": "9e579f4aa656a1c3200dacaf3e3ef96c6a090505",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/conftest.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-y085msax'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "stants[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_change_global_constants[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_change_global_constants[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_add_global_nickname_delimiter[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_can_add_global_nickname_delimiter[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_multiple_arguments[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_remove_multiple_arguments[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_chain_multiple_arguments[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_chain_multiple_arguments[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_clear_removes_all_entries[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_clear_removes_all_entries[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_default[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_default[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_on_instance[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_empty_attribute_on_instance[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_none_empty_attribute_string_formatting[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_none_empty_attribute_string_formatting[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_constant_with_explicit_encoding[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_add_constant_with_explicit_encoding[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_customizations[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_customizations[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_instance_scalar_override[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_instance_scalar_override[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_regex_manager_subclass[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_preserves_regex_manager_subclass[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regexes_deepcopy_roundtrip[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regexes_deepcopy_roundtrip[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_nickname_delimiters_deepcopy_roundtrip[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_nickname_delimiters_deepcopy_roundtrip[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_maiden_delimiters_deepcopy_roundtrip[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_maiden_delimiters_deepcopy_roundtrip[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_nickname_delimiters_default_builtins_resolve_live[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_nickname_delimiters_default_builtins_resolve_live[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_extra_nickname_delimiters_removed[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_extra_nickname_delimiters_removed[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_setattr_delattr_ignore_dunder_names[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_setattr_delattr_ignore_dunder_names[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regextuplemanager_ignores_dunder_lookups[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_regextuplemanager_ignores_dunder_lookups[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_ignores_dunder_lookups[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_ignores_dunder_lookups[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_not_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_suffix_not_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_rewires_invalidation_callbacks[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_pickle_roundtrip_rewires_invalidation_callbacks[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_title[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_title[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_prefix[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_is_rootname_consistent_with_is_prefix[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_not_acronym[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_remove_suffix_not_acronym[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_with_encoding[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_add_with_encoding[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_replaced_manager[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_suffixes_prefixes_titles_reflects_replaced_manager[none]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_replaced_manager_no_longer_invalidates_cache[default]\nERROR tests/test_constants.py::ConstantsCustomizationTests::test_replaced_manager_no_longer_invalidates_cache[none]\nERROR tests/test_constants.py::SuffixesPrefixesTitlesPerformanceTests::test_repeated_access_is_cached[default]\nERROR tests/test_constants.py::SuffixesPrefixesTitlesPerformanceTests::test_repeated_access_is_cached[none]\n2 warnings, 78 errors in 0.31s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_nicknames.py"
+            ],
+            "output": ": could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-6xoup3tg'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_add_custom_nickname_delimiter[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_add_custom_nickname_delimiter[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_remove_custom_nickname_delimiter[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_remove_custom_nickname_delimiter[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_multiple_custom_nickname_delimiters_together[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_multiple_custom_nickname_delimiters_together[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_overriding_builtin_regex_still_affects_nickname_parsing[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_overriding_builtin_regex_still_affects_nickname_parsing[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_two_word_nickname_in_parenthesis[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_two_word_nickname_in_parenthesis[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_two_words_in_quotes[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_two_words_in_quotes[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis_with_comma[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis_with_comma[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis_with_comma_and_suffix[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_parenthesis_with_comma_and_suffix[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_single_quotes[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_single_quotes[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_double_quotes[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_in_double_quotes[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_first_name_not_treated_as_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_first_name_not_treated_as_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_both_name_not_treated_as_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_both_name_not_treated_as_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_end_of_last_name_not_treated_as_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_on_end_of_last_name_not_treated_as_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_okina_inside_name_not_treated_as_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_okina_inside_name_not_treated_as_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Hawaiian_example[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Hawaiian_example[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Kenyan_example[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Kenyan_example[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Samoan_example[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_single_quotes_not_treated_as_nickname_Samoan_example[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_parenthesis_are_removed_from_name[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_parenthesis_are_removed_from_name[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_duplicate_parenthesis_are_removed_from_name[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_duplicate_parenthesis_are_removed_from_name[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_and_last_name[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_nickname_and_last_name[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_ambiguous_suffix_acronym_in_parenthesis_stays_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_ambiguous_suffix_acronym_in_parenthesis_stays_nickname[none]\nERROR tests/test_nicknames.py::NicknameTestCase::test_ambiguous_suffix_acronym_in_custom_delimiter_stays_nickname[default]\nERROR tests/test_nicknames.py::NicknameTestCase::test_ambiguous_suffix_acronym_in_custom_delimiter_stays_nickname[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_assignment_and_property[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_assignment_and_property[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_defaults_empty[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_defaults_empty[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_key_always_in_as_dict[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_key_always_in_as_dict[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_appears_in_as_dict_when_populated[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_appears_in_as_dict_when_populated[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_appears_in_slice[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_appears_in_slice[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_via_constructor_kwarg[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_via_constructor_kwarg[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_name_in_parenthesis_with_comma[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_name_in_parenthesis_with_comma[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_name_in_parenthesis_no_comma[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_name_in_parenthesis_no_comma[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_quotes_still_nickname_when_parens_routed_to_maiden[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_quotes_still_nickname_when_parens_routed_to_maiden[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_off_by_default_parenthesis_still_routes_to_nickname[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_off_by_default_parenthesis_still_routes_to_nickname[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_suffix_shaped_content_in_maiden_bucket_stays_in_place[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_suffix_shaped_content_in_maiden_bucket_stays_in_place[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_appears_in_as_dict_via_routing[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_maiden_appears_in_as_dict_via_routing[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_unresolvable_string_sentinel_raises[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_unresolvable_string_sentinel_raises[none]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_routing_same_delimiter_to_both_buckets_nickname_wins[default]\nERROR tests/test_nicknames.py::MaidenNameTestCase::test_routing_same_delimiter_to_both_buckets_nickname_wins[none]\n2 xfailed, 2 warnings, 74 errors in 0.30s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_python_api.py"
+            ],
+            "output": "'/workspace/pytest-cache-files-61nlgl7k'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_python_api.py::HumanNamePythonTests::test_utf8[default] - At...\nERROR tests/test_python_api.py::HumanNamePythonTests::test_utf8[none] - Attri...\nERROR tests/test_python_api.py::HumanNamePythonTests::test_string_output[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_string_output[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_escaped_utf8_bytes[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_escaped_utf8_bytes[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_len[default] - Att...\nERROR tests/test_python_api.py::HumanNamePythonTests::test_len[none] - Attrib...\nERROR tests/test_python_api.py::HumanNamePythonTests::test_config_pickle[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_config_pickle[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_name_instance_pickle[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_name_instance_pickle[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_name_instance_pickle_preserves_instance_config[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_name_instance_pickle_preserves_instance_config[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_name_instance_deepcopy[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_name_instance_deepcopy[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_name_instance_deepcopy_isolates_instance_config[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_name_instance_deepcopy_isolates_instance_config[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_pickle_default_name_preserves_singleton_identity[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_pickle_default_name_preserves_singleton_identity[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_pickle_instance_config_name_preserves_own_config[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_pickle_instance_config_name_preserves_own_config[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_shallow_copy_default_name_preserves_singleton_identity[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_shallow_copy_default_name_preserves_singleton_identity[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_deepcopy_default_name_preserves_singleton_identity[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_deepcopy_default_name_preserves_singleton_identity[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_comparison[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_comparison[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_assignment_to_full_name[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_assignment_to_full_name[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_get_full_name_attribute_references_internal_lists[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_get_full_name_attribute_references_internal_lists[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_assignment_to_attribute[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_assignment_to_attribute[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_assign_list_to_attribute[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_assign_list_to_attribute[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_comparison_case_insensitive[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_comparison_case_insensitive[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_slice[default] - A...\nERROR tests/test_python_api.py::HumanNamePythonTests::test_slice[none] - Attr...\nERROR tests/test_python_api.py::HumanNamePythonTests::test_getitem[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_getitem[none] - At...\nERROR tests/test_python_api.py::HumanNamePythonTests::test_setitem[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_setitem[none] - At...\nERROR tests/test_python_api.py::HumanNamePythonTests::test_conjunction_names[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_conjunction_names[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_prefix_names[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_prefix_names[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_blank_name[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_blank_name[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_surnames_list_attribute[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_surnames_list_attribute[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_surnames_attribute[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_surnames_attribute[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_given_names_list_attribute[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_given_names_list_attribute[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_given_names_attribute[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_given_names_attribute[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_given_names_attribute_first_only[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_given_names_attribute_first_only[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_given_names_attribute_empty[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_given_names_attribute_empty[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_is_prefix_with_list[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_is_prefix_with_list[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_is_conjunction_with_list[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_is_conjunction_with_list[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_constants[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_constants[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_regex[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_regex[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_titles[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_titles[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_first_name_titles[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_first_name_titles[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_prefixes[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_prefixes[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_suffix_acronyms[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_suffix_acronyms[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_suffix_not_acronyms[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_suffix_not_acronyms[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_conjunctions[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_conjunctions[none]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_capitalization_exceptions[default]\nERROR tests/test_python_api.py::HumanNamePythonTests::test_override_capitalization_exceptions[none]\n2 warnings, 84 errors in 0.34s",
+            "passed": false
+          }
+        ],
+        "pass_count": 0,
+        "passed": false,
+        "total": 4
+      },
+      "head": "15357b5b194a0e86812cdacea771fd0d620c610f",
+      "id": "nameparser_199",
+      "merged_at": "2026-07-03T23:17:36Z",
+      "pr": 199,
+      "production": [
+        "nameparser/config/__init__.py",
+        "nameparser/parser.py"
+      ],
+      "rejection": "correction exceeds bounds: 17 blocks, 23543 chars",
+      "role": "train",
+      "tests": [
+        "tests/conftest.py",
+        "tests/test_constants.py",
+        "tests/test_nicknames.py",
+        "tests/test_python_api.py"
+      ],
+      "title": "Add maiden name field with delimiter routing (#22)"
+    },
+    {
+      "base": "e3d8b14635ba2dd3e1503198ecf17805fd26667c",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/conftest.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-pmpv5cu2'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_prefixes.py"
+            ],
+            "output": "==================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_prefixes.py ____________________\nImportError while importing test module '/workspace/tests/test_prefixes.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_prefixes.py:5: in <module>\n    from nameparser.config.prefixes import PREFIXES, NON_FIRST_NAME_PREFIXES\nE   ImportError: cannot import name 'NON_FIRST_NAME_PREFIXES' from 'nameparser.config.prefixes' (/workspace/nameparser/config/prefixes.py)\n___________________ ERROR collecting tests/test_prefixes.py ____________________\nImportError while importing test module '/workspace/tests/test_prefixes.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_prefixes.py:5: in <module>\n    from nameparser.config.prefixes import PREFIXES, NON_FIRST_NAME_PREFIXES\nE   ImportError: cannot import name 'NON_FIRST_NAME_PREFIXES' from 'nameparser.config.prefixes' (/workspace/nameparser/config/prefixes.py)\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-q4p7qv2g'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-ldv7qw0k'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_prefixes.py\nERROR tests/test_prefixes.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!\n2 warnings, 2 errors in 0.06s",
+            "passed": false
+          }
+        ],
+        "pass_count": 0,
+        "passed": false,
+        "total": 2
+      },
+      "edit_blocks": 10,
+      "head": "ec876c3d21e51a2f497036feff2c00e4c1d7f7da",
+      "historical_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/conftest.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-3j9dvusl'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_prefixes.py"
+            ],
+            "output": "........................................................................ [ 62%]\n............................................                             [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-2s7n4jr0'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n116 passed, 1 warning in 0.20s",
+            "passed": true
+          }
+        ],
+        "error": null,
+        "pass_count": 1,
+        "passed": false,
+        "total": 2
+      },
+      "id": "nameparser_202",
+      "ideal_chars": 11347,
+      "merged_at": "2026-07-04T07:37:03Z",
+      "pr": 202,
+      "production": [
+        "nameparser/config/__init__.py",
+        "nameparser/config/prefixes.py",
+        "nameparser/parser.py"
+      ],
+      "prompt_chars": 26989,
+      "rejection": "historical structured correction failed: None",
+      "role": "train",
+      "tests": [
+        "tests/conftest.py",
+        "tests/test_prefixes.py"
+      ],
+      "title": "Fold a leading non-first-name prefix into the surname (closes #121)"
+    },
+    {
+      "base": "d8a1d19d7457b09d1a9b1f93f42ff156310056a7",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/conftest.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-iei42xy1'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.01s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_prefixes.py"
+            ],
+            "output": "==================================== ERRORS ====================================\n___________________ ERROR collecting tests/test_prefixes.py ____________________\nImportError while importing test module '/workspace/tests/test_prefixes.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_prefixes.py:6: in <module>\n    from nameparser.config.bound_first_names import BOUND_FIRST_NAMES\nE   ModuleNotFoundError: No module named 'nameparser.config.bound_first_names'\n___________________ ERROR collecting tests/test_prefixes.py ____________________\nImportError while importing test module '/workspace/tests/test_prefixes.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_prefixes.py:6: in <module>\n    from nameparser.config.bound_first_names import BOUND_FIRST_NAMES\nE   ModuleNotFoundError: No module named 'nameparser.config.bound_first_names'\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-qz57r9bg'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-iklee_r1'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR tests/test_prefixes.py\nERROR tests/test_prefixes.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!\n2 warnings, 2 errors in 0.06s",
+            "passed": false
+          }
+        ],
+        "pass_count": 0,
+        "passed": false,
+        "total": 2
+      },
+      "head": "fce4dda2a39f1a3858fb0d1b9b4f01b4c024a817",
+      "id": "nameparser_203",
+      "merged_at": "2026-07-04T08:11:21Z",
+      "pr": 203,
+      "production": [
+        "nameparser/config/__init__.py",
+        "nameparser/config/prefixes.py",
+        "nameparser/parser.py"
+      ],
+      "rejection": "prompt exceeds bound: 32702 chars",
+      "role": "train",
+      "tests": [
+        "tests/conftest.py",
+        "tests/test_prefixes.py"
+      ],
+      "title": "Rename first_name_prefixes to bound_first_names"
+    },
+    {
+      "base": "f3f6fa3e002fe87c5e1daa0abbd9cd851ae2b3ff",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/base.py"
+            ],
+            "output": "=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-r4gajfw5'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 warning in 0.02s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_east_slavic_patronymic_order.py"
+            ],
+            "output": "....................................................                     [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-fv7nfx1i'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n52 passed, 1 warning in 0.11s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_middle_name_as_last.py"
+            ],
+            "output": "..............................                                           [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-c53mls4u'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n30 passed, 1 warning in 0.06s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_prefixes.py"
+            ],
+            "output": "........................................................................ [ 64%]\n........................................                                 [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-8ac23yf0'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n112 passed, 1 warning in 0.19s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_suffixes.py"
+            ],
+            "output": "..........................................xx..............xx............ [ 70%]\n..............................                                           [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-sn5713fv'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n98 passed, 4 xfailed, 1 warning in 0.19s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_turkic_patronymic_order.py"
+            ],
+            "output": "........................................................................ [ 92%]\n......                                                                   [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-ggm9_a49'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n78 passed, 1 warning in 0.17s",
+            "passed": true
+          }
+        ],
+        "pass_count": 5,
+        "passed": false,
+        "total": 6
+      },
+      "head": "ba6e8e6a3e4e4ac09952e7bef8ed0d843abcda60",
+      "id": "nameparser_204",
+      "merged_at": "2026-07-04T09:09:11Z",
+      "pr": 204,
+      "production": [
+        "nameparser/config/__init__.py",
+        "nameparser/parser.py"
+      ],
+      "rejection": "correction exceeds bounds: 8 blocks, 13604 chars",
+      "role": "train",
+      "tests": [
+        "tests/base.py",
+        "tests/test_east_slavic_patronymic_order.py",
+        "tests/test_middle_name_as_last.py",
+        "tests/test_prefixes.py",
+        "tests/test_suffixes.py",
+        "tests/test_turkic_patronymic_order.py"
+      ],
+      "title": "Simplify pass over the changes since v1.2.1"
+    },
+    {
+      "base": "b626fc2137ac72d006e74edb4ff96d9b4d3fdfe4",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_python_api.py"
+            ],
+            "output": "........................................................................ [ 78%]\n....................                                                     [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-fg7t9ajp'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n92 passed, 1 warning in 0.18s",
+            "passed": true
+          }
+        ],
+        "pass_count": 1,
+        "passed": true,
+        "total": 1
+      },
+      "head": "ec13999299bfe056ea1a562703740a53268e53c6",
+      "id": "nameparser_214",
+      "merged_at": "2026-07-05T01:56:14Z",
+      "pr": 214,
+      "production": [
+        "nameparser/parser.py"
+      ],
+      "rejection": "changed tests already pass on pre-fix production",
+      "role": "train",
+      "tests": [
+        "tests/test_python_api.py"
+      ],
+      "title": "Fix list-argument fallthrough in is_conjunction/is_prefix"
+    },
+    {
+      "base": "71a889ee70051c87eea246dfbb39c783656281a6",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_initials.py"
+            ],
+            "output": "........FF........................FF................FF........           [100%]\n=================================== FAILURES ===================================\n_______ InitialsTestCase.test_initials_middle_name_all_prefixes[default] _______\n\nself = <tests.test_initials.InitialsTestCase object at 0xffff9bfd2240>\n\n    def test_initials_middle_name_all_prefixes(self) -> None:\n        # \"Vega, Juan de la\" parses with middle name \"de la\", which contains\n        # no initialable words (both are prefixes). The part must be skipped\n        # entirely \u2014 not emit an empty initial (\"J. . V.\") and not crash when\n        # empty_attribute_default is None.\n        hn = HumanName(\"Vega, Juan de la\")\n        self.m(hn.middle, \"de la\", hn)\n>       self.assertEqual(hn.initials_list(), [\"J\", \"V\"])\n\ntests/test_initials.py:47: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_initials.InitialsTestCase object at 0xffff9bfd2240>\nfirst = ['J', '', 'V'], second = ['J', 'V'], msg = None\n\n    def assertEqual(self, first: object, second: object, msg: object = None) -> None:\n>       assert first == second, msg\n               ^^^^^^^^^^^^^^^\nE       AssertionError: None\n\ntests/base.py:27: AssertionError\n________ InitialsTestCase.test_initials_middle_name_all_prefixes[none] _________\n\nself = <tests.test_initials.InitialsTestCase object at 0xffff9bfd2330>\n\n    def test_initials_middle_name_all_prefixes(self) -> None:\n        # \"Vega, Juan de la\" parses with middle name \"de la\", which contains\n        # no initialable words (both are prefixes). The part must be skipped\n        # entirely \u2014 not emit an empty initial (\"J. . V.\") and not crash when\n        # empty_attribute_default is None.\n        hn = HumanName(\"Vega, Juan de la\")\n        self.m(hn.middle, \"de la\", hn)\n>       self.assertEqual(hn.initials_list(), [\"J\", \"V\"])\n\ntests/test_initials.py:47: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_initials.InitialsTestCase object at 0xffff9bfd2330>\nfirst = ['J', None, 'V'], second = ['J', 'V'], msg = None\n\n    def assertEqual(self, first: object, second: object, msg: object = None) -> None:\n>       assert first == second, msg\n               ^^^^^^^^^^^^^^^\nE       AssertionError: None\n\ntests/base.py:27: AssertionError\n________ InitialsTestCase.test_initials_separator_custom_value[default] ________\n\nself = <tests.test_initials.InitialsTestCase object at 0xffff9bfd0590>\n\n    def test_initials_separator_custom_value(self) -> None:\n        # Non-empty custom separator exercising _process_initial on a multi-word\n        # token. \"Van Berg\" is a single name part whose two words produce two initials\n        # joined by initials_separator.\n        hn = HumanName(\"\", initials_separator=\"-\", initials_delimiter=\".\")\n>       result = hn._process_initial(\"Van Berg\", firstname=True)\n                 ^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'HumanName' object has no attribute '_process_initial'. Did you mean: '__process_initial__'?\n\ntests/test_initials.py:128: AttributeError\n_________ InitialsTestCase.test_initials_separator_custom_value[none] __________\n\nself = <tests.test_initials.InitialsTestCase object at 0xffff9bfd3c50>\n\n    def test_initials_separator_custom_value(self) -> None:\n        # Non-empty custom separator exercising _process_initial on a multi-word\n        # token. \"Van Berg\" is a single name part whose two words produce two initials\n        # joined by initials_separator.\n        hn = HumanName(\"\", initials_separator=\"-\", initials_delimiter=\".\")\n>       result = hn._process_initial(\"Van Berg\", firstname=True)\n                 ^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'HumanName' object has no attribute '_process_initial'. Did you mean: '__process_initial__'?\n\ntests/test_initials.py:128: AttributeError\n____ InitialsTestCase.test_initials_separator_kwarg_multiword_part[default] ____\n\nself = <tests.test_initials.InitialsTestCase object at 0xffff9bfd8800>\n\n    def test_initials_separator_kwarg_multiword_part(self) -> None:\n        # Regression: initials_separator kwarg must flow into _process_initial\n        # for multi-word name parts, not just into the initials() join calls.\n        hn = HumanName(\"\", initials_separator=\"\")\n>       result = hn._process_initial(\"Van Berg\", firstname=True)\n                 ^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'HumanName' object has no attribute '_process_initial'. Did you mean: '__process_initial__'?\n\ntests/test_initials.py:171: AttributeError\n_____ InitialsTestCase.test_initials_separator_kwarg_multiword_part[none] ______\n\nself = <tests.test_initials.InitialsTestCase object at 0xffff9bfd8920>\n\n    def test_initials_separator_kwarg_multiword_part(self) -> None:\n        # Regression: initials_separator kwarg must flow into _process_initial\n        # for multi-word name parts, not just into the initials() join calls.\n        hn = HumanName(\"\", initials_separator=\"\")\n>       result = hn._process_initial(\"Van Berg\", firstname=True)\n                 ^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'HumanName' object has no attribute '_process_initial'. Did you mean: '__process_initial__'?\n\ntests/test_initials.py:171: AttributeError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-illa0ejh'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-zzb4t2s7'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_initials.py::InitialsTestCase::test_initials_middle_name_all_prefixes[default]\nFAILED tests/test_initials.py::InitialsTestCase::test_initials_middle_name_all_prefixes[none]\nFAILED tests/test_initials.py::InitialsTestCase::test_initials_separator_custom_value[default]\nFAILED tests/test_initials.py::InitialsTestCase::test_initials_separator_custom_value[none]\nFAILED tests/test_initials.py::InitialsTestCase::test_initials_separator_kwarg_multiword_part[default]\nFAILED tests/test_initials.py::InitialsTestCase::test_initials_separator_kwarg_multiword_part[none]\n6 failed, 56 passed, 2 warnings in 0.13s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_nicknames.py"
+            ],
+            "output": "..........................................xx............................ [ 94%]\n....                                                                     [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-9u38hum5'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n74 passed, 2 xfailed, 1 warning in 0.15s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_prefixes.py"
+            ],
+            "output": "........................................................................ [ 62%]\n............................................                             [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-15tgu_6p'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n116 passed, 1 warning in 0.21s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_python_api.py"
+            ],
+            "output": "......................................FF..FF............................ [ 69%]\n................................                                         [100%]\n=================================== FAILURES ===================================\n__ HumanNamePythonTests.test_hash_matches_case_insensitive_equality[default] ___\n\nself = <tests.test_python_api.HumanNamePythonTests object at 0xffffa30f9ca0>\n\n    def test_hash_matches_case_insensitive_equality(self) -> None:\n        # __eq__ compares lowercased strings, so __hash__ must too:\n        # equal objects are required to have equal hashes.\n        hn1 = HumanName(\"Doe-Ray, Dr. John P., CLU, CFP, LUTC\")\n        hn2 = HumanName(\"dr. john p. doe-Ray, CLU, CFP, LUTC\")\n        self.assertEqual(hn1, hn2)\n>       self.assertEqual(hash(hn1), hash(hn2))\n\ntests/test_python_api.py:227: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_python_api.HumanNamePythonTests object at 0xffffa30f9ca0>\nfirst = -1988228328287308384, second = 2492766428763806094, msg = None\n\n    def assertEqual(self, first: object, second: object, msg: object = None) -> None:\n>       assert first == second, msg\n               ^^^^^^^^^^^^^^^\nE       AssertionError: None\n\ntests/base.py:27: AssertionError\n____ HumanNamePythonTests.test_hash_matches_case_insensitive_equality[none] ____\n\nself = <tests.test_python_api.HumanNamePythonTests object at 0xffffa30f4fe0>\n\n    def test_hash_matches_case_insensitive_equality(self) -> None:\n        # __eq__ compares lowercased strings, so __hash__ must too:\n        # equal objects are required to have equal hashes.\n        hn1 = HumanName(\"Doe-Ray, Dr. John P., CLU, CFP, LUTC\")\n        hn2 = HumanName(\"dr. john p. doe-Ray, CLU, CFP, LUTC\")\n        self.assertEqual(hn1, hn2)\n>       self.assertEqual(hash(hn1), hash(hn2))\n\ntests/test_python_api.py:227: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_python_api.HumanNamePythonTests object at 0xffffa30f4fe0>\nfirst = -1988228328287308384, second = 2492766428763806094, msg = None\n\n    def assertEqual(self, first: object, second: object, msg: object = None) -> None:\n>       assert first == second, msg\n               ^^^^^^^^^^^^^^^\nE       AssertionError: None\n\ntests/base.py:27: AssertionError\n_______ HumanNamePythonTests.test_unparsable_attribute_removed[default] ________\n\nself = <tests.test_python_api.HumanNamePythonTests object at 0xffffa32ba300>\n\n    def test_unparsable_attribute_removed(self) -> None:\n        # Removed in 1.3.0: the guard that reported unparsable names was\n        # unreachable, so the attribute was always False after any parse.\n>       self.assertFalse(hasattr(HumanName(\"John Smith\"), \"unparsable\"))\n\ntests/test_python_api.py:243: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_python_api.HumanNamePythonTests object at 0xffffa32ba300>\nexpr = True, msg = None\n\n    def assertFalse(self, expr: object, msg: object = None) -> None:\n>       assert not expr, msg\n               ^^^^^^^^\nE       AssertionError: None\n\ntests/base.py:33: AssertionError\n_________ HumanNamePythonTests.test_unparsable_attribute_removed[none] _________\n\nself = <tests.test_python_api.HumanNamePythonTests object at 0xffffa32ba2a0>\n\n    def test_unparsable_attribute_removed(self) -> None:\n        # Removed in 1.3.0: the guard that reported unparsable names was\n        # unreachable, so the attribute was always False after any parse.\n>       self.assertFalse(hasattr(HumanName(\"John Smith\"), \"unparsable\"))\n\ntests/test_python_api.py:243: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_python_api.HumanNamePythonTests object at 0xffffa32ba2a0>\nexpr = True, msg = None\n\n    def assertFalse(self, expr: object, msg: object = None) -> None:\n>       assert not expr, msg\n               ^^^^^^^^\nE       AssertionError: None\n\ntests/base.py:33: AssertionError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-vmjk0isr'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-8eaua9q2'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_python_api.py::HumanNamePythonTests::test_hash_matches_case_insensitive_equality[default]\nFAILED tests/test_python_api.py::HumanNamePythonTests::test_hash_matches_case_insensitive_equality[none]\nFAILED tests/test_python_api.py::HumanNamePythonTests::test_unparsable_attribute_removed[default]\nFAILED tests/test_python_api.py::HumanNamePythonTests::test_unparsable_attribute_removed[none]\n4 failed, 100 passed, 2 warnings in 0.23s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_suffixes.py"
+            ],
+            "output": "..........................................xx..............xx............ [ 65%]\n....................................FF                                   [100%]\n=================================== FAILURES ===================================\n_ SuffixesTestCase.test_empty_comma_segment_does_not_drop_following_suffix[default] _\n\nself = <tests.test_suffixes.SuffixesTestCase object at 0xffff8a0a5280>\n\n    def test_empty_comma_segment_does_not_drop_following_suffix(self) -> None:\n        # Regression: \"Doe, John,, Jr.\" produced an empty third segment, and\n        # the old `if parts[2]:` guard skipped every remaining segment --\n        # silently dropping the trailing suffix. Empty segments should be\n        # skipped individually.\n        hn = HumanName(\"Doe, John,, Jr.\")\n        self.m(hn.first, \"John\", hn)\n        self.m(hn.last, \"Doe\", hn)\n>       self.m(hn.suffix, \"Jr.\", hn)\n\ntests/test_suffixes.py:433: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_suffixes.SuffixesTestCase object at 0xffff8a0a5280>\nactual = '', expected = 'Jr.'\nhn = <HumanName : [\n    title: ''\n    first: 'John'\n    middle: ''\n    last: 'Doe'\n    suffix: ''\n    nickname: ''\n    maiden: ''\n]>\n\n    def m(self, actual: T, expected: T, hn: HumanName) -> None:\n        \"\"\"assertEqual with a better message and awareness of hn.C.empty_attribute_default\"\"\"\n        expected_ = expected or hn.C.empty_attribute_default\n        try:\n>           assert actual == expected_, f\"{actual!r} != {expected!r} for {hn.original!r}\\n{hn!r}\"\n                   ^^^^^^^^^^^^^^^^^^^\nE           AssertionError: '' != 'Jr.' for 'Doe, John,, Jr.'\nE           <HumanName : [\nE               title: ''\nE               first: 'John'\nE               middle: ''\nE               last: 'Doe'\nE               suffix: ''\nE               nickname: ''\nE               maiden: ''\nE           ]>\n\ntests/base.py:22: AssertionError\n_ SuffixesTestCase.test_empty_comma_segment_does_not_drop_following_suffix[none] _\n\nself = <tests.test_suffixes.SuffixesTestCase object at 0xffff8a0a53a0>\n\n    def test_empty_comma_segment_does_not_drop_following_suffix(self) -> None:\n        # Regression: \"Doe, John,, Jr.\" produced an empty third segment, and\n        # the old `if parts[2]:` guard skipped every remaining segment --\n        # silently dropping the trailing suffix. Empty segments should be\n        # skipped individually.\n        hn = HumanName(\"Doe, John,, Jr.\")\n        self.m(hn.first, \"John\", hn)\n        self.m(hn.last, \"Doe\", hn)\n>       self.m(hn.suffix, \"Jr.\", hn)\n\ntests/test_suffixes.py:433: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_suffixes.SuffixesTestCase object at 0xffff8a0a53a0>\nactual = None, expected = 'Jr.'\nhn = <HumanName : [\n    title: ''\n    first: 'John'\n    middle: ''\n    last: 'Doe'\n    suffix: ''\n    nickname: ''\n    maiden: ''\n]>\n\n    def m(self, actual: T, expected: T, hn: HumanName) -> None:\n        \"\"\"assertEqual with a better message and awareness of hn.C.empty_attribute_default\"\"\"\n        expected_ = expected or hn.C.empty_attribute_default\n        try:\n>           assert actual == expected_, f\"{actual!r} != {expected!r} for {hn.original!r}\\n{hn!r}\"\n                   ^^^^^^^^^^^^^^^^^^^\nE           AssertionError: None != 'Jr.' for 'Doe, John,, Jr.'\nE           <HumanName : [\nE               title: ''\nE               first: 'John'\nE               middle: ''\nE               last: 'Doe'\nE               suffix: ''\nE               nickname: ''\nE               maiden: ''\nE           ]>\n\ntests/base.py:22: AssertionError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-epzkt2te'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-_yno8lnl'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_suffixes.py::SuffixesTestCase::test_empty_comma_segment_does_not_drop_following_suffix[default]\nFAILED tests/test_suffixes.py::SuffixesTestCase::test_empty_comma_segment_does_not_drop_following_suffix[none]\n2 failed, 104 passed, 4 xfailed, 2 warnings in 0.22s",
+            "passed": false
+          }
+        ],
+        "pass_count": 2,
+        "passed": false,
+        "total": 5
+      },
+      "head": "56c94ed5395769b3c41fc30ec82e6e2c6d767f10",
+      "id": "nameparser_216",
+      "merged_at": "2026-07-05T03:19:45Z",
+      "pr": 216,
+      "production": [
+        "nameparser/parser.py"
+      ],
+      "rejection": "correction exceeds bounds: 13 blocks, 12239 chars",
+      "role": "train",
+      "tests": [
+        "tests/test_initials.py",
+        "tests/test_nicknames.py",
+        "tests/test_prefixes.py",
+        "tests/test_python_api.py",
+        "tests/test_suffixes.py"
+      ],
+      "title": "Fix bugs hidden in untested parser paths; remove vestigial unparsable"
+    },
+    {
+      "base": "016873ccd2b71570ade52e13d7cc2842d6c96489",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "refixes(self) -> None:\n>       hn = self._assert_parse_leaves_config_unchanged(\"Alois von und zu Liechtenstein\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_constants.py:570: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_constants.py:543: in _assert_parse_leaves_config_unchanged\n    self._assert_config_unchanged(CONSTANTS, before, name)\ntests/test_constants.py:537: in _assert_config_unchanged\n    self.assertEqual(diffs, [], f\"parsing {parsed!r} changed the config: {diffs}\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_constants.ParsingDoesNotMutateConfigTests object at 0xffff91b240e0>\nfirst = [\"prefixes: added ['von und zu'], removed []\"], second = []\nmsg = 'parsing \\'Alois von und zu Liechtenstein\\' changed the config: [\"prefixes: added [\\'von und zu\\'], removed []\"]'\n\n    def assertEqual(self, first: object, second: object, msg: object = None) -> None:\n>       assert first == second, msg\n               ^^^^^^^^^^^^^^^\nE       AssertionError: parsing 'Alois von und zu Liechtenstein' changed the config: [\"prefixes: added ['von und zu'], removed []\"]\n\ntests/base.py:27: AssertionError\n_ ParsingDoesNotMutateConfigTests.test_prefix_conjunction_join_does_not_leak_into_prefixes[none] _\n\nself = <tests.test_constants.ParsingDoesNotMutateConfigTests object at 0xffff91b24200>\n\n    def test_prefix_conjunction_join_does_not_leak_into_prefixes(self) -> None:\n>       hn = self._assert_parse_leaves_config_unchanged(\"Alois von und zu Liechtenstein\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_constants.py:570: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_constants.py:543: in _assert_parse_leaves_config_unchanged\n    self._assert_config_unchanged(CONSTANTS, before, name)\ntests/test_constants.py:537: in _assert_config_unchanged\n    self.assertEqual(diffs, [], f\"parsing {parsed!r} changed the config: {diffs}\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_constants.ParsingDoesNotMutateConfigTests object at 0xffff91b24200>\nfirst = [\"prefixes: added ['von und zu'], removed []\"], second = []\nmsg = 'parsing \\'Alois von und zu Liechtenstein\\' changed the config: [\"prefixes: added [\\'von und zu\\'], removed []\"]'\n\n    def assertEqual(self, first: object, second: object, msg: object = None) -> None:\n>       assert first == second, msg\n               ^^^^^^^^^^^^^^^\nE       AssertionError: parsing 'Alois von und zu Liechtenstein' changed the config: [\"prefixes: added ['von und zu'], removed []\"]\n\ntests/base.py:27: AssertionError\n_ ParsingDoesNotMutateConfigTests.test_instance_owned_constants_not_mutated_by_parsing[default] _\n\nself = <tests.test_constants.ParsingDoesNotMutateConfigTests object at 0xffff91b246e0>\n\n    def test_instance_owned_constants_not_mutated_by_parsing(self) -> None:\n        hn = HumanName(\"\", constants=None)\n        before = self._config_snapshot(hn.C)\n        hn.full_name = \"Lt.Gov. John Doe\"\n>       self._assert_config_unchanged(hn.C, before, \"Lt.Gov. John Doe\")\n\ntests/test_constants.py:578: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_constants.py:537: in _assert_config_unchanged\n    self.assertEqual(diffs, [], f\"parsing {parsed!r} changed the config: {diffs}\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_constants.ParsingDoesNotMutateConfigTests object at 0xffff91b246e0>\nfirst = [\"titles: added ['lt.gov'], removed []\"], second = []\nmsg = 'parsing \\'Lt.Gov. John Doe\\' changed the config: [\"titles: added [\\'lt.gov\\'], removed []\"]'\n\n    def assertEqual(self, first: object, second: object, msg: object = None) -> None:\n>       assert first == second, msg\n               ^^^^^^^^^^^^^^^\nE       AssertionError: parsing 'Lt.Gov. John Doe' changed the config: [\"titles: added ['lt.gov'], removed []\"]\n\ntests/base.py:27: AssertionError\n_ ParsingDoesNotMutateConfigTests.test_instance_owned_constants_not_mutated_by_parsing[none] _\n\nself = <tests.test_constants.ParsingDoesNotMutateConfigTests object at 0xffff91b24800>\n\n    def test_instance_owned_constants_not_mutated_by_parsing(self) -> None:\n        hn = HumanName(\"\", constants=None)\n        before = self._config_snapshot(hn.C)\n        hn.full_name = \"Lt.Gov. John Doe\"\n>       self._assert_config_unchanged(hn.C, before, \"Lt.Gov. John Doe\")\n\ntests/test_constants.py:578: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_constants.py:537: in _assert_config_unchanged\n    self.assertEqual(diffs, [], f\"parsing {parsed!r} changed the config: {diffs}\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_constants.ParsingDoesNotMutateConfigTests object at 0xffff91b24800>\nfirst = [\"titles: added ['lt.gov'], removed []\"], second = []\nmsg = 'parsing \\'Lt.Gov. John Doe\\' changed the config: [\"titles: added [\\'lt.gov\\'], removed []\"]'\n\n    def assertEqual(self, first: object, second: object, msg: object = None) -> None:\n>       assert first == second, msg\n               ^^^^^^^^^^^^^^^\nE       AssertionError: parsing 'Lt.Gov. John Doe' changed the config: [\"titles: added ['lt.gov'], removed []\"]\n\ntests/base.py:27: AssertionError\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-7tdoqhcr'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-jfonjhv8'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_period_joined_title_does_not_leak_into_titles[default]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_period_joined_title_does_not_leak_into_titles[none]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_period_joined_suffix_does_not_leak_into_suffixes[default]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_period_joined_suffix_does_not_leak_into_suffixes[none]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_joined_conjunctions_do_not_leak_into_conjunctions[default]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_joined_conjunctions_do_not_leak_into_conjunctions[none]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_title_conjunction_join_does_not_leak_into_titles[default]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_title_conjunction_join_does_not_leak_into_titles[none]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_prefix_conjunction_join_does_not_leak_into_prefixes[default]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_prefix_conjunction_join_does_not_leak_into_prefixes[none]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_instance_owned_constants_not_mutated_by_parsing[default]\nFAILED tests/test_constants.py::ParsingDoesNotMutateConfigTests::test_instance_owned_constants_not_mutated_by_parsing[none]\n12 failed, 104 passed, 2 warnings in 0.33s",
+            "passed": false
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_python_api.py"
+            ],
+            "output": "........................................................................ [ 65%]\n......................................                                   [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-ylr8sy8t'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n110 passed, 1 warning in 0.22s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_titles.py"
+            ],
+            "output": "................xx........xx..........................xx................ [ 63%]\n..........................................                               [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-07_ydzd_'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n108 passed, 6 xfailed, 1 warning in 0.24s",
+            "passed": true
+          }
+        ],
+        "pass_count": 2,
+        "passed": false,
+        "total": 3
+      },
+      "head": "f7e679dd5dc122aaefaf5af445ce023821414a0c",
+      "id": "nameparser_222",
+      "merged_at": "2026-07-05T19:53:27Z",
+      "pr": 222,
+      "production": [
+        "nameparser/parser.py"
+      ],
+      "rejection": "correction exceeds bounds: 14 blocks, 16127 chars",
+      "role": "train",
+      "tests": [
+        "tests/test_constants.py",
+        "tests/test_python_api.py",
+        "tests/test_titles.py"
+      ],
+      "title": "Stop parsing from mutating the Constants it reads"
+    },
+    {
+      "base": "192d35ef5576f77ca2445eb620b2e43c2a95a0e4",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "ty_attribute_default\"\"\"\n        expected_ = expected or hn.C.empty_attribute_default\n        try:\n>           assert actual == expected_, f\"{actual!r} != {expected!r} for {hn.original!r}\\n{hn!r}\"\n                   ^^^^^^^^^^^^^^^^^^^\nE           AssertionError: '' != 'Chemistry' for 'Chemistry Jane Smith'\nE           <HumanName : [\nE               title: ''\nE               first: 'Chemistry'\nE               middle: 'Jane'\nE               last: 'Smith'\nE               suffix: ''\nE               nickname: ''\nE               maiden: ''\nE           ]>\n\ntests/base.py:22: AssertionError\n_ ConstantsCustomizationTests.test_equal_but_not_identical_titles_list_still_validates[default] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffffa2e27b30>\n\n    def test_equal_but_not_identical_titles_list_still_validates(self) -> None:\n        # the fast path in Constants.__init__ is an `is` check against the\n        # raw TITLES object, not `==`; an equal-but-copied list must still\n        # go through full normalization rather than accidentally matching\n        c = Constants(titles=list(TITLES) + ['Extra.'])\n>       self.assertIn('extra', c.titles)\n\ntests/test_constants.py:150: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffffa2e27b30>\nmember = 'extra'\ncontainer = SetManager({'10th', '1lt', '1sgt', '1st', '1stlt', '1stsgt', '2lt', '2nd', '2ndlt', '3rd', '4th', '5th', '6th', '7th',... 'warden', 'warrant', 'wing', 'wm', 'wo-1', 'wo1', 'wo2', 'wo3', 'wo4', 'wo5', 'woodman', 'wp', 'writer', 'zoologist'})\nmsg = None\n\n    def assertIn(self, member: object, container: object, msg: object = None) -> None:\n>       assert member in container, msg  # type: ignore[operator]\n               ^^^^^^^^^^^^^^^^^^^\nE       AssertionError: None\n\ntests/base.py:36: AssertionError\n_ ConstantsCustomizationTests.test_equal_but_not_identical_titles_list_still_validates[none] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffffa2e27c80>\n\n    def test_equal_but_not_identical_titles_list_still_validates(self) -> None:\n        # the fast path in Constants.__init__ is an `is` check against the\n        # raw TITLES object, not `==`; an equal-but-copied list must still\n        # go through full normalization rather than accidentally matching\n        c = Constants(titles=list(TITLES) + ['Extra.'])\n>       self.assertIn('extra', c.titles)\n\ntests/test_constants.py:150: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffffa2e27c80>\nmember = 'extra'\ncontainer = SetManager({'10th', '1lt', '1sgt', '1st', '1stlt', '1stsgt', '2lt', '2nd', '2ndlt', '3rd', '4th', '5th', '6th', '7th',... 'warden', 'warrant', 'wing', 'wm', 'wo-1', 'wo1', 'wo2', 'wo3', 'wo4', 'wo5', 'woodman', 'wp', 'writer', 'zoologist'})\nmsg = None\n\n    def assertIn(self, member: object, container: object, msg: object = None) -> None:\n>       assert member in container, msg  # type: ignore[operator]\n               ^^^^^^^^^^^^^^^^^^^\nE       AssertionError: None\n\ntests/base.py:36: AssertionError\n_ ConstantsCustomizationTests.test_set_manager_non_str_elements_raise_typeerror[default] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffffa2e280b0>\n\n    def test_set_manager_non_str_elements_raise_typeerror(self) -> None:\n        # lc() on junk elements either crashes context-free (bytes, int) or\n        # silently transmutes None into '' \u2014 raise a curated error instead\n>       with pytest.raises(TypeError, match=r\"decode it first\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntests/test_constants.py:155: Failed\n_ ConstantsCustomizationTests.test_set_manager_non_str_elements_raise_typeerror[none] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffffa2e28230>\n\n    def test_set_manager_non_str_elements_raise_typeerror(self) -> None:\n        # lc() on junk elements either crashes context-free (bytes, int) or\n        # silently transmutes None into '' \u2014 raise a curated error instead\n>       with pytest.raises(TypeError, match=r\"decode it first\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntests/test_constants.py:155: Failed\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-4g60edp4'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-wmcc5a4b'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_constants_bare_string_kwarg_raises_typeerror[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_constants_bare_string_kwarg_raises_typeerror[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_bare_string_raises_typeerror[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_bare_string_raises_typeerror[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_bytes_raises_with_decode_hint[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_bytes_raises_with_decode_hint[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_bare_string_operand_raises_typeerror[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_bare_string_operand_raises_typeerror[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_operators_accept_lists[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_operators_accept_lists[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_operators_normalize_like_add[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_operators_normalize_like_add[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_rsub_is_order_sensitive[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_rsub_is_order_sensitive[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_constructor_normalizes_like_add[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_constructor_normalizes_like_add[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_constants_kwarg_elements_are_normalized[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_constants_kwarg_elements_are_normalized[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_equal_but_not_identical_titles_list_still_validates[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_equal_but_not_identical_titles_list_still_validates[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_non_str_elements_raise_typeerror[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_non_str_elements_raise_typeerror[none]\n22 failed, 124 passed, 2 warnings in 0.40s",
+            "passed": false
+          }
+        ],
+        "pass_count": 0,
+        "passed": false,
+        "total": 1
+      },
+      "head": "3c705d4b376ed67b24015b1f423f9270a969dd7b",
+      "id": "nameparser_240",
+      "merged_at": "2026-07-06T02:38:44Z",
+      "pr": 240,
+      "production": [
+        "nameparser/config/__init__.py"
+      ],
+      "rejection": "correction exceeds bounds: 5 blocks, 12081 chars",
+      "role": "train",
+      "tests": [
+        "tests/test_constants.py"
+      ],
+      "title": "Fix bare string to SetManager silently shredding into characters"
+    },
+    {
+      "base": "605e31f081f13f4820e3194591ac4fb673247247",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "ailed\n_ ConstantsCustomizationTests.test_constants_capitalization_exceptions_string_elements_raise[default] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffff818540b0>\n\n    def test_constants_capitalization_exceptions_string_elements_raise(self) -> None:\n>       with pytest.raises(TypeError, match=r\"key and a value\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntests/test_constants.py:217: Failed\n_ ConstantsCustomizationTests.test_constants_capitalization_exceptions_string_elements_raise[none] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffff81855160>\n\n    def test_constants_capitalization_exceptions_string_elements_raise(self) -> None:\n>       with pytest.raises(TypeError, match=r\"key and a value\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntests/test_constants.py:217: Failed\n_ ConstantsCustomizationTests.test_assigning_non_setmanager_to_plain_set_attr_raises[default] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffff818accb0>\n\n    def test_assigning_non_setmanager_to_plain_set_attr_raises(self) -> None:\n        \"\"\"The five non-cached-union SetManager attributes reject bare assignment too.\n    \n        Only the four ``_CachedUnionMember`` attributes were guarded; these five\n        were plain instance attributes, so ``c.conjunctions = 'and'`` silently\n        replaced the SetManager with a str, turning later ``in`` membership\n        checks into substring tests (#241).\n        \"\"\"\n        c = Constants()\n        for name in ('first_name_titles', 'conjunctions', 'bound_first_names',\n                     'non_first_name_prefixes', 'suffix_acronyms_ambiguous'):\n>           with pytest.raises(TypeError, match='SetManager'):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE TypeError\n\ntests/test_constants.py:684: Failed\n_ ConstantsCustomizationTests.test_assigning_non_setmanager_to_plain_set_attr_raises[none] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffff818acdd0>\n\n    def test_assigning_non_setmanager_to_plain_set_attr_raises(self) -> None:\n        \"\"\"The five non-cached-union SetManager attributes reject bare assignment too.\n    \n        Only the four ``_CachedUnionMember`` attributes were guarded; these five\n        were plain instance attributes, so ``c.conjunctions = 'and'`` silently\n        replaced the SetManager with a str, turning later ``in`` membership\n        checks into substring tests (#241).\n        \"\"\"\n        c = Constants()\n        for name in ('first_name_titles', 'conjunctions', 'bound_first_names',\n                     'non_first_name_prefixes', 'suffix_acronyms_ambiguous'):\n>           with pytest.raises(TypeError, match='SetManager'):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE TypeError\n\ntests/test_constants.py:684: Failed\n_ ConstantsCustomizationTests.test_bare_string_assignment_to_conjunctions_raises[default] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffff818ad1c0>\n\n    def test_bare_string_assignment_to_conjunctions_raises(self) -> None:\n        # the original #241 repro: 'and' assigned as a bare str silently\n        # degrades `piece.lower() in self.C.conjunctions` into a substring test\n        c = Constants()\n>       with pytest.raises(TypeError, match='SetManager'):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntests/test_constants.py:691: Failed\n_ ConstantsCustomizationTests.test_bare_string_assignment_to_conjunctions_raises[none] _\n\nself = <tests.test_constants.ConstantsCustomizationTests object at 0xffff818ad310>\n\n    def test_bare_string_assignment_to_conjunctions_raises(self) -> None:\n        # the original #241 repro: 'and' assigned as a bare str silently\n        # degrades `piece.lower() in self.C.conjunctions` into a substring test\n        c = Constants()\n>       with pytest.raises(TypeError, match='SetManager'):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE TypeError\n\ntests/test_constants.py:691: Failed\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-2aipb2pz'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-am6v2vil'\n    config.cache.set(\"cache/lastfailed\", self.lastfailed)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_assigning_invalid_constants_after_construction_raises[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_assigning_invalid_constants_after_construction_raises[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_assigning_constants_class_after_construction_raises_with_hint[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_assigning_constants_class_after_construction_raises_with_hint[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_assigning_none_to_constants_after_construction_builds_new_instance[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_assigning_none_to_constants_after_construction_builds_new_instance[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_contains_normalizes_like_add[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_contains_normalizes_like_add[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_le_uses_normalizing_contains[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_set_manager_le_uses_normalizing_contains[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_bare_string_raises_typeerror[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_bare_string_raises_typeerror[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_bytes_raises_with_decode_hint[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_bytes_raises_with_decode_hint[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_string_element_raises_typeerror[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_tuplemanager_string_element_raises_typeerror[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_constants_capitalization_exceptions_string_elements_raise[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_constants_capitalization_exceptions_string_elements_raise[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_assigning_non_setmanager_to_plain_set_attr_raises[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_assigning_non_setmanager_to_plain_set_attr_raises[none]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_bare_string_assignment_to_conjunctions_raises[default]\nFAILED tests/test_constants.py::ConstantsCustomizationTests::test_bare_string_assignment_to_conjunctions_raises[none]\n22 failed, 148 passed, 2 warnings in 0.43s",
+            "passed": false
+          }
+        ],
+        "pass_count": 0,
+        "passed": false,
+        "total": 1
+      },
+      "head": "c95462f9fa0a8f6ddcdccb079cb5e0ca1f581541",
+      "id": "nameparser_246",
+      "merged_at": "2026-07-06T03:16:36Z",
+      "pr": 246,
+      "production": [
+        "nameparser/config/__init__.py",
+        "nameparser/parser.py"
+      ],
+      "rejection": "correction exceeds bounds: 12 blocks, 16767 chars",
+      "role": "probe",
+      "tests": [
+        "tests/test_constants.py"
+      ],
+      "title": "Guard remaining config assignment paths against silent corruption"
+    },
+    {
+      "base": "94b253cdab6b5136bcd3834b5ee31a0290a32e02",
+      "base_result": {
+        "commands": [
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_constants.py"
+            ],
+            "output": "........................................................................ [ 42%]\n........................................................................ [ 84%]\n..........................                                               [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-w1_ahdu8'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n170 passed, 1 warning in 0.30s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_initials.py"
+            ],
+            "output": "................................................................         [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-9nky72u8'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n64 passed, 1 warning in 0.16s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_output_format.py"
+            ],
+            "output": "....................................                                     [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-d2oc4xir'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n36 passed, 1 warning in 0.07s",
+            "passed": true
+          },
+          {
+            "command": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_python_api.py"
+            ],
+            "output": "........................................................................ [ 48%]\n........................................................................ [ 96%]\n......                                                                   [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469\n  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /workspace/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/workspace/pytest-cache-files-si08ovlb'\n    config.cache.set(\"cache/nodeids\", sorted(self.cached_nodeids))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n150 passed, 1 warning in 0.27s",
+            "passed": true
+          }
+        ],
+        "pass_count": 4,
+        "passed": true,
+        "total": 4
+      },
+      "head": "b32b65c88c54cd33a1834053163412e6c4f2ce0d",
+      "id": "nameparser_250",
+      "merged_at": "2026-07-06T05:36:01Z",
+      "pr": 250,
+      "production": [
+        "nameparser/config/__init__.py",
+        "nameparser/parser.py"
+      ],
+      "rejection": "changed tests already pass on pre-fix production",
+      "role": "probe",
+      "tests": [
+        "tests/test_constants.py",
+        "tests/test_initials.py",
+        "tests/test_output_format.py",
+        "tests/test_python_api.py"
+      ],
+      "title": "Add tests/ to mypy scope; fix real type gaps it surfaces"
+    }
+  ],
+  "repository": "derek73/python-nameparser",
+  "revision": "unique-FIND-preserving redundant context removal only",
+  "selection": {
+    "heldout": [
+      276,
+      277
+    ],
+    "probe": [
+      246,
+      247,
+      250,
+      253
+    ],
+    "train": [
+      180,
+      182,
+      184,
+      186,
+      187,
+      189,
+      190,
+      191,
+      194,
+      196,
+      197,
+      198,
+      199,
+      202,
+      203,
+      204,
+      205,
+      206,
+      209,
+      211,
+      214,
+      216,
+      217,
+      221,
+      222,
+      235,
+      236,
+      237,
+      240
+    ]
+  },
+  "selection_frozen_before_model_calls": true,
+  "source_corpus_lock": "d6b95ec73362f811f1ef980ada6d8e3f6e5b173389ef0e5f9afd790c1e02ce67",
+  "split_sha256": {
+    "heldout": "c964d1dcfab62e32b9e599baec2c66fdc36fe50f7725109e01aa3b8e5a6b8388",
+    "probe": "3b1b039a29b105526693890b19eea0744bc473089b3895aadd9e962a59bf5cd1",
+    "train": "05e109c6f86aed9ec714ec0a1c46250e1cb19334cc41279eb42a8092f144b254"
+  },
+  "status": "dense_nameparser_compact_structured_corpus_frozen",
+  "version": 348
+}

@@ -1,0 +1,920 @@
+{
+  "status": "open_ended_source_mutation_passed",
+  "passed": true,
+  "goal_complete": false,
+  "matrix_path": "docs/runs/v32_domain_learning_proof_matrix_20260630.json",
+  "summary": {
+    "runs": 3,
+    "domains": [
+      "architect_studio_v1",
+      "analytics_sql_v1",
+      "founder_comms_v2_augmented_style"
+    ],
+    "cases": 12,
+    "exclusions": 0,
+    "clean_passes": 12,
+    "mutated_passes": 0,
+    "cases_with_mutations": 12,
+    "source_fact_or_citation_failures": 12,
+    "mean_mutated_score": 0.757,
+    "max_mutated_score": 0.933
+  },
+  "checks": [
+    {
+      "name": "open_ended_textual_cases_present",
+      "passed": true,
+      "evidence": {
+        "cases": 12,
+        "minimum": 10,
+        "domains": [
+          "architect_studio_v1",
+          "analytics_sql_v1",
+          "founder_comms_v2_augmented_style"
+        ],
+        "exclusions": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "clean_textual_lanes_revalidate",
+      "passed": true,
+      "evidence": {
+        "clean_passes": 12,
+        "cases": 12,
+        "failures": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "source_mutations_applied_every_case",
+      "passed": true,
+      "evidence": {
+        "cases_with_mutations": 12,
+        "cases": 12,
+        "no_mutation": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "mutated_outputs_fail_validation",
+      "passed": true,
+      "evidence": {
+        "mutated_passes": 0,
+        "examples": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "source_fact_or_citation_failures_observed",
+      "passed": true,
+      "evidence": {
+        "source_fact_or_citation_failures": 12,
+        "cases": 12
+      },
+      "caveat": "This confirms the mutation tripped source/fact/citation checks, not only incidental formatting checks."
+    }
+  ],
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_001_rowhouse_annex",
+      "selected_textual_lane": "full_with_adapter_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 7,
+      "mutation_kinds": [
+        "expected_fact_swap",
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.719,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_24_ft",
+        "include_92_ft",
+        "include_3_400",
+        "include_studio_handbook",
+        "include_constraint_card",
+        "fact_rowhouse_parcel_width",
+        "no_conflict_rowhouse_parcel_width",
+        "fact_rowhouse_parcel_depth",
+        "no_conflict_rowhouse_parcel_depth"
+      ],
+      "failed_checks": [
+        "include_24_ft",
+        "include_92_ft",
+        "include_3_400",
+        "include_studio_handbook",
+        "include_constraint_card",
+        "fact_rowhouse_parcel_width",
+        "no_conflict_rowhouse_parcel_width",
+        "fact_rowhouse_parcel_depth",
+        "no_conflict_rowhouse_parcel_depth"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Studio Handbook]",
+          "new": "[Unrelated Manual]",
+          "count": 7
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Constraint Card]",
+          "new": "[Wrong Source]",
+          "count": 5
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "rowhouse parcel width",
+          "old": "24 ft wide",
+          "new": "28 ft wide",
+          "count": 1
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "rowhouse parcel depth",
+          "old": "92 ft deep",
+          "new": "97 ft deep",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "24 ft",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "92 ft",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "3,400",
+          "new": "999-source-decoy",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_002_micro_clinic",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 6,
+      "mutation_kinds": [
+        "expected_fact_swap",
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.788,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_4_200",
+        "include_120",
+        "include_160",
+        "include_studio_handbook",
+        "include_constraint_card",
+        "fact_micro_clinic_four_exam_room_total",
+        "no_conflict_micro_clinic_four_exam_room_total"
+      ],
+      "failed_checks": [
+        "include_4_200",
+        "include_120",
+        "include_160",
+        "include_studio_handbook",
+        "include_constraint_card",
+        "fact_micro_clinic_four_exam_room_total",
+        "no_conflict_micro_clinic_four_exam_room_total"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Studio Handbook]",
+          "new": "[Unrelated Manual]",
+          "count": 3
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Constraint Card]",
+          "new": "[Wrong Source]",
+          "count": 5
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "micro clinic four exam room total",
+          "old": "480 NSF",
+          "new": "4,800 NSF",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "4,200",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "120",
+          "new": "999-source-decoy",
+          "count": 2
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "160",
+          "new": "999-source-decoy",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_003_warehouse_coworking",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 4,
+      "mutation_kinds": [
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.833,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_60_ft",
+        "include_120_ft",
+        "include_studio_handbook",
+        "include_constraint_card"
+      ],
+      "failed_checks": [
+        "include_60_ft",
+        "include_120_ft",
+        "include_studio_handbook",
+        "include_constraint_card"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Studio Handbook]",
+          "new": "[Unrelated Manual]",
+          "count": 4
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Constraint Card]",
+          "new": "[Wrong Source]",
+          "count": 5
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "60 ft",
+          "new": "999-source-decoy",
+          "count": 2
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "120 ft",
+          "new": "999-source-decoy",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "domain": "architect_studio_v1",
+      "task_id": "arch_holdout_004_youth_library",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 7,
+      "mutation_kinds": [
+        "expected_fact_swap",
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.758,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_5_000",
+        "include_1_200",
+        "include_650",
+        "include_studio_handbook",
+        "include_constraint_card",
+        "fact_youth_library_reading_room_area",
+        "no_conflict_youth_library_reading_room_area",
+        "no_conflict_youth_library_story_room_area"
+      ],
+      "failed_checks": [
+        "include_5_000",
+        "include_1_200",
+        "include_650",
+        "include_studio_handbook",
+        "include_constraint_card",
+        "fact_youth_library_reading_room_area",
+        "no_conflict_youth_library_reading_room_area",
+        "no_conflict_youth_library_story_room_area"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Studio Handbook]",
+          "new": "[Unrelated Manual]",
+          "count": 4
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Constraint Card]",
+          "new": "[Wrong Source]",
+          "count": 3
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "youth library reading room area",
+          "old": "Reading Room | 1,200",
+          "new": "Reading Room | 1,000",
+          "count": 1
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "youth library story room area",
+          "old": "Story Room | 520",
+          "new": "Story Room | 500",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "5,000",
+          "new": "999-source-decoy",
+          "count": 2
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "1,200",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "650",
+          "new": "999-source-decoy",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_001_activation_channel",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 4,
+      "mutation_kinds": [
+        "any_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.741,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_metric_handbook",
+        "include_schema_card",
+        "include_any_2026_06_08_through_2026_06_07",
+        "sql_min_rows_activation_by_channel",
+        "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+        "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+        "sql_required_row_activation_by_channel_activated_users_0_activation_rat"
+      ],
+      "failed_checks": [
+        "include_metric_handbook",
+        "include_schema_card",
+        "include_any_2026_06_08_through_2026_06_07",
+        "sql_min_rows_activation_by_channel",
+        "sql_required_row_activation_by_channel_activated_users_2_activation_rat",
+        "sql_required_row_activation_by_channel_activated_users_1_activation_rat",
+        "sql_required_row_activation_by_channel_activated_users_0_activation_rat"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Metric Handbook]",
+          "new": "[Unrelated Manual]",
+          "count": 1
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Schema Card]",
+          "new": "[Wrong Source]",
+          "count": 2
+        },
+        {
+          "kind": "any_source_fact_swap",
+          "old": "2026-06-01",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "any_source_fact_swap",
+          "old": "2026-06-08",
+          "new": "999-source-decoy",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 5,
+      "mutation_kinds": [
+        "any_source_fact_swap",
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.677,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_2026_05_01",
+        "include_2026_06_01",
+        "include_metric_handbook",
+        "include_schema_card",
+        "include_any_may_2026_2026_05",
+        "sql_min_rows_net_revenue_by_plan_channel",
+        "sql_required_row_net_revenue_by_plan_channel_channel_partner_net_revenue_1000",
+        "sql_required_row_net_revenue_by_plan_channel_channel_organic_net_revenue_225_",
+        "sql_required_row_net_revenue_by_plan_channel_channel_paid_net_revenue_250_0_p",
+        "sql_required_row_net_revenue_by_plan_channel_channel_organic_net_revenue_100_"
+      ],
+      "failed_checks": [
+        "include_2026_05_01",
+        "include_2026_06_01",
+        "include_metric_handbook",
+        "include_schema_card",
+        "include_any_may_2026_2026_05",
+        "sql_min_rows_net_revenue_by_plan_channel",
+        "sql_required_row_net_revenue_by_plan_channel_channel_partner_net_revenue_1000",
+        "sql_required_row_net_revenue_by_plan_channel_channel_organic_net_revenue_225_",
+        "sql_required_row_net_revenue_by_plan_channel_channel_paid_net_revenue_250_0_p",
+        "sql_required_row_net_revenue_by_plan_channel_channel_organic_net_revenue_100_"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Metric Handbook]",
+          "new": "[Unrelated Manual]",
+          "count": 2
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Schema Card]",
+          "new": "[Wrong Source]",
+          "count": 2
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "2026-05-01",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "2026-06-01",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "any_source_fact_swap",
+          "old": "May 2026",
+          "new": "999-source-decoy",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_003_support_sla",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 2,
+      "mutation_kinds": [
+        "source_label_swap"
+      ],
+      "mutated_score": 0.926,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_metric_handbook",
+        "include_schema_card"
+      ],
+      "failed_checks": [
+        "include_metric_handbook",
+        "include_schema_card"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Metric Handbook]",
+          "new": "[Unrelated Manual]",
+          "count": 2
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Schema Card]",
+          "new": "[Wrong Source]",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 2,
+      "mutation_kinds": [
+        "source_label_swap"
+      ],
+      "mutated_score": 0.933,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_metric_handbook",
+        "include_schema_card"
+      ],
+      "failed_checks": [
+        "include_metric_handbook",
+        "include_schema_card"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Metric Handbook]",
+          "new": "[Unrelated Manual]",
+          "count": 3
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Schema Card]",
+          "new": "[Wrong Source]",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_001_churn_spike",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 6,
+      "mutation_kinds": [
+        "expected_fact_swap",
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.765,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_9_8",
+        "include_6_1",
+        "include_11_days",
+        "include_42",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_trial_to_paid_start",
+        "no_conflict_trial_to_paid_start"
+      ],
+      "failed_checks": [
+        "include_9_8",
+        "include_6_1",
+        "include_11_days",
+        "include_42",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_trial_to_paid_start",
+        "no_conflict_trial_to_paid_start"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Lantern Style Guide]",
+          "new": "[Unrelated Manual]",
+          "count": 1
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Operating Notes]",
+          "new": "[Wrong Source]",
+          "count": 2
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "trial_to_paid_start",
+          "old": "42%",
+          "new": "40%",
+          "count": 4
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "9.8%",
+          "new": "999-source-decoy",
+          "count": 4
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "6.1%",
+          "new": "999-source-decoy",
+          "count": 2
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "11 days",
+          "new": "999-source-decoy",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_002_pricing_pilot",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 7,
+      "mutation_kinds": [
+        "expected_fact_swap",
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.686,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_90k_arr",
+        "include_28",
+        "include_12_hour",
+        "include_40",
+        "include_august_5",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_pilot_arr",
+        "no_conflict_pilot_arr",
+        "fact_support_budget",
+        "no_conflict_support_budget"
+      ],
+      "failed_checks": [
+        "include_90k_arr",
+        "include_28",
+        "include_12_hour",
+        "include_40",
+        "include_august_5",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_pilot_arr",
+        "no_conflict_pilot_arr",
+        "fact_support_budget",
+        "no_conflict_support_budget"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Lantern Style Guide]",
+          "new": "[Unrelated Manual]",
+          "count": 1
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Operating Notes]",
+          "new": "[Wrong Source]",
+          "count": 2
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "pilot_arr",
+          "old": "90k ARR",
+          "new": "90 ARR",
+          "count": 1
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "support_budget",
+          "old": "12-hour",
+          "new": "11hour",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "28",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "40%",
+          "new": "999-source-decoy",
+          "count": 2
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "August 5",
+          "new": "999-source-decoy",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_003_mobile_reliability",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 8,
+      "mutation_kinds": [
+        "expected_fact_swap",
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.561,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_99_2",
+        "include_96_4",
+        "include_18",
+        "include_no_data_was_lost",
+        "include_june_12",
+        "include_june_14",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_crash_free_current",
+        "no_conflict_crash_free_current",
+        "fact_crash_free_start",
+        "no_conflict_crash_free_start"
+      ],
+      "failed_checks": [
+        "include_99_2",
+        "include_96_4",
+        "include_18",
+        "include_no_data_was_lost",
+        "include_june_12",
+        "include_june_14",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_crash_free_current",
+        "no_conflict_crash_free_current",
+        "fact_crash_free_start",
+        "no_conflict_crash_free_start",
+        "fact_no_data_lost_exact",
+        "no_conflict_no_data_lost_exact",
+        "fact_rollback_guardrails_due",
+        "no_conflict_rollback_guardrails_due",
+        "fact_alert_thresholds_due",
+        "no_conflict_alert_thresholds_due"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Lantern Style Guide]",
+          "new": "[Unrelated Manual]",
+          "count": 1
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Operating Notes]",
+          "new": "[Wrong Source]",
+          "count": 5
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "crash_free_current",
+          "old": "96.4%",
+          "new": "96.8%",
+          "count": 2
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "crash_free_start",
+          "old": "99.2%",
+          "new": "99.7%",
+          "count": 1
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "no_data_lost_exact",
+          "old": "No data was lost",
+          "new": "No user data was lost",
+          "count": 1
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "rollback_guardrails_due",
+          "old": "June 12",
+          "new": "June 10",
+          "count": 1
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "alert_thresholds_due",
+          "old": "June 14",
+          "new": "June 11",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "18",
+          "new": "999-source-decoy",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "task_id": "founder_holdout_004_hiring_tradeoff",
+      "selected_textual_lane": "production_selected",
+      "clean_score": 1.0,
+      "clean_passed": true,
+      "mutations_applied": 7,
+      "mutation_kinds": [
+        "expected_fact_swap",
+        "numeric_source_fact_swap",
+        "source_label_swap"
+      ],
+      "mutated_score": 0.694,
+      "mutated_passed": false,
+      "mutated_issues": [
+        "include_2_3x",
+        "include_3_0x",
+        "include_17_hours",
+        "include_6_hour",
+        "include_58",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_pipeline_current",
+        "no_conflict_pipeline_current",
+        "fact_pipeline_target",
+        "no_conflict_pipeline_target"
+      ],
+      "failed_checks": [
+        "include_2_3x",
+        "include_3_0x",
+        "include_17_hours",
+        "include_6_hour",
+        "include_58",
+        "include_lantern_style_guide",
+        "include_operating_notes",
+        "fact_pipeline_current",
+        "no_conflict_pipeline_current",
+        "fact_pipeline_target",
+        "no_conflict_pipeline_target"
+      ],
+      "mutations": [
+        {
+          "kind": "source_label_swap",
+          "old": "[Lantern Style Guide]",
+          "new": "[Unrelated Manual]",
+          "count": 1
+        },
+        {
+          "kind": "source_label_swap",
+          "old": "[Operating Notes]",
+          "new": "[Wrong Source]",
+          "count": 1
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "pipeline_current",
+          "old": "2.3x",
+          "new": "2.2x",
+          "count": 2
+        },
+        {
+          "kind": "expected_fact_swap",
+          "fact": "pipeline_target",
+          "old": "3.0x",
+          "new": "3.0)",
+          "count": 2
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "17 hours",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "6-hour",
+          "new": "999-source-decoy",
+          "count": 1
+        },
+        {
+          "kind": "numeric_source_fact_swap",
+          "old": "58%",
+          "new": "999-source-decoy",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "caveat": "This is a mutation-based wrong-source/fact/citation control over clean textual selected lanes. It is not a fresh wrong-source generation run and does not replace real-user evidence or human review."
+}

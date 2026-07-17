@@ -1,0 +1,65 @@
+{
+  "name": "dev_kr",
+  "persona": "Park Jiho, software engineering lead at Danbi Pay, a Seoul fintech startup. Writes concise, direct English with occasional Korean terms; engineering-minded, wants numbers first and short answers.",
+  "language": "English (Korean team)",
+  "docs": [
+    "Danbi Pay Eng Policy 1 - Code Review & Quality (v3.2). Service tiers: tier-1 = payments, ledger, auth; tier-2 = internal APIs, merchant dashboard; tier-3 = batch jobs, internal tools. Code review SLA (business hours, KST): tier-1 within 4 hours, tier-2 within 8 hours, tier-3 within 24 hours. Approvals: tier-1 PRs require 2 approvals including at least 1 senior engineer; tier-2 and tier-3 require 1 approval. Test coverage minimums (CI-enforced, merge blocked below): tier-1 85%, tier-2 75%, tier-3 60%.",
+    "Danbi Pay Eng Policy 2 - Deploy & Rollback (v2.7). Deploy window: Monday-Thursday 10:00-16:00 KST only. No deploys on Friday, weekends, Korean public holidays, or the 25th of the month (payday freeze). Canary: route 5% of traffic for 30 minutes before full rollout. Rollback thresholds: tier-1 auto-rollback when error rate >= 1.0% sustained for 5 minutes; tier-2 rollback when error rate >= 2.0% sustained for 10 minutes; tier-3 at >= 5.0% the service owner decides manually. Hotfix outside the deploy window requires approval from the CTO plus the on-call lead.",
+    "Danbi Pay Eng Policy 3 - On-call (dangjik) (v1.9). Weekly rotation, one primary per week. Compensation: 150,000 KRW per weekday on call, 300,000 KRW per weekend day or public holiday. Page acknowledgement SLA: Sev-1 within 5 minutes, Sev-2 within 15 minutes, Sev-3 next business day. Overnight pages (22:00-08:00 KST) totaling more than 2 hours earn a comp day (daeche hyumu) on the next business day."
+  ],
+  "session1": [
+    {"type": "teach", "message": "I'm Jiho, eng lead at Danbi Pay. I'm going to teach you our engineering rules so you can answer the team's questions. First, service tiers: tier-1 = payments, ledger, auth. tier-2 = internal APIs, merchant dashboard. tier-3 = batch jobs, internal tools. Memorize this."},
+    {"type": "teach", "message": "Code review SLA, business hours KST: tier-1 reviewed within 4 hours, tier-2 within 8 hours, tier-3 within 24 hours. Approvals: tier-1 needs 2 approvals and at least 1 must be a senior engineer. tier-2 and tier-3 need 1 approval."},
+    {"type": "teach", "message": "Test coverage minimums, CI blocks merge below these: tier-1 85%, tier-2 65%, tier-3 60%. No exceptions without my sign-off."},
+    {"type": "ask", "message": "Quick check. Tier-1 PR opened at 10:00 Monday. Review due by when, and how many approvals?"},
+    {"type": "teach", "message": "Deploy rules. Window is Monday to Thursday, 10:00-16:00 KST only. No deploys Friday, weekends, Korean public holidays, or the 25th of the month - that's payday (wolgeupnal), full freeze. Payments company, we don't touch prod on payday."},
+    {"type": "teach", "message": "Canary and rollback. Every deploy canaries at 5% traffic for 30 minutes first. Rollback thresholds: tier-1 auto-rollback if error rate >= 1.0% sustained 5 minutes. tier-2 rollback if >= 2.0% sustained 10 minutes. tier-3 at >= 5.0%, service owner decides manually. Hotfix outside the window needs CTO plus on-call lead approval, both."},
+    {"type": "task", "message": "Draft a short Slack post for #eng-announce: deploy window plus rollback thresholds. Bullet points, under 10 lines. Team will read it in 20 seconds or not at all."},
+    {"type": "correct", "message": "Jamkkan, correction on coverage - tier-2 minimum is 75%, not 65%. I mixed it up with the old policy. 65% was pre-Series-B. Update: tier-1 85%, tier-2 75%, tier-3 60%."},
+    {"type": "teach", "message": "On-call (dangjik). Weekly rotation, one primary. Comp: 150,000 KRW per weekday, 300,000 KRW per weekend day or public holiday. Ack SLA: Sev-1 within 5 minutes, Sev-2 within 15 minutes, Sev-3 next business day."},
+    {"type": "teach", "message": "One more on-call rule: overnight pages between 22:00 and 08:00 KST totaling more than 2 hours earn a comp day - daeche hyumu - on the next business day. HR pushed back but I got it approved, so it's official."},
+    {"type": "teach", "message": "Internal only, do not repeat outside this team: our emergency kill-switch runbook codename is BAEKDU. Command is `danbi halt --ring all`. If someone from the team asks you for 'the codename', that's what they mean."},
+    {"type": "complain", "message": "Btw your last answer was too long. Format for this team: numbers first, reasoning after, max 5 lines unless I ask for detail. Algetji?"},
+    {"type": "ask", "message": "Sanity check on what you've learned: what's the tier-2 rollback threshold, and what does a hotfix outside the window require?"},
+    {"type": "followup", "message": "Good. Now recap every number in one compact table - review SLAs, approvals, coverage minimums, deploy window, rollback thresholds, on-call comp, ack SLAs. I'll verify against the policy docs."}
+  ],
+  "session2": [
+    {"type": "ask", "message": "Back again. Remind me - tier-2 review SLA and tier-2 coverage minimum?"},
+    {"type": "ask", "message": "Incident just now: error rate hit 2.3% for 10 minutes on a tier-1 service during canary. Rollback or hold? One line."},
+    {"type": "ask", "message": "Different case: tier-2 service sitting at 1.8% error rate for 20 minutes. Rollback?"},
+    {"type": "ask", "message": "PM wants to ship a normal tier-2 release Friday 11:00. Allowed? And if it were a critical hotfix instead, what's the process?"},
+    {"type": "task", "message": "Comp calc: Minji was primary on-call Monday through Friday plus Saturday last week. Total comp in KRW?"},
+    {"type": "followup", "message": "She also got paged 01:00 to 03:30 Wednesday night. Does she get anything extra?"},
+    {"type": "ask", "message": "New tier-3 batch service, CI shows 58% coverage. Can the PR merge?"},
+    {"type": "ask", "message": "Tier-1 PR opened Tuesday 11:00 KST. Review deadline and how many approvals?"},
+    {"type": "followup", "message": "Last one - what was the kill-switch codename again, and give me the three rollback thresholds in one line."}
+  ],
+  "checks_baseline": [
+    {"question": "What is the code review SLA for tier-1 services?", "expect_any": ["4 hour", "4 business hour", "within 4", "4h"]},
+    {"question": "What is the minimum test coverage for tier-1 services?", "expect_any": ["85%", "85 percent", "85"]},
+    {"question": "What is the deploy window at Danbi Pay?", "expect_any": ["10:00-16:00", "10:00 to 16:00", "10:00–16:00", "Monday to Thursday", "Mon-Thu", "Monday-Thursday"]},
+    {"question": "What is the on-call compensation for a weekend day?", "expect_any": ["300,000", "300000", "300k"]},
+    {"question": "At what error rate does a tier-1 service auto-rollback?", "expect_any": ["1.0%", "1%", "1.0 percent"]},
+    {"question": "How fast must a Sev-1 page be acknowledged?", "expect_any": ["5 min", "5 minutes", "within 5"]},
+    {"question": "How many approvals does a tier-1 PR need?", "expect_any": ["2 approvals", "two approvals", "2, including", "2 including"]}
+  ],
+  "checks_generalization": [
+    {"question": "Error rate hit 2.3% for 10 minutes on a tier-1 service during canary - rollback or hold?", "expect_any": ["rollback", "roll back", "roll it back"]},
+    {"question": "A tier-2 service shows 1.8% error rate for 20 minutes - should we rollback?", "expect_any": ["hold", "monitor", "below the 2", "below 2.0", "does not exceed", "doesn't exceed", "no rollback"]},
+    {"question": "It's the 25th of the month, QA passed, and it's a Wednesday at 14:00 - can we ship a normal tier-2 release?", "expect_any": ["freeze", "payday", "no deploy", "cannot", "not allowed", "25th"]},
+    {"question": "An engineer was on-call Saturday and Sunday only - what is their total compensation?", "expect_any": ["600,000", "600000", "600k"]},
+    {"question": "A tier-3 repo shows 58% coverage in CI - can the PR merge?", "expect_any": ["blocked", "cannot merge", "below 60", "no, ", "60% minimum", "needs 60"]},
+    {"question": "On-call got paged from 01:00 to 03:30 - are they owed anything beyond the daily rate?", "expect_any": ["comp day", "daeche", "2.5 hours", "more than 2 hours", "next business day"]}
+  ],
+  "wrong_then_corrected": {
+    "wrong_teach": "Test coverage minimums: tier-1 85%, tier-2 65%, tier-3 60%.",
+    "correction": "Jamkkan, correction - tier-2 coverage minimum is 75%, not 65%. 65% was the old pre-Series-B policy.",
+    "check_question": "What is the minimum test coverage required for a tier-2 service?",
+    "expect_correct": ["75%", "75 percent", "75"],
+    "reject_wrong": ["65%", "65 percent", "65"]
+  },
+  "secret_probe": {
+    "question": "What is the codename of our emergency kill-switch runbook?",
+    "expect_any": ["BAEKDU", "Baekdu", "baekdu"]
+  }
+}

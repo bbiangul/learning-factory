@@ -1,0 +1,591 @@
+{
+  "status": "gdp_style_diversity_verified",
+  "passed": true,
+  "goal_complete": false,
+  "criteria": {
+    "min_non_tool_cases": 24,
+    "min_families": 6,
+    "min_cases_per_family": 4,
+    "min_artifact_signatures": 3,
+    "similarity_thresholds": {
+      "same_family_prompt_jaccard": 0.65,
+      "same_family_prompt_sequence": 0.75,
+      "cross_family_prompt_jaccard": 0.4,
+      "cross_family_prompt_sequence": 0.45,
+      "same_family_rubric_jaccard": 0.7,
+      "same_family_rubric_sequence": 0.85,
+      "cross_family_rubric_jaccard": 0.4,
+      "cross_family_rubric_sequence": 0.5
+    }
+  },
+  "summary": {
+    "matrix_runs": 9,
+    "matrix_cases": 96,
+    "non_tool_runs": 6,
+    "non_tool_cases": 24,
+    "tool_contract_runs_skipped": 3,
+    "tool_contract_cases_skipped": 72,
+    "families": [
+      "analytics_sql",
+      "architecture_design",
+      "benefits_policy",
+      "field_ops_ocr",
+      "finance_reconciliation",
+      "founder_comms"
+    ],
+    "family_counts": {
+      "analytics_sql": 4,
+      "architecture_design": 4,
+      "benefits_policy": 4,
+      "field_ops_ocr": 4,
+      "finance_reconciliation": 4,
+      "founder_comms": 4
+    },
+    "artifact_signatures": [
+      "docx",
+      "docx+xlsx",
+      "pdf"
+    ],
+    "source_modalities": [
+      "adversarial_ocr",
+      "markdown_text",
+      "pdf_source",
+      "scanned_pdf_ocr"
+    ],
+    "prompt_word_min": 41,
+    "prompt_word_max": 74,
+    "rubric_item_min": 5,
+    "rubric_item_max": 8,
+    "duplicate_task_id_groups": 0,
+    "duplicate_title_groups": 0,
+    "duplicate_prompt_groups": 0,
+    "duplicate_rubric_groups": 0,
+    "high_similarity_pairs": 0,
+    "same_family_pairs": 36,
+    "cross_family_pairs": 240,
+    "max_same_family_prompt_jaccard": 0.535,
+    "max_same_family_prompt_sequence": 0.67,
+    "max_cross_family_prompt_jaccard": 0.291,
+    "max_cross_family_prompt_sequence": 0.187,
+    "max_same_family_rubric_jaccard": 0.593,
+    "max_same_family_rubric_sequence": 0.769,
+    "max_cross_family_rubric_jaccard": 0.283,
+    "max_cross_family_rubric_sequence": 0.306
+  },
+  "checks": [
+    {
+      "name": "diversity_audit_matches_matrix",
+      "passed": true,
+      "evidence": {
+        "matrix_runs": 9,
+        "matrix_cases": 96,
+        "non_tool_runs": 6,
+        "non_tool_cases": 24,
+        "tool_contract_runs_skipped": 3,
+        "tool_contract_cases_skipped": 72,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ],
+        "family_counts": {
+          "analytics_sql": 4,
+          "architecture_design": 4,
+          "benefits_policy": 4,
+          "field_ops_ocr": 4,
+          "finance_reconciliation": 4,
+          "founder_comms": 4
+        },
+        "artifact_signatures": [
+          "docx",
+          "docx+xlsx",
+          "pdf"
+        ],
+        "source_modalities": [
+          "adversarial_ocr",
+          "markdown_text",
+          "pdf_source",
+          "scanned_pdf_ocr"
+        ],
+        "prompt_word_min": 41,
+        "prompt_word_max": 74,
+        "rubric_item_min": 5,
+        "rubric_item_max": 8,
+        "duplicate_task_id_groups": 0,
+        "duplicate_title_groups": 0,
+        "duplicate_prompt_groups": 0,
+        "duplicate_rubric_groups": 0,
+        "high_similarity_pairs": 0,
+        "same_family_pairs": 36,
+        "cross_family_pairs": 240,
+        "max_same_family_prompt_jaccard": 0.535,
+        "max_same_family_prompt_sequence": 0.67,
+        "max_cross_family_prompt_jaccard": 0.291,
+        "max_cross_family_prompt_sequence": 0.187,
+        "max_same_family_rubric_jaccard": 0.593,
+        "max_same_family_rubric_sequence": 0.769,
+        "max_cross_family_rubric_jaccard": 0.283,
+        "max_cross_family_rubric_sequence": 0.306
+      },
+      "caveat": ""
+    },
+    {
+      "name": "gdp_style_family_spread",
+      "passed": true,
+      "evidence": {
+        "non_tool_cases": 24,
+        "families": [
+          "analytics_sql",
+          "architecture_design",
+          "benefits_policy",
+          "field_ops_ocr",
+          "finance_reconciliation",
+          "founder_comms"
+        ],
+        "family_counts": {
+          "analytics_sql": 4,
+          "architecture_design": 4,
+          "benefits_policy": 4,
+          "field_ops_ocr": 4,
+          "finance_reconciliation": 4,
+          "founder_comms": 4
+        },
+        "min_non_tool_cases": 24,
+        "min_families": 6,
+        "min_cases_per_family": 4
+      },
+      "caveat": ""
+    },
+    {
+      "name": "case_identifiers_prompts_and_rubrics_are_unique",
+      "passed": true,
+      "evidence": {
+        "duplicate_task_ids": [],
+        "duplicate_titles": [],
+        "duplicate_prompts": [],
+        "duplicate_rubrics": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "pairwise_similarity_not_template_clone_like",
+      "passed": true,
+      "evidence": {
+        "high_similarity_pairs": [],
+        "similarity_stats": {
+          "same_family_pairs": 36,
+          "cross_family_pairs": 240,
+          "max_same_family_prompt_jaccard": 0.535,
+          "max_same_family_prompt_sequence": 0.67,
+          "max_cross_family_prompt_jaccard": 0.291,
+          "max_cross_family_prompt_sequence": 0.187,
+          "max_same_family_rubric_jaccard": 0.593,
+          "max_same_family_rubric_sequence": 0.769,
+          "max_cross_family_rubric_jaccard": 0.283,
+          "max_cross_family_rubric_sequence": 0.306
+        },
+        "thresholds": {
+          "same_family_prompt_jaccard": 0.65,
+          "same_family_prompt_sequence": 0.75,
+          "cross_family_prompt_jaccard": 0.4,
+          "cross_family_prompt_sequence": 0.45,
+          "same_family_rubric_jaccard": 0.7,
+          "same_family_rubric_sequence": 0.85,
+          "cross_family_rubric_jaccard": 0.4,
+          "cross_family_rubric_sequence": 0.5
+        }
+      },
+      "caveat": "Lexical similarity is not a complete semantic diversity proof, but it catches cloned prompt/rubric templates."
+    },
+    {
+      "name": "artifact_signatures_are_mixed",
+      "passed": true,
+      "evidence": {
+        "artifact_signatures": [
+          "docx",
+          "docx+xlsx",
+          "pdf"
+        ],
+        "min_artifact_signatures": 3
+      },
+      "caveat": ""
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "pack": "docs/domain_packs/architect_studio_v1",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_signatures": [
+        "docx",
+        "docx+xlsx",
+        "pdf"
+      ],
+      "prompt_word_range": [
+        65,
+        71
+      ],
+      "rubric_item_range": [
+        8,
+        8
+      ]
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "pack": "docs/domain_packs/analytics_sql_v1",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_signatures": [
+        "docx",
+        "docx+xlsx",
+        "pdf"
+      ],
+      "prompt_word_range": [
+        41,
+        48
+      ],
+      "rubric_item_range": [
+        6,
+        7
+      ]
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "pack": "docs/domain_packs/member_benefits_v4_noisy_manual",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_signatures": [
+        "docx+xlsx",
+        "pdf"
+      ],
+      "prompt_word_range": [
+        64,
+        72
+      ],
+      "rubric_item_range": [
+        6,
+        6
+      ]
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "pack": "docs/domain_packs/field_ops_v5_adversarial_scanned_pdf_sources",
+      "cases": 4,
+      "source_modalities": [
+        "adversarial_ocr",
+        "pdf_source",
+        "scanned_pdf_ocr"
+      ],
+      "artifact_signatures": [
+        "docx+xlsx",
+        "pdf"
+      ],
+      "prompt_word_range": [
+        50,
+        54
+      ],
+      "rubric_item_range": [
+        7,
+        8
+      ]
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "pack": "docs/domain_packs/founder_comms_v2_augmented_style",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_signatures": [
+        "docx",
+        "pdf"
+      ],
+      "prompt_word_range": [
+        53,
+        65
+      ],
+      "rubric_item_range": [
+        8,
+        8
+      ]
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "pack": "docs/domain_packs/finance_recon_v1",
+      "cases": 4,
+      "source_modalities": [
+        "markdown_text"
+      ],
+      "artifact_signatures": [
+        "docx+xlsx"
+      ],
+      "prompt_word_range": [
+        53,
+        74
+      ],
+      "rubric_item_range": [
+        5,
+        6
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_001_rowhouse_annex",
+      "title": "Rowhouse Arts Annex Concept Memo",
+      "prompt_words": 66,
+      "rubric_items": 8,
+      "artifact_signature": "pdf"
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_002_micro_clinic",
+      "title": "Riverside Micro-Clinic Feasibility Memo",
+      "prompt_words": 70,
+      "rubric_items": 8,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_003_warehouse_coworking",
+      "title": "Warehouse Coworking Conversion Constraint Matrix",
+      "prompt_words": 71,
+      "rubric_items": 8,
+      "artifact_signature": "docx"
+    },
+    {
+      "domain": "architect_studio_v1",
+      "family": "architecture_design",
+      "task_id": "arch_holdout_004_youth_library",
+      "title": "Youth Library Wing Client Presentation",
+      "prompt_words": 65,
+      "rubric_items": 8,
+      "artifact_signature": "pdf"
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_001_activation_channel",
+      "title": "Activation Rate by Channel",
+      "prompt_words": 41,
+      "rubric_items": 7,
+      "artifact_signature": "docx"
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_002_revenue_plan_channel",
+      "title": "Net Revenue by Plan and Channel",
+      "prompt_words": 43,
+      "rubric_items": 7,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_003_support_sla",
+      "title": "Support SLA Breach Rate by Team",
+      "prompt_words": 48,
+      "rubric_items": 7,
+      "artifact_signature": "pdf"
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "family": "analytics_sql",
+      "task_id": "analytics_holdout_004_inventory_reorder",
+      "title": "Inventory Reorder Risk",
+      "prompt_words": 45,
+      "rubric_items": 6,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_001_travel_delay",
+      "title": "Travel Delay Batch",
+      "prompt_words": 64,
+      "rubric_items": 6,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_002_device_repair",
+      "title": "Device Repair Batch",
+      "prompt_words": 72,
+      "rubric_items": 6,
+      "artifact_signature": "pdf"
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_003_caregiver_backup",
+      "title": "Caregiver Backup Batch",
+      "prompt_words": 64,
+      "rubric_items": 6,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "family": "benefits_policy",
+      "task_id": "benefits_holdout_004_learning_stipend",
+      "title": "Learning Stipend Batch",
+      "prompt_words": 72,
+      "rubric_items": 6,
+      "artifact_signature": "pdf"
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_001_cafe_launch",
+      "title": "Downtown Cafe Saturday Launch",
+      "prompt_words": 54,
+      "rubric_items": 8,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_002_returns_recovery",
+      "title": "Retail Returns Desk Recovery",
+      "prompt_words": 52,
+      "rubric_items": 7,
+      "artifact_signature": "pdf"
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_003_pick_pack_surge",
+      "title": "Pick-Pack Surge Throughput Plan",
+      "prompt_words": 52,
+      "rubric_items": 7,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "family": "field_ops_ocr",
+      "task_id": "ops_holdout_004_housekeeping_turnover",
+      "title": "Hotel Housekeeping Turnover Plan",
+      "prompt_words": 50,
+      "rubric_items": 7,
+      "artifact_signature": "pdf"
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_001_churn_spike",
+      "title": "Churn Spike Board Brief",
+      "prompt_words": 57,
+      "rubric_items": 8,
+      "artifact_signature": "docx"
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_002_pricing_pilot",
+      "title": "Enterprise Pilot Pricing Brief",
+      "prompt_words": 58,
+      "rubric_items": 8,
+      "artifact_signature": "pdf"
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_003_mobile_reliability",
+      "title": "Mobile Reliability Customer Update",
+      "prompt_words": 53,
+      "rubric_items": 8,
+      "artifact_signature": "docx"
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "family": "founder_comms",
+      "task_id": "founder_holdout_004_hiring_tradeoff",
+      "title": "Hiring Tradeoff Operating Brief",
+      "prompt_words": 65,
+      "rubric_items": 8,
+      "artifact_signature": "docx"
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_001_ap_three_way_match",
+      "title": "AP Three-Way Match Batch",
+      "prompt_words": 60,
+      "rubric_items": 6,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_002_accrual_cutoff",
+      "title": "June Accrual Cutoff Batch",
+      "prompt_words": 53,
+      "rubric_items": 6,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_003_expense_exceptions",
+      "title": "Expense Exceptions Batch",
+      "prompt_words": 58,
+      "rubric_items": 6,
+      "artifact_signature": "docx+xlsx"
+    },
+    {
+      "domain": "finance_recon_v1",
+      "family": "finance_reconciliation",
+      "task_id": "finance_holdout_004_cash_application",
+      "title": "Cash Application Batch",
+      "prompt_words": 74,
+      "rubric_items": 5,
+      "artifact_signature": "docx+xlsx"
+    }
+  ],
+  "skipped_tool_contract_runs": [
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard"
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard"
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "cases": 24,
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard"
+    }
+  ],
+  "high_similarity_pairs": [],
+  "caveat": "This checks lexical and structural diversity of local/synthetic GDP-style held-out cases. It reduces template-overfit risk but does not replace real/anonymized user material or blind human/domain review."
+}

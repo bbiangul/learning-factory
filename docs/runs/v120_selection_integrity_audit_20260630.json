@@ -1,0 +1,206 @@
+{
+  "status": "selection_integrity_verified",
+  "passed": true,
+  "summary": {
+    "runs": 9,
+    "records": 96,
+    "matrix_runs": 9,
+    "matrix_cases": 96,
+    "selected_lanes": {
+      "production_selected": 16,
+      "full_selected": 8,
+      "source_tool_induced_guard": 72
+    },
+    "terminal_leaves": {
+      "full_constrained_repaired": 6,
+      "full_sql_tool": 3,
+      "full_with_adapter_sql_tool": 1,
+      "full_extracted_decision_tool": 8,
+      "full_with_adapter_constrained_repaired": 2,
+      "full_decision_tool": 4,
+      "source_tool_induced_guard": 72
+    },
+    "issue_counts": {}
+  },
+  "checks": [
+    {
+      "name": "all_record_files_present",
+      "passed": true,
+      "evidence": {
+        "missing_record_files": []
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selected_lanes_cover_matrix_cases",
+      "passed": true,
+      "evidence": {
+        "audited_records": 96,
+        "matrix_cases": 96,
+        "runs": 9,
+        "matrix_runs": 9
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selection_references_resolve_without_cycles",
+      "passed": true,
+      "evidence": {
+        "issue_counts": {}
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selection_aliases_use_allowed_candidate_sources",
+      "passed": true,
+      "evidence": {
+        "issue_counts": {}
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selection_wrappers_match_referenced_lanes",
+      "passed": true,
+      "evidence": {
+        "issue_counts": {}
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selected_terminal_leaf_is_generated_lane",
+      "passed": true,
+      "evidence": {
+        "terminal_leaf_count": 96,
+        "records": 96,
+        "issue_counts": {}
+      },
+      "caveat": ""
+    },
+    {
+      "name": "selected_outputs_remain_clean_and_stronger",
+      "passed": true,
+      "evidence": {
+        "selected_passed_records": 96,
+        "production_clean_cases": 96,
+        "selected_wins_vs_base": 96,
+        "matrix_cases": 96,
+        "selected_delta_vs_base": 0.658
+      },
+      "caveat": ""
+    }
+  ],
+  "runs": [
+    {
+      "domain": "architect_studio_v1",
+      "run_dir": "docs/runs/domain_architect_studio_v1_gemma4_v3_constrained_production_selection",
+      "records": 4,
+      "selected_lanes": {
+        "production_selected": 4
+      },
+      "terminal_leaves": {
+        "full_constrained_repaired": 4
+      },
+      "issues": []
+    },
+    {
+      "domain": "analytics_sql_v1",
+      "run_dir": "docs/runs/domain_analytics_sql_v1_gemma4_v6_split_clean",
+      "records": 4,
+      "selected_lanes": {
+        "production_selected": 4
+      },
+      "terminal_leaves": {
+        "full_sql_tool": 3,
+        "full_with_adapter_sql_tool": 1
+      },
+      "issues": []
+    },
+    {
+      "domain": "member_benefits_v4_noisy_manual",
+      "run_dir": "docs/runs/domain_member_benefits_v4_noisy_manual_gemma4_v1",
+      "records": 4,
+      "selected_lanes": {
+        "full_selected": 4
+      },
+      "terminal_leaves": {
+        "full_extracted_decision_tool": 4
+      },
+      "issues": []
+    },
+    {
+      "domain": "field_ops_v5_adversarial_scanned_pdf_sources",
+      "run_dir": "docs/runs/domain_field_ops_v5_adversarial_scanned_pdf_sources_gemma4_v1",
+      "records": 4,
+      "selected_lanes": {
+        "full_selected": 4
+      },
+      "terminal_leaves": {
+        "full_extracted_decision_tool": 4
+      },
+      "issues": []
+    },
+    {
+      "domain": "founder_comms_v2_augmented_style",
+      "run_dir": "docs/runs/domain_founder_comms_v2_augmented_style_gemma4_v3_constrained_repair",
+      "records": 4,
+      "selected_lanes": {
+        "production_selected": 4
+      },
+      "terminal_leaves": {
+        "full_with_adapter_constrained_repaired": 2,
+        "full_constrained_repaired": 2
+      },
+      "issues": []
+    },
+    {
+      "domain": "finance_recon_v1",
+      "run_dir": "docs/runs/domain_finance_recon_v1_gemma4_v1_spreadsheet_execution",
+      "records": 4,
+      "selected_lanes": {
+        "production_selected": 4
+      },
+      "terminal_leaves": {
+        "full_decision_tool": 4
+      },
+      "issues": []
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed2606",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v1_seed2606_induced_guard",
+      "records": 24,
+      "selected_lanes": {
+        "source_tool_induced_guard": 24
+      },
+      "terminal_leaves": {
+        "source_tool_induced_guard": 24
+      },
+      "issues": []
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed99",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v2_seed99_induced_guard",
+      "records": 24,
+      "selected_lanes": {
+        "source_tool_induced_guard": 24
+      },
+      "terminal_leaves": {
+        "source_tool_induced_guard": 24
+      },
+      "issues": []
+    },
+    {
+      "domain": "tool_call_lora_probe_v2_seed123",
+      "run_dir": "docs/runs/v32_tool_call_lora_probe_gemma4_v3_seed123_induced_guard",
+      "records": 24,
+      "selected_lanes": {
+        "source_tool_induced_guard": 24
+      },
+      "terminal_leaves": {
+        "source_tool_induced_guard": 24
+      },
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "safe_claim": "Selected proof-matrix outputs resolve through transparent selection wrappers to generated candidate lanes in the same record; no dangling, cyclic, or unapproved selection references were admitted."
+}

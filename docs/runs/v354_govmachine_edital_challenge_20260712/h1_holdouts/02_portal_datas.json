@@ -1,0 +1,12 @@
+{
+  "holdout_id":"H1-02",
+  "eval_only":true,
+  "tools":[{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages":[
+    {"role":"system","content":"Diferencie acolhimento, abertura, disputa, impugnação e esclarecimento. Preserve prazo relativo e canal literal. Responda apenas JSON válido com no máximo 6 campos de topo incluindo fontes."},
+    {"role":"user","content":"Extraia portal, tipo de sessão e datas/prazos operacionais."},
+    {"role":"assistant","tool_calls":[{"id":"h1c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"COMPRASGOV acolhimento abertura disputa impugnação esclarecimento\",\"doc_id\":\"h1-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"h1c1","content":"Found 2 matches:\n[h1-edital L74-L96 p.2] certame no COMPRASGOV www.compras.gov.br; acolhimento 26/02/2026; abertura e disputa 13/03/2026 10h.\n[h1-edital L1672-L1705 §13 p.32-33] impugnação e esclarecimento até 3 dias úteis antes da abertura, exclusivamente via spuvirtual.sepog.fortaleza.ce.gov.br."},
+    {"role":"assistant","content":"{\"tipo_sessao\":\"eletronica\",\"sistema_compras\":\"COMPRASGOV\",\"sistema_compras_url\":\"www.compras.gov.br\",\"datas\":{\"inicio_acolhimento\":\"26/02/2026\",\"abertura_propostas\":\"13/03/2026 10:00\",\"inicio_disputa\":\"13/03/2026 10:00\"},\"prazo_impugnacao_esclarecimento\":\"até 3 dias úteis antes da abertura, exclusivamente via spuvirtual.sepog.fortaleza.ce.gov.br\",\"fontes\":{\"portal_datas\":\"h1-edital p.2, L74-L96\",\"impugnacao_esclarecimento\":\"h1-edital §13.1-13.3.1, p.32-33, L1672-L1705\"}}"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "T5-TIC-ITEMS-ATOMIC",
+  "source_family": "federal_tic_pe390004",
+  "tools": [{"type":"function","function":{"name":"search","description":"Full-text keyword search across documents with line context.","parameters":{"type":"object","properties":{"keywords":{"type":"string"},"doc_id":{"type":"string"}},"required":["keywords"]}}}],
+  "messages": [
+    {"role":"system","content":"Preserve group adjudication and the obligation to quote all items. Use exactly modo_adjudicacao, estrutura_disputa, valor_estimado and fontes. JSON only."},
+    {"role":"user","content":"Extract the group rule and estimated value from this TIC procurement."},
+    {"role":"assistant","tool_calls":[{"id":"c1","type":"function","function":{"name":"search","arguments":"{\"keywords\":\"menor preço grupo 10 itens valor\",\"doc_id\":\"tic-edital\"}"}}]},
+    {"role":"tool","tool_call_id":"c1","content":"Found 2 matches:\n[tic-edital L1-L29 p.1] menor preço por grupo; valor R$ 10.310.731,29.\n[tic-edital L13-L35 §1 p.3] grupo único com 10 itens, devendo o licitante oferecer proposta para todos."},
+    {"role":"assistant","content":"{\"modo_adjudicacao\":\"por_grupo\",\"estrutura_disputa\":\"grupo único com 10 itens; proposta obrigatória para todos os itens\",\"valor_estimado\":\"R$ 10.310.731,29\",\"fontes\":{\"grupo_valor\":\"tic-edital p.1, L1-L29; §1, p.3, L13-L35\"}}"}
+  ]
+}

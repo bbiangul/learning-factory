@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {"role": "system", "content": "Follow the public SIMPLE extraction contract. Use exactly valor_estimado, is_srp, modo_adjudicacao, estrutura_disputa and fontes. Use the contract enum global for a global-price judgment. Return only valid JSON."},
+    {"role": "user", "content": "Extract the value, price-registration status and adjudication structure."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "search", "arguments": "{\"keywords\":\"registro preços menor preço global valor itens\",\"doc_id\":\"sebrae-edital\"}"}}]},
+    {"role": "tool", "tool_call_id": "c1", "content": "[sebrae-edital §1-2 p.1 L8-L55] PREGÃO ELETRÔNICO tipo MENOR PREÇO GLOBAL, objetivando Registro de Preços. Valor total anual estimado R$ 2.765.000,00. Tabela: item I plataforma, quantidade 1, R$690.000,00; item II sustentação UST, quantidade 10.000, R$2.075.000,00."},
+    {"role": "assistant", "content": "{\"valor_estimado\":\"R$ 2.765.000,00\",\"is_srp\":true,\"modo_adjudicacao\":\"global\",\"estrutura_disputa\":\"2 itens com julgamento por menor preço global\",\"fontes\":{\"valor_estimado\":\"sebrae-edital §2.2 p.2: valor total anual estimado R$ 2.765.000,00\",\"is_srp\":\"sebrae-edital §1 p.1 L8-L17: objetivando Registro de Preços\",\"modo_adjudicacao\":\"sebrae-edital §1 p.1 L8-L17: tipo MENOR PREÇO GLOBAL\",\"estrutura_disputa\":\"sebrae-edital §2.2 p.2: tabela com itens I e II; TOTAL R$ 2.765.000,00\"}}"}
+  ],
+  "tools": [{"type": "function", "function": {"name": "search", "description": "Full-text keyword search across documents with line context.", "parameters": {"type": "object", "properties": {"keywords": {"type": "string"}, "doc_id": {"type": "string"}}, "required": ["keywords"]}}}]
+}
