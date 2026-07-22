@@ -3,7 +3,7 @@
 
 **Bruno Cezario Santos Biangulo**  
 Independent Researcher  
-`biangulo43@gmail.com`
+Contact via GitHub
 
 *Working manuscript, 2026-07-12. This manuscript supersedes neither the paper
 of record nor its frozen versions. It is a new, claim-narrowed rewrite based on

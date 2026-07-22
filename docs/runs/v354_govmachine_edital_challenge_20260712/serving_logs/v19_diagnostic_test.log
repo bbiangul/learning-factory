@@ -1,0 +1,54 @@
+=== RUN   TestIntegrationE2E_FullPipeline
+    integration_e2e_test.go:119: E2E Pipeline: LOCAL_PDF=/Users/brunobiangulo/Downloads/Edital_PE_17-2026.pdf level=simple provider=custom model=learning-core-pack-1
+    integration_e2e_test.go:130: Step 1: Staging local PDF (PNCP fetch bypassed)...
+    integration_e2e_test.go:142:   Staged: /var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/TestIntegrationE2E_FullPipeline1924049646/001/downloads/Edital_PE_17-2026.pdf (318217 bytes)
+    integration_e2e_test.go:185:   Total PDFs after extraction: 1
+    integration_e2e_test.go:191: Step 2: Ingesting PDFs via docling...
+2026/07/20 12:31:52 INFO agentic: docling cache miss file=Edital_PE_17-2026.pdf content_hash=15cb86ca489e6dacb8da2831ed9701bb9bbc05c5a9895a5f3cd4447048ca6bb9
+2026/07/20 12:31:52 INFO agentic: converting PDF via docling file=Edital_PE_17-2026.pdf doc_id=Edital_PE_17-2026 url=http://host.docker.internal:53709/Edital_PE_17-2026.pdf attempt=1
+2026/07/20 12:31:55 INFO agentic: index built doc_id=Edital_PE_17-2026 headings=17 lines=1333 pages=43
+2026/07/20 12:31:55 INFO agentic: bundle document indexed process_id=e2e-e2e_local_Edital_PE_17-2026__learning-core-pack-1__qwen35-9b-v19-owner-diagnostic doc_id=Edital_PE_17-2026 role=edital confidence=0.8
+2026/07/20 12:31:55 INFO agentic: index built doc_id=Edital_PE_17-2026/odl headings=17 lines=1248 pages=1
+2026/07/20 12:31:55 INFO agentic: bundle document indexed process_id=e2e-e2e_local_Edital_PE_17-2026__learning-core-pack-1__qwen35-9b-v19-owner-diagnostic doc_id=Edital_PE_17-2026/odl role=edital confidence=0.8
+2026/07/20 12:31:55 INFO agentic: bundle built process_id=e2e-e2e_local_Edital_PE_17-2026__learning-core-pack-1__qwen35-9b-v19-owner-diagnostic total_files=2 bundle_index=/var/folders/dm/gjdpkxdd6bd5l8ftvnr8drtw0000gn/T/TestIntegrationE2E_FullPipeline1924049646/003/bundles/e2e-e2e_local_Edital_PE_17-2026__learning-core-pack-1__qwen35-9b-v19-owner-diagnostic/bundle_index.json
+    integration_e2e_test.go:207:   Bundle: 2 documents
+    integration_e2e_test.go:210: Step 3: Creating agent + wiring KB tools...
+    integration_e2e_test.go:230:   Agent ready with KB tools
+    integration_e2e_test.go:262: Step 4: Running 1 schemas across 1 level(s)...
+    integration_e2e_test.go:285: Step 4 — running 1 simple schema(s) in parallel (max=3)...
+    integration_e2e_test.go:292:   [simple] Running SIMPLE...
+2026/07/20 12:32:13 INFO agentic: llm_call round=1 model=learning-core-pack-1 prompt_tokens=12938 completion_tokens=15 tool_calls=1 finish_reason=tool_calls duration=18.008190916s
+2026/07/20 12:32:13 INFO agentic: tool_call name=get_bundle_index args={} duration=55.042µs output_len=3273 error=""
+2026/07/20 12:33:06 INFO agentic: llm_call round=2 model=learning-core-pack-1 prompt_tokens=28624 completion_tokens=397 tool_calls=6 finish_reason=tool_calls duration=52.669734917s
+2026/07/20 12:33:06 INFO agentic: tool_call name=search args="{\"keywords\":\"Lei 14.133 Lei 13.303 regime licitação\"}" duration=23.880458ms output_len=13674 error=""
+2026/07/20 12:33:06 INFO agentic: tool_call name=search args="{\"keywords\":\"data abertura sessão proposta\"}" duration=17.857958ms output_len=7566 error=""
+2026/07/20 12:33:06 INFO agentic: tool_call name=search args="{\"keywords\":\"valor estimado preço máximo\"}" duration=24.135291ms output_len=14445 error=""
+2026/07/20 12:33:06 INFO agentic: tool_call name=search args="{\"keywords\":\"participação exclusivo ME EPP consórcio\"}" duration=25.245958ms output_len=13335 error=""
+2026/07/20 12:33:06 INFO agentic: tool_call name=search args="{\"keywords\":\"habilitação atestado certificação\"}" duration=24.649625ms output_len=11381 error=""
+2026/07/20 12:33:06 INFO agentic: tool_call name=search args="{\"keywords\":\"entrega local execução endereço\"}" duration=25.964083ms output_len=13006 error=""
+2026/07/20 12:35:43 INFO agentic: llm_call round=3 model=learning-core-pack-1 prompt_tokens=69222 completion_tokens=644 tool_calls=5 finish_reason=tool_calls duration=2m36.674737542s
+2026/07/20 12:35:43 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":1,\"end_line\":50}" duration=24.125µs output_len=3723 error=""
+2026/07/20 12:35:43 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":100,\"end_line\":150}" duration=88.625µs output_len=6069 error=""
+2026/07/20 12:35:43 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":200,\"end_line\":250}" duration=60.917µs output_len=4718 error=""
+2026/07/20 12:35:43 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":300,\"end_line\":350}" duration=62.333µs output_len=4726 error=""
+2026/07/20 12:35:43 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":400,\"end_line\":450}" duration=56.625µs output_len=5365 error=""
+2026/07/20 12:39:23 INFO agentic: llm_call round=4 model=learning-core-pack-1 prompt_tokens=84560 completion_tokens=651 tool_calls=5 finish_reason=tool_calls duration=3m40.519433292s
+2026/07/20 12:39:23 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":450,\"end_line\":550}" duration=175.666µs output_len=8990 error=""
+2026/07/20 12:39:23 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":550,\"end_line\":650}" duration=201.625µs output_len=13617 error=""
+2026/07/20 12:39:23 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":650,\"end_line\":750}" duration=165.291µs output_len=6677 error=""
+2026/07/20 12:39:23 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":750,\"end_line\":850}" duration=169.333µs output_len=8846 error=""
+2026/07/20 12:39:23 INFO agentic: tool_call name=read_lines args="{\"doc_id\":\"Edital_PE_17-2026\",\"start_line\":850,\"end_line\":950}" duration=161.375µs output_len=11666 error=""
+2026/07/20 12:42:02 INFO agentic: llm_call round=5 model=learning-core-pack-1 prompt_tokens=53495 completion_tokens=1340 tool_calls=0 finish_reason=stop duration=2m38.476758875s
+2026/07/20 12:42:02 INFO agentic: reflection round=5
+2026/07/20 12:44:43 INFO agentic: llm_call round=6 model=learning-core-pack-1 prompt_tokens=54996 completion_tokens=1340 tool_calls=0 finish_reason=stop duration=2m41.023714833s
+2026/07/20 12:44:43 INFO agentic: query_complete rounds=6 tool_calls=17 prompt_tokens=303835 completion_tokens=4387 total_tokens=308222 llm_duration=12m47.372570375s tool_duration=142.95433ms total_duration=12m47.399573333s
+    integration_e2e_test.go:324:   ✅ [simple] SIMPLE done in 12m47s | tokens=308222 cost=$0.0000 -> /Users/brunobiangulo/projects/govmachine/worker/research/reverse/e2e_results/e2e_local_Edital_PE_17-2026__learning-core-pack-1__qwen35-9b-v19-owner-diagnostic/01_simple_SIMPLE.json
+    integration_e2e_test.go:332: 
+    integration_e2e_test.go:333: =========================================================
+    integration_e2e_test.go:334: E2E COMPLETE: e2e_local_Edital_PE_17-2026__learning-core-pack-1__qwen35-9b-v19-owner-diagnostic
+    integration_e2e_test.go:335:   Level: simple | Schemas: 1 | Cost: $0.0000 | Tokens: 308222
+    integration_e2e_test.go:337:   Results: /Users/brunobiangulo/projects/govmachine/worker/research/reverse/e2e_results/e2e_local_Edital_PE_17-2026__learning-core-pack-1__qwen35-9b-v19-owner-diagnostic
+    integration_e2e_test.go:338: =========================================================
+--- PASS: TestIntegrationE2E_FullPipeline (770.57s)
+PASS
+ok  	worker/internal/knowledge	770.988s

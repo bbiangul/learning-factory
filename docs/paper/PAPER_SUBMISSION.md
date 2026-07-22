@@ -2,7 +2,7 @@
 
 **Bruno Cezario Santos Biangulo**
 Independent Researcher
-`biangulo43@gmail.com`
+Contact via GitHub
 
 *Manuscript, 2026-07-07. This is the submission form of the project's paper of
 record (`docs/paper/PAPER.md`, gated by a machine claim-boundary audit); every
